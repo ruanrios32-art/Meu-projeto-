@@ -18,7 +18,8 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
   }
   await browser.close();
   const args = ['-v', 'error', '-y', '-framerate', String(fps), '-i', path.join(tmp, '%05d.png')];
-  if (audio) args.push('-i', audio, '-c:a', 'aac', '-shortest');
+  if (audio) args.push('-i', audio, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
+  args.push('-movflags', '+faststart');
   args.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', saida);
   execFileSync('ffmpeg', args);
   fs.rmSync(tmp, { recursive: true });

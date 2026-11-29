@@ -54,6 +54,8 @@ async function montar(){
   svg.setAttribute('width',C.largura);svg.setAttribute('height',C.altura);
   svg.setAttribute('viewBox',`0 0 ${C.largura} ${C.altura}`);
   await document.fonts.load('80px Anton');await document.fonts.load('40px Mao');
+  await document.fonts.load('700 24px Inter');
+  await Promise.all(C.itens.filter(i=>i.src).map(i=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=i.src})));
   const defs=svg.querySelector('defs');let tela=0,id=0;
   for(const it of C.itens){
     it.tela=tela;
@@ -82,7 +84,9 @@ async function montar(){
         const cg=el('g',{},g);
         el('rect',{x:32,y:62,width:4,height:56,fill:'#ffd23f'},cg);
         const t1=el('text',{x:48,y:84,fill:'#fff','font-family':'Inter','font-weight':700,'font-size':24},cg);t1.textContent=it.credito[0];
-        const t2=el('text',{x:48,y:114,fill:'#fff',opacity:.8,'font-family':'Inter','font-size':20},cg);t2.textContent=it.credito[1]||'';
+        const t2=el('text',{x:48,y:114,fill:'#fff',opacity:.85,'font-family':'Inter','font-size':20},cg);t2.textContent=it.credito[1]||'';
+        const lw=Math.max(t1.getBBox().width,t2.getBBox().width);
+        const bg=el('rect',{x:22,y:54,width:lw+48,height:74,rx:12,fill:'#000',opacity:.55},cg);cg.insertBefore(bg,cg.firstChild);
       }
       continue;
     }
