@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ficha do Dudu</title>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head>
+<body style="margin:0;background:#000"><canvas id="out" width="1920" height="1080"></canvas>
+<script type="module">
+import * as THREE from 'three'; import {criarDudu,CORES} from './dudu-modelo.js';
+const O=document.getElementById('out').getContext('2d');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene(); S.add(new THREE.HemisphereLight('#ffffff','#8a7a6a',1.1)); const L=new THREE.DirectionalLight('#fff4e0',1.2); L.position.set(3,6,5); S.add(L);
+const D=criarDudu(THREE); S.add(D.G);
+function vista(w,h,ang,alvoY,dist,fov,expr,pose){R.setSize(w,h);const cam=new THREE.PerspectiveCamera(fov,w/h,0.05,50);
+  D.expressao(expr||'feliz'); D.G.rotation.y=ang; D.bracos.forEach(b=>{b.rotation.x=0;b.rotation.z=0}); D.H.rotation.set(0,0,0); if(pose)pose();
+  cam.position.set(0,alvoY+0.1,dist); cam.lookAt(0,alvoY,0); R.render(S,cam); return R.domElement}
+// fundo
+const g=O.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#f6ecd8');g.addColorStop(1,'#e2d2b0');O.fillStyle=g;O.fillRect(0,0,1920,1080);
+O.fillStyle='#1a120c';O.font='900 92px Inter';O.fillText('DUDU',60,120);O.font='700 32px Inter';O.fillStyle='#4a3a2a';O.fillText('Eduardo · 22 anos · fotógrafo',64,170);
+O.font='600 22px Inter';['Curioso, corajoso e brincalhão quando está com medo.','Nunca larga a câmera (alça vermelha) e a jaqueta verde-oliva.','Aparece em 1ª pessoa (só mãos e mangas) e em 3ª pessoa (inteiro).'].forEach((s,i)=>O.fillText(s,64,212+i*32));
+// corpo inteiro: frente, 3/4, lado, costas
+const views=[['FRENTE',0],['3/4',-0.65],['LADO',-Math.PI/2],['COSTAS',Math.PI]];
+views.forEach(([n,a],i)=>{const c=vista(300,620,a,1.25,4.3,38,'feliz',i===1?()=>{D.bracos[1].rotation.x=-0.25}:null);O.drawImage(c,60+i*300,330);O.fillStyle='#4a3a2a';O.font='800 22px Inter';O.textAlign='center';O.fillText(n,210+i*300,975);O.textAlign='left'});
+// expressões
+const ex=[['FELIZ','feliz'],['ASSUSTADO','assustado'],['CURIOSO','curioso'],['EMOCIONADO','emocionado'],['FALANDO','fala'],['NEUTRO','neutro']];
+ex.forEach(([n,e],i)=>{const x=1300+(i%3)*200, y=120+Math.floor(i/3)*250; O.fillStyle='rgba(255,255,255,0.55)';O.beginPath();O.roundRect(x,y,180,220,18);O.fill();
+  const c=vista(180,190,-0.25,2.08,1.35,38,e,()=>{D.H.rotation.set(e==='curioso'?0:0,0,e==='curioso'?0.18:0)});O.drawImage(c,x,y);O.fillStyle='#4a3a2a';O.font='800 18px Inter';O.textAlign='center';O.fillText(n,x+90,y+210);O.textAlign='left'});
+// POV: como aparece em 1ª pessoa
+O.fillStyle='rgba(255,255,255,0.55)';O.beginPath();O.roundRect(1300,640,580,300,18);O.fill();
+O.fillStyle='#4a3a2a';O.font='800 20px Inter';O.fillText('EM 1ª PESSOA: só as mãos, as mangas e a câmera',1320,672);
+{ // POV desenhado igual aos vídeos: mãos com mangas verde-oliva segurando a câmera
+  const c=O; c.save(); c.beginPath(); c.roundRect(1300,640,580,300,18); c.clip(); c.translate(1590,960); c.scale(0.62,0.62);
+  const rr=(x,y,w,h,r,f,lw=6)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill();c.lineWidth=lw;c.strokeStyle='#000';c.stroke()};
+  const poly=(pts,f)=>{c.beginPath();c.moveTo(...pts[0]);pts.slice(1).forEach(p=>c.lineTo(...p));c.closePath();c.fillStyle=f;c.fill();c.lineWidth=6;c.strokeStyle='#000';c.stroke()};
+  c.strokeStyle='#000';c.lineWidth=16;c.beginPath();c.moveTo(-150,-150);c.quadraticCurveTo(-230,60,-160,200);c.stroke();c.strokeStyle='#c8302a';c.lineWidth=10;c.stroke();
+  rr(-180,-330,360,220,28,'#26272c'); rr(-55,-380,110,58,10,'#26272c'); rr(-150,-305,230,160,12,'#000',4);
+  const g=c.createLinearGradient(0,-300,0,-150);g.addColorStop(0,'#7aa0d8');g.addColorStop(1,'#d8b07a');c.fillStyle=g;c.fillRect(-144,-299,218,148);
+  c.fillStyle='#fff';c.font='800 16px Inter';c.fillText('● REC  AUTO',-136,-278);
+  for(const [x,y] of [[110,-270],[110,-210],[145,-240]]){c.beginPath();c.arc(x,y,16,0,7);c.fillStyle='#3a3c43';c.fill();c.lineWidth=5;c.strokeStyle='#000';c.stroke()}
+  for(const s of [-1,1]){c.save();c.scale(s,1);
+    poly([[150,260],[170,-80],[290,-80],[300,260]],'#46523a'); rr(160,-110,140,40,10,'#3a4630',5);
+    c.fillStyle='#c8302a'; if(s<0){c.fillRect(170,-75,125,14)}
+    rr(150,-250,120,150,44,'#8f5232'); for(const y of [-240,-205,-170,-135]) rr(115,y,50,34,16,'#8f5232',5);
+    c.restore()}
+  c.restore(); }
+// paleta
+const pal=[['Pele',CORES.pele],['Cabelo',CORES.cabelo],['Jaqueta',CORES.jaqueta],['Camiseta',CORES.camiseta],['Calça',CORES.calca],['Detalhes',CORES.detalhe]];
+pal.forEach(([n,c],i)=>{const x=1300+i*96;O.fillStyle=c;O.fillRect(x,965,80,50);O.strokeStyle='#000';O.lineWidth=3;O.strokeRect(x,965,80,50);O.fillStyle='#4a3a2a';O.font='700 14px Inter';O.fillText(n,x,1035);O.font='12px Inter';O.fillText(c,x,1052)});
+document.title='pronto';
+</script></body></html>
