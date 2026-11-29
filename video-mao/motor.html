@@ -117,7 +117,8 @@ function quadro(t){
     const d=t-it.t0, k=Math.min(1,d/0.35);
     const esc=k<1?(k<.7?1.15*k/.7:1.15-.15*(k-.7)/.3):1;          // "pop" ao entrar
     const bob=Math.sin(d*3.2)*(it.balanco==null?6:it.balanco);  // balanço leve
-    it.g.setAttribute('transform',`translate(${it.x||0},${(it.y||0)+bob}) scale(${esc})`);
+    let mx=0,my=0;if(it.mov){const km=ease(Math.max(0,Math.min(1,(t-it.mov.t)/(it.mov.dur||0.6))));mx=it.mov.dx*km;my=it.mov.dy*km}
+    it.g.setAttribute('transform',`translate(${(it.x||0)+mx},${(it.y||0)+bob+my}) rotate(${it.rot||0}) scale(${esc*(it.esc||1)})`);
   }
   for(const it of ETAPAS){
     it.g.style.display=(it.tela===telaAtual&&(it.some==null||t<it.some))?'':'none';

@@ -1,0 +1,708 @@
+{
+ "largura": 720,
+ "altura": 1280,
+ "fps": 30,
+ "duracao": 30.7,
+ "itens": [
+  {
+   "tipo": "fundo",
+   "t": 0.0,
+   "cor": "#f28c38"
+  },
+  {
+   "tipo": "figura",
+   "t0": 0.0,
+   "some": 2.6,
+   "x": 360,
+   "y": 520,
+   "svg": "<g stroke='#8a5a2b' stroke-width='16' stroke-linecap='round'><path d='M-110,230 L-40,-150'/><path d='M110,230 L40,-150'/><path d='M0,-160 L0,260'/></g><rect x='-170' y='-150' width='340' height='260' rx='8' fill='#fff'/><polygon points='-160,90 -40,-140 10,-140 -90,100' fill='#e8505b'/><polygon points='-60,100 60,-140 110,-140 20,100' fill='#f28c38'/><polygon points='40,100 150,-90 160,-40 100,100' fill='#3b82d6'/><path d='M-150,-40 C-60,-90 40,10 150,-60' stroke='#222' stroke-width='10' fill='none'/><path d='M-150,40 C-50,0 50,70 150,10' stroke='#ffd23f' stroke-width='10' fill='none'/><rect x='-180' y='105' width='360' height='18' rx='6' fill='#8a5a2b'/>"
+  },
+  {
+   "tipo": "figura",
+   "t0": 0.65,
+   "some": 2.6,
+   "x": 360,
+   "y": 160,
+   "svg": "<rect x='-188.8' y='-40' width='377.6' height='80' rx='14' fill='#222'/><text x='0' y='17' text-anchor='middle' font-family='Anton' font-size='70' fill='#ffd23f'>FUTURISMO</text>"
+  },
+  {
+   "tipo": "fundo",
+   "t": 2.6,
+   "cor": "#3b6fd8"
+  },
+  {
+   "tipo": "figura",
+   "t0": 2.7,
+   "some": 5.3,
+   "x": 330,
+   "y": 520,
+   "svg": "<rect x='-175' y='-170' width='16' height='380' rx='6' fill='#6b7482'/><path d='M-160,-160 C-60,-190 40,-130 170,-160 L170,40 C40,10 -60,70 -160,40 Z' fill='#fff'/><path d='M-160,-160 C-130,-168 -100,-170 -60,-166 L-60,58 C-100,52 -130,46 -160,40 Z' fill='#2e9e3e'/><path d='M70,-142 C100,-148 135,-154 170,-160 L170,40 C135,30 100,24 70,22 Z' fill='#e8505b'/><text x='5' y='130' text-anchor='middle' font-family='Anton' font-size='70' fill='#fff' stroke='#222' stroke-width='8' paint-order='stroke'>ITÁLIA</text>"
+  },
+  {
+   "tipo": "figura",
+   "t0": 3.9,
+   "some": 5.3,
+   "x": 520,
+   "y": 260,
+   "svg": "<rect x='-150' y='-160' width='300' height='290' rx='24' fill='#fff'/><rect x='-150' y='-160' width='300' height='80' rx='24' fill='#e8505b'/><rect x='-150' y='-105' width='300' height='25' fill='#e8505b'/><rect x='-95' y='-185' width='20' height='55' rx='9' fill='#444'/><rect x='75' y='-185' width='20' height='55' rx='9' fill='#444'/><text x='0' y='60' text-anchor='middle' font-family='Anton' font-size='120' fill='#222'>1909</text>",
+   "esc": 0.65,
+   "rot": 8
+  },
+  {
+   "tipo": "fundo",
+   "t": 5.3,
+   "cor": "#7a4bd1"
+  },
+  {
+   "tipo": "figura",
+   "t0": 6.4,
+   "some": 9.8,
+   "x": 220,
+   "y": 330,
+   "svg": "<circle r='62' fill='none' stroke='#6b7482' stroke-width='34' stroke-dasharray='24 24.7'/><circle r='55' fill='#8b95a5'/><circle r='22' fill='#4a5160'/>",
+   "balanco": 4
+  },
+  {
+   "tipo": "figura",
+   "t0": 7.45,
+   "some": 9.8,
+   "x": 500,
+   "y": 340,
+   "svg": "<rect x='-90' y='-40' width='130' height='70' rx='10' fill='#e8505b'/><rect x='20' y='-80' width='70' height='110' rx='8' fill='#3b82d6'/><rect x='35' y='-65' width='40' height='35' rx='5' fill='#cfe8ff'/><rect x='-70' y='-80' width='26' height='45' fill='#444'/><circle cx='-55' cy='45' r='24' fill='#222'/><circle cx='5' cy='45' r='24' fill='#222'/><circle cx='60' cy='45' r='24' fill='#222'/><circle cx='-80' cy='-100' r='16' fill='#ccc'/><circle cx='-100' cy='-125' r='22' fill='#ddd'/>",
+   "balanco": 4
+  },
+  {
+   "tipo": "figura",
+   "t0": 8.15,
+   "some": 9.8,
+   "x": 220,
+   "y": 620,
+   "svg": "<path d='M-90,30 A90,90 0 0,1 90,30 Z' fill='#fff'/><path d='M-90,30 A90,90 0 0,1 -30,-55' stroke='#2e9e3e' stroke-width='16' fill='none'/><path d='M-30,-55 A90,90 0 0,1 45,-48' stroke='#ffd23f' stroke-width='16' fill='none'/><path d='M45,-48 A90,90 0 0,1 90,30' stroke='#e8505b' stroke-width='16' fill='none'/><path d='M0,30 L62,-30' stroke='#222' stroke-width='10' stroke-linecap='round'/><circle cy='30' r='14' fill='#222'/>",
+   "balanco": 4
+  },
+  {
+   "tipo": "figura",
+   "t0": 9.1,
+   "some": 9.8,
+   "x": 500,
+   "y": 620,
+   "svg": "<rect x='-90' y='10' width='45' height='60' fill='#3b82d6'/><rect x='-30' y='-30' width='45' height='100' fill='#2e9e3e'/><rect x='30' y='-80' width='45' height='150' fill='#e8505b'/><path d='M-100,-10 L-10,-60 L40,-40 L100,-120' stroke='#ffd23f' stroke-width='14' fill='none' stroke-linecap='round' stroke-linejoin='round'/><polygon points='112,-138 70,-122 100,-95' fill='#ffd23f'/>",
+   "balanco": 4
+  },
+  {
+   "tipo": "fundo",
+   "t": 9.8,
+   "cor": "#c94a5c"
+  },
+  {
+   "tipo": "figura",
+   "t0": 9.9,
+   "some": 13.1,
+   "x": 360,
+   "y": 520,
+   "svg": "<polygon points='-160,-80 0,-170 160,-80' fill='#c9b89a'/><rect x='-160' y='-80' width='320' height='24' fill='#b4a281'/><g fill='#d8cbb0'><rect x='-140' y='-56' width='40' height='190'/><rect x='-60' y='-56' width='40' height='190'/><rect x='20' y='-56' width='40' height='190'/><rect x='100' y='-56' width='40' height='190'/></g><rect x='-170' y='134' width='340' height='30' fill='#b4a281'/><path d='M-60,-40 L-20,0 M-30,60 L10,30' stroke='#8a7b60' stroke-width='5'/>"
+  },
+  {
+   "tipo": "figura",
+   "t0": 10.6,
+   "some": 13.1,
+   "x": 360,
+   "y": 160,
+   "svg": "<rect x='-118.60000000000001' y='-40' width='237.20000000000002' height='80' rx='14' fill='#fff'/><text x='0' y='17' text-anchor='middle' font-family='Anton' font-size='60' fill='#222'>ANTIGO</text>"
+  },
+  {
+   "tipo": "figura",
+   "t0": 11.75,
+   "some": 13.1,
+   "x": 470,
+   "y": 380,
+   "svg": "<circle r='70' fill='#e8505b'/><path d='M-32,-32 L32,32 M32,-32 L-32,32' stroke='#fff' stroke-width='22' stroke-linecap='round'/>"
+  },
+  {
+   "tipo": "fundo",
+   "t": 13.1,
+   "cor": "#2a2f5c"
+  },
+  {
+   "tipo": "figura",
+   "t0": 13.1,
+   "some": 16.0,
+   "x": 120,
+   "y": 250,
+   "svg": "<path d='M0,-40 C5,-10 10,-5 40,0 C10,5 5,10 0,40 C-5,10 -10,5 -40,0 C-10,-5 -5,-10 0,-40 Z' fill='#fff'/>",
+   "esc": 0.7,
+   "balanco": 10
+  },
+  {
+   "tipo": "figura",
+   "t0": 13.1,
+   "some": 16.0,
+   "x": 600,
+   "y": 330,
+   "svg": "<path d='M0,-40 C5,-10 10,-5 40,0 C10,5 5,10 0,40 C-5,10 -10,5 -40,0 C-10,-5 -5,-10 0,-40 Z' fill='#fff'/>",
+   "esc": 0.5,
+   "balanco": 8
+  },
+  {
+   "tipo": "figura",
+   "t0": 13.1,
+   "some": 16.0,
+   "x": 560,
+   "y": 720,
+   "svg": "<path d='M0,-40 C5,-10 10,-5 40,0 C10,5 5,10 0,40 C-5,10 -10,5 -40,0 C-10,-5 -5,-10 0,-40 Z' fill='#fff'/>",
+   "esc": 0.6,
+   "balanco": 12
+  },
+  {
+   "tipo": "figura",
+   "t0": 13.15,
+   "some": 16.0,
+   "x": 360,
+   "y": 560,
+   "svg": "<polygon points='-40,120 -95,175 -40,160' fill='#e8505b'/><polygon points='40,120 95,175 40,160' fill='#e8505b'/><path d='M0,-170 C70,-110 60,40 40,160 L-40,160 C-60,40 -70,-110 0,-170 Z' fill='#f4f4f4'/><path d='M0,-170 C30,-145 45,-120 52,-95 L-52,-95 C-45,-120 -30,-145 0,-170 Z' fill='#e8505b'/><circle cy='-20' r='34' fill='#3b82d6' stroke='#8b95a5' stroke-width='10'/><path d='M-30,165 C-25,230 0,260 0,260 C0,260 25,230 30,165 Z' fill='#f28c38'/><path d='M-14,165 C-10,205 0,222 0,222 C0,222 10,205 14,165 Z' fill='#ffd23f'/>",
+   "mov": {
+    "t": 14.9,
+    "dx": 0,
+    "dy": -90,
+    "dur": 0.8
+   }
+  },
+  {
+   "tipo": "figura",
+   "t0": 14.35,
+   "some": 16.0,
+   "x": 360,
+   "y": 150,
+   "svg": "<rect x='-124.84' y='-40' width='249.68' height='80' rx='14' fill='#ffd23f'/><text x='0' y='17' text-anchor='middle' font-family='Anton' font-size='64' fill='#222'>FUTURO</text>"
+  },
+  {
+   "tipo": "fundo",
+   "t": 16.0,
+   "cor": "#2fa866"
+  },
+  {
+   "tipo": "figura",
+   "t0": 16.1,
+   "some": 23.4,
+   "x": 360,
+   "y": 470,
+   "svg": "<rect x='-180' y='-125' width='360' height='250' rx='10' fill='#2e9e3e'/><polygon points='0,-100 155,0 0,100 -155,0' fill='#ffd23f'/><circle r='62' fill='#2b4bb0'/><path d='M-60,-12 C-20,-25 30,-15 60,12' stroke='#fff' stroke-width='12' fill='none'/>"
+  },
+  {
+   "tipo": "figura",
+   "t0": 17.8,
+   "some": 23.4,
+   "x": 360,
+   "y": 160,
+   "svg": "<rect x='-186.20000000000002' y='-40' width='372.40000000000003' height='80' rx='14' fill='#fff'/><text x='0' y='17' text-anchor='middle' font-family='Anton' font-size='62' fill='#222'>MODERNISMO</text>"
+  },
+  {
+   "tipo": "figura",
+   "t0": 20.1,
+   "some": 23.4,
+   "x": 360,
+   "y": 720,
+   "svg": "<rect x='-276.68' y='-40' width='553.36' height='80' rx='14' fill='#ffd23f'/><text x='0' y='17' text-anchor='middle' font-family='Anton' font-size='44' fill='#222'>SEMANA DE ARTE MODERNA</text>",
+   "rot": -3
+  },
+  {
+   "tipo": "figura",
+   "t0": 21.6,
+   "some": 23.4,
+   "x": 560,
+   "y": 310,
+   "svg": "<rect x='-150' y='-160' width='300' height='290' rx='24' fill='#fff'/><rect x='-150' y='-160' width='300' height='80' rx='24' fill='#3b82d6'/><rect x='-150' y='-105' width='300' height='25' fill='#3b82d6'/><rect x='-95' y='-185' width='20' height='55' rx='9' fill='#444'/><rect x='75' y='-185' width='20' height='55' rx='9' fill='#444'/><text x='0' y='60' text-anchor='middle' font-family='Anton' font-size='120' fill='#222'>1922</text>",
+   "esc": 0.6,
+   "rot": -8
+  },
+  {
+   "tipo": "fundo",
+   "t": 23.4,
+   "cor": "#e07b39"
+  },
+  {
+   "tipo": "figura",
+   "t0": 24.5,
+   "some": 27.0,
+   "x": 360,
+   "y": 520,
+   "svg": "<circle r='120' fill='#c9a46a'/><circle r='98' fill='#f5e9d0'/><path d='M0,0 L0,-62 M0,0 L45,25' stroke='#5a3d1e' stroke-width='12' stroke-linecap='round'/><circle r='10' fill='#5a3d1e'/><path d='M-60,-140 L-90,-175 M60,-140 L90,-175' stroke='#5a3d1e' stroke-width='14' stroke-linecap='round'/>",
+   "mov": {
+    "t": 26.2,
+    "dx": -520,
+    "dy": 0,
+    "dur": 0.7
+   }
+  },
+  {
+   "tipo": "figura",
+   "t0": 25.3,
+   "some": 27.0,
+   "x": 360,
+   "y": 200,
+   "svg": "<rect x='-141.48000000000002' y='-40' width='282.96000000000004' height='80' rx='14' fill='#5a3d1e'/><text x='0' y='17' text-anchor='middle' font-family='Anton' font-size='64' fill='#f5e9d0'>PASSADO</text>",
+   "mov": {
+    "t": 26.2,
+    "dx": -520,
+    "dy": 0,
+    "dur": 0.7
+   }
+  },
+  {
+   "tipo": "figura",
+   "t0": 26.2,
+   "some": 27.0,
+   "x": 560,
+   "y": 760,
+   "svg": "<path d='M80,0 L-50,0' stroke='#fff' stroke-width='22' stroke-linecap='round'/><polygon points='-90,0 -40,-40 -40,40' fill='#fff'/>",
+   "balanco": 0
+  },
+  {
+   "tipo": "fundo",
+   "t": 27.0,
+   "cor": "#2a2f5c"
+  },
+  {
+   "tipo": "figura",
+   "t0": 27.0,
+   "some": 31,
+   "x": 140,
+   "y": 260,
+   "svg": "<path d='M0,-40 C5,-10 10,-5 40,0 C10,5 5,10 0,40 C-5,10 -10,5 -40,0 C-10,-5 -5,-10 0,-40 Z' fill='#fff'/>",
+   "esc": 0.8,
+   "balanco": 10
+  },
+  {
+   "tipo": "figura",
+   "t0": 27.0,
+   "some": 31,
+   "x": 600,
+   "y": 380,
+   "svg": "<path d='M0,-40 C5,-10 10,-5 40,0 C10,5 5,10 0,40 C-5,10 -10,5 -40,0 C-10,-5 -5,-10 0,-40 Z' fill='#fff'/>",
+   "esc": 0.6,
+   "balanco": 8
+  },
+  {
+   "tipo": "figura",
+   "t0": 27.9,
+   "some": 31,
+   "x": 600,
+   "y": 700,
+   "svg": "<path d='M0,-40 C5,-10 10,-5 40,0 C10,5 5,10 0,40 C-5,10 -10,5 -40,0 C-10,-5 -5,-10 0,-40 Z' fill='#fff'/>",
+   "esc": 0.7,
+   "balanco": 12
+  },
+  {
+   "tipo": "figura",
+   "t0": 27.1,
+   "some": 31,
+   "x": 360,
+   "y": 560,
+   "svg": "<polygon points='-40,120 -95,175 -40,160' fill='#e8505b'/><polygon points='40,120 95,175 40,160' fill='#e8505b'/><path d='M0,-170 C70,-110 60,40 40,160 L-40,160 C-60,40 -70,-110 0,-170 Z' fill='#f4f4f4'/><path d='M0,-170 C30,-145 45,-120 52,-95 L-52,-95 C-45,-120 -30,-145 0,-170 Z' fill='#e8505b'/><circle cy='-20' r='34' fill='#3b82d6' stroke='#8b95a5' stroke-width='10'/><path d='M-30,165 C-25,230 0,260 0,260 C0,260 25,230 30,165 Z' fill='#f28c38'/><path d='M-14,165 C-10,205 0,222 0,222 C0,222 10,205 14,165 Z' fill='#ffd23f'/>",
+   "mov": {
+    "t": 28.6,
+    "dx": 0,
+    "dy": -120,
+    "dur": 1.0
+   }
+  },
+  {
+   "tipo": "figura",
+   "t0": 28.6,
+   "some": 31,
+   "x": 360,
+   "y": 150,
+   "svg": "<rect x='-124.84' y='-40' width='249.68' height='80' rx='14' fill='#ffd23f'/><text x='0' y='17' text-anchor='middle' font-family='Anton' font-size='64' fill='#222'>FUTURO</text>"
+  },
+  {
+   "tipo": "texto",
+   "t0": 0.0,
+   "t1": 1.1,
+   "some": 1.24,
+   "texto": "O *FUTURISMO*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 1.24,
+   "t1": 1.94,
+   "some": 1.94,
+   "texto": "FOI UM MOVIMENTO",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 1.94,
+   "t1": 2.56,
+   "some": 2.56,
+   "texto": "*ARTÍSTICO*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 2.56,
+   "t1": 3.66,
+   "some": 3.74,
+   "texto": "QUE SURGIU NA *ITÁLIA*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 3.74,
+   "t1": 4.84,
+   "some": 5.38,
+   "texto": "EM *1909*.",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 5.38,
+   "t1": 6.22,
+   "some": 6.22,
+   "texto": "ELE VALORIZAVA",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 6.22,
+   "t1": 7.04,
+   "some": 7.38,
+   "texto": "A *TECNOLOGIA*,",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 7.38,
+   "t1": 7.9,
+   "some": 8.1,
+   "texto": "AS *MÁQUINAS*,",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 8.1,
+   "t1": 8.78,
+   "some": 8.78,
+   "texto": "A *VELOCIDADE*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 8.78,
+   "t1": 9.54,
+   "some": 9.88,
+   "texto": "E O *PROGRESSO*.",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 9.88,
+   "t1": 10.54,
+   "some": 10.54,
+   "texto": "OS FUTURISTAS",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 10.54,
+   "t1": 11.46,
+   "some": 11.46,
+   "texto": "NÃO GOSTAVAM MUITO",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 11.46,
+   "t1": 12.56,
+   "some": 13.14,
+   "texto": "DAS *TRADIÇÕES ANTIGAS*,",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 13.14,
+   "t1": 13.96,
+   "some": 13.96,
+   "texto": "POIS ACREDITAVAM",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 13.96,
+   "t1": 14.52,
+   "some": 14.52,
+   "texto": "QUE O *FUTURO*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 14.52,
+   "t1": 15.62,
+   "some": 16.12,
+   "texto": "ERA MAIS *IMPORTANTE*.",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 16.12,
+   "t1": 16.86,
+   "some": 16.86,
+   "texto": "ESSE MOVIMENTO",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 16.86,
+   "t1": 17.8,
+   "some": 17.8,
+   "texto": "TAMBÉM *INFLUENCIOU*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 17.8,
+   "t1": 18.44,
+   "some": 18.44,
+   "texto": "O *MODERNISMO*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 18.44,
+   "t1": 19.12,
+   "some": 19.52,
+   "texto": "NO *BRASIL*,",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 19.52,
+   "t1": 20.06,
+   "some": 20.06,
+   "texto": "PRINCIPALMENTE",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 20.06,
+   "t1": 21.16,
+   "some": 21.6,
+   "texto": "NA *SEMANA DE ARTE MODERNA*,",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 21.6,
+   "t1": 22.7,
+   "some": 23.54,
+   "texto": "EM *1922*.",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 23.54,
+   "t1": 24.18,
+   "some": 24.5,
+   "texto": "*BASICAMENTE*,",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 24.5,
+   "t1": 25.28,
+   "some": 25.28,
+   "texto": "O FUTURISMO QUERIA",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 25.28,
+   "t1": 26.18,
+   "some": 26.18,
+   "texto": "DEIXAR O *PASSADO*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 26.18,
+   "t1": 26.84,
+   "some": 26.84,
+   "texto": "PARA TRÁS",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 26.84,
+   "t1": 27.86,
+   "some": 27.86,
+   "texto": "E VALORIZAR",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 27.86,
+   "t1": 28.58,
+   "some": 28.58,
+   "texto": "AS *NOVIDADES*",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  },
+  {
+   "tipo": "texto",
+   "t0": 28.58,
+   "t1": 29.24,
+   "some": 30.7,
+   "texto": "E O *FUTURO*.",
+   "x": 360,
+   "y": 960,
+   "cor": "#fff",
+   "contorno": "#111",
+   "contornoLarg": 12,
+   "tam": 84
+  }
+ ]
+}
