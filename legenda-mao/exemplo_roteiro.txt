@@ -1,0 +1,16 @@
+# tempo (segundos) | cor | TEXTO
+# Linha em branco = tela nova (a anterior some).
+# Cores: vermelho, preto, verde, azul. Acrescente ",fina" pra letra de mão fina.
+
+0.0 | vermelho | ESTUDAR MELHOR
+1.0 | vermelho | EM POUCO TEMPO
+2.2 | preto,fina | Como fazer??
+
+4.0 | vermelho | 3 DICAS
+
+5.5 | preto | 1. FAÇA PAUSAS
+8.0 | vermelho | 2. REVISE NO DIA SEGUINTE
+10.5 | preto | 3. ENSINE ALGUÉM
+
+13.0 | preto | RESULTADO
+14.0 | verde,fina | Mais nota com menos esforço

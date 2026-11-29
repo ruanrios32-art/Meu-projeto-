@@ -1,0 +1,22 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Base,Anton,78,&H00222222,&H00222222,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.00,Base,,0,0,0,,{\an8\pos(360,70)\fnAnton\fs120\1c&H002A23D9&\clip(129,60,129,214)\t(0,770,\clip(129,60,591,214))}ESTUDAR MELHOR
+Dialogue: 0,0:00:01.00,0:00:04.00,Base,,0,0,0,,{\an8\pos(360,184)\fnAnton\fs120\1c&H002A23D9&\clip(126,174,126,328)\t(0,770,\clip(126,174,594,328))}EM POUCO TEMPO
+Dialogue: 0,0:00:02.20,0:00:04.00,Base,,0,0,0,,{\an8\pos(360,298)\fnPatrick Hand\fs70\1c&H00222222&\clip(225,288,225,382)\t(0,660,\clip(225,288,495,382))}Como fazer??
+Dialogue: 0,0:00:04.00,0:00:05.50,Base,,0,0,0,,{\an8\pos(360,70)\fnAnton\fs120\1c&H002A23D9&\clip(253,60,253,214)\t(0,500,\clip(253,60,467,214))}3 DICAS
+Dialogue: 0,0:00:05.50,0:00:13.00,Base,,0,0,0,,{\an8\pos(360,70)\fnAnton\fs120\1c&H00222222&\clip(155,60,155,214)\t(0,770,\clip(155,60,565,214))}1. FAÇA PAUSAS
+Dialogue: 0,0:00:08.00,0:00:13.00,Base,,0,0,0,,{\an8\pos(360,184)\fnAnton\fs114\1c&H002A23D9&\clip(34,174,34,321)\t(0,1375,\clip(34,174,686,321))}2. REVISE NO DIA SEGUINTE
+Dialogue: 0,0:00:10.50,0:00:13.00,Base,,0,0,0,,{\an8\pos(360,292)\fnAnton\fs120\1c&H00222222&\clip(120,282,120,436)\t(0,880,\clip(120,282,600,436))}3. ENSINE ALGUÉM
+Dialogue: 0,0:00:13.00,0:00:17.00,Base,,0,0,0,,{\an8\pos(360,70)\fnAnton\fs120\1c&H00222222&\clip(212,60,212,214)\t(0,500,\clip(212,60,508,214))}RESULTADO
+Dialogue: 0,0:00:14.00,0:00:17.00,Base,,0,0,0,,{\an8\pos(360,184)\fnPatrick Hand\fs70\1c&H0017C46C&\clip(80,174,80,268)\t(0,1485,\clip(80,174,640,268))}Mais nota com menos esforço
