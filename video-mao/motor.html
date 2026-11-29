@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../legenda-mao/fontes/Anton.ttf)}
+@font-face{font-family:Mao;src:url(../legenda-mao/fontes/PatrickHand.ttf)}
+html,body{margin:0;background:#fff;overflow:hidden}
+svg{display:block}
+</style></head>
+<body>
+<svg id="tela" xmlns="http://www.w3.org/2000/svg">
+  <defs></defs>
+  <g id="conteudo"></g>
+  <!-- MÃO segurando a caneta: a ponta da caneta fica em (0,0) -->
+  <g id="mao" transform="translate(-999,-999)">
+    <g transform="rotate(38)">
+      <polygon points="0,0 20,-8 20,8" fill="#111"/>
+      <rect x="20" y="-12" width="190" height="24" rx="4" fill="#1d1d1d"/>
+      <rect x="150" y="-13" width="14" height="26" fill="#444"/>
+      <!-- palma e braço -->
+      <path d="M95,-38 C140,-70 230,-70 290,-40 L700,-60 L700,110 L290,95 C220,120 140,95 110,60 Z"
+            fill="#f1c19a" stroke="#b9805a" stroke-width="3"/>
+      <!-- dedos (indicador por cima da caneta, polegar por baixo) -->
+      <path d="M45,-14 C60,-34 110,-40 150,-30 C165,-26 165,-8 150,-6 C120,-4 85,-6 60,2 C45,6 38,-4 45,-14 Z"
+            fill="#f6caa6" stroke="#b9805a" stroke-width="3"/>
+      <path d="M55,14 C75,26 120,34 160,26 C176,22 175,6 160,6 C130,8 95,6 70,0 C55,-3 45,8 55,14 Z"
+            fill="#f6caa6" stroke="#b9805a" stroke-width="3"/>
+      <path d="M150,-30 C175,-45 200,-44 215,-30" fill="none" stroke="#b9805a" stroke-width="3"/>
+      <path d="M160,26 C185,40 215,40 230,26" fill="none" stroke="#b9805a" stroke-width="3"/>
+      <ellipse cx="62" cy="-20" rx="7" ry="4" fill="#fbe0cc"/>
+    </g>
+  </g>
+</svg>
+<script>
+// Cena vem de window.CENA = {largura, altura, itens:[...]}
+// itens:
+//  {tipo:'texto', t0,t1, texto, x, y, cor, tam, fonte:'Anton'|'Mao'}
+//  {tipo:'traco', t0,t1, d:['path', ...], cor, larg}
+//  {tipo:'pintar', t0,t1, d:'path fechado', cor}
+//  {tipo:'limpar', t}            -> apaga tudo que veio antes (tela nova)
+const NS='http://www.w3.org/2000/svg';
+let PRONTO=false, ETAPAS=[];
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||document.getElementById('conteudo')).appendChild(e);return e}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+
+async function montar(){
+  const C=window.CENA, svg=document.getElementById('tela');
+  svg.setAttribute('width',C.largura);svg.setAttribute('height',C.altura);
+  svg.setAttribute('viewBox',`0 0 ${C.largura} ${C.altura}`);
+  await document.fonts.load('80px Anton');await document.fonts.load('40px Mao');
+  const defs=svg.querySelector('defs');let tela=0,id=0;
+  for(const it of C.itens){
+    it.tela=tela;
+    if(it.tipo==='limpar'){tela++;continue}
+    const g=el('g',{});it.g=g;
+    if(it.tipo==='texto'){
+      const tx=el('text',{x:it.x,y:it.y,'text-anchor':'middle','dominant-baseline':'middle',
+        fill:it.cor||'#222','font-family':it.fonte||'Anton','font-size':it.tam||70},g);
+      tx.textContent=it.texto;
+      const b=tx.getBBox();it.b=b;
+      const cp=el('clipPath',{id:'c'+(++id)},defs);
+      it.r=el('rect',{x:b.x-6,y:b.y-20,width:0,height:b.height+40},cp);
+      g.setAttribute('clip-path',`url(#c${id})`);
+    }else if(it.tipo==='traco'){
+      it.ps=it.d.map(d=>{const p=el('path',{d,fill:'none',stroke:it.cor||'#222','stroke-width':it.larg||5,
+        'stroke-linecap':'round','stroke-linejoin':'round'},g);const L=p.getTotalLength();
+        p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return{p,L}});
+      it.total=it.ps.reduce((s,x)=>s+x.L,0);
+    }else if(it.tipo==='pintar'){
+      const cp=el('clipPath',{id:'c'+(++id)},defs);
+      const p=el('path',{d:it.d,fill:it.cor,opacity:.9},g);const b=p.getBBox();it.b=b;
+      it.r=el('rect',{x:b.x-4,y:b.y-4,width:0,height:b.height+8},cp);
+      g.setAttribute('clip-path',`url(#c${id})`);
+      // manda a pintura pra trás dos traços já desenhados
+      g.parentNode.insertBefore(g,g.parentNode.firstChild);
+    }
+  }
+  ETAPAS=C.itens.filter(i=>i.tipo!=='limpar');
+  PRONTO=true;
+}
+
+function ponta(it,p){ // onde está a ponta da caneta nessa etapa
+  if(it.tipo==='texto'){const b=it.b;return[b.x+b.width*p,b.y+b.height*(.55+.25*Math.sin(p*60))]}
+  if(it.tipo==='pintar'){const b=it.b;return[b.x+b.width*p,b.y+b.height*(.5+.45*Math.sin(p*70))]}
+  let alvo=it.total*p;for(const s of it.ps){if(alvo<=s.L){const q=s.p.getPointAtLength(alvo);return[q.x,q.y]}alvo-=s.L}
+  const u=it.ps[it.ps.length-1];const q=u.p.getPointAtLength(u.L);return[q.x,q.y];
+}
+
+function quadro(t){
+  const C=window.CENA;let telaAtual=0;
+  for(const it of C.itens)if(it.tipo==='limpar'&&t>=it.t)telaAtual=it.tela+1;
+  let pos=null;
+  for(const it of ETAPAS){
+    it.g.style.display=it.tela===telaAtual?'':'none';
+    const p=Math.max(0,Math.min(1,(t-it.t0)/(it.t1-it.t0)));
+    if(it.tipo==='texto'||it.tipo==='pintar')it.r.setAttribute('width',(it.b.width+12)*p);
+    else{let alvo=it.total*p;for(const s of it.ps){const f=Math.max(0,Math.min(s.L,alvo));s.p.style.strokeDashoffset=s.L-f;alvo-=s.L}}
+    if(t>=it.t0&&t<=it.t1)pos=ponta(it,p);
+  }
+  if(!pos){ // caneta levantada: viaja entre o fim de uma etapa e o começo da próxima
+    const fora=[C.largura+250,C.altura+250];
+    let ant=null,prox=null;
+    for(const it of ETAPAS){if(it.t1<t)ant=it;if(it.t0>t&&!prox)prox=it}
+    const a=ant?{t:ant.t1,p:ponta(ant,1)}:{t:0,p:fora};
+    const b=prox&&(prox.t0-t)<1.2?{t:prox.t0,p:ponta(prox,0)}:{t:(ant?ant.t1:0)+0.6,p:fora};
+    const ini=Math.max(a.t,b.t-0.6),k=b.t>ini?ease(Math.max(0,Math.min(1,(t-ini)/(b.t-ini)))):1;
+    pos=[a.p[0]+(b.p[0]-a.p[0])*k,a.p[1]+(b.p[1]-a.p[1])*k];
+  }
+  document.getElementById('mao').setAttribute('transform',`translate(${pos[0]},${pos[1]})`);
+}
+</script>
+</body></html>
