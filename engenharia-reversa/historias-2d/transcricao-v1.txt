@@ -1,0 +1,84 @@
+[  0.00-  2.18] Nesta cidade, a vida funciona como um videogame.
+[  2.46-  5.66] Tudo que você faz dá pontos, e os pontos ficam em cima da sua cabeça.
+[  6.06-  9.00] A escola é uma fase, a prova de matemática é o chefão.
+[  9.28- 11.82] E toda noite, o ranking da cidade inteira aparece no céu.
+[ 12.18- 15.50] Quem fica em primeiro é aplaudido na rua, quem fica em último vira piada.
+[ 15.82- 17.16] E tem uma coisa que todo mundo sabe.
+[ 17.50- 19.62] Cada pessoa joga a vida num nível de dificuldade.
+[ 19.94- 22.32] Fácil, normal, difícil ou pesadelo.
+[ 22.62- 26.76] O nível muda quando a vida muda, mas ninguém consegue ver o nível de ninguém, nem o próprio.
+[ 27.16- 29.40] Na minha sala, quem está sempre em último é o Caio.
+[ 29.40- 33.12] Ele chega atrasado, dorme na aula, perde pra todo chefão de matemática.
+[ 33.38- 34.86] A turma inteira chama ele de nube.
+[ 35.18- 35.90] Eu também chamava.
+[ 36.26- 39.62] Um dia, explorando o parque, eu achei uma passagem escondida atrás da cachoeira.
+[ 39.84- 40.78] Uma fase secreta.
+[ 41.10- 43.54] E lá dentro, brilhando no chão, um item lendário.
+[ 43.86- 44.84] Os óculos do criador.
+[ 45.22- 47.84] A descrição dizia, mostra o que o placar não mostra.
+[ 48.16- 48.98] Eu coloquei os óculos.
+[ 49.36- 52.86] E em cima da cabeça de cada pessoa, embaixo dos pontos, apareceu uma palavra.
+[ 53.22- 54.42] O Rafa, primeiro do ranking.
+[ 54.80- 55.14] Fácil.
+[ 55.44- 56.90] A professora que vive de mau humor.
+[ 57.18- 57.62] Difícil.
+[ 57.94- 59.06] Eu, no espelho do banheiro.
+[ 59.06- 59.52] Normal.
+[ 59.94- 61.30] E o Caio, pesadelo.
+[ 61.70- 63.90] No dia seguinte, eu segui o Caio, escondido.
+[ 64.24- 67.30] Ele acordou às 4 da manhã, ajudou o pai a montar a barraca na feira.
+[ 67.50- 69.28] Carregou caixa de fruta até o sol nascer.
+[ 69.52- 71.04] Levou os dois irmãos pequenos pra escola.
+[ 71.36- 72.46] E só depois foi pra aula.
+[ 72.74- 73.12] Correndo.
+[ 73.52- 73.92] Atrasado.
+[ 74.26- 75.44] O Caio não era ruim no jogo.
+[ 75.76- 77.90] Ele estava jogando a fase mais difícil da cidade.
+[ 78.26- 79.82] Quando eu cheguei em casa, olhei pra minha mãe.
+[ 80.32- 80.72] Pesadelo.
+[ 81.12- 83.00] Desde que a minha avó ficou doente, dois anos atrás,
+[ 83.32- 85.80] a minha mãe trabalha o dia inteiro e passa as noites cuidando dela.
+[ 86.12- 86.92] Ela nunca reclamou.
+[ 86.92- 89.00] Sempre chegava sorrindo, perguntando da escola.
+[ 89.32- 90.96] Eu achava que pra ela era fácil.
+[ 91.30- 92.76] No domingo, a minha tia veio ajudar.
+[ 93.06- 96.14] Fez o almoço, deu banho na minha avó, passou a tarde inteira lá em casa.
+[ 96.42- 98.46] E em cima da cabeça da minha mãe, a palavra mudou.
+[ 98.82- 99.26] Difícil.
+[ 99.60-101.72] Quando a minha tia foi embora, voltou pra pesadelo.
+[102.06-104.54] Foi aí que eu entendi uma regra que ninguém na cidade conhecia.
+[104.82-106.00] Porque ninguém conseguia ver.
+[106.24-108.98] Cada pessoa que joga junto com você faz o seu nível cair um.
+[109.28-111.12] Naquela noite, eu lavei a louça com a minha mãe.
+[111.34-112.64] Ela me olhou sem entender nada.
+[112.96-114.52] E em cima da cabeça dela, difícil.
+[114.52-116.78] No espelho, o meu continuava normal.
+[117.12-119.14] Eu lavei a louça todas as noites depois disso.
+[119.46-121.70] Na segunda, no recreio, eu sentei do lado do Caio.
+[122.02-123.14] Desculpa por te chamar de nube.
+[123.42-124.94] Quer estudar junto pro chefão de matemática?
+[125.20-126.12] Ele achou que era zoeira.
+[126.54-126.88] Não era.
+[127.28-128.94] Em cima da cabeça dele, difícil.
+[129.72-131.98] No sábado, eu chamei a turma pra ajudar o Caio na feira.
+[132.36-134.14] Metade não acreditou que ele acordava as quatro.
+[134.54-135.34] A outra metade foi.
+[135.70-138.00] A gente carregou caixa, montou barraca, vendeu banana.
+[138.44-140.36] E a palavra em cima da cabeça do Caio foi caindo.
+[140.86-141.30] Difícil.
+[141.56-141.76] Normal.
+[142.42-142.74] Fácil.
+[142.74-145.42] Pela primeira vez, o Caio estava jogando no fácil.
+[145.84-146.62] E ria sem parar.
+[147.18-149.24] No fim do mês, ele venceu chefão de matemática.
+[149.56-151.46] E naquela noite, quando o ranking apareceu no céu,
+[151.76-152.92] o Caio não estava em último.
+[153.52-154.58] Hoje eu não uso mais os óculos.
+[154.94-155.28] Não preciso.
+[155.80-157.36] Eu já sei que cada pessoa que eu encontro
+[157.36-159.04] pode estar jogando num nível que eu não vejo.
+[159.36-161.10] A minha mãe jogou dois anos no pesadelo.
+[161.38-162.32] E fez parecer fácil.
+[162.86-164.50] Ninguém escolhe o nível em que está jogando.
+[164.78-166.28] Mas ninguém precisa jogar sozinho.
+PALAVRAS=606

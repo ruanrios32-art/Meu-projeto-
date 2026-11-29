@@ -1,0 +1,88 @@
+[  0.00-  2.14] Nesta cidade, ninguém nunca pisou no chão.
+[  2.44-  3.80] A cidade inteira é um navio.
+[  4.18-  6.50] Aqui, criança aprende a andar com o chão balançando.
+[  6.76-  8.48] Árvore, eu só conheço de desenho.
+[  8.74- 10.56] E o futebol é com a bola amarrada numa corda.
+[ 10.88- 12.84] Mesmo assim, a gente já perdeu 11 pro mar.
+[ 13.22- 14.26] Briga também não dura muito.
+[ 14.54- 15.28] Não tem pra onde ir.
+[ 15.60- 17.76] Então, todo mundo faz as pazes antes do jantar.
+[ 18.08- 19.58] Bom, quase ninguém pisou no chão.
+[ 19.90- 20.74] A minha avó já pisou.
+[ 21.02- 22.46] Ela é a pessoa mais velha do navio.
+[ 22.82- 24.60] A única que nasceu antes da grande chuva.
+[ 24.92- 26.02] E ela tem um monte de manias.
+[ 26.44- 27.98] Ninguém a subia depois que escurece.
+[ 27.98- 29.60] Todo dia, quando o sol nasce,
+[ 29.82- 32.36] o navio inteiro se debruça na borda e dá bom dia pro mar.
+[ 32.68- 33.60] Cada um com o seu nome.
+[ 33.98- 34.56] Bom dia, olavo!
+[ 34.92- 35.52] Bom dia, Rita!
+[ 35.94- 38.04] O seu olavo grita tão alto que acorda os peixes.
+[ 38.46- 39.96] Eu já nem falo, só mecho a boca.
+[ 40.32- 43.20] Toda noite, a minha avó acende 20 lanternas em volta do navio,
+[ 43.34- 44.00] viradas pro mar.
+[ 44.30- 45.40] Como se o mar fosse fugir.
+[ 45.68- 47.74] E ninguém pode navegar pro lado onde o sol se põe.
+[ 47.96- 49.52] Mas a maior mania dela é uma história.
+[ 49.94- 52.00] Toda noite, antes de dormir, ela conta a mesma.
+[ 52.42- 53.84] Chuveu cem dias sem parar.
+[ 54.28- 55.88] O mar engoliu toda a terra do mundo.
+[ 55.88- 57.56] Não existe mais chão em lugar nenhum.
+[ 58.02- 58.82] E ela deve ter razão.
+[ 59.12- 61.80] Em 50 anos, ninguém aqui nunca viu nada no horizonte.
+[ 62.14- 62.52] Só mar.
+[ 62.94- 64.46] Só que tem uma coisa que eu nunca entendi.
+[ 64.78- 68.16] Todo fim de tarde, passa um bando de passarinhos voando pro lado onde o sol se põe.
+[ 68.44- 69.78] E toda manhã, eles voltam.
+[ 70.02- 71.82] Não é gaivota, é um passarinho pequeno.
+[ 72.08- 73.68] E passarinho pequeno não pousa na água.
+[ 73.98- 76.02] Então, de noite, eles dormem em algum lugar.
+[ 76.50- 77.44] Eu nunca falei isso pra ninguém.
+[ 77.86- 79.78] No nosso navio, ninguém duvida da minha avó.
+[ 80.18- 81.08] Até que parou de chover.
+[ 81.48- 83.54] Aqui, a água de beber é a água da chuva.
+[ 83.54- 85.88] E fazia 40 dias que não caia uma gota.
+[ 86.10- 87.34] Primeiro, um copo por dia.
+[ 87.60- 88.34] Depois, meio.
+[ 88.76- 89.66] A minha mãe é a capitã.
+[ 90.00- 92.50] Ela passava a noite inteira olhando pros barris quase vazios.
+[ 92.84- 94.30] Então, eu contei dos passarinhos.
+[ 94.76- 96.20] A minha mãe ficou um tempão calada.
+[ 96.52- 97.76] Depois, olhou pra minha avó.
+[ 98.10-100.14] A minha avó só disse, pro oeste, não.
+[100.64-102.12] Mãe, as crianças estão com sede.
+[102.48-103.48] A minha avó não respondeu.
+[103.76-105.10] Foi pra cabine e trancou a porta.
+[105.48-106.98] E a minha mãe virou o navio pro oeste.
+[107.40-108.74] Dois dias seguindo os passarinhos.
+[109.16-112.02] No terceiro, o vento trouxe um cheiro que ninguém do navio conhecia.
+[112.76-114.72] Forte, gostoso, diferente de tudo.
+[115.22-116.24] A porta da cabine abriu.
+[116.52-119.50] A minha avó foi até a borda, olhou pro horizonte e começou a chorar.
+[119.92-121.20] É cheiro de terra molhada.
+[121.70-124.14] No fim da tarde, apareceu uma linha verde no fim do mar.
+[124.50-125.06] Uma praia.
+[125.44-127.80] Árvores de verdade, muito maiores que as do desenho.
+[128.04-129.58] E um rio, descendo até o mar.
+[129.86-130.48] Água doce.
+[130.90-131.84] As crianças gritavam.
+[132.28-133.20] Os adultos choravam.
+[133.60-134.88] Eu não conseguia parar de olhar.
+[135.30-137.30] O sol se pôs antes da gente chegar na praia.
+[137.62-140.70] E aí, no meio das árvores, acenderam dois pontinhos vermelhos.
+[140.70-142.02] Depois mais dois.
+[142.46-143.32] Depois dez.
+[143.78-144.84] Depois centenas.
+[145.22-145.68] Parados.
+[146.10-147.12] Todos olhando pro navio.
+[147.44-148.40] Ninguém conseguia falar.
+[148.80-149.90] A minha avó parou do meu lado.
+[150.20-150.52] Branca.
+[150.98-151.80] Acende as lanternas.
+[152.06-152.38] Agora.
+[152.78-153.36] E vir o barco.
+[153.68-155.76] A minha avó sempre disse que não existia terra.
+[156.04-157.74] Mas ela não pareceu surpresa com a terra.
+[158.04-158.68] Nem com os olhos.
+PALAVRAS=569
