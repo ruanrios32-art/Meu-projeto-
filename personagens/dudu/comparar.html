@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Comparar</title>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head>
+<body style="margin:0"><canvas id="out" width="1600" height="1000"></canvas>
+<script type="module">
+import * as THREE from 'three'; import {criarDudu} from './dudu-modelo.js';
+const O=document.getElementById('out').getContext('2d');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); R.outputColorSpace=THREE.SRGBColorSpace;
+const g=O.createLinearGradient(0,0,0,1000);g.addColorStop(0,'#f6ecd8');g.addColorStop(1,'#e2d2b0');O.fillStyle=g;O.fillRect(0,0,1600,1000);
+function cena(op){const S=new THREE.Scene(); S.add(new THREE.HemisphereLight('#ffffff','#8a7a6a',1.1)); const L=new THREE.DirectionalLight('#fff4e0',1.2); L.position.set(3,6,5); S.add(L); const D=criarDudu(THREE,op); S.add(D.G); return [S,D]}
+function vista(S,D,w,h,ang,y,dist,fov){R.setSize(w,h);const c=new THREE.PerspectiveCamera(fov,w/h,0.05,50);D.G.rotation.y=ang;c.position.set(0,y+0.1,dist);c.lookAt(0,y,0);R.render(S,c);return R.domElement}
+[['A · CAMISA XADREZ','xadrez'],['B · JAQUETA VERDE-OLIVA','oliva']].forEach(([n,j],k)=>{const [S,D]=cena({jaqueta:j}); const x0=k*800;
+  O.fillStyle='#1a120c';O.font='900 40px Inter';O.textAlign='center';O.fillText(n,x0+400,70);
+  O.drawImage(vista(S,D,300,640,0,1.25,4.3,38),x0+60,110); O.drawImage(vista(S,D,300,640,-0.6,1.25,4.3,38),x0+300,110);
+  O.drawImage(vista(S,D,240,240,-0.2,2.1,1.3,36),x0+540,180);
+  O.font='700 20px Inter';O.fillStyle='#4a3a2a';O.fillText('moletom verde-água · cabelo cacheado',x0+400,800)});
+O.strokeStyle='rgba(0,0,0,0.2)';O.lineWidth=4;O.beginPath();O.moveTo(800,40);O.lineTo(800,960);O.stroke();
+document.title='pronto';
+</script></body></html>

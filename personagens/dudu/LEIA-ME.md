@@ -6,10 +6,10 @@
 | Parte | Como é | Cor |
 |---|---|---|
 | Pele | morena clara | `#b07a52` |
-| Cabelo | cacheado, volume em cima, laterais mais baixas | `#1f1610` |
+| Cabelo | bem cacheado (cachinhos), volume em cima | `#1f1610` |
 | Rosto | óculos de armação fina (lente levemente arroxeada), cavanhaque curto, **aparelho no sorriso** | `#3a3a40` |
 | Camisa | xadrez clara (bege com linhas marrom-avermelhadas), aberta, mangas compridas | `#ece4d6` |
-| Moletom | bege, gola redonda | `#e2d3bc` |
+| Moletom | **verde-água** (cor favorita), gola redonda: o destaque do personagem | `#4fcfbf` |
 | Calça | jeans cinza-claro, larga | `#b9bcc2` |
 | Tênis | preto, com faixa e sola brancas | `#1a1a1a` |
 | Acessórios | câmera no peito com **alça vermelha** + **pulseira vermelha** no pulso esquerdo | `#c8302a` |

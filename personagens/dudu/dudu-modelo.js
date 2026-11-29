@@ -1,7 +1,7 @@
 // Modelo 3D do DUDU (Eduardo, 22 anos, fotógrafo) — v2, inspirado no visual do criador da série. Estilo da série: cartoon com contorno preto e sombreamento em faixas.
 // Uso: import {criarDudu} from './dudu-modelo.js'; const d=criarDudu(THREE); scene.add(d.G); d.expressao('feliz');
-export const CORES={pele:'#b07a52',cabelo:'#1f1610',xadrez:'#ece4d6',xadrezLinha:'#9a6a5a',moletom:'#e2d3bc',calca:'#b9bcc2',tenis:'#1a1a1a',detalhe:'#c8302a',camera:'#26272c',oculos:'#3a3a40'};
-export function criarDudu(THREE){
+export const CORES={pele:'#b07a52',cabelo:'#1f1610',xadrez:'#ece4d6',xadrezLinha:'#9a6a5a',moletom:'#4fcfbf',oliva:'#46523a',calca:'#b9bcc2',tenis:'#1a1a1a',detalhe:'#c8302a',camera:'#26272c',oculos:'#3a3a40'};
+export function criarDudu(THREE,opt={}){  // opt.jaqueta: 'xadrez' (padrão) ou 'oliva'
   const grad=new THREE.DataTexture(new Uint8Array([70,140,210,255]),4,1,THREE.RedFormat); grad.minFilter=grad.magFilter=THREE.NearestFilter; grad.needsUpdate=true;
   const toon=c=>new THREE.MeshToonMaterial({color:c,gradientMap:grad});
   const INK=new THREE.MeshBasicMaterial({color:'#000',side:THREE.BackSide});
@@ -15,7 +15,7 @@ export function criarDudu(THREE){
     x.fillStyle='rgba(150,140,130,0.35)'; for(let i=0;i<128;i+=32){x.fillRect(i,0,12,128);x.fillRect(0,i,128,12)}
     x.fillStyle='rgba(154,90,80,0.55)'; for(let i=20;i<128;i+=32){x.fillRect(i,0,3,128);x.fillRect(0,i,128,3)}}
   const tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace; tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(3,2);
-  const jaq=new THREE.MeshToonMaterial({map:tx,gradientMap:grad});
+  const jaq=opt.jaqueta==='oliva'?toon(C.oliva):new THREE.MeshToonMaterial({map:tx,gradientMap:grad});
   const G=new THREE.Group();
   // pernas e tênis
   const pernas=[]; for(const s of [-1,1]){const pv=new THREE.Group();pv.position.set(s*0.13,0.86,0);G.add(pv);
@@ -42,8 +42,12 @@ export function criarDudu(THREE){
   // cabelo crespo curto: base + cachinhos
   {const m=new THREE.Mesh(new THREE.SphereGeometry(0.345,24,12,0,Math.PI*2,0,Math.PI*0.4),cab);H.add(m);
    const i=new THREE.Mesh(new THREE.SphereGeometry(0.37,24,12,0,Math.PI*2,0,Math.PI*0.42),INK);H.add(i);
-   ball(H,0.07,cab,0,0.4,0.05,0); let k=0; for(let a=0;a<6.28;a+=0.36) for(const [phi,r] of [[0.15,0.4],[0.4,0.4],[0.7,0.37],[0.95,0.33]]){const x=Math.sin(phi)*Math.cos(a+k),z=Math.sin(phi)*Math.sin(a+k),y=Math.cos(phi);
-     if(z>0.55&&phi>0.7) continue; const c=new THREE.Mesh(new THREE.SphereGeometry(phi<0.8?0.085:0.06,8,6),cab); c.position.set(x*r,y*r+0.02,z*r); H.add(c); k+=0.07}}
+   let sd=11; const rr=()=>((sd=Math.imul(sd^sd>>>15,2246822519)+0x9e3779b9|0)>>>0)/4294967296;
+   for(let n=0;n<170;n++){const phi=Math.acos(1-rr()*0.95), a=rr()*Math.PI*2; const x=Math.sin(phi)*Math.cos(a), z=Math.sin(phi)*Math.sin(a), y=Math.cos(phi);
+     if(z>0.5&&y<0.55) continue;                                   // deixa a testa livre
+     const r=0.36+0.07*(y>0.4?1:0.3)+rr()*0.03, rad=0.045+rr()*0.03;
+     const c=new THREE.Mesh(new THREE.TorusGeometry(rad,rad*0.55,5,10),cab); c.position.set(x*r,y*r+0.03,z*r); c.rotation.set(rr()*3,rr()*3,rr()*3); H.add(c)}
+   for(const [x,y] of [[-0.12,0.27],[0.02,0.3],[0.14,0.26]]){const c=new THREE.Mesh(new THREE.TorusGeometry(0.04,0.022,5,10),cab); c.position.set(x,y,0.26); c.rotation.set(0.4,0.3,0); H.add(c)}}
   // rosto
   const olhos=[],pup=[],brilho=[],sobr=[];
   for(const s of [-1,1]){const e=ball(H,0.085,toon('#f7f3ea'),s*0.12,0.03,0.28,0.014);e.scale.set(1,1.15,0.55);olhos.push(e);
