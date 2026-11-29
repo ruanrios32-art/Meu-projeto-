@@ -1,6 +1,6 @@
 // Modelo 3D do DUDU (Eduardo, 22 anos, fotógrafo) — v2, inspirado no visual do criador da série. Estilo da série: cartoon com contorno preto e sombreamento em faixas.
 // Uso: import {criarDudu} from './dudu-modelo.js'; const d=criarDudu(THREE); scene.add(d.G); d.expressao('feliz');
-export const CORES={pele:'#b07a52',cabelo:'#1f1610',xadrez:'#ece4d6',xadrezLinha:'#9a6a5a',moletom:'#4fcfbf',oliva:'#46523a',calca:'#b9bcc2',tenis:'#1a1a1a',detalhe:'#c8302a',camera:'#26272c',oculos:'#3a3a40'};
+export const CORES={pele:'#b07a52',cabelo:'#1f1610',xadrez:'#ece4d6',xadrezLinha:'#9a6a5a',moletom:'#a7dad3',oliva:'#46523a',calca:'#b9bcc2',tenis:'#1a1a1a',detalhe:'#c8302a',camera:'#26272c',oculos:'#3a3a40'};
 export function criarDudu(THREE,opt={}){  // opt.jaqueta: 'xadrez' (padrão) ou 'oliva'
   const grad=new THREE.DataTexture(new Uint8Array([70,140,210,255]),4,1,THREE.RedFormat); grad.minFilter=grad.magFilter=THREE.NearestFilter; grad.needsUpdate=true;
   const toon=c=>new THREE.MeshToonMaterial({color:c,gradientMap:grad});
@@ -40,20 +40,21 @@ export function criarDudu(THREE,opt={}){  // opt.jaqueta: 'xadrez' (padrão) ou 
   ball(H,0.33,pele,0,0,0,0.022,28);
   for(const s of [-1,1]) ball(H,0.07,pele,s*0.32,-0.02,0,0.014);                                         // orelhas
   // cabelo crespo curto: base + cachinhos
-  {const m=new THREE.Mesh(new THREE.SphereGeometry(0.345,24,12,0,Math.PI*2,0,Math.PI*0.4),cab);H.add(m);
-   const i=new THREE.Mesh(new THREE.SphereGeometry(0.37,24,12,0,Math.PI*2,0,Math.PI*0.42),INK);H.add(i);
+  {const m=new THREE.Mesh(new THREE.SphereGeometry(0.345,24,12,0,Math.PI*2,0,Math.PI*0.31),cab);H.add(m);
+   const i=new THREE.Mesh(new THREE.SphereGeometry(0.37,24,12,0,Math.PI*2,0,Math.PI*0.33),INK);H.add(i);
    let sd=11; const rr=()=>((sd=Math.imul(sd^sd>>>15,2246822519)+0x9e3779b9|0)>>>0)/4294967296;
-   for(let n=0;n<170;n++){const phi=Math.acos(1-rr()*0.95), a=rr()*Math.PI*2; const x=Math.sin(phi)*Math.cos(a), z=Math.sin(phi)*Math.sin(a), y=Math.cos(phi);
-     if(z>0.5&&y<0.55) continue;                                   // deixa a testa livre
-     const r=0.36+0.07*(y>0.4?1:0.3)+rr()*0.03, rad=0.045+rr()*0.03;
+   for(let n=0;n<230;n++){const phi=Math.acos(1-rr()*1.05), a=rr()*Math.PI*2; const x=Math.sin(phi)*Math.cos(a), z=Math.sin(phi)*Math.sin(a), y=Math.cos(phi);
+     if(z>0.45&&y<0.5) continue;                                  // franja termina logo acima das sobrancelhas
+     const r=0.35+0.05*(y>0.4?1:0.3)+rr()*0.025, rad=0.042+rr()*0.026;
      const c=new THREE.Mesh(new THREE.TorusGeometry(rad,rad*0.55,5,10),cab); c.position.set(x*r,y*r+0.03,z*r); c.rotation.set(rr()*3,rr()*3,rr()*3); H.add(c)}
-   for(const [x,y] of [[-0.12,0.27],[0.02,0.3],[0.14,0.26]]){const c=new THREE.Mesh(new THREE.TorusGeometry(0.04,0.022,5,10),cab); c.position.set(x,y,0.26); c.rotation.set(0.4,0.3,0); H.add(c)}}
+   for(let n=0;n<16;n++){const x=-0.24+n*0.032+(rr()-0.5)*0.02, y=0.275+rr()*0.06+(Math.abs(x)>0.15?0.025:0), z=Math.sqrt(Math.max(0,0.345*0.345-x*x-y*y))+0.01;   // franja de cachinhos na testa
+     const c=new THREE.Mesh(new THREE.TorusGeometry(0.036+rr()*0.012,0.02,5,10),cab); c.position.set(x,y,z); c.rotation.set(0.3+rr(),rr()*3,rr()*3); H.add(c)}}
   // rosto
   const olhos=[],pup=[],brilho=[],sobr=[];
   for(const s of [-1,1]){const e=ball(H,0.085,toon('#f7f3ea'),s*0.12,0.03,0.28,0.014);e.scale.set(1,1.15,0.55);olhos.push(e);
     const p=ball(H,0.042,new THREE.MeshBasicMaterial({color:'#2a1408'}),s*0.12,0.02,0.33,0);pup.push(p);
     const b=ball(H,0.012,new THREE.MeshBasicMaterial({color:'#ffffff'}),s*0.12+0.012,0.035,0.355,0);brilho.push(b);
-    const br=box(H,0.13,0.034,0.03,cab,s*0.12,0.16,0.31,0);sobr.push(br)}
+    const br=box(H,0.13,0.034,0.03,cab,s*0.12,0.145,0.325,0);sobr.push(br)}
   ball(H,0.05,toon('#9a6440'),0,-0.07,0.33,0.008);
   // óculos de armação fina com lente levemente arroxeada
   {const oc=new THREE.MeshBasicMaterial({color:C.oculos}); for(const s of [-1,1]){const a=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.012,6,24),oc);a.scale.set(1.08,0.88,1);a.position.set(s*0.125,0.03,0.33);H.add(a);
@@ -85,7 +86,7 @@ export function criarDudu(THREE,opt={}){  // opt.jaqueta: 'xadrez' (padrão) ou 
   function expressao(nome){
     for(const k in BOCA) BOCA[k].visible=(k===nome)||(nome==='emocionado'&&k==='feliz')||(nome==='pensativo'&&k==='neutro');
     const ang={feliz:[0.15,0],assustado:[-0.35,0.04],curioso:[0.3,-0.15],neutro:[0,0],emocionado:[-0.25,0],fala:[0.05,0],pensativo:[0.2,0.2]}[nome]||[0,0];
-    sobr.forEach((b,i)=>{const s=i?1:-1; b.rotation.z=s*ang[0]+(i?ang[1]:0); b.position.y=0.16+(nome==='assustado'?0.04:0)});
+    sobr.forEach((b,i)=>{const s=i?1:-1; b.rotation.z=s*ang[0]+(i?ang[1]:0); b.position.y=0.145+(nome==='assustado'?0.025:0)});
     const es=nome==='assustado'?1.3:(nome==='feliz'?0.8:1); olhos.forEach(o=>o.scale.set(1,1.15*es,0.55)); pup.forEach(p=>p.scale.setScalar(nome==='assustado'?0.75:1));
     if(nome==='pensativo') pup.forEach(p=>p.position.x+=0); lagrima.visible=nome==='emocionado';
   }

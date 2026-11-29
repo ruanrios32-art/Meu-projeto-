@@ -13,7 +13,7 @@ function vista(w,h,ang,alvoY,dist,fov,expr,pose){R.setSize(w,h);const cam=new TH
 // fundo
 const g=O.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#f6ecd8');g.addColorStop(1,'#e2d2b0');O.fillStyle=g;O.fillRect(0,0,1920,1080);
 O.fillStyle='#1a120c';O.font='900 92px Inter';O.fillText('DUDU',60,120);O.font='700 32px Inter';O.fillStyle='#4a3a2a';O.fillText('Eduardo · 22 anos · fotógrafo',64,170);
-O.font='600 22px Inter';['Curioso, corajoso e brincalhão quando está com medo.','Cabelo cacheado, óculos, aparelho no sorriso e camisa xadrez aberta.','Aparece em 1ª pessoa (só mãos e mangas) e em 3ª pessoa (inteiro).'].forEach((s,i)=>O.fillText(s,64,212+i*32));
+O.font='600 22px Inter';['Curioso, corajoso e brincalhão quando está com medo.','Cabelo cacheado, óculos, aparelho, camisa xadrez e moletom verde-água.','Aparece em 1ª pessoa (só mãos e mangas) e em 3ª pessoa (inteiro).'].forEach((s,i)=>O.fillText(s,64,212+i*32));
 // corpo inteiro: frente, 3/4, lado, costas
 const views=[['FRENTE',0],['3/4',-0.65],['LADO',-Math.PI/2],['COSTAS',Math.PI]];
 views.forEach(([n,a],i)=>{const c=vista(300,620,a,1.25,4.3,38,'feliz',i===1?()=>{D.bracos[1].rotation.x=-0.25}:null);O.drawImage(c,60+i*300,330);O.fillStyle='#4a3a2a';O.font='800 22px Inter';O.textAlign='center';O.fillText(n,210+i*300,975);O.textAlign='left'});
