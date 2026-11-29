@@ -17,7 +17,16 @@ svg{display:block}
       <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/>
       <feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="borda"/>
       <feMerge><feMergeNode in="borda"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="desfoque" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="28"/>
+      <feComponentTransfer><feFuncR type="linear" slope=".45"/><feFuncG type="linear" slope=".45"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".6"/></filter>
+    <filter id="brilho" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <radialGradient id="vinheta" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+    <linearGradient id="baixo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="cima" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
   </defs>
+  <g id="fotos"></g>
+  <g id="efeitos"></g>
   <g id="fundos"></g>
   <g id="figuras"></g>
   <g id="conteudo"></g>
@@ -36,7 +45,7 @@ svg{display:block}
 //  {tipo:'pintar', t0,t1, d:'path fechado', cor}
 //  {tipo:'limpar', t}            -> apaga tudo que veio antes (tela nova)
 const NS='http://www.w3.org/2000/svg';
-let PRONTO=false, ETAPAS=[], FIXOS=[];
+let PRONTO=false, ETAPAS=[], FIXOS=[], FOTOS=[], PARTS=[];
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||document.getElementById('conteudo')).appendChild(e);return e}
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 
@@ -54,6 +63,27 @@ async function montar(){
       el('rect',{width:C.largura,height:C.altura,fill:it.cor},g);
       el('rect',{width:C.largura,height:C.altura,fill:'url(#listras)'},g);
       el('circle',{cx:it.luzX||C.largura/2,cy:it.luzY||C.altura*.42,r:it.luzR||300,fill:'url(#luz)'},g);
+      continue;
+    }
+    if(it.tipo==='foto'){
+      const W=C.largura,H=C.altura,g=el('g',{},document.getElementById('fotos'));it.g=g;
+      if(it.modo==='moldura'){
+        const s0=Math.max(W/it.w,H/it.h)*1.15;
+        el('image',{href:it.src,x:(W-it.w*s0)/2,y:(H-it.h*s0)/2,width:it.w*s0,height:it.h*s0,filter:'url(#desfoque)'},g);
+        const fw=it.larguraMoldura||640, fh=fw*it.h/it.w, cy=it.cy||560;
+        it.fg=el('g',{filter:'url(#sombra)'},g);
+        el('rect',{x:-fw/2-8,y:-fh/2-8,width:fw+16,height:fh+16,fill:'#f4efe6'},it.fg);
+        el('image',{href:it.src,x:-fw/2,y:-fh/2,width:fw,height:fh},it.fg);
+        it.cyM=cy;
+      }else{
+        it.img=el('image',{href:it.src,width:it.w,height:it.h,preserveAspectRatio:'none'},g);
+      }
+      if(it.credito){
+        const cg=el('g',{},g);
+        el('rect',{x:32,y:62,width:4,height:56,fill:'#ffd23f'},cg);
+        const t1=el('text',{x:48,y:84,fill:'#fff','font-family':'Inter','font-weight':700,'font-size':24},cg);t1.textContent=it.credito[0];
+        const t2=el('text',{x:48,y:114,fill:'#fff',opacity:.8,'font-family':'Inter','font-size':20},cg);t2.textContent=it.credito[1]||'';
+      }
       continue;
     }
     if(it.tipo==='figura'){
@@ -92,7 +122,18 @@ async function montar(){
       g.parentNode.insertBefore(g,g.parentNode.firstChild);
     }
   }
+  if(C.cinema){
+    const e=document.getElementById('efeitos'),W=C.largura,H=C.altura;
+    el('rect',{width:W,height:H,fill:'url(#vinheta)'},e);
+    el('rect',{y:H*.6,width:W,height:H*.4,fill:'url(#baixo)'},e);
+    el('rect',{width:W,height:220,fill:'url(#cima)'},e);
+    let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    PARTS=[];for(let i=0;i<46;i++)PARTS.push({x:rnd()*W,y:rnd()*H,r:1.2+rnd()*3.2,v:12+rnd()*40,f:rnd()*6,
+      c:el('circle',{r:0,fill:rnd()<.5?'#ffe7a8':'#ffffff',filter:'url(#brilho)'},e)});
+  }
+  if(C.semMao)document.getElementById('mao').style.display='none';
   ETAPAS=C.itens.filter(i=>['texto','traco','pintar'].includes(i.tipo));
+  FOTOS=C.itens.filter(i=>i.tipo==='foto');
   FIXOS=C.itens.filter(i=>i.tipo==='fundo'||i.tipo==='figura');
   PRONTO=true;
 }
@@ -108,6 +149,29 @@ function quadro(t){
   const C=window.CENA;let telaAtual=0;
   for(const it of C.itens)if(it.tipo==='limpar'&&t>=it.t)telaAtual=it.tela+1;
   let pos=null;
+  const W=C.largura,H=C.altura;
+  for(const it of FOTOS){
+    const fim=(it.some==null?1e9:it.some)+0.6, vis=t>=it.t0&&t<fim;
+    it.g.style.display=vis?'':'none';if(!vis)continue;
+    const dur=(it.some==null?C.duracao:it.some)+0.6-it.t0, k=Math.max(0,Math.min(1,(t-it.t0)/dur));
+    const kk=k*(2-k)*.5+k*.5;               // movimento suave e contínuo
+    it.g.setAttribute('opacity',Math.min(1,(t-it.t0)/0.6));
+    const z=(it.z0||1)+((it.z1||1.12)-(it.z0||1))*kk;
+    if(it.modo==='moldura'){
+      const dy=(it.dy||0)*kk;
+      it.fg.setAttribute('transform',`translate(${W/2},${it.cyM+dy}) scale(${z}) rotate(${(it.rot0||0)+((it.rot1||0)-(it.rot0||0))*kk})`);
+    }else{
+      const s0=Math.max(W/it.w,H/it.h)*z, dw=it.w*s0, dh=it.h*s0;
+      const px=(it.px0||0)+((it.px1||0)-(it.px0||0))*kk, py=(it.py0||0)+((it.py1||0)-(it.py0||0))*kk;
+      const x=(W-dw)/2+px*(dw-W)/2, y=(H-dh)/2+py*(dh-H)/2;
+      it.img.setAttribute('transform',`translate(${x},${y}) scale(${s0})`);
+    }
+  }
+  for(const p of PARTS){
+    const y=((p.y-p.v*t)%H+H)%H, x=p.x+Math.sin(t*.6+p.f)*14;
+    p.c.setAttribute('cx',x);p.c.setAttribute('cy',y);p.c.setAttribute('r',p.r);
+    p.c.setAttribute('opacity',.25+.55*(.5+.5*Math.sin(t*2+p.f)));
+  }
   // fundos: vale o último que já começou
   let fundoAtivo=null;for(const it of FIXOS)if(it.tipo==='fundo'&&t>=it.t)fundoAtivo=it;
   for(const it of FIXOS){
