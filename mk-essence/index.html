@@ -238,7 +238,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <label>Observação (opcional)<textarea id="fObs" rows="3" placeholder="Ex.: primeira vez, tenho alergia a henna..."></textarea></label>
       <button class="btn d" type="submit">Enviar pelo WhatsApp</button>
-      <p class="note" style="margin:0">Valores e horários são exemplos até a confirmação da MK Essence.</p>
+      <p class="note" style="margin:0">Horários são exemplos até a confirmação da MK Essence.</p>
     </form>
   </div>
 </section>
@@ -255,12 +255,12 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 const WHATS = "5562985786594";            // DDI + DDD + número, só dígitos
 const WHATS_SHOW = "(62) 98578-6594";
 const SERVICES = [
-  {name:"Design de sobrancelhas",short:"Design",price:"R$ 45",time:"40 min",desc:"Mapeamento com visagismo e remoção dos fios na pinça e na cera.",c:"#d7a796",h:"#5a3a2e"},
-  {name:"Design com henna",short:"Henna",price:"R$ 60",time:"1 h",desc:"Design completo com henna para preencher falhas e marcar o formato por até 15 dias.",c:"#b9826d",h:"#6b3b24"},
-  {name:"Brow lamination",short:"Lamination",price:"R$ 120",time:"1 h 20",desc:"Alinha e fixa os fios para cima, com efeito volumoso e penteado por até 6 semanas.",c:"#e5c6b6",h:"#4a3026"},
-  {name:"Coloração com tintura",short:"Tintura",price:"R$ 55",time:"50 min",desc:"Escurece e uniformiza os fios claros, com cor que dura mais que a henna.",c:"#a7705f",h:"#2e1d17"},
-  {name:"Micropigmentação fio a fio",short:"Micro fio a fio",price:"R$ 350",time:"2 h 30",desc:"Fios desenhados um a um para corrigir falhas de forma duradoura. Retoque em 30 dias.",c:"#cf9e8c",h:"#3e2820"},
-  {name:"Epilação de buço",short:"Buço",price:"R$ 20",time:"15 min",desc:"Remoção com cera própria para pele sensível. Pode ser feita junto com o design.",c:"#efd6ca",h:"#7a5244"}
+  {name:"Design de sobrancelha",short:"Design",price:"R$ 35",desc:"Mapeamento com visagismo e remoção dos fios no ponto certo para o seu rosto.",c:"#d7a796",h:"#5a3a2e"},
+  {name:"Design com aplicação de henna",short:"Henna",price:"R$ 55",desc:"Design completo com henna para preencher falhas e marcar o formato.",c:"#b9826d",h:"#6b3b24"},
+  {name:"Design com navalha",short:"Navalha",price:"R$ 20",desc:"Design feito com navalha, rápido e preciso para manter o formato.",c:"#e5c6b6",h:"#4a3026"},
+  {name:"Design com aplicação de coloração",short:"Coloração",price:"R$ 45",desc:"Design completo com coloração para escurecer e uniformizar os fios.",c:"#a7705f",h:"#2e1d17"},
+  {name:"Brow lamination",short:"Lamination",price:"R$ 120",desc:"Alinha e fixa os fios para cima, com efeito volumoso e penteado. Aplicação de coloração opcional.",c:"#cf9e8c",h:"#3e2820"},
+  {name:"Buço",short:"Buço",price:"R$ 10",desc:"Remoção dos pelos do buço. Pode ser feita junto com o design.",c:"#efd6ca",h:"#7a5244"}
 ];
 /* Fotos de antes e depois: coloque os arquivos na pasta fotos/ e preencha abaixo.
    Ex.: {label:"Cliente 1", antes:"fotos/antes1.jpg", depois:"fotos/depois1.jpg"} */
@@ -306,7 +306,7 @@ function brow(opt){
 $("#heroArch").insertAdjacentHTML("afterbegin",'<img src="fotos/depois1.jpg" alt="Sobrancelha com design da MK Essence" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%">');
 
 /* marquee */
-const mqWords=["Design de sobrancelhas","Henna","Brow lamination","Visagismo","Micropigmentação"];
+const mqWords=["Design de sobrancelhas","Henna","Brow lamination","Navalha","Coloração","Buço"];
 $("#mq").innerHTML=[...mqWords,...mqWords].map(w=>`<span>${w}</span>`).join("");
 
 /* --- carrossel em arco --- */
@@ -332,7 +332,7 @@ function layout(){
 }
 function showDetail(){
   const i=((Math.round(target)%N)+N)%N, s=SERVICES[i];
-  $("#detail").innerHTML=`<h3 style="font-size:36px">${esc(s.name)}</h3><p style="color:var(--soft);margin:8px 0">${esc(s.desc)}</p><div class="pr">${esc(s.price)} <span style="font:300 15px Jost;color:var(--soft)">· ${esc(s.time)}</span></div>`;
+  $("#detail").innerHTML=`<h3 style="font-size:36px">${esc(s.name)}</h3><p style="color:var(--soft);margin:8px 0">${esc(s.desc)}</p><div class="pr">${esc(s.price)} </div>`;
   $("#detail").insertAdjacentHTML("beforeend",`<button type="button" class="btn d" style="margin-top:14px" id="want">Quero esse serviço</button>`);
   $("#want").onclick=()=>{const c=document.querySelector(`#opts input[value="${CSS.escape(s.name)}"]`);c.checked=true;updSum();$("#agendar").scrollIntoView()};
 }
@@ -359,7 +359,7 @@ $("#baNote").textContent="";
 showBA(0);
 
 /* --- tabela, formulário, contatos --- */
-$("#list").innerHTML=SERVICES.map(s=>`<div class="row rv"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><b>${esc(s.price)}<small>${esc(s.time)}</small></b></div>`).join("");
+$("#list").innerHTML=SERVICES.map(s=>`<div class="row rv"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><b>${esc(s.price)}</b></div>`).join("");
 const num=p=>+String(p).replace(/[^\d,]/g,"").replace(",",".")||0;
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:0});
 $("#opts").innerHTML=SERVICES.map(s=>`<label class="opt"><input type="checkbox" value="${esc(s.name)}">${esc(s.name)}<span>${esc(s.price)}</span></label>`).join("")+`<label class="opt"><input type="checkbox" value="Ainda não sei, quero uma indicação">Ainda não sei, quero uma indicação</label>`;
