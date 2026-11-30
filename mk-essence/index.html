@@ -74,7 +74,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px}
 .card{position:absolute;left:50%;top:0;width:clamp(150px,17vw,210px);margin-left:calc(clamp(150px,17vw,210px)/-2);background:var(--paper);border-radius:999px 999px 20px 20px;padding:14px 14px 18px;box-shadow:0 18px 40px -18px rgba(60,30,20,.45);transition:opacity .3s;will-change:transform}
 .card .ico{aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
 .card .ico svg{width:78%}
-.card h3{font-size:22px;margin-top:10px}
+.card h3{font-size:clamp(16px,1.6vw,19px);line-height:1.1;margin-top:10px}
 .card p{font-size:14px;color:var(--soft);margin:2px 0 0}
 .detail{max-width:560px;margin:0 auto;min-height:150px}
 .detail .pr{font:500 30px "Cormorant Garamond",serif;color:var(--gold)}
@@ -177,7 +177,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="lead" style="margin:0 auto">Arraste ou use as setas para conhecer cada serviço.</p>
     <div class="stage" id="stage">
       <div class="disc"></div>
-      <div class="ring"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><path id="cp" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs><text font-family="Cormorant Garamond" font-style="italic" font-size="30" fill="#fbf6f2" letter-spacing="6"><textPath href="#cp">SOBRANCELHAS ✦ DESIGN ✦ ESSÊNCIA ✦ LEVEZA ✦ SOFISTICAÇÃO ✦</textPath></text></svg></div>
+      <div class="ring"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><path id="cp" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs><text font-family="Cormorant Garamond" font-style="italic" font-size="26" fill="#fbf6f2"><textPath href="#cp" textLength="1060" lengthAdjust="spacing">SOBRANCELHAS ✦ DESIGN ✦ ESSÊNCIA ✦ LEVEZA ✦ SOFISTICAÇÃO ✦</textPath></text></svg></div>
     </div>
     <div class="detail" id="detail" aria-live="polite"></div>
     <div class="arrows"><button type="button" id="prev" aria-label="Serviço anterior">←</button><button type="button" id="next" aria-label="Próximo serviço">→</button></div>
@@ -225,7 +225,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Agende o seu <em>momento</em></h2>
       <p class="lead">Preencha e toque em enviar. O WhatsApp abre com tudo escrito para você só confirmar.</p>
       <h3>Horários</h3>
-      <p>Terça a sexta, 9h às 19h<br>Sábado, 8h às 16h</p>
+      <p>Segunda a sábado<br>Horário a combinar</p>
       <h3>Contato</h3>
       <p>WhatsApp <span id="waShow" style="white-space:nowrap"></span><br>Instagram <a href="https://instagram.com/mkessence.bymayarakelly">@mkessence.bymayarakelly</a></p>
     </div>
@@ -238,7 +238,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <label>Observação (opcional)<textarea id="fObs" rows="3" placeholder="Ex.: primeira vez, tenho alergia a henna..."></textarea></label>
       <button class="btn d" type="submit">Enviar pelo WhatsApp</button>
-      <p class="note" style="margin:0">Horários são exemplos até a confirmação da MK Essence.</p>
+      <p class="note" style="margin:0">O horário é combinado com você pelo WhatsApp.</p>
     </form>
   </div>
 </section>
@@ -255,12 +255,12 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 const WHATS = "5562985786594";            // DDI + DDD + número, só dígitos
 const WHATS_SHOW = "(62) 98578-6594";
 const SERVICES = [
-  {name:"Design de sobrancelha",short:"Design",price:"R$ 35",desc:"Mapeamento com visagismo e remoção dos fios no ponto certo para o seu rosto.",c:"#d7a796",h:"#5a3a2e"},
-  {name:"Design com aplicação de henna",short:"Henna",price:"R$ 55",desc:"Design completo com henna para preencher falhas e marcar o formato.",c:"#b9826d",h:"#6b3b24"},
-  {name:"Design com navalha",short:"Navalha",price:"R$ 20",desc:"Design feito com navalha, rápido e preciso para manter o formato.",c:"#e5c6b6",h:"#4a3026"},
-  {name:"Design com aplicação de coloração",short:"Coloração",price:"R$ 45",desc:"Design completo com coloração para escurecer e uniformizar os fios.",c:"#a7705f",h:"#2e1d17"},
-  {name:"Brow lamination",short:"Lamination",price:"R$ 120",desc:"Alinha e fixa os fios para cima, com efeito volumoso e penteado. Aplicação de coloração opcional.",c:"#cf9e8c",h:"#3e2820"},
-  {name:"Buço",short:"Buço",price:"R$ 10",desc:"Remoção dos pelos do buço. Pode ser feita junto com o design.",c:"#efd6ca",h:"#7a5244"}
+  {name:"Design de sobrancelha",price:"R$ 35",desc:"Mapeamento com visagismo e remoção dos fios no ponto certo para o seu rosto.",c:"#d7a796",h:"#5a3a2e"},
+  {name:"Design de sobrancelha com aplicação de henna",price:"R$ 55",desc:"Design completo com henna para preencher falhas e marcar o formato.",c:"#b9826d",h:"#6b3b24"},
+  {name:"Design de sobrancelha com navalha",price:"R$ 20",desc:"Design feito com navalha, rápido e preciso para manter o formato.",c:"#e5c6b6",h:"#4a3026"},
+  {name:"Buço",price:"R$ 10",desc:"Remoção dos pelos do buço. Pode ser feita junto com o design.",c:"#efd6ca",h:"#7a5244"},
+  {name:"Design de sobrancelha com aplicação de coloração",price:"R$ 45",desc:"Design completo com coloração para escurecer e uniformizar os fios.",c:"#a7705f",h:"#2e1d17"},
+  {name:"Brow lamination",price:"R$ 120",desc:"Alinha e fixa os fios para cima, com efeito volumoso e penteado. Aplicação de coloração opcional.",c:"#cf9e8c",h:"#3e2820"}
 ];
 /* Fotos de antes e depois: coloque os arquivos na pasta fotos/ e preencha abaixo.
    Ex.: {label:"Cliente 1", antes:"fotos/antes1.jpg", depois:"fotos/depois1.jpg"} */
@@ -311,7 +311,7 @@ $("#mq").innerHTML=[...mqWords,...mqWords].map(w=>`<span>${w}</span>`).join("");
 
 /* --- carrossel em arco --- */
 const stage=$("#stage"), N=SERVICES.length;
-stage.insertAdjacentHTML("beforeend",SERVICES.map((s,i)=>`<div class="card" data-i="${i}"><div class="ico" style="background:${s.c}">${miniBrow(s.h,i)}</div><h3>${esc(s.short)}</h3><p>${esc(s.price)}</p></div>`).join(""));
+stage.insertAdjacentHTML("beforeend",SERVICES.map((s,i)=>`<div class="card" data-i="${i}"><div class="ico" style="background:${s.c}">${miniBrow(s.h,i)}</div><h3>${esc(s.name)}</h3><p>${esc(s.price)}</p></div>`).join(""));
 function miniBrow(col,i){
   const r=rnd(11+i);let l="";
   for(let k=0;k<70;k++){const t=r(),x=20+t*60,y=52-18*Math.sin(Math.min(t/.7,1)*Math.PI/2)+(t>.7?(t-.7)*40:0)+r()*(t<.7?9:5);l+=`<line x1="${x}" y1="${y}" x2="${x+5}" y2="${y-4-(t<.15?3:0)}" stroke="${col}" stroke-width="1.4" stroke-linecap="round"/>`}
