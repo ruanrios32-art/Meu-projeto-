@@ -1,0 +1,2940 @@
+{
+"palavras": [
+{
+"p": "Na",
+"ini": 0.6,
+"fim": 0.72,
+"quem": "Narrador"
+},
+{
+"p": "minha",
+"ini": 0.72,
+"fim": 0.86,
+"quem": "Narrador"
+},
+{
+"p": "cidade,",
+"ini": 0.86,
+"fim": 1.44,
+"quem": "Narrador"
+},
+{
+"p": "todo",
+"ini": 1.72,
+"fim": 1.92,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 1.92,
+"fim": 2.38,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 2.38,
+"fim": 2.5,
+"quem": "Narrador"
+},
+{
+"p": "alguém",
+"ini": 2.5,
+"fim": 2.74,
+"quem": "Narrador"
+},
+{
+"p": "desiste",
+"ini": 2.74,
+"fim": 3.28,
+"quem": "Narrador"
+},
+{
+"p": "vai",
+"ini": 3.28,
+"fim": 3.54,
+"quem": "Narrador"
+},
+{
+"p": "parar",
+"ini": 3.54,
+"fim": 3.74,
+"quem": "Narrador"
+},
+{
+"p": "numa",
+"ini": 3.74,
+"fim": 3.94,
+"quem": "Narrador"
+},
+{
+"p": "fila",
+"ini": 3.94,
+"fim": 4.36,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 4.36,
+"fim": 4.48,
+"quem": "Narrador"
+},
+{
+"p": "fim",
+"ini": 4.48,
+"fim": 4.7,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 4.7,
+"fim": 4.84,
+"quem": "Narrador"
+},
+{
+"p": "rua.",
+"ini": 4.84,
+"fim": 5.08,
+"quem": "Narrador"
+},
+{
+"p": "É",
+"ini": 5.64,
+"fim": 5.9,
+"quem": "Narrador"
+},
+{
+"p": "só",
+"ini": 5.9,
+"fim": 6.02,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 6.02,
+"fim": 6.12,
+"quem": "Narrador"
+},
+{
+"p": "pessoa",
+"ini": 6.12,
+"fim": 6.28,
+"quem": "Narrador"
+},
+{
+"p": "dizer",
+"ini": 6.28,
+"fim": 6.64,
+"quem": "Narrador"
+},
+{
+"p": "\"isso",
+"ini": 6.98,
+"fim": 7.22,
+"quem": "Narrador"
+},
+{
+"p": "não",
+"ini": 7.22,
+"fim": 7.38,
+"quem": "Narrador"
+},
+{
+"p": "é",
+"ini": 7.38,
+"fim": 7.48,
+"quem": "Narrador"
+},
+{
+"p": "pra",
+"ini": 7.48,
+"fim": 7.6,
+"quem": "Narrador"
+},
+{
+"p": "mim\",",
+"ini": 7.6,
+"fim": 7.76,
+"quem": "Narrador"
+},
+{
+"p": "e",
+"ini": 8.14,
+"fim": 8.36,
+"quem": "Narrador"
+},
+{
+"p": "o",
+"ini": 8.36,
+"fim": 8.44,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 8.44,
+"fim": 8.76,
+"quem": "Narrador"
+},
+{
+"p": "sai",
+"ini": 8.76,
+"fim": 8.98,
+"quem": "Narrador"
+},
+{
+"p": "do",
+"ini": 8.98,
+"fim": 9.1,
+"quem": "Narrador"
+},
+{
+"p": "peito",
+"ini": 9.1,
+"fim": 9.34,
+"quem": "Narrador"
+},
+{
+"p": "dela.",
+"ini": 9.34,
+"fim": 9.6,
+"quem": "Narrador"
+},
+{
+"p": "Pega",
+"ini": 10.14,
+"fim": 10.36,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 10.36,
+"fim": 10.52,
+"quem": "Narrador"
+},
+{
+"p": "senha.",
+"ini": 10.52,
+"fim": 11.0,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 11.0,
+"fim": 11.72,
+"quem": "Narrador"
+},
+{
+"p": "vai",
+"ini": 11.72,
+"fim": 11.92,
+"quem": "Narrador"
+},
+{
+"p": "pro",
+"ini": 11.92,
+"fim": 12.08,
+"quem": "Narrador"
+},
+{
+"p": "final",
+"ini": 12.08,
+"fim": 12.4,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 12.4,
+"fim": 12.56,
+"quem": "Narrador"
+},
+{
+"p": "fila.",
+"ini": 12.56,
+"fim": 12.88,
+"quem": "Narrador"
+},
+{
+"p": "Tem",
+"ini": 13.8,
+"fim": 14.02,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 14.02,
+"fim": 14.3,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 14.3,
+"fim": 14.38,
+"quem": "Narrador"
+},
+{
+"p": "astronauta,",
+"ini": 14.38,
+"fim": 15.16,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 15.32,
+"fim": 15.46,
+"quem": "Narrador"
+},
+{
+"p": "cantora,",
+"ini": 15.46,
+"fim": 16.06,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 16.56,
+"fim": 16.7,
+"quem": "Narrador"
+},
+{
+"p": "abrir",
+"ini": 16.7,
+"fim": 16.84,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 16.84,
+"fim": 16.98,
+"quem": "Narrador"
+},
+{
+"p": "padaria.",
+"ini": 16.98,
+"fim": 17.42,
+"quem": "Narrador"
+},
+{
+"p": "Os",
+"ini": 18.66,
+"fim": 18.98,
+"quem": "Narrador"
+},
+{
+"p": "mais",
+"ini": 18.98,
+"fim": 19.12,
+"quem": "Narrador"
+},
+{
+"p": "antigos",
+"ini": 19.12,
+"fim": 19.56,
+"quem": "Narrador"
+},
+{
+"p": "já",
+"ini": 19.56,
+"fim": 19.76,
+"quem": "Narrador"
+},
+{
+"p": "levam",
+"ini": 19.76,
+"fim": 19.94,
+"quem": "Narrador"
+},
+{
+"p": "cadeira",
+"ini": 19.94,
+"fim": 20.24,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 20.24,
+"fim": 20.38,
+"quem": "Narrador"
+},
+{
+"p": "praia.",
+"ini": 20.38,
+"fim": 20.72,
+"quem": "Narrador"
+},
+{
+"p": "Alguns",
+"ini": 20.96,
+"fim": 21.26,
+"quem": "Narrador"
+},
+{
+"p": "trazem",
+"ini": 21.26,
+"fim": 21.6,
+"quem": "Narrador"
+},
+{
+"p": "marmita.",
+"ini": 21.6,
+"fim": 22.16,
+"quem": "Narrador"
+},
+{
+"p": "O",
+"ini": 22.78,
+"fim": 22.94,
+"quem": "Narrador"
+},
+{
+"p": "seu",
+"ini": 22.94,
+"fim": 23.04,
+"quem": "Narrador"
+},
+{
+"p": "Arlindo,",
+"ini": 23.04,
+"fim": 23.52,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 23.72,
+"fim": 23.8,
+"quem": "Narrador"
+},
+{
+"p": "banca",
+"ini": 23.8,
+"fim": 24.02,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 24.02,
+"fim": 24.16,
+"quem": "Narrador"
+},
+{
+"p": "jornal,",
+"ini": 24.16,
+"fim": 24.52,
+"quem": "Narrador"
+},
+{
+"p": "tem",
+"ini": 24.8,
+"fim": 24.92,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 24.92,
+"fim": 25.02,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 25.02,
+"fim": 25.24,
+"quem": "Narrador"
+},
+{
+"p": "na",
+"ini": 25.24,
+"fim": 25.36,
+"quem": "Narrador"
+},
+{
+"p": "fila",
+"ini": 25.36,
+"fim": 25.64,
+"quem": "Narrador"
+},
+{
+"p": "desde",
+"ini": 25.64,
+"fim": 25.86,
+"quem": "Narrador"
+},
+{
+"p": "mil",
+"ini": 25.86,
+"fim": 26.097,
+"quem": "Narrador"
+},
+{
+"p": "novecentos",
+"ini": 26.097,
+"fim": 26.333,
+"quem": "Narrador"
+},
+{
+"p": "e",
+"ini": 26.333,
+"fim": 26.57,
+"quem": "Narrador"
+},
+{
+"p": "oitenta",
+"ini": 26.57,
+"fim": 26.807,
+"quem": "Narrador"
+},
+{
+"p": "e",
+"ini": 26.807,
+"fim": 27.043,
+"quem": "Narrador"
+},
+{
+"p": "sete.",
+"ini": 27.043,
+"fim": 27.28,
+"quem": "Narrador"
+},
+{
+"p": "Ele",
+"ini": 28.16,
+"fim": 28.72,
+"quem": "Narrador"
+},
+{
+"p": "finge",
+"ini": 28.72,
+"fim": 29.0,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 29.0,
+"fim": 29.08,
+"quem": "Narrador"
+},
+{
+"p": "não",
+"ini": 29.08,
+"fim": 29.22,
+"quem": "Narrador"
+},
+{
+"p": "tem.",
+"ini": 29.22,
+"fim": 29.44,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 30.34,
+"fim": 30.86,
+"quem": "Narrador"
+},
+{
+"p": "tem",
+"ini": 30.86,
+"fim": 30.96,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 30.96,
+"fim": 31.12,
+"quem": "Narrador"
+},
+{
+"p": "coisa",
+"ini": 31.12,
+"fim": 31.36,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 31.36,
+"fim": 31.52,
+"quem": "Narrador"
+},
+{
+"p": "todo",
+"ini": 31.52,
+"fim": 31.8,
+"quem": "Narrador"
+},
+{
+"p": "mundo",
+"ini": 31.8,
+"fim": 32.08,
+"quem": "Narrador"
+},
+{
+"p": "sabe.",
+"ini": 32.08,
+"fim": 32.42,
+"quem": "Narrador"
+},
+{
+"p": "Não",
+"ini": 32.98,
+"fim": 33.3,
+"quem": "Narrador"
+},
+{
+"p": "se",
+"ini": 33.3,
+"fim": 33.58,
+"quem": "Narrador"
+},
+{
+"p": "olha",
+"ini": 33.58,
+"fim": 33.78,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 33.78,
+"fim": 33.9,
+"quem": "Narrador"
+},
+{
+"p": "fila",
+"ini": 33.9,
+"fim": 34.16,
+"quem": "Narrador"
+},
+{
+"p": "dos",
+"ini": 34.16,
+"fim": 34.3,
+"quem": "Narrador"
+},
+{
+"p": "outros.",
+"ini": 34.3,
+"fim": 34.62,
+"quem": "Narrador"
+},
+{
+"p": "É",
+"ini": 35.0,
+"fim": 35.16,
+"quem": "Narrador"
+},
+{
+"p": "falta",
+"ini": 35.16,
+"fim": 35.34,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 35.34,
+"fim": 35.52,
+"quem": "Narrador"
+},
+{
+"p": "educação.",
+"ini": 35.52,
+"fim": 36.04,
+"quem": "Narrador"
+},
+{
+"p": "Os",
+"ini": 36.84,
+"fim": 36.98,
+"quem": "Narrador"
+},
+{
+"p": "adultos",
+"ini": 36.98,
+"fim": 37.26,
+"quem": "Narrador"
+},
+{
+"p": "passam",
+"ini": 37.26,
+"fim": 37.54,
+"quem": "Narrador"
+},
+{
+"p": "rápido,",
+"ini": 37.54,
+"fim": 37.9,
+"quem": "Narrador"
+},
+{
+"p": "olhando",
+"ini": 38.14,
+"fim": 38.34,
+"quem": "Narrador"
+},
+{
+"p": "pro",
+"ini": 38.34,
+"fim": 38.52,
+"quem": "Narrador"
+},
+{
+"p": "chão.",
+"ini": 38.52,
+"fim": 38.82,
+"quem": "Narrador"
+},
+{
+"p": "A",
+"ini": 40.08,
+"fim": 40.32,
+"quem": "Narrador"
+},
+{
+"p": "minha",
+"ini": 40.32,
+"fim": 40.42,
+"quem": "Narrador"
+},
+{
+"p": "mãe",
+"ini": 40.42,
+"fim": 40.54,
+"quem": "Narrador"
+},
+{
+"p": "trabalha",
+"ini": 40.54,
+"fim": 40.9,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 40.9,
+"fim": 41.02,
+"quem": "Narrador"
+},
+{
+"p": "caixa",
+"ini": 41.02,
+"fim": 41.34,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 41.34,
+"fim": 41.46,
+"quem": "Narrador"
+},
+{
+"p": "mercado",
+"ini": 41.46,
+"fim": 41.8,
+"quem": "Narrador"
+},
+{
+"p": "desde",
+"ini": 41.8,
+"fim": 42.14,
+"quem": "Narrador"
+},
+{
+"p": "antes",
+"ini": 42.14,
+"fim": 42.6,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 42.6,
+"fim": 42.72,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 42.72,
+"fim": 42.78,
+"quem": "Narrador"
+},
+{
+"p": "nascer.",
+"ini": 42.78,
+"fim": 43.14,
+"quem": "Narrador"
+},
+{
+"p": "Ela",
+"ini": 43.78,
+"fim": 44.02,
+"quem": "Narrador"
+},
+{
+"p": "chega",
+"ini": 44.02,
+"fim": 44.18,
+"quem": "Narrador"
+},
+{
+"p": "cansada,",
+"ini": 44.18,
+"fim": 44.9,
+"quem": "Narrador"
+},
+{
+"p": "faz",
+"ini": 45.18,
+"fim": 45.38,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 45.38,
+"fim": 45.56,
+"quem": "Narrador"
+},
+{
+"p": "janta",
+"ini": 45.56,
+"fim": 45.94,
+"quem": "Narrador"
+},
+{
+"p": "e",
+"ini": 45.94,
+"fim": 46.56,
+"quem": "Narrador"
+},
+{
+"p": "diz",
+"ini": 46.56,
+"fim": 46.68,
+"quem": "Narrador"
+},
+{
+"p": "sempre",
+"ini": 46.68,
+"fim": 46.96,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 46.96,
+"fim": 47.1,
+"quem": "Narrador"
+},
+{
+"p": "mesma",
+"ini": 47.1,
+"fim": 47.4,
+"quem": "Narrador"
+},
+{
+"p": "coisa.",
+"ini": 47.4,
+"fim": 47.86,
+"quem": "Narrador"
+},
+{
+"p": "Sonho",
+"ini": 49.51,
+"fim": 50.51,
+"quem": "Mae"
+},
+{
+"p": "é",
+"ini": 50.51,
+"fim": 50.59,
+"quem": "Mae"
+},
+{
+"p": "coisa",
+"ini": 50.59,
+"fim": 50.79,
+"quem": "Mae"
+},
+{
+"p": "de",
+"ini": 50.79,
+"fim": 51.03,
+"quem": "Mae"
+},
+{
+"p": "criança,",
+"ini": 51.03,
+"fim": 51.43,
+"quem": "Mae"
+},
+{
+"p": "Dudu.",
+"ini": 51.43,
+"fim": 52.07,
+"quem": "Mae"
+},
+{
+"p": "Eu",
+"ini": 52.98,
+"fim": 53.54,
+"quem": "Narrador"
+},
+{
+"p": "achava",
+"ini": 53.54,
+"fim": 53.9,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 53.9,
+"fim": 54.04,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 54.04,
+"fim": 54.1,
+"quem": "Narrador"
+},
+{
+"p": "minha",
+"ini": 54.1,
+"fim": 54.2,
+"quem": "Narrador"
+},
+{
+"p": "mãe",
+"ini": 54.2,
+"fim": 54.4,
+"quem": "Narrador"
+},
+{
+"p": "nunca",
+"ini": 54.4,
+"fim": 54.74,
+"quem": "Narrador"
+},
+{
+"p": "tinha",
+"ini": 54.74,
+"fim": 55.02,
+"quem": "Narrador"
+},
+{
+"p": "tido",
+"ini": 55.02,
+"fim": 55.22,
+"quem": "Narrador"
+},
+{
+"p": "sonho.",
+"ini": 55.22,
+"fim": 55.68,
+"quem": "Narrador"
+},
+{
+"p": "Ela",
+"ini": 55.96,
+"fim": 56.16,
+"quem": "Narrador"
+},
+{
+"p": "só",
+"ini": 56.16,
+"fim": 56.32,
+"quem": "Narrador"
+},
+{
+"p": "tinha",
+"ini": 56.32,
+"fim": 56.54,
+"quem": "Narrador"
+},
+{
+"p": "boleto.",
+"ini": 56.54,
+"fim": 57.08,
+"quem": "Narrador"
+},
+{
+"p": "Eu",
+"ini": 58.3,
+"fim": 58.8,
+"quem": "Narrador"
+},
+{
+"p": "quero",
+"ini": 58.8,
+"fim": 58.94,
+"quem": "Narrador"
+},
+{
+"p": "ser",
+"ini": 58.94,
+"fim": 59.16,
+"quem": "Narrador"
+},
+{
+"p": "fotógrafo.",
+"ini": 59.16,
+"fim": 60.06,
+"quem": "Narrador"
+},
+{
+"p": "No",
+"ini": 60.58,
+"fim": 60.96,
+"quem": "Narrador"
+},
+{
+"p": "primeiro",
+"ini": 60.96,
+"fim": 61.22,
+"quem": "Narrador"
+},
+{
+"p": "dia",
+"ini": 61.22,
+"fim": 61.46,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 61.46,
+"fim": 61.56,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 61.56,
+"fim": 61.6,
+"quem": "Narrador"
+},
+{
+"p": "mostrei",
+"ini": 61.6,
+"fim": 61.86,
+"quem": "Narrador"
+},
+{
+"p": "as",
+"ini": 61.86,
+"fim": 61.98,
+"quem": "Narrador"
+},
+{
+"p": "minhas",
+"ini": 61.98,
+"fim": 62.18,
+"quem": "Narrador"
+},
+{
+"p": "fotos",
+"ini": 62.18,
+"fim": 62.44,
+"quem": "Narrador"
+},
+{
+"p": "na",
+"ini": 62.44,
+"fim": 62.62,
+"quem": "Narrador"
+},
+{
+"p": "escola,",
+"ini": 62.62,
+"fim": 62.92,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 63.24,
+"fim": 63.42,
+"quem": "Narrador"
+},
+{
+"p": "menino",
+"ini": 63.42,
+"fim": 63.62,
+"quem": "Narrador"
+},
+{
+"p": "riu.",
+"ini": 63.62,
+"fim": 63.9,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 64.74,
+"fim": 64.82,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 64.82,
+"fim": 64.9,
+"quem": "Narrador"
+},
+{
+"p": "senti",
+"ini": 64.9,
+"fim": 65.34,
+"quem": "Narrador"
+},
+{
+"p": "o",
+"ini": 65.34,
+"fim": 65.48,
+"quem": "Narrador"
+},
+{
+"p": "meu",
+"ini": 65.48,
+"fim": 65.56,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 65.56,
+"fim": 65.94,
+"quem": "Narrador"
+},
+{
+"p": "levantando",
+"ini": 65.94,
+"fim": 66.64,
+"quem": "Narrador"
+},
+{
+"p": "do",
+"ini": 66.64,
+"fim": 66.78,
+"quem": "Narrador"
+},
+{
+"p": "meu",
+"ini": 66.78,
+"fim": 66.88,
+"quem": "Narrador"
+},
+{
+"p": "peito.",
+"ini": 66.88,
+"fim": 67.28,
+"quem": "Narrador"
+},
+{
+"p": "Querendo",
+"ini": 67.64,
+"fim": 68.08,
+"quem": "Narrador"
+},
+{
+"p": "ir",
+"ini": 68.08,
+"fim": 68.18,
+"quem": "Narrador"
+},
+{
+"p": "embora.",
+"ini": 68.18,
+"fim": 68.4,
+"quem": "Narrador"
+},
+{
+"p": "Eu",
+"ini": 69.62,
+"fim": 69.7,
+"quem": "Narrador"
+},
+{
+"p": "saí",
+"ini": 69.7,
+"fim": 69.84,
+"quem": "Narrador"
+},
+{
+"p": "correndo",
+"ini": 69.84,
+"fim": 70.26,
+"quem": "Narrador"
+},
+{
+"p": "atrás",
+"ini": 70.26,
+"fim": 70.48,
+"quem": "Narrador"
+},
+{
+"p": "dele",
+"ini": 70.48,
+"fim": 70.78,
+"quem": "Narrador"
+},
+{
+"p": "até",
+"ini": 70.78,
+"fim": 70.9,
+"quem": "Narrador"
+},
+{
+"p": "o",
+"ini": 70.9,
+"fim": 71.0,
+"quem": "Narrador"
+},
+{
+"p": "fim",
+"ini": 71.0,
+"fim": 71.14,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 71.14,
+"fim": 71.24,
+"quem": "Narrador"
+},
+{
+"p": "rua.",
+"ini": 71.24,
+"fim": 71.46,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 72.46,
+"fim": 72.7,
+"quem": "Narrador"
+},
+{
+"p": "pela",
+"ini": 72.7,
+"fim": 72.88,
+"quem": "Narrador"
+},
+{
+"p": "primeira",
+"ini": 72.88,
+"fim": 73.14,
+"quem": "Narrador"
+},
+{
+"p": "vez,",
+"ini": 73.14,
+"fim": 73.54,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 73.8,
+"fim": 74.06,
+"quem": "Narrador"
+},
+{
+"p": "fiz",
+"ini": 74.06,
+"fim": 74.24,
+"quem": "Narrador"
+},
+{
+"p": "o",
+"ini": 74.24,
+"fim": 74.36,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 74.36,
+"fim": 74.42,
+"quem": "Narrador"
+},
+{
+"p": "ninguém",
+"ini": 74.42,
+"fim": 74.74,
+"quem": "Narrador"
+},
+{
+"p": "faz.",
+"ini": 74.74,
+"fim": 75.12,
+"quem": "Narrador"
+},
+{
+"p": "Eu",
+"ini": 76.0,
+"fim": 76.34,
+"quem": "Narrador"
+},
+{
+"p": "olhei",
+"ini": 76.34,
+"fim": 76.68,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 76.68,
+"fim": 76.88,
+"quem": "Narrador"
+},
+{
+"p": "fila.",
+"ini": 76.88,
+"fim": 77.14,
+"quem": "Narrador"
+},
+{
+"p": "Ela",
+"ini": 77.96,
+"fim": 78.16,
+"quem": "Narrador"
+},
+{
+"p": "era",
+"ini": 78.16,
+"fim": 78.3,
+"quem": "Narrador"
+},
+{
+"p": "muito",
+"ini": 78.3,
+"fim": 78.68,
+"quem": "Narrador"
+},
+{
+"p": "maior",
+"ini": 78.68,
+"fim": 79.04,
+"quem": "Narrador"
+},
+{
+"p": "do",
+"ini": 79.04,
+"fim": 79.2,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 79.2,
+"fim": 79.28,
+"quem": "Narrador"
+},
+{
+"p": "parecia.",
+"ini": 79.28,
+"fim": 79.8,
+"quem": "Narrador"
+},
+{
+"p": "Tinha",
+"ini": 80.3,
+"fim": 80.52,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 80.52,
+"fim": 80.76,
+"quem": "Narrador"
+},
+{
+"p": "esperando",
+"ini": 80.76,
+"fim": 81.16,
+"quem": "Narrador"
+},
+{
+"p": "há",
+"ini": 81.16,
+"fim": 81.36,
+"quem": "Narrador"
+},
+{
+"p": "dez,",
+"ini": 81.36,
+"fim": 81.7,
+"quem": "Narrador"
+},
+{
+"p": "vinte,",
+"ini": 81.94,
+"fim": 82.28,
+"quem": "Narrador"
+},
+{
+"p": "trinta",
+"ini": 82.48,
+"fim": 82.84,
+"quem": "Narrador"
+},
+{
+"p": "anos.",
+"ini": 82.84,
+"fim": 83.26,
+"quem": "Narrador"
+},
+{
+"p": "Quanto",
+"ini": 84.12,
+"fim": 84.72,
+"quem": "Narrador"
+},
+{
+"p": "mais",
+"ini": 84.72,
+"fim": 84.92,
+"quem": "Narrador"
+},
+{
+"p": "perto",
+"ini": 84.92,
+"fim": 85.18,
+"quem": "Narrador"
+},
+{
+"p": "do",
+"ini": 85.18,
+"fim": 85.32,
+"quem": "Narrador"
+},
+{
+"p": "começo,",
+"ini": 85.32,
+"fim": 85.68,
+"quem": "Narrador"
+},
+{
+"p": "mais",
+"ini": 86.02,
+"fim": 86.3,
+"quem": "Narrador"
+},
+{
+"p": "velhos",
+"ini": 86.3,
+"fim": 86.7,
+"quem": "Narrador"
+},
+{
+"p": "eles",
+"ini": 86.7,
+"fim": 86.88,
+"quem": "Narrador"
+},
+{
+"p": "ficavam.",
+"ini": 86.88,
+"fim": 87.36,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 87.98,
+"fim": 88.54,
+"quem": "Narrador"
+},
+{
+"p": "lá",
+"ini": 88.54,
+"fim": 88.68,
+"quem": "Narrador"
+},
+{
+"p": "na",
+"ini": 88.68,
+"fim": 88.8,
+"quem": "Narrador"
+},
+{
+"p": "frente,",
+"ini": 88.8,
+"fim": 89.12,
+"quem": "Narrador"
+},
+{
+"p": "quase",
+"ini": 89.26,
+"fim": 89.58,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 89.58,
+"fim": 89.8,
+"quem": "Narrador"
+},
+{
+"p": "começo,",
+"ini": 89.8,
+"fim": 90.16,
+"quem": "Narrador"
+},
+{
+"p": "tinha",
+"ini": 90.7,
+"fim": 90.86,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 90.86,
+"fim": 90.98,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 90.98,
+"fim": 91.18,
+"quem": "Narrador"
+},
+{
+"p": "segurando",
+"ini": 91.18,
+"fim": 91.64,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 91.64,
+"fim": 91.78,
+"quem": "Narrador"
+},
+{
+"p": "giz.",
+"ini": 91.78,
+"fim": 92.08,
+"quem": "Narrador"
+},
+{
+"p": "Na",
+"ini": 92.8,
+"fim": 92.98,
+"quem": "Narrador"
+},
+{
+"p": "plaquinha",
+"ini": 92.98,
+"fim": 93.3,
+"quem": "Narrador"
+},
+{
+"p": "estava",
+"ini": 93.3,
+"fim": 93.46,
+"quem": "Narrador"
+},
+{
+"p": "escrito:",
+"ini": 93.46,
+"fim": 93.76,
+"quem": "Narrador"
+},
+{
+"p": "Professora.",
+"ini": 94.26,
+"fim": 94.9,
+"quem": "Narrador"
+},
+{
+"p": "Sônia.",
+"ini": 94.9,
+"fim": 96.0,
+"quem": "Narrador"
+},
+{
+"p": "Dezessete",
+"ini": 96.44,
+"fim": 96.96,
+"quem": "Narrador"
+},
+{
+"p": "anos.",
+"ini": 96.96,
+"fim": 97.34,
+"quem": "Narrador"
+},
+{
+"p": "Sônia",
+"ini": 98.68,
+"fim": 99.28,
+"quem": "Narrador"
+},
+{
+"p": "é",
+"ini": 99.28,
+"fim": 99.38,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 99.38,
+"fim": 99.44,
+"quem": "Narrador"
+},
+{
+"p": "minha",
+"ini": 99.44,
+"fim": 99.52,
+"quem": "Narrador"
+},
+{
+"p": "mãe.",
+"ini": 99.52,
+"fim": 99.8,
+"quem": "Narrador"
+},
+{
+"p": "Você",
+"ini": 100.65,
+"fim": 100.93,
+"quem": "Sonho"
+},
+{
+"p": "é",
+"ini": 100.93,
+"fim": 101.07,
+"quem": "Sonho"
+},
+{
+"p": "o",
+"ini": 101.07,
+"fim": 101.13,
+"quem": "Sonho"
+},
+{
+"p": "filho",
+"ini": 101.13,
+"fim": 101.35,
+"quem": "Sonho"
+},
+{
+"p": "dela.",
+"ini": 101.35,
+"fim": 101.77,
+"quem": "Sonho"
+},
+{
+"p": "Tem",
+"ini": 102.11,
+"fim": 102.69,
+"quem": "Sonho"
+},
+{
+"p": "os",
+"ini": 102.69,
+"fim": 102.87,
+"quem": "Sonho"
+},
+{
+"p": "mesmos",
+"ini": 102.87,
+"fim": 103.37,
+"quem": "Sonho"
+},
+{
+"p": "olhos.",
+"ini": 103.37,
+"fim": 103.71,
+"quem": "Sonho"
+},
+{
+"p": "Eu",
+"ini": 104.47,
+"fim": 104.69,
+"quem": "Narrador"
+},
+{
+"p": "perguntei",
+"ini": 104.69,
+"fim": 105.09,
+"quem": "Narrador"
+},
+{
+"p": "quando",
+"ini": 105.09,
+"fim": 105.29,
+"quem": "Narrador"
+},
+{
+"p": "ela",
+"ini": 105.29,
+"fim": 105.47,
+"quem": "Narrador"
+},
+{
+"p": "tinha",
+"ini": 105.47,
+"fim": 105.67,
+"quem": "Narrador"
+},
+{
+"p": "desistido.",
+"ini": 105.67,
+"fim": 106.25,
+"quem": "Narrador"
+},
+{
+"p": "No",
+"ini": 107.1,
+"fim": 107.3,
+"quem": "Sonho"
+},
+{
+"p": "ano",
+"ini": 107.3,
+"fim": 107.52,
+"quem": "Sonho"
+},
+{
+"p": "em",
+"ini": 107.52,
+"fim": 107.66,
+"quem": "Sonho"
+},
+{
+"p": "que",
+"ini": 107.66,
+"fim": 107.72,
+"quem": "Sonho"
+},
+{
+"p": "você",
+"ini": 107.72,
+"fim": 107.96,
+"quem": "Sonho"
+},
+{
+"p": "nasceu.",
+"ini": 107.96,
+"fim": 108.48,
+"quem": "Sonho"
+},
+{
+"p": "Ela",
+"ini": 108.94,
+"fim": 109.42,
+"quem": "Sonho"
+},
+{
+"p": "precisava",
+"ini": 109.42,
+"fim": 110.32,
+"quem": "Sonho"
+},
+{
+"p": "trabalhar.",
+"ini": 110.32,
+"fim": 110.64,
+"quem": "Sonho"
+},
+{
+"p": "Eu",
+"ini": 111.37,
+"fim": 111.97,
+"quem": "Narrador"
+},
+{
+"p": "senti",
+"ini": 111.97,
+"fim": 112.21,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 112.21,
+"fim": 112.33,
+"quem": "Narrador"
+},
+{
+"p": "nó",
+"ini": 112.33,
+"fim": 112.55,
+"quem": "Narrador"
+},
+{
+"p": "na",
+"ini": 112.55,
+"fim": 112.65,
+"quem": "Narrador"
+},
+{
+"p": "garganta.",
+"ini": 112.65,
+"fim": 113.13,
+"quem": "Narrador"
+},
+{
+"p": "Ela",
+"ini": 113.87,
+"fim": 114.25,
+"quem": "Narrador"
+},
+{
+"p": "se",
+"ini": 114.25,
+"fim": 114.45,
+"quem": "Narrador"
+},
+{
+"p": "arrependeu?",
+"ini": 114.45,
+"fim": 114.91,
+"quem": "Narrador"
+},
+{
+"p": "Nunca.",
+"ini": 115.76,
+"fim": 116.24,
+"quem": "Sonho"
+},
+{
+"p": "Mas",
+"ini": 116.8,
+"fim": 117.12,
+"quem": "Sonho"
+},
+{
+"p": "toda",
+"ini": 117.62,
+"fim": 117.96,
+"quem": "Sonho"
+},
+{
+"p": "noite,",
+"ini": 117.96,
+"fim": 118.4,
+"quem": "Sonho"
+},
+{
+"p": "quando",
+"ini": 118.62,
+"fim": 118.7,
+"quem": "Sonho"
+},
+{
+"p": "volta",
+"ini": 118.7,
+"fim": 118.98,
+"quem": "Sonho"
+},
+{
+"p": "do",
+"ini": 118.98,
+"fim": 119.18,
+"quem": "Sonho"
+},
+{
+"p": "mercado,",
+"ini": 119.18,
+"fim": 119.64,
+"quem": "Sonho"
+},
+{
+"p": "ela",
+"ini": 120.06,
+"fim": 120.26,
+"quem": "Sonho"
+},
+{
+"p": "passa",
+"ini": 120.26,
+"fim": 120.62,
+"quem": "Sonho"
+},
+{
+"p": "aqui",
+"ini": 120.62,
+"fim": 120.88,
+"quem": "Sonho"
+},
+{
+"p": "de",
+"ini": 120.88,
+"fim": 121.02,
+"quem": "Sonho"
+},
+{
+"p": "longe.",
+"ini": 121.02,
+"fim": 121.44,
+"quem": "Sonho"
+},
+{
+"p": "Só",
+"ini": 121.94,
+"fim": 122.34,
+"quem": "Sonho"
+},
+{
+"p": "pra",
+"ini": 122.34,
+"fim": 122.5,
+"quem": "Sonho"
+},
+{
+"p": "ver",
+"ini": 122.5,
+"fim": 122.7,
+"quem": "Sonho"
+},
+{
+"p": "se",
+"ini": 122.7,
+"fim": 122.82,
+"quem": "Sonho"
+},
+{
+"p": "eu",
+"ini": 122.82,
+"fim": 122.88,
+"quem": "Sonho"
+},
+{
+"p": "ainda",
+"ini": 122.88,
+"fim": 123.02,
+"quem": "Sonho"
+},
+{
+"p": "tô",
+"ini": 123.02,
+"fim": 123.22,
+"quem": "Sonho"
+},
+{
+"p": "na",
+"ini": 123.22,
+"fim": 123.32,
+"quem": "Sonho"
+},
+{
+"p": "fila.",
+"ini": 123.32,
+"fim": 123.72,
+"quem": "Sonho"
+},
+{
+"p": "E",
+"ini": 124.46,
+"fim": 125.06,
+"quem": "Narrador"
+},
+{
+"p": "aí",
+"ini": 125.06,
+"fim": 125.32,
+"quem": "Narrador"
+},
+{
+"p": "ele",
+"ini": 125.56,
+"fim": 125.72,
+"quem": "Narrador"
+},
+{
+"p": "me",
+"ini": 125.72,
+"fim": 125.84,
+"quem": "Narrador"
+},
+{
+"p": "contou",
+"ini": 125.84,
+"fim": 126.16,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 126.16,
+"fim": 126.32,
+"quem": "Narrador"
+},
+{
+"p": "coisa",
+"ini": 126.32,
+"fim": 126.5,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 126.5,
+"fim": 126.68,
+"quem": "Narrador"
+},
+{
+"p": "ninguém",
+"ini": 126.68,
+"fim": 127.0,
+"quem": "Narrador"
+},
+{
+"p": "na",
+"ini": 127.0,
+"fim": 127.22,
+"quem": "Narrador"
+},
+{
+"p": "cidade",
+"ini": 127.22,
+"fim": 127.56,
+"quem": "Narrador"
+},
+{
+"p": "sabia.",
+"ini": 127.56,
+"fim": 127.86,
+"quem": "Narrador"
+},
+{
+"p": "Sonho",
+"ini": 128.72,
+"fim": 129.2,
+"quem": "Narrador"
+},
+{
+"p": "na",
+"ini": 129.2,
+"fim": 129.34,
+"quem": "Narrador"
+},
+{
+"p": "fila",
+"ini": 129.34,
+"fim": 129.76,
+"quem": "Narrador"
+},
+{
+"p": "não",
+"ini": 129.76,
+"fim": 130.02,
+"quem": "Narrador"
+},
+{
+"p": "morre.",
+"ini": 130.02,
+"fim": 130.8,
+"quem": "Narrador"
+},
+{
+"p": "Ele",
+"ini": 130.84,
+"fim": 131.22,
+"quem": "Narrador"
+},
+{
+"p": "só",
+"ini": 131.22,
+"fim": 131.34,
+"quem": "Narrador"
+},
+{
+"p": "espera",
+"ini": 131.34,
+"fim": 131.68,
+"quem": "Narrador"
+},
+{
+"p": "alguém",
+"ini": 131.68,
+"fim": 131.96,
+"quem": "Narrador"
+},
+{
+"p": "chamar",
+"ini": 131.96,
+"fim": 132.34,
+"quem": "Narrador"
+},
+{
+"p": "ele",
+"ini": 132.34,
+"fim": 132.5,
+"quem": "Narrador"
+},
+{
+"p": "pelo",
+"ini": 132.5,
+"fim": 132.7,
+"quem": "Narrador"
+},
+{
+"p": "nome.",
+"ini": 132.7,
+"fim": 133.06,
+"quem": "Narrador"
+},
+{
+"p": "Naquela",
+"ini": 134.2,
+"fim": 134.68,
+"quem": "Narrador"
+},
+{
+"p": "noite,",
+"ini": 134.68,
+"fim": 134.92,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 135.06,
+"fim": 135.08,
+"quem": "Narrador"
+},
+{
+"p": "cheguei",
+"ini": 135.08,
+"fim": 135.3,
+"quem": "Narrador"
+},
+{
+"p": "em",
+"ini": 135.3,
+"fim": 135.38,
+"quem": "Narrador"
+},
+{
+"p": "casa",
+"ini": 135.38,
+"fim": 135.68,
+"quem": "Narrador"
+},
+{
+"p": "e",
+"ini": 135.68,
+"fim": 135.92,
+"quem": "Narrador"
+},
+{
+"p": "fiz",
+"ini": 135.92,
+"fim": 136.1,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 136.1,
+"fim": 136.24,
+"quem": "Narrador"
+},
+{
+"p": "coisa",
+"ini": 136.24,
+"fim": 136.42,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 136.42,
+"fim": 136.58,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 136.58,
+"fim": 136.66,
+"quem": "Narrador"
+},
+{
+"p": "nunca",
+"ini": 136.66,
+"fim": 136.92,
+"quem": "Narrador"
+},
+{
+"p": "tinha",
+"ini": 136.92,
+"fim": 137.14,
+"quem": "Narrador"
+},
+{
+"p": "feito.",
+"ini": 137.14,
+"fim": 137.42,
+"quem": "Narrador"
+},
+{
+"p": "Mãe,",
+"ini": 138.3,
+"fim": 138.78,
+"quem": "Narrador"
+},
+{
+"p": "me",
+"ini": 139.14,
+"fim": 139.52,
+"quem": "Narrador"
+},
+{
+"p": "ensina",
+"ini": 139.52,
+"fim": 139.78,
+"quem": "Narrador"
+},
+{
+"p": "matemática?",
+"ini": 139.9,
+"fim": 140.36,
+"quem": "Narrador"
+},
+{
+"p": "Ela",
+"ini": 141.26,
+"fim": 141.46,
+"quem": "Narrador"
+},
+{
+"p": "me",
+"ini": 141.46,
+"fim": 141.62,
+"quem": "Narrador"
+},
+{
+"p": "olhou",
+"ini": 141.62,
+"fim": 141.76,
+"quem": "Narrador"
+},
+{
+"p": "desconfiada.",
+"ini": 141.76,
+"fim": 142.48,
+"quem": "Narrador"
+},
+{
+"p": "Depois",
+"ini": 142.82,
+"fim": 143.14,
+"quem": "Narrador"
+},
+{
+"p": "puxou",
+"ini": 143.14,
+"fim": 143.42,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 143.42,
+"fim": 143.58,
+"quem": "Narrador"
+},
+{
+"p": "cadeira.",
+"ini": 143.58,
+"fim": 144.04,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 144.76,
+"fim": 144.8,
+"quem": "Narrador"
+},
+{
+"p": "pela",
+"ini": 144.8,
+"fim": 144.98,
+"quem": "Narrador"
+},
+{
+"p": "primeira",
+"ini": 144.98,
+"fim": 145.26,
+"quem": "Narrador"
+},
+{
+"p": "vez,",
+"ini": 145.26,
+"fim": 145.72,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 145.76,
+"fim": 145.84,
+"quem": "Narrador"
+},
+{
+"p": "vi",
+"ini": 145.84,
+"fim": 145.91,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 145.91,
+"fim": 145.98,
+"quem": "Narrador"
+},
+{
+"p": "minha",
+"ini": 145.98,
+"fim": 146.16,
+"quem": "Narrador"
+},
+{
+"p": "mãe",
+"ini": 146.16,
+"fim": 146.34,
+"quem": "Narrador"
+},
+{
+"p": "com",
+"ini": 146.34,
+"fim": 146.52,
+"quem": "Narrador"
+},
+{
+"p": "os",
+"ini": 146.52,
+"fim": 146.64,
+"quem": "Narrador"
+},
+{
+"p": "olhos",
+"ini": 146.64,
+"fim": 146.74,
+"quem": "Narrador"
+},
+{
+"p": "brilhando.",
+"ini": 146.74,
+"fim": 147.28,
+"quem": "Narrador"
+},
+{
+"p": "No",
+"ini": 148.44,
+"fim": 148.92,
+"quem": "Narrador"
+},
+{
+"p": "sábado,",
+"ini": 148.92,
+"fim": 149.38,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 149.56,
+"fim": 149.6,
+"quem": "Narrador"
+},
+{
+"p": "trouxe",
+"ini": 149.6,
+"fim": 149.84,
+"quem": "Narrador"
+},
+{
+"p": "o",
+"ini": 149.84,
+"fim": 149.94,
+"quem": "Narrador"
+},
+{
+"p": "Biel.",
+"ini": 149.94,
+"fim": 150.16,
+"quem": "Narrador"
+},
+{
+"p": "Depois,",
+"ini": 150.66,
+"fim": 151.12,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 151.26,
+"fim": 151.34,
+"quem": "Narrador"
+},
+{
+"p": "irmã",
+"ini": 151.34,
+"fim": 151.6,
+"quem": "Narrador"
+},
+{
+"p": "do",
+"ini": 151.6,
+"fim": 151.68,
+"quem": "Narrador"
+},
+{
+"p": "Biel.",
+"ini": 151.68,
+"fim": 151.96,
+"quem": "Narrador"
+},
+{
+"p": "Depois,",
+"ini": 152.38,
+"fim": 152.62,
+"quem": "Narrador"
+},
+{
+"p": "metade",
+"ini": 152.78,
+"fim": 153.4,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 153.4,
+"fim": 153.56,
+"quem": "Narrador"
+},
+{
+"p": "rua.",
+"ini": 153.56,
+"fim": 153.8,
+"quem": "Narrador"
+},
+{
+"p": "A",
+"ini": 154.42,
+"fim": 154.58,
+"quem": "Narrador"
+},
+{
+"p": "cozinha",
+"ini": 154.58,
+"fim": 154.94,
+"quem": "Narrador"
+},
+{
+"p": "virou",
+"ini": 154.94,
+"fim": 155.2,
+"quem": "Narrador"
+},
+{
+"p": "sala",
+"ini": 155.2,
+"fim": 155.58,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 155.58,
+"fim": 155.8,
+"quem": "Narrador"
+},
+{
+"p": "aula.",
+"ini": 155.8,
+"fim": 156.02,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 156.68,
+"fim": 157.16,
+"quem": "Narrador"
+},
+{
+"p": "o",
+"ini": 157.16,
+"fim": 157.26,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 157.26,
+"fim": 157.54,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 157.54,
+"fim": 157.62,
+"quem": "Narrador"
+},
+{
+"p": "professora",
+"ini": 157.62,
+"fim": 158.22,
+"quem": "Narrador"
+},
+{
+"p": "saiu",
+"ini": 158.22,
+"fim": 158.76,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 158.76,
+"fim": 158.9,
+"quem": "Narrador"
+},
+{
+"p": "fila.",
+"ini": 158.9,
+"fim": 159.26,
+"quem": "Narrador"
+},
+{
+"p": "Andou",
+"ini": 159.56,
+"fim": 159.92,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 159.92,
+"fim": 160.04,
+"quem": "Narrador"
+},
+{
+"p": "rua",
+"ini": 160.04,
+"fim": 160.22,
+"quem": "Narrador"
+},
+{
+"p": "inteira.",
+"ini": 160.22,
+"fim": 160.74,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 161.14,
+"fim": 161.36,
+"quem": "Narrador"
+},
+{
+"p": "entrou",
+"ini": 161.36,
+"fim": 161.88,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 161.88,
+"fim": 161.98,
+"quem": "Narrador"
+},
+{
+"p": "volta",
+"ini": 161.98,
+"fim": 162.4,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 162.4,
+"fim": 162.62,
+"quem": "Narrador"
+},
+{
+"p": "peito",
+"ini": 162.62,
+"fim": 163.02,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 163.02,
+"fim": 163.2,
+"quem": "Narrador"
+},
+{
+"p": "minha",
+"ini": 163.2,
+"fim": 163.36,
+"quem": "Narrador"
+},
+{
+"p": "mãe.",
+"ini": 163.36,
+"fim": 163.62,
+"quem": "Narrador"
+},
+{
+"p": "Esse",
+"ini": 164.24,
+"fim": 164.76,
+"quem": "Narrador"
+},
+{
+"p": "ano,",
+"ini": 164.76,
+"fim": 165.04,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 165.28,
+"fim": 165.4,
+"quem": "Narrador"
+},
+{
+"p": "minha",
+"ini": 165.4,
+"fim": 165.52,
+"quem": "Narrador"
+},
+{
+"p": "mãe",
+"ini": 165.52,
+"fim": 165.72,
+"quem": "Narrador"
+},
+{
+"p": "começou",
+"ini": 165.72,
+"fim": 166.1,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 166.1,
+"fim": 166.22,
+"quem": "Narrador"
+},
+{
+"p": "faculdade.",
+"ini": 166.22,
+"fim": 166.9,
+"quem": "Narrador"
+},
+{
+"p": "Aos",
+"ini": 166.9,
+"fim": 167.44,
+"quem": "Narrador"
+},
+{
+"p": "quarenta",
+"ini": 167.44,
+"fim": 167.64,
+"quem": "Narrador"
+},
+{
+"p": "e",
+"ini": 167.64,
+"fim": 167.84,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 167.84,
+"fim": 168.04,
+"quem": "Narrador"
+},
+{
+"p": "anos.",
+"ini": 168.04,
+"fim": 168.54,
+"quem": "Narrador"
+},
+{
+"p": "Ela",
+"ini": 169.34,
+"fim": 169.56,
+"quem": "Narrador"
+},
+{
+"p": "é",
+"ini": 169.56,
+"fim": 169.68,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 169.68,
+"fim": 169.74,
+"quem": "Narrador"
+},
+{
+"p": "caloura",
+"ini": 169.74,
+"fim": 170.04,
+"quem": "Narrador"
+},
+{
+"p": "mais",
+"ini": 170.04,
+"fim": 170.3,
+"quem": "Narrador"
+},
+{
+"p": "velha",
+"ini": 170.3,
+"fim": 170.58,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 170.58,
+"fim": 170.72,
+"quem": "Narrador"
+},
+{
+"p": "turma.",
+"ini": 170.72,
+"fim": 171.04,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 171.34,
+"fim": 171.4,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 171.48,
+"fim": 171.52,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 171.52,
+"fim": 171.62,
+"quem": "Narrador"
+},
+{
+"p": "mais",
+"ini": 171.62,
+"fim": 171.92,
+"quem": "Narrador"
+},
+{
+"p": "faz",
+"ini": 171.92,
+"fim": 172.16,
+"quem": "Narrador"
+},
+{
+"p": "pergunta.",
+"ini": 172.16,
+"fim": 172.52,
+"quem": "Narrador"
+},
+{
+"p": "A",
+"ini": 174.4,
+"fim": 174.66,
+"quem": "Narrador"
+},
+{
+"p": "fila",
+"ini": 174.66,
+"fim": 174.9,
+"quem": "Narrador"
+},
+{
+"p": "ainda",
+"ini": 174.9,
+"fim": 175.0,
+"quem": "Narrador"
+},
+{
+"p": "está",
+"ini": 175.0,
+"fim": 175.22,
+"quem": "Narrador"
+},
+{
+"p": "lá,",
+"ini": 175.22,
+"fim": 175.4,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 175.54,
+"fim": 175.62,
+"quem": "Narrador"
+},
+{
+"p": "fim",
+"ini": 175.62,
+"fim": 175.78,
+"quem": "Narrador"
+},
+{
+"p": "da",
+"ini": 175.78,
+"fim": 175.92,
+"quem": "Narrador"
+},
+{
+"p": "rua.",
+"ini": 175.92,
+"fim": 176.12,
+"quem": "Narrador"
+},
+{
+"p": "Mas",
+"ini": 176.76,
+"fim": 176.94,
+"quem": "Narrador"
+},
+{
+"p": "agora,",
+"ini": 176.94,
+"fim": 177.24,
+"quem": "Narrador"
+},
+{
+"p": "toda",
+"ini": 177.44,
+"fim": 177.54,
+"quem": "Narrador"
+},
+{
+"p": "vez",
+"ini": 177.54,
+"fim": 177.68,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 177.68,
+"fim": 177.84,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 177.84,
+"fim": 177.9,
+"quem": "Narrador"
+},
+{
+"p": "passo,",
+"ini": 177.9,
+"fim": 178.22,
+"quem": "Narrador"
+},
+{
+"p": "eu",
+"ini": 178.46,
+"fim": 178.54,
+"quem": "Narrador"
+},
+{
+"p": "leio",
+"ini": 178.54,
+"fim": 178.74,
+"quem": "Narrador"
+},
+{
+"p": "as",
+"ini": 178.74,
+"fim": 178.84,
+"quem": "Narrador"
+},
+{
+"p": "plaquinhas.",
+"ini": 178.84,
+"fim": 179.28,
+"quem": "Narrador"
+},
+{
+"p": "Porque",
+"ini": 180.82,
+"fim": 181.18,
+"quem": "Narrador"
+},
+{
+"p": "ninguém",
+"ini": 181.18,
+"fim": 181.44,
+"quem": "Narrador"
+},
+{
+"p": "desiste",
+"ini": 181.44,
+"fim": 181.94,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 181.94,
+"fim": 182.1,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 182.1,
+"fim": 182.2,
+"quem": "Narrador"
+},
+{
+"p": "sonho",
+"ini": 182.2,
+"fim": 182.54,
+"quem": "Narrador"
+},
+{
+"p": "porque",
+"ini": 182.54,
+"fim": 182.76,
+"quem": "Narrador"
+},
+{
+"p": "quer.",
+"ini": 182.76,
+"fim": 183.08,
+"quem": "Narrador"
+},
+{
+"p": "Às",
+"ini": 184.1,
+"fim": 184.42,
+"quem": "Narrador"
+},
+{
+"p": "vezes,",
+"ini": 184.42,
+"fim": 184.64,
+"quem": "Narrador"
+},
+{
+"p": "só",
+"ini": 184.96,
+"fim": 185.16,
+"quem": "Narrador"
+},
+{
+"p": "falta",
+"ini": 185.16,
+"fim": 185.36,
+"quem": "Narrador"
+},
+{
+"p": "alguém",
+"ini": 185.36,
+"fim": 185.6,
+"quem": "Narrador"
+},
+{
+"p": "chamar",
+"ini": 185.6,
+"fim": 185.9,
+"quem": "Narrador"
+},
+{
+"p": "ele",
+"ini": 185.9,
+"fim": 186.04,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 186.04,
+"fim": 186.18,
+"quem": "Narrador"
+},
+{
+"p": "volta.",
+"ini": 186.18,
+"fim": 186.42,
+"quem": "Narrador"
+}
+],
+"fim_fala": 187.5,
+"total": 196.5
+}
