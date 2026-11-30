@@ -1,5 +1,5 @@
 import * as D from './desenho.js';
-const {W,H,cl,lerp,sm,rr,circ,elip,linha,texto,forma,pessoa,sonho,ceu,nuvem,casas,calcada,arvore,poste,raios,estrela,seed,rnd,TINTA}=D;
+const {destaque,seta,W,H,cl,lerp,sm,rr,circ,elip,linha,texto,forma,pessoa,sonho,ceu,nuvem,casas,calcada,arvore,poste,raios,estrela,seed,rnd,TINTA}=D;
 export let P=[]; export function setPalavras(p){P=p}
 const T=i=>P[i].ini, TF=i=>P[i].fim;
 const ap=(i,t,d=0.3)=>sm(T(i)-0.08,T(i)-0.08+d,t);                   // aparece na palavra i
@@ -182,5 +182,19 @@ export const CENAS=[
 [480,'final',(c,t,u)=>{ceu(c,'#f7a072','#fcd5b0');circ(c,540,1000,190,'#fff0c0',0);casas(c,0,1180,1,9,3);calcada(c,1180);c.fillStyle='rgba(255,150,90,0.18)';c.fillRect(0,0,W,H);
   fila(c,560,1260,5,120,0.45,t,{semente:7});pessoa(c,300,1700,0.9,d(MAEF,{expr:'feliz',pisca:pisca(t)}));pessoa(c,470,1720,0.8,d(DUDU,{expr:'feliz',pisca:pisca(t,1)}));brilho(c,560,1330,140);sonho(c,560,1380,0.24,{cor:'#ffd3a5',chapeu:'camera',t});
   for(let i=0;i<12;i++){const y=1250-((t*60+i*130)%1200);estrela(c,100+(i*173)%880,y,10)}
-  const f=sm(187.6,188.6,t);if(f>0){c.fillStyle=`rgba(40,30,60,${0.55*f})`;c.fillRect(0,0,W,H);c.globalAlpha=f;cartaz(c,540,760,['A FILA','DOS SONHOS'],1.15,'#fffaf0','#5a3f9a',-0.03);texto(c,'@dudu.aventuras_',540,1020,48,'#fff',900,10);c.globalAlpha=1}}],
+  const f=sm(TF(488)+0.6,TF(488)+1.4,t);if(f>0){c.fillStyle=`rgba(40,30,60,${0.55*f})`;c.fillRect(0,0,W,H);c.globalAlpha=f;cartaz(c,540,760,['A FILA','DOS SONHOS'],1.15,'#fffaf0','#5a3f9a',-0.03);texto(c,'@dudu.aventuras_',540,1020,48,'#fff',900,10);c.globalAlpha=1}}],
 ];
+
+// destaques animados (círculo tracejado e setas, como nas referências)
+export const EXTRAS={
+ senha:(c,t)=>destaque(c,750,940,120,t,sm(T(34),T(35),t)),
+ esconde:(c,t)=>seta(c,300,980,540,1080,t,sm(T(83),T(84),t)),
+ banca:(c,t)=>destaque(c,540,830,150,t,sm(T(70),T(72),t)),
+ placa:(c,t)=>destaque(c,540,590,230,t,sm(T(255),T(255)+0.3,t)),
+ frente:(c,t)=>destaque(c,700,1180,190,t,sm(T(244),T(246),t)),
+ longe:(c,t)=>seta(c,330,1300,640,1150,t,sm(T(304),T(306),t)),
+ brilho:(c,t)=>destaque(c,380,520,70,t,sm(T(377),T(379),t)),
+ escola:(c,t)=>seta(c,700,1000,520,1060,t,sm(T(173),T(174),t)),
+ boletos:(c,t)=>destaque(c,540,1250,330,t,sm(T(156),T(157),t)),
+ faculdade:(c,t)=>seta(c,820,1160,620,1350,t,sm(T(435),T(436),t)),
+};

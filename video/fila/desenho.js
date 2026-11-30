@@ -1,5 +1,6 @@
 // Biblioteca de desenho 2D da "Fila dos Sonhos": estilo ilustração pastel, contorno marrom-escuro, textura de papel.
 export const W=1080, H=1920, TINTA='#3b2f2f';
+export let TT=0, NARR=0; export function setTempo(t,n){TT=t;NARR=n}
 export const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,u)=>a+(b-a)*u, sm=(a,b,t)=>{const u=cl((t-a)/(b-a));return u*u*(3-2*u)};
 let semente=7; export const rnd=()=>((semente=Math.imul(semente^semente>>>15,2246822519)+0x9e3779b9|0)>>>0)/4294967296; export const seed=s=>{semente=s};
 // formas com contorno
@@ -18,11 +19,14 @@ let XAD=null; function xadrez(c){if(!XAD){const p=document.createElement('canvas
 export function pessoa(c,x,y,s,o={}){
   c.save(); c.translate(x,y); c.scale(s*(o.vira?-1:1),s); if(o.rot) c.rotate(o.rot);
   const pele=o.pele||'#c98d62', roupa=o.roupa||'#7fb3d5', calca=o.calca||'#5a6a8a', ink=6;
-  const kid=o.crianca?0.8:1;
+  const kid=o.crianca?0.8:1, fase=x*0.013, bob=Math.sin(TT*2.6+fase)*5, tilt=Math.sin(TT*1.7+fase)*0.045;
+  if(o.dudu&&o.fala===undefined) o=Object.assign({},o,{fala:NARR});
+  if(o.pisca===undefined) o=Object.assign({},o,{pisca:((TT+fase*7)%3.3)<0.12});
   // pernas
   const passo=o.anda?Math.sin(o.anda)*0.35:0;
   for(const s2 of [-1,1]){c.save();c.translate(s2*26,-150*kid);c.rotate(s2*passo);rr(c,-20,0,40,150*kid,16,calca,ink);elip(c,8*s2,150*kid,34,18,o.sapato||'#3b3b44',ink);if(o.dudu){c.fillStyle='#fff';c.fillRect(-14+8*s2,146*kid,30,6)}c.restore()}
-  // tronco
+  // tronco (respira e balança)
+  c.save(); c.translate(0,bob*0.6); c.scale(1,1+0.012*Math.sin(TT*2.6+fase));
   const ty=-150*kid-190*kid;
   if(o.dudu){rr(c,-70,ty,140,200*kid,44,'#a7dad3',ink);                                    // moletom verde-água
     c.save();forma(c,()=>c.roundRect(-78,ty-4,48,206*kid,[44,10,10,30]),xadrez(c),ink);forma(c,()=>c.roundRect(30,ty-4,48,206*kid,[10,44,30,10]),xadrez(c),ink);c.restore();
@@ -33,7 +37,9 @@ export function pessoa(c,x,y,s,o={}){
   if(o.mochila){rr(c,-86,ty+20,30,120,12,'#e07a5f',ink)}
   // braços
   const braco=(lado,ang,cot=0)=>{c.save();c.translate(lado*64,ty+30);c.rotate(ang);rr(c,-20,0,40,100,18,o.dudu?xadrez(c):roupa,ink);c.translate(0,92);c.rotate(cot);rr(c,-17,0,34,70,16,o.dudu?xadrez(c):roupa,ink);circ(c,0,78,22,pele,ink);c.restore()};
-  const B=o.braco||'baixo', bt=o.t||0;
+  let B=o.braco||'baixo'; const bt=o.t||TT;
+  if(B==='baixo'&&(o.fala||0)>0.05){braco(-1,0.15+0.22*Math.sin(TT*4.3+fase));braco(1,-0.35-0.35*Math.abs(Math.sin(TT*3.1+fase)),-0.6);B='x'}
+  if(B==='baixo'){const sw=Math.sin(TT*2.2+fase)*0.06;braco(-1,0.12+sw);braco(1,-0.12+sw);B='x'}
   if(B==='baixo'){braco(-1,0.12);braco(1,-0.12)}
   if(B==='acena'){braco(-1,0.12);braco(1,-2.4+0.25*Math.sin(bt*9),-0.4)}
   if(B==='cima'){braco(-1,2.6);braco(1,-2.6)}
@@ -44,7 +50,7 @@ export function pessoa(c,x,y,s,o={}){
   if(B==='mao_levantada'){braco(-1,0.12);braco(1,-2.9+0.15*Math.sin(bt*12))}
   if(B==='cozinha'){braco(-1,-0.7,-0.9);braco(1,0.7,0.9)}
   // cabeça
-  const hy=ty-70, R=96;
+  const hy=ty-70, R=96; c.save(); c.translate(0,hy+R); c.rotate(tilt+(o.anda?0:Math.sin(TT*6)*0.02*((o.fala||0)>0.05))); c.translate(0,-hy-R);
   if(o.tipo==='rabo'){elip(c,0,hy+30,R*0.55,R*0.9,o.cabelo,ink)}
   if(o.tipo==='coque'){circ(c,0,hy-R*0.95,R*0.42,o.cabelo,ink)}
   if(o.tipo==='cacheado'){c.save();for(let i=0;i<26;i++){const a=Math.PI*(1.05+i/25*0.9)+Math.sin(i*7)*0.05;const rr2=R*1.02+Math.sin(i*3)*8;circ(c,Math.cos(a)*rr2,hy+Math.sin(a)*rr2-6,26+Math.sin(i*5)*5,o.cabelo,5)}c.restore()}
@@ -81,17 +87,18 @@ export function pessoa(c,x,y,s,o={}){
   if(o.barba) forma(c,()=>c.ellipse(0,hy+80,40,22,0,0,Math.PI),o.barba,5);
   if(o.bigode) forma(c,()=>c.ellipse(0,hy+44,30,10,0,0,7),o.bigode,5);
   if(o.cavanhaque) forma(c,()=>c.ellipse(0,hy+90,18,10,0,0,7),cab,4);           // cavanhaque
+  c.restore();
   // acessórios na frente
   if(o.dudu&&o.camera!==false){linha(c,[[-46,ty+6],[0,ty+80],[46,ty+6]],'#c8302a',8);rr(c,-46,ty+70,92,62,12,'#2a2b30',5);circ(c,0,ty+101,20,'#3a5a8a',5);rr(c,-38,ty+62,24,12,4,'#2a2b30',4)}
   if(o.segura==='caderno'){c.save();c.translate(70,ty+80);c.rotate(-0.15);rr(c,-10,-60,90,110,8,'#f3d36b',5);linha(c,[[5,-40],[65,-40]],'#c49a2a',4);c.restore()}
   if(o.segura==='giz'){circ(c,96,ty+20,6,'#fff',3)}
-  c.restore();
+  c.restore(); c.restore();
 }
 // ---------------- SONHO (bonequinho brilhante com placa) ----------------
 // o: {cor, placa, ano, velho, chapeu:'astronauta'|'chef'|'mic'|'giz'|'camera', oculos, senha, sentado, triste, pisca, fala, t}
 export function sonho(c,x,y,s,o={}){
   c.save();c.translate(x,y);c.scale(s,s); const t=o.t||0, flut=Math.sin(t*2+(o.fase||0))*8;
-  c.translate(0,flut);
+  c.translate(0,flut); c.rotate(Math.sin(t*3.2+(o.fase||0))*0.06); c.scale(1+0.035*Math.sin(t*5+(o.fase||0)),1-0.035*Math.sin(t*5+(o.fase||0)));
   const g=c.createRadialGradient(0,-120,10,0,-120,190);g.addColorStop(0,'rgba(255,255,220,0.55)');g.addColorStop(1,'rgba(255,255,220,0)');c.fillStyle=g;c.fillRect(-200,-320,400,400);
   const cor=o.cor||'#f7c873';
   forma(c,()=>{c.moveTo(-70,0);c.quadraticCurveTo(-90,-150,0,-230);c.quadraticCurveTo(90,-150,70,0);c.quadraticCurveTo(35,-18,0,0);c.quadraticCurveTo(-35,-18,-70,0)},cor,6);
@@ -143,3 +150,7 @@ export function raios(c,t,cor1='#3a2a6a',cor2='#5a3f9a'){c.fillStyle=cor1;c.fill
   const g=c.createRadialGradient(W/2,H*0.42,20,W/2,H*0.42,600);g.addColorStop(0,'rgba(255,240,200,0.55)');g.addColorStop(1,'rgba(255,240,200,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
   for(let i=0;i<14;i++){const a=i*2.4+t*0.5, r=260+120*Math.sin(i*1.7+t);estrela(c,W/2+Math.cos(a)*r,H*0.42+Math.sin(a)*r*1.3,10+6*Math.sin(t*3+i))}}
 export function estrela(c,x,y,r){c.save();c.translate(x,y);c.fillStyle='#fff6d0';c.beginPath();for(let i=0;i<8;i++){const rr2=i%2?r*0.35:r;c.lineTo(Math.cos(i*Math.PI/4)*rr2,Math.sin(i*Math.PI/4)*rr2)}c.fill();c.restore()}
+
+export function destaque(c,x,y,r,t,a=1){c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(t*0.8);c.setLineDash([22,16]);c.lineDashOffset=-t*60;c.lineWidth=9;c.strokeStyle='#f6c945';c.beginPath();c.ellipse(0,0,r,r*0.92,0,0,Math.PI*2*Math.min(1,a*1.2));c.stroke();c.restore()}
+export function seta(c,x1,y1,x2,y2,t,a=1){c.save();c.globalAlpha=a;const mx=(x1+x2)/2+(y2-y1)*0.25,my=(y1+y2)/2-(x2-x1)*0.25;c.setLineDash([24,14]);c.lineDashOffset=-t*80;c.lineWidth=10;c.lineCap='round';c.strokeStyle='#f6c945';c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo(mx,my,x2,y2);c.stroke();c.setLineDash([]);
+  const an=Math.atan2(y2-my,x2-mx);c.translate(x2,y2);c.rotate(an);c.fillStyle='#f6c945';c.strokeStyle=TINTA;c.lineWidth=5;c.beginPath();c.moveTo(18,0);c.lineTo(-22,-20);c.lineTo(-22,20);c.closePath();c.fill();c.stroke();c.restore()}

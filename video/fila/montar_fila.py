@@ -1,6 +1,6 @@
 # Legenda karaokê (legendas-fila.ass) + montagem final do vídeo
 import json, re, subprocess, sys
-TJ=json.load(open('../../audio/fila/tempos-fila.json')); P=TJ['palavras']; DUR=TJ['total']
+TJ=json.load(open('../../audio/fila/tempos-fila-rapida.json')); P=TJ['palavras']; DUR=TJ['total']
 def ts(x): h=int(x//3600); m=int(x%3600//60); s=x%60; return f"{h}:{m:02d}:{s:05.2f}"
 COR={'Narrador':'&H0000E1FF','Mae':'&H00F0B8E0','Sonho':'&H00D8EC9F'}   # amarelo, lilás, verde-água (BGR)
 # grupos de 1 a 3 palavras, quebrando em pontuação e troca de voz
@@ -40,7 +40,7 @@ if len(sys.argv)>1 and sys.argv[1]=='montar':
         "[m][vk]sidechaincompress=threshold=0.03:ratio=3:attack=40:release=500[md];"
         "[3:a]aformat=sample_rates=48000:channel_layouts=mono,volume=0.8[fx];"
         "[v][md][fx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]")
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','mudo-fila.mp4','-i','../../audio/fila/trilha-voz-fila.wav','-i','musica-fila.wav','-i','sfx-fila.wav',
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','mudo-fila.mp4','-i','../../audio/fila/trilha-voz-fila-rapida.wav','-i','musica-fila.wav','-i','sfx-fila.wav',
         '-filter_complex',f"[0:v]{vf}[vo];{af}",'-map','[vo]','-map','[a]','-c:v','libx264','-preset','slow','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000',
         '-t',str(DUR),'-movflags','+faststart','a-fila-dos-sonhos.mp4'],check=True)
     print('vídeo pronto')

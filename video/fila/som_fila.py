@@ -1,7 +1,7 @@
 # A Fila dos Sonhos: música de piano suave (musica-fila.wav) e efeitos leves (sfx-fila.wav)
 import wave, json, numpy as np
 SR=48000; rng=np.random.default_rng(3)
-TJ=json.load(open('../../audio/fila/tempos-fila.json')); P=TJ['palavras']; DUR=TJ['total']; n=int(DUR*SR); t=np.arange(n)/SR
+TJ=json.load(open('../../audio/fila/tempos-fila-rapida.json')); P=TJ['palavras']; DUR=TJ['total']; n=int(DUR*SR); t=np.arange(n)/SR
 T=lambda i:P[i]['ini']
 def salva(x,nome,g):
     w=wave.open(nome,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x*g,-1,1)*32767).astype(np.int16).tobytes()); w.close()
