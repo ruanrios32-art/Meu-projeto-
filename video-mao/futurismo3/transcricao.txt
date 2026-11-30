@@ -1,0 +1,4 @@
+[ 0.00- 5.88] O futurismo ajudou a transformar a arte, trazendo novas ideias e maneiras de se expressar.
+   W: O@0.00-0.92 futurismo@0.92-1.50 ajudou@1.50-1.90 a@1.90-2.06 transformar@2.06-2.68 a@2.68-2.76 arte,@2.76-3.02 trazendo@3.12-3.56 novas@3.56-3.92 ideias@3.92-4.36 e@4.36-4.46 maneiras@4.46-4.88 de@4.88-5.02 se@5.02-5.22 expressar.@5.22-5.88
+[ 6.06-11.72] Ele influenciou outros movimentos artísticos e ajudou a valorizar a modernidade e a criatividade.
+   W: Ele@6.06-6.38 influenciou@6.38-6.90 outros@6.90-7.18 movimentos@7.18-7.70 artísticos@7.70-8.32 e@8.32-8.66 ajudou@8.66-9.00 a@9.00-9.16 valorizar@9.16-9.76 a@9.76-9.98 modernidade@9.98-10.60 e@10.60-10.96 a@10.96-11.28 criatividade.@11.28-11.72
