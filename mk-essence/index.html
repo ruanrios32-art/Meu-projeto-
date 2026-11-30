@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MK Essence · Design de Sobrancelhas</title>
+<meta name="description" content="MK Essence by Mayara Kelly. Design de sobrancelhas que realça sua beleza natural com leveza e sofisticação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet luxury studio
+   IDEA the brow studio itself: nude walls, rose-gold lettering, arch mirror with ring light
+   PICTURE a rotating arc of services (like the jar carousel) and a before/after slider of a drawn brow
+   COLOUR nude ground, cocoa ink, rose field, gold accent
+   TYPE Cormorant Garamond (roman + italic mixed in titles) + Jost
+   LAYOUT laptop: title left, arched mirror right; arc carousel band; then editorial sections. Phone: stacked */
+:root{--bg:#f6ece6;--paper:#fbf6f2;--ink:#2f211d;--soft:#7a6259;--rose:#d9b2a3;--rose2:#c08d7c;--gold:#b08a57;--line:#e6d3c9;--deep:#2a1c18}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.02;margin:0}
+h1 em,h2 em{font-style:italic;color:var(--rose2)}
+h1{font-size:clamp(48px,7vw,96px)}
+h2{font-size:clamp(38px,5vw,64px);margin-bottom:22px}
+h3{font-size:28px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--soft);max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;font:400 16px Jost,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s}
+.btn.d{background:var(--deep);color:var(--paper)}
+.btn.l{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) max(5vw,20px) 14px;display:flex;align-items:center;gap:24px;transition:background .3s,box-shadow .3s}
+header.s{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;text-decoration:none;line-height:1;margin-right:auto}
+.logo i{color:var(--rose2)}
+.logo small{display:block;font:400 11px Jost,sans-serif;letter-spacing:.08em;color:var(--soft)}
+nav a{text-decoration:none;font-size:15px;margin-left:22px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+header .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{padding-top:calc(130px + env(safe-area-inset-top,0px))}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 24px 24px;overflow:hidden;background:linear-gradient(170deg,#efd9cf,#d6ad9d);box-shadow:inset 0 0 0 10px #f8eee9}
+.arch::after{content:"";position:absolute;inset:7% 9% auto;aspect-ratio:1;border-radius:50%;border:10px solid rgba(255,255,255,.55);filter:blur(1px)}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.arch .lbl{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--paper);padding:8px 18px;border-radius:99px;font-size:14px;white-space:nowrap;z-index:2}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--line);padding-top:22px}
+.stats b{display:block;font:500 34px "Cormorant Garamond",serif}
+.stats span{font-size:14px;color:var(--soft)}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding-block:18px;background:var(--paper)}
+.marq div{display:flex;gap:48px;width:max-content;font:italic 500 30px "Cormorant Garamond",serif;color:var(--rose2);animation:mq 30s linear infinite}
+.marq span::after{content:"✦";font-style:normal;margin-left:48px;color:var(--gold);font-size:18px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* arc carousel */
+.orbit{background:var(--paper);text-align:center;overflow:hidden}
+.stage{position:relative;height:clamp(420px,52vw,600px);margin-top:10px;touch-action:pan-y;cursor:grab;user-select:none}
+.stage .disc{position:absolute;left:50%;top:58%;width:min(900px,150vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 30%,#d9a593,#b97d6b)}
+.stage .ring{position:absolute;left:50%;top:58%;width:min(900px,150vw);aspect-ratio:1;transform:translateX(-50%)}
+.stage .ring svg{width:100%;height:100%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{position:absolute;left:50%;top:0;width:clamp(150px,17vw,210px);margin-left:calc(clamp(150px,17vw,210px)/-2);background:var(--paper);border-radius:999px 999px 20px 20px;padding:14px 14px 18px;box-shadow:0 18px 40px -18px rgba(60,30,20,.45);transition:opacity .3s;will-change:transform}
+.card .ico{aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.card .ico svg{width:78%}
+.card h3{font-size:22px;margin-top:10px}
+.card p{font-size:14px;color:var(--soft);margin:2px 0 0}
+.detail{max-width:560px;margin:0 auto;min-height:150px}
+.detail .pr{font:500 30px "Cormorant Garamond",serif;color:var(--gold)}
+.arrows{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
+
+/* before after */
+.ba .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:#e9cfc4;--p:50%}
+.cmp .pane{position:absolute;inset:0}
+.cmp .pane svg,.cmp .pane img{width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 var(--p))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.cmp .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;color:var(--ink)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .t{position:absolute;top:16px;background:rgba(255,255,255,.85);padding:4px 14px;border-radius:99px;font-size:14px}
+.thumbs{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.thumbs button{border:1px solid var(--line);background:var(--paper);border-radius:99px;min-height:44px;padding:0 18px;font:400 15px Jost,sans-serif;cursor:pointer;color:var(--ink)}
+.thumbs button[aria-pressed=true]{background:var(--deep);color:var(--paper);border-color:var(--deep)}
+.note{font-size:13px;color:var(--soft)}
+
+/* services list */
+.list{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:24px;align-items:baseline;border-bottom:1px solid var(--line);padding-block:22px}
+.row h3{font-size:30px}
+.row p{margin:0;color:var(--soft)}
+.row b{font:500 26px "Cormorant Garamond",serif;white-space:nowrap}
+.row small{display:block;font-size:13px;color:var(--soft);font-family:Jost}
+
+/* about */
+.about{background:var(--deep);color:var(--paper)}
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.about .lead{color:#d9c6bd}
+.about h2 em{color:var(--rose)}
+.steps{display:grid;gap:22px;margin-top:10px}
+.steps div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+.steps i{font:italic 500 40px "Cormorant Garamond",serif;color:var(--rose);line-height:1}
+.steps h3{font-size:24px}
+.steps p{color:#d9c6bd;margin:4px 0 0;font-size:16px}
+
+/* booking */
+.book .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+form{background:var(--paper);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+label{font-size:14px;color:var(--soft);display:grid;gap:6px}
+input,select,textarea{font:400 16px Jost,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.info p{margin:0 0 6px}
+.info h3{font-size:22px;margin:26px 0 6px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:58px;height:58px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.wa svg{width:28px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:900px){nav{display:none}.hero .in,.ba .in,.about .in,.book .in{grid-template-columns:1fr}.arch{max-width:420px;width:100%;margin:0 auto}.row{grid-template-columns:minmax(0,1fr) auto}.row p{grid-column:1/-1;grid-row:2}}
+@media(max-width:520px){.two{grid-template-columns:1fr}header .btn{display:none}}
+@media(prefers-reduced-motion:reduce){.marq div,.stage .ring svg{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <a class="logo" href="#inicio">MK <i>Essence</i><small>by Mayara Kelly</small></a>
+  <nav><a href="#servicos">Serviços</a><a href="#antes-depois">Antes e depois</a><a href="#sobre">Sobre</a><a href="#agendar">Agendar</a></nav>
+  <a class="btn d" href="#agendar">Agendar horário</a>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="in">
+    <div>
+      <h1>Sua essência, <em>sua melhor versão</em></h1>
+      <p class="lead" style="margin-top:24px">Design de sobrancelhas que realça sua beleza natural com leveza e sofisticação. Cada traço é pensado para o seu rosto, nunca copiado de um molde.</p>
+      <div class="cta">
+        <a class="btn d" href="#agendar">Agendar meu horário</a>
+        <a class="btn l" href="#antes-depois">Ver antes e depois</a>
+      </div>
+      <div class="stats">
+        <div><b>Visagismo</b><span>formato pelo seu rosto</span></div>
+        <div><b>Atendimento</b><span>com hora marcada</span></div>
+        <div><b>Produtos</b><span>hipoalergênicos</span></div>
+      </div>
+    </div>
+    <div class="arch" id="heroArch"><span class="lbl">Studio MK Essence</span></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band orbit" id="servicos">
+  <div class="in">
+    <h2>Escolha o seu <em>cuidado</em></h2>
+    <p class="lead" style="margin:0 auto">Arraste ou use as setas para conhecer cada serviço.</p>
+    <div class="stage" id="stage">
+      <div class="disc"></div>
+      <div class="ring"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><path id="cp" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs><text font-family="Cormorant Garamond" font-style="italic" font-size="30" fill="#fbf6f2" letter-spacing="6"><textPath href="#cp">SOBRANCELHAS ✦ DESIGN ✦ ESSÊNCIA ✦ LEVEZA ✦ SOFISTICAÇÃO ✦</textPath></text></svg></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Serviço anterior">←</button><button type="button" id="next" aria-label="Próximo serviço">→</button></div>
+  </div>
+</section>
+
+<section class="band ba" id="antes-depois">
+  <div class="in">
+    <div class="rv">
+      <h2>Antes <em>e depois</em></h2>
+      <p class="lead">Arraste a linha para comparar. O objetivo é sempre o mesmo: sobrancelhas que parecem suas, só que no melhor dia.</p>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="note" style="margin-top:14px" id="baNote"></p>
+    </div>
+    <div class="cmp rv" id="cmp">
+      <div class="pane before" id="bA"></div>
+      <div class="pane after" id="bB"></div>
+      <span class="t" style="left:16px">Antes</span><span class="t" style="right:16px">Depois</span>
+      <div class="bar"></div>
+      <input type="range" min="0" max="100" value="50" id="rng" aria-label="Comparar antes e depois">
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2 class="rv">Tabela de <em>valores</em></h2>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="band about" id="sobre">
+  <div class="in">
+    <div class="rv">
+      <h2>Prazer, <em>Mayara Kelly</em></h2>
+      <p class="lead">Criei a MK Essence para ser um lugar calmo, onde cada cliente é ouvida antes do primeiro fio ser tocado. Meu trabalho é encontrar o desenho que já existe no seu rosto e deixá-lo aparecer.</p>
+      <a class="btn" style="background:var(--rose);color:var(--deep);margin-top:12px" href="https://instagram.com/mkessence.bymayarakelly">Ver no Instagram</a>
+    </div>
+    <div class="steps rv">
+      <div><i>i</i><div><h3>Conversa</h3><p>Entendo sua rotina, o que você gosta e o que te incomoda nas sobrancelhas.</p></div></div>
+      <div><i>ii</i><div><h3>Mapeamento</h3><p>Medição com visagismo para definir início, arco e cauda ideais para o seu rosto.</p></div></div>
+      <div><i>iii</i><div><h3>Design</h3><p>Remoção dos fios no ponto certo e, se você quiser, coloração com henna ou tintura.</p></div></div>
+      <div><i>iv</i><div><h3>Cuidados</h3><p>Você sai com orientações e a data ideal para a manutenção.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="agendar">
+  <div class="in">
+    <div class="info rv">
+      <h2>Agende o seu <em>momento</em></h2>
+      <p class="lead">Preencha e toque em enviar. O WhatsApp abre com tudo escrito para você só confirmar.</p>
+      <h3>Horários</h3>
+      <p>Terça a sexta, 9h às 19h<br>Sábado, 8h às 16h</p>
+      <h3>Contato</h3>
+      <p>WhatsApp <span id="waShow" style="white-space:nowrap"></span><br>Instagram <a href="https://instagram.com/mkessence.bymayarakelly">@mkessence.bymayarakelly</a></p>
+    </div>
+    <form id="form" class="rv">
+      <label>Seu nome<input id="fNome" autocomplete="name" required placeholder="Como posso te chamar?"></label>
+      <label>Serviço<select id="fServ"></select></label>
+      <div class="two">
+        <label>Dia preferido<input id="fDia" type="date"></label>
+        <label>Período<select id="fPer"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
+      </div>
+      <label>Observação (opcional)<textarea id="fObs" rows="3" placeholder="Ex.: primeira vez, tenho alergia a henna..."></textarea></label>
+      <button class="btn d" type="submit">Enviar pelo WhatsApp</button>
+      <p class="note" style="margin:0">Valores, horários e número são exemplos até a confirmação da MK Essence.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="in"><span>MK Essence · Design de sobrancelhas · by Mayara Kelly</span><span>© <span id="yr"></span></span></div>
+</footer>
+
+<a class="wa" id="waFloat" href="#" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+/* ======== EDITE AQUI ======== */
+const WHATS = "5500000000000";            // DDI + DDD + número, só dígitos
+const WHATS_SHOW = "(00) 00000-0000";
+const SERVICES = [
+  {name:"Design de sobrancelhas",short:"Design",price:"R$ 45",time:"40 min",desc:"Mapeamento com visagismo e remoção dos fios na pinça e na cera.",c:"#d7a796",h:"#5a3a2e"},
+  {name:"Design com henna",short:"Henna",price:"R$ 60",time:"1 h",desc:"Design completo com henna para preencher falhas e marcar o formato por até 15 dias.",c:"#b9826d",h:"#6b3b24"},
+  {name:"Brow lamination",short:"Lamination",price:"R$ 120",time:"1 h 20",desc:"Alinha e fixa os fios para cima, com efeito volumoso e penteado por até 6 semanas.",c:"#e5c6b6",h:"#4a3026"},
+  {name:"Coloração com tintura",short:"Tintura",price:"R$ 55",time:"50 min",desc:"Escurece e uniformiza os fios claros, com cor que dura mais que a henna.",c:"#a7705f",h:"#2e1d17"},
+  {name:"Micropigmentação fio a fio",short:"Micro fio a fio",price:"R$ 350",time:"2 h 30",desc:"Fios desenhados um a um para corrigir falhas de forma duradoura. Retoque em 30 dias.",c:"#cf9e8c",h:"#3e2820"},
+  {name:"Epilação de buço",short:"Buço",price:"R$ 20",time:"15 min",desc:"Remoção com cera própria para pele sensível. Pode ser feita junto com o design.",c:"#efd6ca",h:"#7a5244"}
+];
+/* Fotos de antes e depois: coloque os arquivos na pasta fotos/ e preencha abaixo.
+   Ex.: {label:"Cliente 1", antes:"fotos/antes1.jpg", depois:"fotos/depois1.jpg"} */
+const PHOTOS = [];
+/* ============================= */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const wa=t=>"https://wa.me/"+WHATS+"?text="+encodeURIComponent(t);
+
+/* --- desenho de sobrancelha (enquanto as fotos não chegam) --- */
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+function brow(opt){
+  // opt: {full:bool, hair:color, seed}
+  const r=rnd(opt.seed||7), W=400, H=300;
+  const cx=t=>70+t*270;
+  const top=t=>opt.full?(150-70*Math.sin(Math.min(t/.68,1)*Math.PI/2)+(t>.68?(t-.68)*150:0)):(150-45*Math.sin(t*Math.PI));
+  const th=t=>opt.full?(t<.1?30*t/.1+8:t<.68?38-8*(t-.1):Math.max(4,33-(t-.68)*90)):(14+10*Math.sin(t*Math.PI));
+  let hair="";
+  const n=opt.full?520:160;
+  for(let i=0;i<n;i++){
+    let t=r();
+    if(!opt.full&&(t>.42&&t<.55||t>.82)&&r()<.75)continue; // falhas
+    const x=cx(t), y=top(t)+r()*th(t), ang=t<.15?-80+r()*14:(-30-20*(1-t))+r()*14, len=(opt.full?12:9)+r()*10;
+    const a=ang*Math.PI/180;
+    hair+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+Math.cos(a)*len).toFixed(1)}" y2="${(y+Math.sin(a)*len).toFixed(1)}" stroke="${opt.hair}" stroke-width="${opt.full?1.6:1.2}" stroke-linecap="round" opacity="${(opt.full?.55:.4)+r()*.4}"/>`;
+  }
+  if(!opt.full){ // fios soltos fora do desenho
+    for(let i=0;i<40;i++){const x=60+r()*290,y=165+r()*45;hair+=`<line x1="${x}" y1="${y}" x2="${x+6}" y2="${y-7}" stroke="${opt.hair}" stroke-width="1" opacity=".35"/>`}
+  }
+  const skin=opt.skin||"#ecc8b6";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><radialGradient id="g${opt.seed}" cx="45%" cy="35%" r="80%"><stop offset="0" stop-color="#f6dccf"/><stop offset="1" stop-color="${skin}"/></radialGradient></defs>
+  ${opt.bare?"":`<rect width="${W}" height="${H}" fill="url(#g${opt.seed})"/>`}
+  <path d="M90 250 Q200 195 330 240" stroke="#b98a77" stroke-width="3" fill="none" opacity=".55"/>
+  <path d="M100 262 Q205 215 320 252 Q210 292 100 262Z" fill="#fff" opacity=".7"/>
+  <circle cx="208" cy="256" r="20" fill="#5b3a2b"/><circle cx="208" cy="256" r="9" fill="#1d120d"/><circle cx="214" cy="250" r="4" fill="#fff"/>
+  <path d="M100 262 Q205 215 320 252" stroke="#2b1a14" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${hair}</svg>`;
+}
+
+/* hero arch */
+$("#heroArch").insertAdjacentHTML("afterbegin",brow({full:true,hair:"#4a2f24",seed:3,bare:true}).replace('slice"','meet" style="inset:auto 8% 14%;width:84%;height:60%"'));
+
+/* marquee */
+const mqWords=["Design de sobrancelhas","Henna","Brow lamination","Visagismo","Micropigmentação"];
+$("#mq").innerHTML=[...mqWords,...mqWords].map(w=>`<span>${w}</span>`).join("");
+
+/* --- carrossel em arco --- */
+const stage=$("#stage"), N=SERVICES.length;
+stage.insertAdjacentHTML("beforeend",SERVICES.map((s,i)=>`<div class="card" data-i="${i}"><div class="ico" style="background:${s.c}">${miniBrow(s.h,i)}</div><h3>${esc(s.short)}</h3><p>${esc(s.price)}</p></div>`).join(""));
+function miniBrow(col,i){
+  const r=rnd(11+i);let l="";
+  for(let k=0;k<70;k++){const t=r(),x=20+t*60,y=52-18*Math.sin(Math.min(t/.7,1)*Math.PI/2)+(t>.7?(t-.7)*40:0)+r()*(t<.7?9:5);l+=`<line x1="${x}" y1="${y}" x2="${x+5}" y2="${y-4-(t<.15?3:0)}" stroke="${col}" stroke-width="1.4" stroke-linecap="round"/>`}
+  return `<svg viewBox="0 0 100 70">${l}</svg>`;
+}
+const cards=[...stage.querySelectorAll(".card")];
+let pos=0, target=0;
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight;
+  const R=Math.min(900,W*1.5)/2, cy=H*.58+R; // centro do círculo
+  const step=W<600?26:20;
+  cards.forEach((c,i)=>{
+    let d=((i-pos)%N+N)%N; if(d>N/2)d-=N;
+    const a=d*step*Math.PI/180, x=Math.sin(a)*R*1.02, y=cy-Math.cos(a)*R*1.02-c.offsetHeight*.9;
+    c.style.transform=`translate(${x}px,${y}px) rotate(${d*step}deg) scale(${1-Math.min(Math.abs(d),3)*.08})`;
+    c.style.opacity=Math.abs(d)>2.6?0:1;c.style.zIndex=10-Math.round(Math.abs(d));
+  });
+}
+function showDetail(){
+  const i=((Math.round(target)%N)+N)%N, s=SERVICES[i];
+  $("#detail").innerHTML=`<h3 style="font-size:36px">${esc(s.name)}</h3><p style="color:var(--soft);margin:8px 0">${esc(s.desc)}</p><div class="pr">${esc(s.price)} <span style="font:300 15px Jost;color:var(--soft)">· ${esc(s.time)}</span></div>`;
+  $("#fServ").value=s.name;
+}
+function tick(){pos+=(target-pos)*.12;if(Math.abs(target-pos)<.001)pos=target;layout();requestAnimationFrame(tick)}
+const go=d=>{target=Math.round(target)+d;showDetail();idle=0};
+$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);
+cards.forEach((c,i)=>c.addEventListener("click",()=>{let d=((i-Math.round(target))%N+N)%N;if(d>N/2)d-=N;go(d)}));
+let dragX=null,startT=0,idle=0;
+stage.addEventListener("pointerdown",e=>{dragX=e.clientX;startT=target;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener("pointermove",e=>{if(dragX===null)return;target=startT-(e.clientX-dragX)/160;idle=0});
+stage.addEventListener("pointerup",()=>{if(dragX===null)return;dragX=null;target=Math.round(target);showDetail()});
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduce)setInterval(()=>{if(++idle>1&&dragX===null){target=Math.round(target)+1;showDetail()}},3500);
+
+/* --- antes e depois --- */
+const DEMO=[{label:"Exemplo 1",seed:5,skin:"#ecc8b6",hair:"#4a2f24"},{label:"Exemplo 2",seed:9,skin:"#d9a98f",hair:"#2b1a14"},{label:"Exemplo 3",seed:13,skin:"#f1d3c3",hair:"#7a5340"}];
+const usePhotos=PHOTOS.length>0, set=usePhotos?PHOTOS:DEMO;
+function showBA(i){
+  const s=set[i];
+  if(usePhotos){$("#bA").innerHTML=`<img src="${esc(s.antes)}" alt="Antes">`;$("#bB").innerHTML=`<img src="${esc(s.depois)}" alt="Depois">`}
+  else{$("#bA").innerHTML=brow({full:false,hair:s.hair,seed:s.seed,skin:s.skin});$("#bB").innerHTML=brow({full:true,hair:s.hair,seed:s.seed+100,skin:s.skin})}
+  [...$("#thumbs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+}
+$("#thumbs").innerHTML=set.map((s,i)=>`<button type="button">${esc(s.label)}</button>`).join("");
+[...$("#thumbs").children].forEach((b,i)=>b.onclick=()=>showBA(i));
+$("#baNote").textContent=usePhotos?"":"Ilustração de exemplo. As fotos reais das clientes entram aqui.";
+$("#rng").addEventListener("input",e=>$("#cmp").style.setProperty("--p",e.target.value+"%"));
+showBA(0);
+
+/* --- tabela, formulário, contatos --- */
+$("#list").innerHTML=SERVICES.map(s=>`<div class="row rv"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><b>${esc(s.price)}<small>${esc(s.time)}</small></b></div>`).join("");
+$("#fServ").innerHTML=SERVICES.map(s=>`<option>${esc(s.name)}</option>`).join("")+"<option>Ainda não sei, quero uma indicação</option>";
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=$("#fDia").value?new Date($("#fDia").value+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"}):"a combinar";
+  const msg=`Olá, Mayara! Gostaria de agendar na MK Essence.\n\nNome: ${$("#fNome").value}\nServiço: ${$("#fServ").value}\nDia: ${d}\nPeríodo: ${$("#fPer").value}`+($("#fObs").value?`\nObs.: ${$("#fObs").value}`:"");
+  location.href=wa(msg);
+});
+const hi=wa("Olá, Mayara! Vi o site da MK Essence e queria saber mais sobre os serviços.");
+$("#waFloat").href=hi;$("#waShow").textContent=WHATS_SHOW;$("#yr").textContent=new Date().getFullYear();
+
+/* header + revelar ao rolar */
+const hd=$("#hd");addEventListener("scroll",()=>hd.classList.toggle("s",scrollY>20),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+const ro=new ResizeObserver(layout);ro.observe(stage);
+showDetail();tick();
+}
+</script>
+</body>
+</html>
