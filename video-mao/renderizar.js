@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mao-'));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: cena.largura, height: cena.altura } });
-  await page.goto('file://' + path.join(__dirname, 'motor.html'));
+  await page.goto('file://' + path.join(__dirname, cena.motor || 'motor.html'));
   await page.evaluate(async c => { window.CENA = c; await montar(); }, cena);
   const n = Math.round(dur * fps);
   for (let i = 0; i < n; i++) {

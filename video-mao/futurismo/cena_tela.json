@@ -1,0 +1,591 @@
+{
+ "largura": 720,
+ "altura": 1280,
+ "fps": 30,
+ "duracao": 30.7,
+ "motor": "tela.html",
+ "fimZoom": 29.35,
+ "fimBlocos": 4,
+ "blocos": [
+  {
+   "x": 0,
+   "y": 0,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "O",
+     "t": 0.0,
+     "d": false
+    },
+    {
+     "txt": "futurismo",
+     "t": 0.68,
+     "d": true
+    },
+    {
+     "txt": "foi",
+     "t": 1.24,
+     "d": false
+    },
+    {
+     "txt": "um",
+     "t": 1.48,
+     "d": false
+    },
+    {
+     "txt": "movimento",
+     "t": 1.56,
+     "d": false
+    },
+    {
+     "txt": "artístico",
+     "t": 1.94,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/boccioni_formas.jpg",
+     "w": 1920,
+     "h": 2400,
+     "credito": [
+      "Umberto Boccioni",
+      "Formas Únicas da Continuidade no Espaço, 1913"
+     ],
+     "larg": 480,
+     "maxAlt": 640
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 1240,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "que",
+     "t": 2.56,
+     "d": false
+    },
+    {
+     "txt": "surgiu",
+     "t": 2.76,
+     "d": false
+    },
+    {
+     "txt": "na",
+     "t": 3.02,
+     "d": false
+    },
+    {
+     "txt": "Itália",
+     "t": 3.16,
+     "d": true
+    },
+    {
+     "txt": "em",
+     "t": 3.74,
+     "d": false
+    },
+    {
+     "txt": "1909.",
+     "t": 4.06,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/manifesto.jpg",
+     "w": 1920,
+     "h": 1257,
+     "credito": [
+      "F. T. Marinetti",
+      "Manifesto do Futurismo, 1909"
+     ],
+     "larg": 620,
+     "rot": -1.5
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 2160,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "Ele",
+     "t": 5.38,
+     "d": false
+    },
+    {
+     "txt": "valorizava",
+     "t": 5.64,
+     "d": false
+    },
+    {
+     "txt": "a",
+     "t": 6.22,
+     "d": false
+    },
+    {
+     "txt": "tecnologia,",
+     "t": 6.46,
+     "d": true
+    },
+    {
+     "txt": "as",
+     "t": 7.38,
+     "d": false
+    },
+    {
+     "txt": "máquinas,",
+     "t": 7.5,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/cidade_sobe.jpg",
+     "w": 1920,
+     "h": 1275,
+     "credito": [
+      "Umberto Boccioni",
+      "A Cidade que Sobe, 1910"
+     ],
+     "larg": 620,
+     "rot": 1,
+     "panx": -4
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 3400,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "a",
+     "t": 8.1,
+     "d": false
+    },
+    {
+     "txt": "velocidade",
+     "t": 8.24,
+     "d": true
+    },
+    {
+     "txt": "e",
+     "t": 8.78,
+     "d": false
+    },
+    {
+     "txt": "o",
+     "t": 8.94,
+     "d": false
+    },
+    {
+     "txt": "progresso.",
+     "t": 9.2,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/russolo_carro.jpg",
+     "w": 590,
+     "h": 443,
+     "credito": [
+      "Luigi Russolo",
+      "Dinamismo de um Automóvel, 1913"
+     ],
+     "larg": 620,
+     "rot": -1.5,
+     "panx": 5
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4320,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "Os",
+     "t": 9.88,
+     "d": false
+    },
+    {
+     "txt": "futuristas",
+     "t": 10.08,
+     "d": false
+    },
+    {
+     "txt": "não",
+     "t": 10.54,
+     "d": false
+    },
+    {
+     "txt": "gostavam",
+     "t": 10.8,
+     "d": false
+    },
+    {
+     "txt": "muito",
+     "t": 11.18,
+     "d": false
+    },
+    {
+     "txt": "das",
+     "t": 11.46,
+     "d": false
+    },
+    {
+     "txt": "tradições",
+     "t": 11.76,
+     "d": true
+    },
+    {
+     "txt": "antigas,",
+     "t": 12.22,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/laocoonte.jpg",
+     "w": 1920,
+     "h": 2086,
+     "credito": [
+      "Laocoonte e seus Filhos",
+      "Escultura clássica, Museus Vaticanos"
+     ],
+     "larg": 460,
+     "maxAlt": 600,
+     "cinza": true,
+     "riscar": 12.3,
+     "rot": -1
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 5560,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "pois",
+     "t": 13.14,
+     "d": false
+    },
+    {
+     "txt": "acreditavam",
+     "t": 13.36,
+     "d": false
+    },
+    {
+     "txt": "que",
+     "t": 13.96,
+     "d": false
+    },
+    {
+     "txt": "o",
+     "t": 14.12,
+     "d": false
+    },
+    {
+     "txt": "futuro",
+     "t": 14.38,
+     "d": true
+    },
+    {
+     "txt": "era",
+     "t": 14.52,
+     "d": false
+    },
+    {
+     "txt": "mais",
+     "t": 14.78,
+     "d": false
+    },
+    {
+     "txt": "importante.",
+     "t": 15.14,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/santelia_estacao.png",
+     "w": 1920,
+     "h": 2374,
+     "credito": [
+      "Antonio Sant'Elia",
+      "A Cidade Nova, 1914"
+     ],
+     "larg": 470,
+     "maxAlt": 640,
+     "rot": 1.5,
+     "pany": -4
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6480,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "Esse",
+     "t": 16.12,
+     "d": false
+    },
+    {
+     "txt": "movimento",
+     "t": 16.34,
+     "d": false
+    },
+    {
+     "txt": "também",
+     "t": 16.86,
+     "d": false
+    },
+    {
+     "txt": "influenciou",
+     "t": 17.28,
+     "d": false
+    },
+    {
+     "txt": "o",
+     "t": 17.8,
+     "d": false
+    },
+    {
+     "txt": "modernismo",
+     "t": 17.98,
+     "d": true
+    },
+    {
+     "txt": "no",
+     "t": 18.44,
+     "d": false
+    },
+    {
+     "txt": "Brasil,",
+     "t": 18.62,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/theatro_noite.jpg",
+     "w": 1920,
+     "h": 1275,
+     "credito": [
+      "Theatro Municipal de São Paulo",
+      "Palco da Semana de Arte Moderna"
+     ],
+     "larg": 620,
+     "rot": -1,
+     "panx": 4
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 7720,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "principalmente",
+     "t": 19.52,
+     "d": false
+    },
+    {
+     "txt": "na",
+     "t": 20.06,
+     "d": false
+    },
+    {
+     "txt": "semana",
+     "t": 20.28,
+     "d": true
+    },
+    {
+     "txt": "de",
+     "t": 20.56,
+     "d": false
+    },
+    {
+     "txt": "arte",
+     "t": 20.78,
+     "d": true
+    },
+    {
+     "txt": "moderna,",
+     "t": 21.04,
+     "d": true
+    },
+    {
+     "txt": "em",
+     "t": 21.6,
+     "d": false
+    },
+    {
+     "txt": "1922.",
+     "t": 21.94,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/theatro_interior.jpg",
+     "w": 1920,
+     "h": 1720,
+     "credito": [
+      "Theatro Municipal",
+      "Semana de Arte Moderna, 1922"
+     ],
+     "larg": 320,
+     "dx": -160,
+     "rot": -3
+    },
+    {
+     "src": "futurismo/ref/semana100.jpg",
+     "w": 1920,
+     "h": 1280,
+     "credito": [
+      "Semana de 22",
+      "100 anos, 2022"
+     ],
+     "larg": 320,
+     "dx": 160,
+     "dy": 70,
+     "rot": 3,
+     "t": 21.6
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 8640,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "Basicamente,",
+     "t": 23.54,
+     "d": false
+    },
+    {
+     "txt": "o",
+     "t": 24.5,
+     "d": false
+    },
+    {
+     "txt": "futurismo",
+     "t": 24.68,
+     "d": true
+    },
+    {
+     "txt": "queria",
+     "t": 24.98,
+     "d": false
+    },
+    {
+     "txt": "deixar",
+     "t": 25.28,
+     "d": false
+    },
+    {
+     "txt": "o",
+     "t": 25.7,
+     "d": false
+    },
+    {
+     "txt": "passado",
+     "t": 25.92,
+     "d": true
+    },
+    {
+     "txt": "para",
+     "t": 26.18,
+     "d": false
+    },
+    {
+     "txt": "trás",
+     "t": 26.56,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/boccioni_formas2.jpg",
+     "w": 1920,
+     "h": 2400,
+     "credito": [
+      "Umberto Boccioni",
+      "Formas Únicas da Continuidade no Espaço, 1913"
+     ],
+     "larg": 470,
+     "maxAlt": 640,
+     "rot": 1.5
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 9880,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "e",
+     "t": 26.84,
+     "d": false
+    },
+    {
+     "txt": "valorizar",
+     "t": 27.28,
+     "d": false
+    },
+    {
+     "txt": "as",
+     "t": 27.86,
+     "d": false
+    },
+    {
+     "txt": "novidades",
+     "t": 28.08,
+     "d": true
+    },
+    {
+     "txt": "e",
+     "t": 28.58,
+     "d": false
+    },
+    {
+     "txt": "o",
+     "t": 28.8,
+     "d": false
+    },
+    {
+     "txt": "futuro.",
+     "t": 29.0,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo/ref/ciclista.jpg",
+     "w": 1920,
+     "h": 1392,
+     "credito": [
+      "Umberto Boccioni",
+      "Dinamismo de um Ciclista, 1913"
+     ],
+     "larg": 620,
+     "rot": 1.5,
+     "panx": -5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+[ 0.00- 4.98] O futurismo foi um movimento artístico que surgiu na Itália em 1909.
+   W: O@0.00-0.68 futurismo@0.68-1.24 foi@1.24-1.48 um@1.48-1.56 movimento@1.56-1.94 artístico@1.94-2.56 que@2.56-2.76 surgiu@2.76-3.02 na@3.02-3.16 Itália@3.16-3.74 em@3.74-4.06 1909.@4.06-4.98
+[ 5.38- 9.54] Ele valorizava a tecnologia, as máquinas, a velocidade e o progresso.
+   W: Ele@5.38-5.64 valorizava@5.64-6.22 a@6.22-6.46 tecnologia,@6.46-7.04 as@7.38-7.50 máquinas,@7.50-7.90 a@8.10-8.24 velocidade@8.24-8.78 e@8.78-8.94 o@8.94-9.20 progresso.@9.20-9.54
+[ 9.88-15.72] Os futuristas não gostavam muito das tradições antigas, pois acreditavam que o futuro era mais importante.
+   W: Os@9.88-10.08 futuristas@10.08-10.54 não@10.54-10.80 gostavam@10.80-11.18 muito@11.18-11.46 das@11.46-11.76 tradições@11.76-12.22 antigas,@12.22-13.08 pois@13.14-13.36 acreditavam@13.36-13.96 que@13.96-14.12 o@14.12-14.38 futuro@14.38-14.52 era@14.52-14.78 mais@14.78-15.14 importante.@15.14-15.72
+[16.12-23.00] Esse movimento também influenciou o modernismo no Brasil, principalmente na semana de arte moderna, em 1922.
+   W: Esse@16.12-16.34 movimento@16.34-16.86 também@16.86-17.28 influenciou@17.28-17.80 o@17.80-17.98 modernismo@17.98-18.44 no@18.44-18.62 Brasil,@18.62-19.12 principalmente@19.52-20.06 na@20.06-20.28 semana@20.28-20.56 de@20.56-20.78 arte@20.78-21.04 moderna,@21.04-21.56 em@21.60-21.94 1922.@21.94-23.00
+[23.54-29.24] Basicamente, o futurismo queria deixar o passado para trás e valorizar as novidades e o futuro.
+   W: Basicamente,@23.54-24.18 o@24.50-24.68 futurismo@24.68-24.98 queria@24.98-25.28 deixar@25.28-25.70 o@25.70-25.92 passado@25.92-26.18 para@26.18-26.56 trás@26.56-26.84 e@26.84-27.28 valorizar@27.28-27.86 as@27.86-28.08 novidades@28.08-28.58 e@28.58-28.80 o@28.80-29.00 futuro.@29.00-29.24

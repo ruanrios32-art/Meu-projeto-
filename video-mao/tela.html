@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../legenda-mao/fontes/Anton.ttf)}
+html,body{margin:0;overflow:hidden;background:#f5f1e8}
+#cam{position:absolute;left:0;top:0;overflow:hidden;background:#f5f1e8}
+#mundo{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#grade{position:absolute;left:-4000px;top:-4000px;width:14000px;height:22000px;
+  background-image:radial-gradient(#d8d0bf 1.7px,transparent 1.8px);background-size:44px 44px}
+.bloco{position:absolute}
+.txt{font-family:Anton;font-size:76px;line-height:1.1;color:#151515;text-transform:uppercase;letter-spacing:.5px}
+.w{display:inline-block;margin-right:.2em;white-space:nowrap}
+.w.d{color:#d7261e}
+.card{position:absolute;background:#fff;padding:10px 10px 0;
+  box-shadow:0 22px 45px rgba(40,25,10,.28),0 3px 8px rgba(0,0,0,.18);transform-origin:50% 50%}
+.jan{overflow:hidden;position:relative}
+.jan img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.risco{position:absolute;left:-4%;top:46%;height:16px;background:#d7261e;border-radius:8px;transform:rotate(-12deg);transform-origin:0 50%}
+.cred{font-family:Inter,sans-serif;font-size:19px;color:#555;padding:11px 4px 13px;line-height:1.25}
+.cred b{display:block;font-size:21px;color:#111;font-weight:700}
+#ligas{position:absolute;left:0;top:0;overflow:visible}
+#grao{position:absolute;left:0;top:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply}
+#vinheta{position:absolute;left:0;top:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(60,40,20,.28) 100%)}
+</style></head>
+<body>
+<div id="cam"><div id="mundo"><div id="grade"></div><svg id="ligas" width="1" height="1"></svg></div>
+<canvas id="grao"></canvas><div id="vinheta"></div></div>
+<script>
+// CENA = {largura, altura, duracao, motor:'tela.html', blocos:[{x,y,larg, palavras:[{t,txt,d}], imgs:[...]}], fimZoom}
+// imgs: {src,w,h,larg,maxAlt,dx,dy,rot,cinza,riscar,credito:[autor,obra],t}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+let B=[],LIGAS=[],GRAO=null;
+async function montar(){
+  const C=window.CENA,W=C.largura,H=C.altura;
+  for(const id of['cam','vinheta'])Object.assign(document.getElementById(id).style,{width:W+'px',height:H+'px'});
+  await document.fonts.load('68px Anton');await document.fonts.load('700 20px Inter');
+  await Promise.all(C.blocos.flatMap(b=>b.imgs||[]).map(i=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=i.src})));
+  const mundo=document.getElementById('mundo');
+  for(const b of C.blocos){
+    const d=document.createElement('div');d.className='bloco';d.style.left=b.x+'px';d.style.top=b.y+'px';d.style.width=b.larg+'px';
+    mundo.appendChild(d);b.el=d;
+    const tx=document.createElement('div');tx.className='txt';if(b.tam)tx.style.fontSize=b.tam+'px';
+    if(b.alinhar)tx.style.textAlign=b.alinhar;d.appendChild(tx);
+    b.ws=b.palavras.map(p=>{const s=document.createElement('span');s.className='w'+(p.d?' d':'');s.textContent=p.txt;tx.appendChild(s);return{...p,el:s}});
+    const th=tx.getBoundingClientRect().height;let fundo=th;
+    b.cards=(b.imgs||[]).map(im=>{
+      let lw=im.larg||b.larg, ih=lw*im.h/im.w; if(im.maxAlt&&ih>im.maxAlt){ih=im.maxAlt;lw=ih*im.w/im.h}
+      const c=document.createElement('div');c.className='card';
+      const left=(b.larg-lw-20)/2+(im.dx||0), top=th+44+(im.dy||0);
+      Object.assign(c.style,{left:left+'px',top:top+'px',width:lw+'px'});
+      const jan=document.createElement('div');jan.className='jan';jan.style.height=ih+'px';c.appendChild(jan);
+      const img=document.createElement('img');img.src=im.src;if(im.cinza)img.style.filter='grayscale(1) contrast(1.05)';jan.appendChild(img);
+      let risco=null;if(im.riscar!=null){risco=document.createElement('div');risco.className='risco';jan.appendChild(risco)}
+      if(im.credito){const cr=document.createElement('div');cr.className='cred';cr.innerHTML=`<b>${im.credito[0]}</b>${im.credito[1]||''}`;c.appendChild(cr)}
+      d.appendChild(c);
+      fundo=Math.max(fundo,top+c.getBoundingClientRect().height);
+      return{...im,el:c,img,risco,t:im.t!=null?im.t:b.palavras[0].t+0.15};
+    });
+    b.h=fundo;b.t0=b.palavras[0].t;
+    b.cx=b.x+b.larg/2;b.cy=b.y+b.h/2;b.z=Math.min(1.1,(H-170)/(b.h+40),(W-50)/b.larg);
+  }
+  for(let i=0;i<C.blocos.length;i++){const b=C.blocos[i];b.t1=i+1<C.blocos.length?C.blocos[i+1].t0:C.duracao}
+  // linhas ligando um bloco ao próximo
+  const svg=document.getElementById('ligas'),NS='http://www.w3.org/2000/svg';
+  for(let i=1;i<C.blocos.length;i++){
+    const a=C.blocos[i-1],b=C.blocos[i];
+    const x1=a.x+a.larg/2,y1=a.y+a.h+30,x2=b.x+b.larg/2,y2=b.y-40;
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',`M${x1},${y1} C${x1},${y1+(y2-y1)*.6} ${x2},${y2-(y2-y1)*.6} ${x2},${y2}`);
+    Object.assign(p.style,{fill:'none',stroke:'#d7261e',strokeWidth:5,strokeLinecap:'round',strokeDasharray:'2 14'});
+    svg.appendChild(p);
+    const seta=document.createElementNS(NS,'circle');seta.setAttribute('cx',x2);seta.setAttribute('cy',y2);seta.setAttribute('r',9);seta.setAttribute('fill','#d7261e');svg.appendChild(seta);
+    LIGAS.push({p,L:p.getTotalLength(),seta,t:b.t0-0.4});
+  }
+  // grão de filme
+  const g=document.getElementById('grao');g.width=W;g.height=H;const cx=g.getContext('2d'),id=cx.createImageData(W,H);
+  let sd=3;for(let i=0;i<id.data.length;i+=4){sd=(sd*16807)%2147483647;const v=sd%255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}
+  cx.putImageData(id,0,0);
+  // enquadramento final: o caminho inteiro
+  let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;for(const b of C.blocos.slice(-(C.fimBlocos||C.blocos.length))){minx=Math.min(minx,b.x);miny=Math.min(miny,b.y);maxx=Math.max(maxx,b.x+b.larg);maxy=Math.max(maxy,b.y+b.h)}
+  window.TUDO={cx:(minx+maxx)/2,cy:(miny+maxy)/2,z:Math.min((W-80)/(maxx-minx),(H-120)/(maxy-miny))};
+}
+function camera(t){
+  const C=window.CENA,bs=C.blocos;let i=0;
+  for(let k=0;k<bs.length;k++)if(t>=bs[k].t0-0.3)i=k;
+  const b=bs[i],a=bs[Math.max(0,i-1)];
+  const drift=k=>1+0.04*k;
+  const pa=cl((t-(a.t0))/(a.t1-a.t0+0.5)), pb=cl((t-b.t0)/(b.t1-b.t0+0.5));
+  const A={cx:a.cx,cy:a.cy-14*pa,z:a.z*drift(pa)}, Bk={cx:b.cx,cy:b.cy-14*pb,z:b.z*drift(pb)};
+  const k=i===0?1:ease(cl((t-(b.t0-0.3))/0.65));
+  // durante a viagem, afasta um pouco (efeito de câmera)
+  const zoomViagem=1-0.42*Math.sin(Math.PI*k);
+  let cam={cx:A.cx+(Bk.cx-A.cx)*k,cy:A.cy+(Bk.cy-A.cy)*k,z:(A.z+(Bk.z-A.z)*k)*zoomViagem};
+  if(C.fimZoom!=null&&t>C.fimZoom){const f=ease(cl((t-C.fimZoom)/1.1)),T=window.TUDO;
+    cam={cx:cam.cx+(T.cx-cam.cx)*f,cy:cam.cy+(T.cy-cam.cy)*f,z:Math.exp(Math.log(cam.z)+(Math.log(T.z)-Math.log(cam.z))*f)}}
+  if(i===0&&t<0.6){cam.z*=1.08-0.08*ease(cl(t/0.6))}
+  return cam;
+}
+function quadro(t){
+  const C=window.CENA,W=C.largura,H=C.altura,c=camera(t);
+  document.getElementById('mundo').style.transform=`translate(${W/2-c.cx*c.z}px,${H/2-c.cy*c.z}px) scale(${c.z})`;
+  for(const b of C.blocos){
+    for(const w of b.ws){const p=cl((t-w.t)/0.22);
+      w.el.style.clipPath=`inset(-20% ${(1-p)*100}% -20% -5%)`;w.el.style.transform=`translateY(${(1-ease(p))*14}px)`}
+    for(const c2 of b.cards){const k=ease(cl((t-c2.t)/0.7));
+      c2.el.style.opacity=k;
+      c2.el.style.transform=`translateY(${(1-k)*70}px) rotate(${(c2.rot||0)+(1-k)*5}deg) scale(${.92+.08*k})`;
+      const kb=cl((t-c2.t)/((b.t1-b.t0)+2.5));
+      c2.img.style.transform=`scale(${1.04+0.12*kb}) translate(${(c2.panx||0)*kb}%,${(c2.pany||-2)*kb}%)`;
+      if(c2.risco){const r=ease(cl((t-c2.riscar)/0.35));c2.risco.style.width=(108*r)+'%'}
+    }
+  }
+  for(const l of LIGAS){const p=ease(cl((t-l.t)/0.7));
+    l.p.style.strokeDasharray=pontilhado(l.L*p);l.seta.setAttribute('opacity',p>=1?1:0)}
+  // grão mexendo a cada quadro
+  const g=document.getElementById('grao');g.style.transform=`translate(${(t*997%7)-3}px,${(t*613%7)-3}px)`;
+}
+// cria um pontilhado que só cobre o comprimento já "desenhado"
+function pontilhado(vis){if(vis<=0)return'0 100000';const n=Math.floor(vis/16);let s=[];for(let i=0;i<n;i++)s.push(2,14);s.push(Math.min(2,vis-n*16),100000);return s.join(' ')}
+</script>
+</body></html>
