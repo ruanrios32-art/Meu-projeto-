@@ -1,0 +1,294 @@
+{
+ "largura": 720,
+ "altura": 1280,
+ "fps": 30,
+ "duracao": 16.27,
+ "motor": "tela.html",
+ "fimZoom": 15.15,
+ "fimBlocos": 4,
+ "blocos": [
+  {
+   "x": 0,
+   "y": 0,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "Por",
+     "t": 0.55,
+     "d": false
+    },
+    {
+     "txt": "que",
+     "t": 1.26,
+     "d": false
+    },
+    {
+     "txt": "os",
+     "t": 1.34,
+     "d": false
+    },
+    {
+     "txt": "artistas",
+     "t": 1.6,
+     "d": true
+    },
+    {
+     "txt": "desse",
+     "t": 2.18,
+     "d": false
+    },
+    {
+     "txt": "movimento",
+     "t": 2.38,
+     "d": false
+    },
+    {
+     "txt": "acreditavam",
+     "t": 3.04,
+     "d": false
+    },
+    {
+     "txt": "que",
+     "t": 3.8,
+     "d": false
+    },
+    {
+     "txt": "o",
+     "t": 3.94,
+     "d": false
+    },
+    {
+     "txt": "futuro",
+     "t": 4.12,
+     "d": true
+    },
+    {
+     "txt": "era",
+     "t": 4.32,
+     "d": false
+    },
+    {
+     "txt": "mais",
+     "t": 4.56,
+     "d": false
+    },
+    {
+     "txt": "importante",
+     "t": 4.9,
+     "d": true
+    },
+    {
+     "txt": "que",
+     "t": 5.42,
+     "d": false
+    },
+    {
+     "txt": "o",
+     "t": 5.62,
+     "d": false
+    },
+    {
+     "txt": "passado?",
+     "t": 5.8,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo2/ref/futuristas_1912.jpg",
+     "w": 1384,
+     "h": 900,
+     "credito": [
+      "Russolo, Carrà, Marinetti, Boccioni e Severini",
+      "Os futuristas em Paris, 1912"
+     ],
+     "larg": 620,
+     "rot": -1.5,
+     "pany": -3
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 1320,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "Eles",
+     "t": 7.26,
+     "d": false
+    },
+    {
+     "txt": "queriam",
+     "t": 7.44,
+     "d": false
+    },
+    {
+     "txt": "mostrar",
+     "t": 7.76,
+     "d": false
+    },
+    {
+     "txt": "um",
+     "t": 8.12,
+     "d": false
+    },
+    {
+     "txt": "mundo",
+     "t": 8.32,
+     "d": true
+    },
+    {
+     "txt": "moderno",
+     "t": 8.6,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo2/ref/palacio_eletricidade.jpg",
+     "w": 1920,
+     "h": 1551,
+     "credito": [
+      "Palácio da Eletricidade",
+      "Exposição Universal, Paris, 1900"
+     ],
+     "larg": 600,
+     "rot": 1.5,
+     "panx": -4
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 2320,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "com",
+     "t": 9.08,
+     "d": false
+    },
+    {
+     "txt": "máquinas,",
+     "t": 9.32,
+     "d": true
+    },
+    {
+     "txt": "tecnologias,",
+     "t": 10.0,
+     "d": true
+    },
+    {
+     "txt": "velocidade",
+     "t": 11.14,
+     "d": true
+    },
+    {
+     "txt": "e",
+     "t": 11.62,
+     "d": false
+    },
+    {
+     "txt": "novidades,",
+     "t": 11.94,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo2/ref/ford_1913.jpg",
+     "w": 1920,
+     "h": 1386,
+     "credito": [
+      "Linha de montagem da Ford",
+      "Detroit, 1913"
+     ],
+     "larg": 290,
+     "dx": -160,
+     "rot": -2.5,
+     "t": 9.32
+    },
+    {
+     "src": "futurismo2/ref/wright_1903.jpg",
+     "w": 1920,
+     "h": 1245,
+     "credito": [
+      "Irmãos Wright",
+      "Primeiro voo, 1903"
+     ],
+     "larg": 290,
+     "dx": 160,
+     "dy": 25,
+     "rot": 2.5,
+     "t": 10.0
+    },
+    {
+     "src": "futurismo2/ref/luna_park_1905.jpg",
+     "w": 1920,
+     "h": 1556,
+     "credito": [
+      "Luna Park à noite",
+      "Nova York, 1905"
+     ],
+     "larg": 320,
+     "dy": 285,
+     "rot": -1.5,
+     "t": 11.94
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 3640,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "deixando",
+     "t": 12.88,
+     "d": false
+    },
+    {
+     "txt": "para",
+     "t": 13.12,
+     "d": false
+    },
+    {
+     "txt": "trás",
+     "t": 13.42,
+     "d": true
+    },
+    {
+     "txt": "as",
+     "t": 13.58,
+     "d": false
+    },
+    {
+     "txt": "tradições",
+     "t": 13.88,
+     "d": true
+    },
+    {
+     "txt": "antigas.",
+     "t": 14.54,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo2/ref/veneza_bellotto.jpg",
+     "w": 1920,
+     "h": 1219,
+     "credito": [
+      "Bernardo Bellotto",
+      "Grande Canal de Veneza, séc. XVIII"
+     ],
+     "larg": 620,
+     "cinza": true,
+     "riscar": 14.6,
+     "rot": -1
+    }
+   ]
+  }
+ ]
+}
