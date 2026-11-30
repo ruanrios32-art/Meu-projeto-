@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<canvas id="cv" width="1080" height="1080"></canvas>
+<script type="module">
+import * as D from '../video/fila/desenho.js';
+const c=document.getElementById('cv').getContext('2d'); await document.fonts.load('900 40px Inter');
+window.desenha=(comTexto)=>{
+  D.setTempo(0.35,0);
+  // fundo: raios pastel verde-água e amarelo
+  c.fillStyle='#a7dad3';c.fillRect(0,0,1080,1080);c.save();c.translate(540,470);c.fillStyle='#c4ebe5';
+  for(let i=0;i<18;i++){c.beginPath();c.moveTo(0,0);c.arc(0,0,1200,i*Math.PI/9,i*Math.PI/9+Math.PI/18);c.fill()}c.restore();
+  const g=c.createRadialGradient(540,470,40,540,470,560);g.addColorStop(0,'rgba(255,246,208,0.95)');g.addColorStop(1,'rgba(255,246,208,0)');c.fillStyle=g;c.fillRect(0,0,1080,1080);
+  for(const [x,y,r] of [[170,260,22],[900,230,18],[230,640,14],[880,560,16],[140,450,10],[960,420,12]]) D.estrela(c,x,y,r);
+  // sonho de fotógrafo brilhando ao lado
+  D.sonho(c,880,860,0.62,{cor:'#ffd3a5',chapeu:'camera',t:0.3});
+  // Dudu sorrindo
+  D.pessoa(c,540,1370,2.6,{dudu:true,tipo:'cacheado',cabelo:'#1f1610',oculos:true,pele:'#b07a52',calca:'#b9bcc2',sapato:'#1a1a1a',crianca:true,expr:'feliz',fala:0,pisca:false});
+  if(comTexto){c.save();c.translate(540,965);c.rotate(-0.03);D.rr(c,-190,-58,380,116,30,'#fffaf0',8);D.texto(c,'DUDU',0,4,86,'#c8302a',900);c.restore()}
+  D.papel(c);
+  const v=c.createRadialGradient(540,540,420,540,540,780);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(40,30,20,0.18)');c.fillStyle=v;c.fillRect(0,0,1080,1080);
+};
+window.pronto=true;
+</script></body></html>
