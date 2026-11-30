@@ -1,0 +1,256 @@
+{
+ "largura": 720,
+ "altura": 1280,
+ "fps": 30,
+ "duracao": 12.15,
+ "motor": "tela.html",
+ "fimZoom": 11.85,
+ "fimBlocos": 4,
+ "blocos": [
+  {
+   "x": 0,
+   "y": 0,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "O",
+     "t": 0.45,
+     "d": false
+    },
+    {
+     "txt": "futurismo",
+     "t": 0.92,
+     "d": true
+    },
+    {
+     "txt": "ajudou",
+     "t": 1.5,
+     "d": false
+    },
+    {
+     "txt": "a",
+     "t": 1.9,
+     "d": false
+    },
+    {
+     "txt": "transformar",
+     "t": 2.06,
+     "d": true
+    },
+    {
+     "txt": "a",
+     "t": 2.68,
+     "d": false
+    },
+    {
+     "txt": "arte,",
+     "t": 2.76,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo3/ref/boccioni_rissa.jpg",
+     "w": 1920,
+     "h": 2214,
+     "credito": [
+      "Umberto Boccioni",
+      "Briga na Galeria, 1910"
+     ],
+     "larg": 470,
+     "maxAlt": 600,
+     "rot": -1.5,
+     "pany": -3
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 1320,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "trazendo",
+     "t": 3.12,
+     "d": false
+    },
+    {
+     "txt": "novas",
+     "t": 3.56,
+     "d": true
+    },
+    {
+     "txt": "ideias",
+     "t": 3.92,
+     "d": true
+    },
+    {
+     "txt": "e",
+     "t": 4.36,
+     "d": false
+    },
+    {
+     "txt": "maneiras",
+     "t": 4.46,
+     "d": false
+    },
+    {
+     "txt": "de",
+     "t": 4.88,
+     "d": false
+    },
+    {
+     "txt": "se",
+     "t": 5.02,
+     "d": false
+    },
+    {
+     "txt": "expressar.",
+     "t": 5.22,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo3/ref/marinetti_zang.jpg",
+     "w": 1920,
+     "h": 1483,
+     "credito": [
+      "F. T. Marinetti",
+      "Zang Tumb Tumb – palavras em liberdade, 1914"
+     ],
+     "larg": 620,
+     "rot": 1.5,
+     "panx": -3
+    }
+   ]
+  },
+  {
+   "x": 0,
+   "y": 2320,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "Ele",
+     "t": 6.06,
+     "d": false
+    },
+    {
+     "txt": "influenciou",
+     "t": 6.38,
+     "d": true
+    },
+    {
+     "txt": "outros",
+     "t": 6.9,
+     "d": false
+    },
+    {
+     "txt": "movimentos",
+     "t": 7.18,
+     "d": true
+    },
+    {
+     "txt": "artísticos",
+     "t": 7.7,
+     "d": true
+    },
+    {
+     "txt": "e",
+     "t": 8.32,
+     "d": false
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo3/ref/malevich_amolador.jpg",
+     "w": 1920,
+     "h": 1929,
+     "credito": [
+      "Kazimir Malevich",
+      "O Amolador, 1912 – cubofuturismo russo"
+     ],
+     "larg": 300,
+     "dx": -160,
+     "rot": -2.5
+    },
+    {
+     "src": "futurismo3/ref/armory_show_1913.jpg",
+     "w": 1920,
+     "h": 1166,
+     "credito": [
+      "Armory Show",
+      "Arte moderna em Nova York, 1913"
+     ],
+     "larg": 300,
+     "dx": 160,
+     "dy": 40,
+     "rot": 2.5,
+     "t": 7.3
+    }
+   ]
+  },
+  {
+   "x": 820,
+   "y": 3640,
+   "larg": 640,
+   "palavras": [
+    {
+     "txt": "ajudou",
+     "t": 8.66,
+     "d": false
+    },
+    {
+     "txt": "a",
+     "t": 9.0,
+     "d": false
+    },
+    {
+     "txt": "valorizar",
+     "t": 9.16,
+     "d": false
+    },
+    {
+     "txt": "a",
+     "t": 9.76,
+     "d": false
+    },
+    {
+     "txt": "modernidade",
+     "t": 9.98,
+     "d": true
+    },
+    {
+     "txt": "e",
+     "t": 10.6,
+     "d": false
+    },
+    {
+     "txt": "a",
+     "t": 10.96,
+     "d": false
+    },
+    {
+     "txt": "criatividade.",
+     "t": 11.28,
+     "d": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "futurismo3/ref/boccioni_futebol.jpg",
+     "w": 1920,
+     "h": 1839,
+     "credito": [
+      "Umberto Boccioni",
+      "Dinamismo de um Jogador de Futebol, 1913"
+     ],
+     "larg": 520,
+     "maxAlt": 600,
+     "rot": 1.5,
+     "pany": -3
+    }
+   ]
+  }
+ ]
+}
