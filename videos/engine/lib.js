@@ -323,7 +323,7 @@ function backLantern(x, y, h, t, w = 0) {
 function figBack(c, x, y, h, o = {}) {
   const t = o.t || 0, w = o.wind || 0, lit = o.lit || 0, fl = o.flame || 1;
   const L = backLantern(x, y, h, t, w);
-  c.save(); c.translate(x, y); c.scale(h, h); const px = 1 / h;
+  c.save(); c.translate(x, y); c.scale(h, h); const px = 1 / (h * (o.ps || 1));
   const cloak = cloakBack(w, t);
   c.fillStyle = DARK; c.fill(cloak);
   c.save(); c.clip(cloak); c.lineWidth = 1.3 * px;
@@ -383,7 +383,7 @@ function frontLantern(x, y, h, raise, t) {
 function figFront(c, x, y, h, o = {}) {
   const t = o.t || 0, raise = o.raise || 0, lit = o.lit ?? 1;
   const L = frontLantern(x, y, h, raise, t);
-  c.save(); c.translate(x, y); c.scale(h, h); const px = 1 / h;
+  c.save(); c.translate(x, y); c.scale(h, h); const px = 1 / (h * (o.ps || 1));
   const cloak = cloakFront(t);
   c.fillStyle = DARK; c.fill(cloak);
   c.save(); c.clip(cloak); c.lineWidth = 1.3 * px;
@@ -411,7 +411,7 @@ function figFront(c, x, y, h, o = {}) {
   c.strokeStyle = INK(0.3); c.lineWidth = 1 * px;
   for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(sd * 0.004 * k, -0.958 + 0.004 * k); c.quadraticCurveTo(sd * (0.048 - 0.003 * k), -0.93, sd * (0.051 - 0.002 * k), -0.8 - 0.008 * k); c.stroke(); }
   const face = new Path2D('M0 -0.93 C0.034 -0.93 0.041 -0.898 0.039 -0.87 C0.037 -0.836 0.02 -0.81 0 -0.806 C-0.02 -0.81 -0.037 -0.836 -0.039 -0.87 C-0.041 -0.898 -0.034 -0.93 0 -0.93 Z');
-  const fg = c.createLinearGradient(0.04, -0.94, -0.03, -0.81), lt = 0.25 + 0.75 * raise;
+  const fg = c.createLinearGradient(0.04, -0.94, -0.03, -0.81), lt = o.light ?? (0.25 + 0.75 * raise);
   fg.addColorStop(0, `rgb(${lerp(50, 214, lt) | 0},${lerp(42, 170, lt) | 0},${lerp(36, 118, lt) | 0})`);
   fg.addColorStop(1, `rgb(${lerp(26, 86, lt) | 0},${lerp(22, 64, lt) | 0},${lerp(20, 46, lt) | 0})`);
   c.fillStyle = fg; c.fill(face); c.strokeStyle = INK(0.5); c.lineWidth = 1.1 * px; c.stroke(face);
@@ -461,6 +461,14 @@ function engineInit() {
 }
 
 let PHL = [];
+// Linha com tempo automático: palavras entre *asteriscos* ficam douradas.
+// Os instantes de cada palavra são distribuídos pelas sílabas ao longo de `span` segundos.
+function syl(w) { return Math.max(1, (w.toLowerCase().match(/[aeiouáéíóúâêôãõàü]+/g) || []).length); }
+function line(t0, txt, span = 2.2) {
+  const ws = txt.split(' ').filter(Boolean), wt = ws.map(w => syl(w.replace(/\*/g, '')));
+  const tot = wt.reduce((a, b) => a + b, 0); let acc = 0;
+  return ws.map((w, i) => { const t = t0 + span * acc / tot; acc += wt[i]; const g = /^\*.*\*[,.?!]*$/.test(w); return [w.replace(/\*/g, ''), +t.toFixed(2), g ? 1 : 0]; });
+}
 function layoutText() {
   const c = MAIN.getContext('2d');
   PHL = V.PH.map(ph => {
@@ -468,8 +476,9 @@ function layoutText() {
     const lines = ph.L.map((ln, li) => {
       const items = ln.map(([w, t, g]) => { c.font = g ? `400 ${GS}px ${SCRIPT}` : `500 ${NS}px ${SERIF}`; return { w, t, g: !!g, wd: c.measureText(w).width }; });
       const total = items.reduce((s, it) => s + it.wd, 0) + SP * (items.length - 1);
-      let x = W / 2 - total / 2;
-      items.forEach(it => { it.x = x; x += it.wd + SP; it.y = n === 1 ? 500 : 430 + li * 140; });
+      const sc = Math.min(1, 960 / total);
+      let x = W / 2 - total * sc / 2;
+      items.forEach(it => { it.sc = sc; it.x = x; x += (it.wd + SP) * sc; it.y = n === 1 ? 500 : 430 + li * 140; });
       return items;
     });
     return { s: ph.s, e: ph.e, lines };
@@ -484,7 +493,7 @@ function drawText(c, t) {
     if (ghost) {
       const ga = eout(prog(t, ghost.t, ghost.t + 0.9)) * pa;
       c.save(); c.font = `400 470px ${SCRIPT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillStyle = INK(0.075 * ga); c.fillText(ghost.w.replace(',', ''), W / 2 - 30 + (t - ghost.t) * 14, 560); c.restore();
+      c.fillStyle = INK(0.075 * ga); c.fillText(ghost.w.replace(/[,.?!]/g, ''), W / 2 - 30 + (t - ghost.t) * 14, 560); c.restore();
     }
     for (const ln of ph.lines) for (const it of ln) {
       if (t < it.t) continue;
@@ -493,15 +502,15 @@ function drawText(c, t) {
       const bl = (1 - e) * 9 + (1 - pa) * 6, dy = (1 - e) * 14;
       c.save(); c.globalAlpha = a; if (bl > 0.3) c.filter = `blur(${bl.toFixed(1)}px)`;
       if (it.g) {
-        c.font = `400 ${GS}px ${SCRIPT}`;
+        c.font = `400 ${GS * it.sc}px ${SCRIPT}`;
         const g = c.createLinearGradient(0, it.y - 95, 0, it.y + 25);
         g.addColorStop(0, '#FBE6AE'); g.addColorStop(0.55, '#E8B65C'); g.addColorStop(1, '#B98230');
         c.fillStyle = g; c.shadowColor = 'rgba(236,180,80,0.7)'; c.shadowBlur = 32; c.fillText(it.w, it.x, it.y + dy);
         c.shadowBlur = 0; c.fillText(it.w, it.x, it.y + dy);
         const sp = eout(prog(t, it.t + 0.15, it.t + 0.7));
-        if (sp > 0) { c.filter = 'none'; star4(c, it.x + it.wd + 12, it.y - 84 + dy, 14 * sp * (0.85 + 0.15 * Math.sin(t * 5)), 0.95, GOLDL); }
+        if (sp > 0) { c.filter = 'none'; star4(c, it.x + it.wd * it.sc + 12, it.y - 84 * it.sc + dy, 14 * sp * (0.85 + 0.15 * Math.sin(t * 5)), 0.95, GOLDL); }
       } else {
-        c.font = `500 ${NS}px ${SERIF}`; c.fillStyle = '#EFE6D2'; c.shadowColor = 'rgba(0,0,0,0.65)'; c.shadowBlur = 14;
+        c.font = `500 ${NS * it.sc}px ${SERIF}`; c.fillStyle = '#EFE6D2'; c.shadowColor = 'rgba(0,0,0,0.65)'; c.shadowBlur = 14;
         c.fillText(it.w, it.x, it.y + dy);
       }
       c.restore();
