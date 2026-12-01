@@ -244,7 +244,7 @@ function flower(c, f, p, glow) {
       c.stroke(); c.restore();
     }
     c.fillStyle = glow > 0 ? GOLDL(0.95) : INK(0.8); c.beginPath(); c.arc(tx, ty, pr * 0.3, 0, 7); c.fill();
-    if (glow > 0) glowAt(c, tx, ty, s * 0.55, 0.22 * glow * p2);
+    if (glow > 0) glowAt(c, tx, ty, s * 0.4, 0.07 * glow * p2);
   }
 }
 function bird(c, x, y, s, ph, a) {

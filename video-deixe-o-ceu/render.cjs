@@ -20,7 +20,7 @@ async function openPage(browser) {
 async function renderChunk(browser, f0, f1, out) {
   const p = await openPage(browser);
   const proc = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'medium', out], { stdio: ['pipe', 'ignore', 'inherit'] });
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', out], { stdio: ['pipe', 'ignore', 'inherit'] });
   const done = new Promise((res, rej) => proc.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))));
   for (let f = f0; f < f1; f++) {
     const b64 = await p.evaluate(t => window.frame(t), f / FPS);
