@@ -3,30 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>João e Maria – Decoração de Festas | Decoração personalizada</title>
-  <meta name="description" content="Decoração personalizada para aniversários, festas e celebrações especiais. Veja o catálogo e peça um orçamento para a sua festa.">
-  <meta name="theme-color" content="#321D2B">
+  <title>João e Maria – Decoração de Festas em Goianira-GO</title>
+  <meta name="description" content="Decoração de festas, pegue e monte, balões personalizados e locação de artigos para festas em Goianira-GO. Folheie o catálogo e peça seu orçamento.">
+  <meta name="theme-color" content="#BC2618">
 
-  <!-- Compartilhamento. PENDENTE: trocar SEU-DOMINIO pelo endereço do site publicado
-       e a imagem por uma foto da marca (1200×630). -->
+  <!-- Compartilhamento. PENDENTE: trocar SEU-DOMINIO pelo endereço publicado e a imagem por uma foto da loja (1200×630). -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="João e Maria – Decoração de Festas">
-  <meta property="og:title" content="João e Maria – Decoração de Festas">
-  <meta property="og:description" content="Uma festa com a sua cara, em cada detalhe. Decoração personalizada para aniversários, festas e celebrações especiais.">
+  <meta property="og:title" content="João e Maria – Sua festa começa aqui">
+  <meta property="og:description" content="Decoração de festas, pegue e monte e balões personalizados em Goianira-GO.">
   <meta property="og:image" content="assets/img/og-1200x630.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- <link rel="canonical" href="https://SEU-DOMINIO/"> -->
 
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
   <link rel="preload" as="image" href="assets/img/ilustrativas/hero-1200.webp"
-        imagesrcset="assets/img/ilustrativas/hero-800.webp 800w, assets/img/ilustrativas/hero-1200.webp 1200w, assets/img/ilustrativas/hero-1800.webp 1800w"
-        imagesizes="(min-width: 960px) 58vw, 100vw" fetchpriority="high">
+        imagesrcset="assets/img/ilustrativas/hero-800.webp 800w, assets/img/ilustrativas/hero-1200.webp 1200w"
+        imagesizes="(min-width: 960px) 520px, 86vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fredoka:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -34,16 +30,18 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="preview-bar" data-preview-bar hidden>
-    <p class="container"><strong>Prévia.</strong> Imagens ilustrativas não são trabalhos da João e Maria. Contatos e envio ainda a configurar.</p>
+    <p class="container"><strong>Prévia.</strong> As fotos marcadas como ilustrativas não são trabalhos da João e Maria.</p>
   </div>
 
   <!-- ============ CABEÇALHO ============ -->
   <header class="site-header" data-header>
     <div class="container site-header__inner">
-      <a class="brand" href="#inicio">
-        <!-- PENDENTE: trocar pelo logotipo oficial, ex.: <img src="assets/img/logo.svg" alt="João e Maria – Decoração de Festas" width="160" height="48"> -->
-        <span class="brand__name">João <i>e</i> Maria</span>
-        <span class="brand__tag">Decoração de Festas</span>
+      <a class="brand" href="#inicio" aria-label="João e Maria – Decoração de Festas, início">
+        <img class="brand__logo" src="assets/img/logo-240.webp" width="240" height="240" alt="">
+        <span class="brand__text">
+          <span class="brand__name">João e Maria</span>
+          <span class="brand__tag">Decoração de Festas</span>
+        </span>
       </a>
 
       <nav class="nav" id="menu" aria-label="Principal" data-nav>
@@ -66,89 +64,148 @@
     </div>
   </header>
 
+  <!-- Borboletas que aparecem durante a rolagem (desligadas com movimento reduzido) -->
+  <div class="butterflies" aria-hidden="true" data-butterflies></div>
+
   <main id="conteudo">
 
     <!-- ============ ABERTURA ============ -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="hero__panel">
+      <div class="container hero__grid">
         <div class="hero__text">
-          <p class="kicker kicker--light">João e Maria · Decoração de Festas</p>
-          <h1 class="hero__title" id="hero-titulo"><span class="hero__line">Uma festa com</span> <span class="hero__line">a sua cara,</span> <em class="hero__line">em cada detalhe.</em></h1>
-          <p class="hero__lead">Decoração personalizada para aniversários, festas e celebrações especiais.</p>
+          <p class="kicker">Goianira-GO · Sua festa começa aqui</p>
+          <h1 class="hero__title" id="hero-titulo">Uma festa com a sua cara, <em>em cada detalhe.</em></h1>
+          <p class="hero__lead">Decoração personalizada para aniversários, festas e celebrações especiais. Também tem pegue e monte, balões e papelaria personalizada.</p>
           <div class="hero__actions">
-            <a class="btn btn--light btn--lg" href="#orcamento">Solicitar orçamento</a>
-            <a class="btn btn--ghost-light btn--lg" href="#catalogo">Ver decorações</a>
+            <a class="btn btn--primary btn--lg" href="#orcamento">Solicitar orçamento</a>
+            <a class="btn btn--outline btn--lg" href="#catalogo">Ver decorações</a>
           </div>
         </div>
-      </div>
 
-      <!-- TROCAR FOTO: montagem completa de um evento real, horizontal.
-           Gere 800/1200/1800 px de largura e atualize também o <link rel="preload"> no <head>.
-           Ajuste object-position em .hero__media img (styles.css) para manter o assunto no recorte. -->
-      <figure class="hero__media media is-illustrative">
-        <img src="assets/img/ilustrativas/hero-1200.webp"
-             srcset="assets/img/ilustrativas/hero-800.webp 800w, assets/img/ilustrativas/hero-1200.webp 1200w, assets/img/ilustrativas/hero-1800.webp 1800w"
-             sizes="(min-width: 960px) 58vw, 100vw"
-             width="1800" height="1200" fetchpriority="high" decoding="async"
-             alt="Imagem ilustrativa: mesa de festa decorada com flores, doces e balões">
-        <figcaption class="media__tag">Imagem ilustrativa</figcaption>
-      </figure>
+        <div class="hero__art">
+          <!-- TROCAR FOTO: montagem completa de uma festa da loja (quadrada ou horizontal, mín. 1200 px).
+               Atualize também o <link rel="preload"> no <head>. -->
+          <figure class="hero__panel media is-illustrative">
+            <img src="assets/img/ilustrativas/hero-1200.webp"
+                 srcset="assets/img/ilustrativas/hero-800.webp 800w, assets/img/ilustrativas/hero-1200.webp 1200w"
+                 sizes="(min-width: 960px) 520px, 86vw" width="1200" height="800"
+                 fetchpriority="high" decoding="async"
+                 alt="Imagem ilustrativa: mesa de festa decorada com flores">
+            <figcaption class="media__tag">Imagem ilustrativa</figcaption>
+          </figure>
+          <svg class="balloons" viewBox="0 0 220 300" aria-hidden="true">
+            <defs>
+              <radialGradient id="bR" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#E8574A"/><stop offset="1" stop-color="#BC2618"/></radialGradient>
+              <radialGradient id="bP" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FCDDE4"/><stop offset="1" stop-color="#F0A9B8"/></radialGradient>
+              <radialGradient id="bY" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#F5BE3C"/></radialGradient>
+              <symbol id="balloon" viewBox="0 0 60 84"><path d="M30 2C14 2 3 15 3 31c0 18 15 33 27 37 12-4 27-19 27-37C57 15 46 2 30 2z"/><path d="M26 68h8l-4 6z"/></symbol>
+            </defs>
+            <g class="balloon b1"><path d="M70 98 Q 80 180 110 290" fill="none" stroke="#7D4736" stroke-width="1.2"/><use href="#balloon" x="40" y="10" width="62" height="88" fill="url(#bR)"/></g>
+            <g class="balloon b2"><path d="M150 120 Q 135 200 112 290" fill="none" stroke="#7D4736" stroke-width="1.2"/><use href="#balloon" x="118" y="34" width="62" height="88" fill="url(#bP)"/></g>
+            <g class="balloon b3"><path d="M106 150 Q 104 220 111 290" fill="none" stroke="#7D4736" stroke-width="1.2"/><use href="#balloon" x="76" y="62" width="58" height="84" fill="url(#bY)"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PEGUE E MONTE ============ -->
+    <section class="pm" aria-labelledby="pm-titulo">
+      <div class="container pm__grid">
+        <div data-reveal>
+          <p class="kicker kicker--light">Pegue e monte</p>
+          <h2 class="title title--md" id="pm-titulo">Você retira, monta e devolve.</h2>
+          <p class="pm__text">Kits de decoração com diversos temas para montar a festa do seu jeito, em casa ou no salão.</p>
+        </div>
+        <ol class="pm__steps" data-reveal>
+          <li><span>1</span>Escolha o tema e o kit</li>
+          <li><span>2</span>Retire na loja</li>
+          <li><span>3</span>Monte a sua festa</li>
+          <li><span>4</span>Devolva depois da festa</li>
+        </ol>
+      </div>
     </section>
 
     <!-- ============ SOBRE ============ -->
     <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container about__grid">
-        <div class="about__text" data-reveal>
-          <p class="kicker">Sobre</p>
-          <h2 class="title" id="sobre-titulo">Seu tema, <em>do seu&nbsp;jeito.</em></h2>
-          <!-- Usar somente informações confirmadas pela marca. -->
-          <p class="about__body">A João e Maria cria decorações personalizadas para aniversários, festas e celebrações especiais. Cada projeto começa pelo que você imagina — o tema, as cores, as referências e o jeito de quem será celebrado — e ganha forma em uma decoração pensada só para a sua festa.</p>
-          <a class="link-arrow" href="#catalogo">Ver o catálogo</a>
-        </div>
-
-        <!-- TROCAR FOTO: detalhe de montagem que mostre o acabamento (vertical 4:5). -->
+        <!-- TROCAR FOTO: detalhe de montagem que mostre o acabamento (vertical ou quadrada). -->
         <figure class="about__figure media is-illustrative" data-reveal>
-          <img src="assets/img/ilustrativas/sobre-900.webp"
-               srcset="assets/img/ilustrativas/sobre-600.webp 600w, assets/img/ilustrativas/sobre-900.webp 900w"
-               sizes="(min-width: 960px) 34vw, 100vw"
-               width="900" height="1125" loading="lazy" decoding="async"
-               alt="Imagem ilustrativa: detalhe de arranjo e doces em uma mesa de festa">
+          <img src="assets/img/ilustrativas/dec-baloes-rosa-1200.webp"
+               srcset="assets/img/ilustrativas/dec-baloes-rosa-640.webp 640w, assets/img/ilustrativas/dec-baloes-rosa-1200.webp 1200w"
+               sizes="(min-width: 900px) 40vw, 100vw" width="1200" height="1200" loading="lazy" decoding="async"
+               alt="Imagem ilustrativa: balões em tons de rosa">
           <figcaption class="media__tag">Imagem ilustrativa</figcaption>
         </figure>
+
+        <div class="about__text" data-reveal>
+          <p class="kicker">Sobre a loja</p>
+          <h2 class="title" id="sobre-titulo">Seu tema, <em>do seu jeito.</em></h2>
+          <p class="about__body">A João e Maria é uma loja de locação e fornecimento de artigos para festas em Goianira-GO. A gente decora a sua festa ou separa tudo para você montar no pegue e monte, sempre a partir do tema, das cores e do jeito de quem vai ser celebrado.</p>
+          <ul class="chips" data-services></ul>
+        </div>
       </div>
     </section>
 
-    <!-- ============ CATÁLOGO ============ -->
+    <!-- ============ CATÁLOGO (LIVRO) ============ -->
     <section class="section catalog" id="catalogo" aria-labelledby="catalogo-titulo">
       <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="kicker kicker--light">Catálogo</p>
-          <h2 class="title" id="catalogo-titulo">Encontre inspiração <em>para a sua&nbsp;festa</em></h2>
-          <p class="section-head__text">Escolha uma decoração como ponto de partida. Ela segue como referência no seu pedido de orçamento.</p>
+        <header class="section-head section-head--center" data-reveal>
+          <p class="kicker">Catálogo</p>
+          <h2 class="title" id="catalogo-titulo">Encontre inspiração <em>para a sua festa</em></h2>
+          <p class="section-head__text">Folheie o livro de decorações. Gostou de uma? Peça o orçamento com ela como referência.</p>
         </header>
 
         <div class="filters" role="group" aria-label="Filtrar decorações por categoria" data-catalog-filters></div>
         <p class="filters__status" aria-live="polite" data-catalog-status></p>
 
-        <ul class="catalog__grid" data-catalog-grid></ul>
-        <noscript><p>Ative o JavaScript para filtrar o catálogo.</p></noscript>
+        <div class="book" data-book>
+          <div class="book__inner">
+            <div class="book__page" data-book-page aria-live="polite"></div>
+            <div class="book__cover" data-book-cover>
+              <button class="book__front" type="button" data-book-open aria-label="Abrir o livro de decorações">
+                <img src="assets/img/logo-600.webp" width="600" height="600" alt="" loading="lazy">
+                <span class="book__title">Livro de decorações</span>
+                <span class="book__hint">Toque para abrir</span>
+              </button>
+              <div class="book__back">
+                <p class="book__index-title">Índice</p>
+                <ol class="book__index" data-book-index></ol>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <p class="catalog__after">Não encontrou a referência ideal? <a class="link-arrow link-arrow--light" href="#orcamento">Conte a sua ideia no pedido de orçamento</a></p>
+        <div class="book__controls">
+          <button class="round-btn" type="button" data-book-prev aria-label="Página anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+          <span class="book__count" data-book-count></span>
+          <button class="round-btn" type="button" data-book-next aria-label="Próxima página"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+        </div>
+        <ul class="book__thumbs" data-book-thumbs aria-label="Ir para a decoração"></ul>
+
+        <p class="catalog__after">Não encontrou a referência ideal? <a class="link-arrow" href="#orcamento">Conte a sua ideia no pedido de orçamento</a></p>
       </div>
     </section>
 
-    <!-- ============ GALERIA ============ -->
+    <!-- ============ GALERIA (RODA) ============ -->
     <section class="section gallery" id="galeria" aria-labelledby="galeria-titulo">
       <div class="container">
-        <header class="section-head section-head--row" data-reveal>
-          <div>
-            <p class="kicker">Galeria</p>
-            <h2 class="title" id="galeria-titulo" data-gallery-title>Festas que já ganharam&nbsp;vida</h2>
-          </div>
-          <p class="section-head__text" data-gallery-intro>Ambientes completos, detalhes de montagem e vídeos dos eventos. Toque para ampliar.</p>
+        <header class="section-head section-head--center" data-reveal>
+          <p class="kicker kicker--light">Galeria</p>
+          <h2 class="title" id="galeria-titulo" data-gallery-title>Festas que já ganharam vida</h2>
+          <p class="section-head__text" data-gallery-intro>Ambientes, detalhes de montagem e vídeos das festas. Toque em uma foto para ampliar.</p>
         </header>
-        <ul class="gallery__grid" data-gallery-grid></ul>
-        <p class="gallery__after"><a class="btn btn--primary" href="#orcamento">Solicitar orçamento</a></p>
+
+        <div class="ring" data-ring>
+          <div class="ring__stage"><div class="ring__spin" data-ring-spin></div></div>
+          <p class="ring__caption" data-ring-caption aria-live="polite"></p>
+          <div class="ring__controls">
+            <button class="round-btn round-btn--light" type="button" data-ring-prev aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+            <button class="pill-btn" type="button" data-ring-toggle aria-pressed="false">Pausar</button>
+            <button class="round-btn round-btn--light" type="button" data-ring-next aria-label="Próxima foto"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+          </div>
+        </div>
+
+        <p class="gallery__after"><a class="btn btn--light btn--lg" href="#orcamento">Solicitar orçamento</a></p>
       </div>
     </section>
 
@@ -168,10 +225,10 @@
       <div class="container quote__grid">
         <div class="quote__intro" data-reveal>
           <p class="kicker kicker--light">Orçamento</p>
-          <h2 class="title" id="orcamento-titulo">Vamos planejar <em>a sua festa?</em></h2>
+          <h2 class="title" id="orcamento-titulo">Vamos planejar a sua festa?</h2>
           <p class="quote__lead">Conte o que você está imaginando para começarmos a conversar.</p>
           <p class="quote__alt" data-quote-alt hidden>
-            Prefere conversar?
+            Prefere conversar agora?
             <a class="link-arrow link-arrow--light" href="#" data-whatsapp target="_blank" rel="noopener">Fale pelo WhatsApp</a>
           </p>
         </div>
@@ -189,19 +246,16 @@
               <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-erro">
               <p class="field__error" id="f-nome-erro"></p>
             </div>
-
             <div class="field">
               <label for="f-data">Data do evento</label>
               <input id="f-data" name="data" type="date" required aria-describedby="f-data-erro">
               <p class="field__error" id="f-data-erro"></p>
             </div>
-
             <div class="field">
               <label for="f-tema">Tema</label>
-              <input id="f-tema" name="tema" type="text" required placeholder="Ex.: jardim, circo, tons de rosa" aria-describedby="f-tema-erro">
+              <input id="f-tema" name="tema" type="text" required placeholder="Ex.: princesas, safári, tons de rosa" aria-describedby="f-tema-erro">
               <p class="field__error" id="f-tema-erro"></p>
             </div>
-
             <div class="field">
               <label for="f-local">Localização</label>
               <input id="f-local" name="localizacao" type="text" autocomplete="address-level2" required placeholder="Cidade ou bairro" aria-describedby="f-local-erro">
@@ -219,14 +273,15 @@
     <!-- ============ INSTAGRAM ============ -->
     <section class="section insta" id="instagram" aria-labelledby="insta-titulo" hidden data-insta-section>
       <div class="container">
-        <header class="section-head section-head--row" data-reveal>
-          <div>
+        <div class="insta__card" data-reveal>
+          <img class="insta__logo" src="assets/img/logo-240.webp" width="240" height="240" alt="" loading="lazy">
+          <div class="insta__text">
             <p class="kicker">Instagram</p>
-            <h2 class="title title--md" id="insta-titulo">Acompanhe as próximas&nbsp;festas</h2>
+            <h2 class="title title--md" id="insta-titulo">Acompanhe as festas no Instagram</h2>
+            <p class="insta__handle" data-insta-handle></p>
           </div>
-          <a class="btn btn--outline" href="#" data-instagram target="_blank" rel="noopener" hidden>Ver perfil no Instagram</a>
-          <p class="section-head__text muted" data-insta-pending hidden>Perfil oficial a configurar.</p>
-        </header>
+          <a class="btn btn--primary btn--lg" href="#" data-instagram target="_blank" rel="noopener" hidden>Seguir no Instagram</a>
+        </div>
         <ul class="insta__grid" data-insta-grid></ul>
       </div>
     </section>
@@ -236,8 +291,7 @@
   <footer class="site-footer">
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
-        <!-- PENDENTE: logotipo oficial em versão clara -->
-        <p class="brand brand--footer"><span class="brand__name">João <i>e</i> Maria</span><span class="brand__tag">Decoração de Festas</span></p>
+        <img class="site-footer__logo" src="assets/img/logo-240.webp" width="240" height="240" alt="João e Maria – Sua festa começa aqui" loading="lazy">
         <a class="btn btn--light" href="#orcamento">Solicitar orçamento</a>
       </div>
       <div>
@@ -283,9 +337,9 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.3-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></symbol>
-    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M15 5l-7 7 7 7"/></symbol>
-    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9 5l7 7-7 7"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
   </svg>
 
   <script src="assets/js/conteudo.js"></script>

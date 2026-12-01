@@ -13,39 +13,38 @@ Página única em HTML, CSS e JavaScript puros, sem etapa de build.
 | Categorias, catálogo, galeria, depoimentos, posts do Instagram | `assets/js/conteudo.js` |
 | Foto de abertura e foto da seção Sobre | `index.html` (comentários `TROCAR FOTO`) e `<link rel="preload">` no `<head>` |
 | Cores e fontes | variáveis no topo de `assets/css/styles.css` |
-| Logotipo | `index.html` (cabeçalho e rodapé, comentários `PENDENTE`) |
+| Logotipo | `assets/img/logo-240.webp`, `logo-600.webp` e `favicon-64.png` (substituir pelos arquivos originais) |
+
+## Movimento
+
+- **Borboletas** saem voando quando cada seção aparece e, de vez em quando, durante a rolagem (no celular são menos).
+- **Livro de decorações:** o catálogo abre sozinho quando aparece na tela. Mostra o índice à esquerda, vira as páginas pelas setas, pelo teclado, pelas miniaturas ou deslizando o dedo, e cada página tem "Pedir orçamento com esta referência".
+- **Roda da galeria:** gira devagar, para ao passar o mouse ou com o botão "Pausar" e abre o visualizador ao tocar numa foto.
+- **Balões** flutuam na abertura.
+- Com "reduzir movimento" ativado no aparelho, nada disso se move: a roda vira uma grade e não aparecem borboletas.
 
 ## Comportamentos que dependem da configuração
 
-- **WhatsApp:** botão flutuante e links só aparecem com `whatsapp` preenchido. O botão some sobre o formulário e o rodapé para não cobrir campos.
-- **Formulário:**
-  - Com `formEndpoint`, o botão mostra “Enviar pedido de orçamento” e o sucesso só aparece depois da confirmação do serviço. Se o envio falhar, as respostas continuam no formulário.
-  - Sem `formEndpoint` e com `whatsapp`, o botão vira “Enviar pelo WhatsApp”. O WhatsApp abre com a mensagem pronta, e a página avisa que o visitante precisa confirmar o envio por lá.
-  - Sem os dois, nada é enviado e a página avisa isso.
+- **WhatsApp:** botão flutuante e links só aparecem com `whatsapp` preenchido. O botão some sobre o formulário, os controles do livro e o rodapé.
+- **Formulário:** com `formEndpoint`, o sucesso só aparece depois da confirmação do serviço. Sem ele, o botão vira "Enviar pelo WhatsApp" e a página avisa que é preciso confirmar o envio no aplicativo.
 - **Depoimentos:** a seção e o link do menu ficam ocultos enquanto a lista estiver vazia.
-- **Galeria:** o título “Festas que já ganharam vida” aparece quando há pelo menos uma foto real (`ilustrativa` ausente ou `false`). Até lá, aparece “Galeria de eventos”, com o aviso de prévia.
-- **Instagram:** fora do modo prévia, a seção só aparece com o perfil configurado. Posts sem link são exibidos sem link.
-- **`modoPrevia: true`:** mostra a faixa de prévia e os itens “a configurar” no rodapé. Mude para `false` na publicação.
+- **Galeria:** o título "Festas que já ganharam vida" aparece quando houver pelo menos uma foto real.
+- **Instagram:** cartão do perfil, mais as publicações escolhidas em `instagramPosts`.
+- **`modoPrevia: true`:** mostra a faixa de prévia. Mude para `false` na publicação.
+
+## Já configurado
+
+WhatsApp (62) 99916-2307, Instagram @joaoemariagoianira, região Goianira-GO, serviços do perfil, logotipo (recortado de uma captura de tela) e paleta tirada do logotipo.
 
 ## Pendências para publicar
 
-**Material da marca**
-- [ ] Logotipo oficial (SVG, versões para fundo claro e escuro) e paleta oficial
-- [ ] Foto de abertura: montagem completa, horizontal, mín. 1800 px
-- [ ] Foto de detalhe para a seção Sobre (vertical 4:5)
-- [ ] Categorias reais de serviço e itens do catálogo (nome + foto de cada um)
-- [ ] Fotos e vídeos de eventos reais para a galeria
-- [ ] Depoimentos reais, com a identificação que cada cliente autorizou
-- [ ] Seis publicações do Instagram (imagem + link)
-- [ ] Imagem de compartilhamento 1200×630 (`assets/img/og-1200x630.jpg`) e domínio no `<head>`
-- [ ] Confirmar o texto da seção Sobre
-
-**Contatos e integrações**
-- [ ] WhatsApp oficial
-- [ ] Perfil oficial do Instagram
-- [ ] Telefone, e-mail e outras redes, se houver
-- [ ] Região de atendimento
-- [ ] Serviço de envio do formulário (opcional). O formulário não pede telefone nem e-mail; para responder pedidos recebidos por esse serviço, será preciso incluir um campo de contato.
+- [ ] Fotos e vídeos reais da loja (só decoração) para abertura, Sobre, catálogo e galeria. Sugestão: uma pasta no Google Drive com subpastas por categoria.
+- [ ] Logotipo em arquivo original (PNG ou SVG em boa resolução); o atual veio de uma captura de tela.
+- [ ] Confirmar as categorias: Infantil, 15 anos, Casamento, Adulto, Pegue e monte.
+- [ ] Nomes reais das decorações do catálogo.
+- [ ] Depoimentos reais, com a identificação autorizada.
+- [ ] Área "Administrar" (login e envio de fotos pela dona): depende de criar uma conta num serviço como o Supabase.
+- [ ] Imagem de compartilhamento 1200×630 e domínio no `<head>`.
 
 Depois de trocar todo o material: apagar `assets/img/ilustrativas/`, `assets/video/ilustrativo-01.mp4` e a lista `creditos`, e definir `modoPrevia: false`.
 
