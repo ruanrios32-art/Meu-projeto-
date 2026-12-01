@@ -1,13 +1,16 @@
-// Uso:
-//   node render.cjs stills <pasta-saida> 1.5,9,20 ...   -> PNGs desses instantes
-//   node render.cjs video <saida.mp4> [audio.m4a] [workers=3]
+// Uso (rodar de dentro de videos/engine):
+//   node render.cjs <video> stills <pasta-saida> 1.5,9,20   -> PNGs desses instantes
+//   node render.cjs <video> cover <capa.png>
+//   node render.cjs <video> video <saida.mp4> [audio.m4a] [workers=3]
+// <video> é o nome da pasta em videos/ (ex.: deixe-o-ceu, quando-passares)
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
 const FPS = 30;
-const page = 'file://' + path.resolve(__dirname, 'index.html');
+const VIDEO = process.argv[2];
+const page = 'file://' + path.resolve(__dirname, 'index.html') + '?v=' + encodeURIComponent(VIDEO);
 
 async function openPage(browser) {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -33,7 +36,7 @@ async function renderChunk(browser, f0, f1, out) {
 }
 
 (async () => {
-  const [mode, out, a3, a4] = process.argv.slice(2);
+  const [mode, out, a3, a4] = process.argv.slice(3);
   const browser = await chromium.launch();
   if (mode === 'cover') {
     const p = await openPage(browser);
@@ -47,7 +50,7 @@ async function renderChunk(browser, f0, f1, out) {
     }
   } else {
     const audio = a3 && a3 !== '-' ? a3 : null, workers = Number(a4 || 3);
-    const p = await openPage(browser); const dur = await p.evaluate(() => window.DUR); await p.close();
+    const p = await openPage(browser); const dur = await p.evaluate(() => window.getDur()); await p.close();
     const N = Math.round(dur * FPS), per = Math.ceil(N / workers), tmp = out + '.parts';
     fs.mkdirSync(tmp, { recursive: true });
     const parts = [];
