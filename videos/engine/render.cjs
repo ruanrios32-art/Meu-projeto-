@@ -1,6 +1,7 @@
 // Uso (rodar de dentro de videos/engine):
 //   node render.cjs <video> stills <pasta-saida> 1.5,9,20   -> PNGs desses instantes
 //   node render.cjs <video> cover <capa.png>
+//   node render.cjs <video> profile <perfil.png>   -> foto de perfil da série (1080×1080)
 //   node render.cjs <video> video <saida.mp4> [audio.m4a] [workers=3]
 // <video> é o nome da pasta em videos/ (ex.: deixe-o-ceu, quando-passares)
 const { chromium } = require('playwright');
@@ -38,7 +39,12 @@ async function renderChunk(browser, f0, f1, out) {
 (async () => {
   const [mode, out, a3, a4] = process.argv.slice(3);
   const browser = await chromium.launch();
-  if (mode === 'cover') {
+  if (mode === 'profile') {
+    const p = await openPage(browser), tmp = out + '.full.png';
+    fs.writeFileSync(tmp, Buffer.from(await p.evaluate(() => window.profile()), 'base64'));
+    await new Promise((res, rej) => { const f = spawn('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', 'crop=1080:1080:0:420', out]); f.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))); });
+    fs.rmSync(tmp);
+  } else if (mode === 'cover') {
     const p = await openPage(browser);
     fs.writeFileSync(out, Buffer.from(await p.evaluate(() => window.cover()), 'base64'));
   } else if (mode === 'stills') {

@@ -559,3 +559,24 @@ window.still = t => { render(t); return MAIN.toDataURL('image/png').split(',')[1
 
 window.getDur = () => V.DUR;
 window.cover = () => V.cover();
+
+// ---------- foto de perfil da série (quadrado 1080×1080, recortar y 420–1500) ----------
+window.profile = () => {
+  const c = MAIN.getContext('2d'), t = 2.0, cx = W / 2, cy = 960;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none';
+  const fx = 435, fy = 2060, fh = 1100, L = frontLantern(fx, fy, fh, 1, t);
+  sky(c, t, { warm: 1, wx: L.x, wy: L.y, wr: 1000, stars: 0.8 });
+  rays(c, L.x, L.y, 36, 0.2, 1300, 0.42, 0.035);
+  glowAt(c, L.x, L.y, 700, 0.4);
+  glowAt(c, L.x, L.y, fh * 0.5, 0.6);
+  figFront(c, fx, fy, fh, { t, raise: 1, lit: 1 });
+  glowAt(c, L.x, L.y, 90, 1);
+  for (const d of DUST) { if (Math.abs(d.y - cy) > 540) continue; c.fillStyle = GOLDL(0.35); c.beginPath(); c.arc(d.x, d.y, d.s, 0, 7); c.fill(); }
+  const v = c.createRadialGradient(cx, cy, 380, cx, cy, 640);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.6)');
+  c.fillStyle = v; c.fillRect(0, cy - 540, W, 1080);
+  c.strokeStyle = GOLD(0.85); c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 512, 0, 7); c.stroke();
+  c.strokeStyle = GOLD(0.35); c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, 496, 0, 7); c.stroke();
+  for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) star4(c, cx + Math.cos(a) * 512, cy + Math.sin(a) * 512, 14, 0.95, GOLDL);
+  return MAIN.toDataURL('image/png').split(',')[1];
+};
