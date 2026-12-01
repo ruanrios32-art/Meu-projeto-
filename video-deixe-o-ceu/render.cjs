@@ -1,0 +1,67 @@
+// Uso:
+//   node render.cjs stills <pasta-saida> 1.5,9,20 ...   -> PNGs desses instantes
+//   node render.cjs video <saida.mp4> [audio.m4a] [workers=3]
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const FPS = 30;
+const page = 'file://' + path.resolve(__dirname, 'index.html');
+
+async function openPage(browser) {
+  const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  p.on('pageerror', e => console.error('ERRO NA PÁGINA:', e.message));
+  await p.goto(page);
+  await p.evaluate(() => window.READY);
+  return p;
+}
+
+async function renderChunk(browser, f0, f1, out) {
+  const p = await openPage(browser);
+  const proc = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'medium', out], { stdio: ['pipe', 'ignore', 'inherit'] });
+  const done = new Promise((res, rej) => proc.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))));
+  for (let f = f0; f < f1; f++) {
+    const b64 = await p.evaluate(t => window.frame(t), f / FPS);
+    if (!proc.stdin.write(Buffer.from(b64, 'base64'))) await new Promise(r => proc.stdin.once('drain', r));
+    if ((f - f0) % 150 === 0) console.log(`${path.basename(out)}: quadro ${f}/${f1}`);
+  }
+  proc.stdin.end();
+  await done;
+  await p.close();
+}
+
+(async () => {
+  const [mode, out, a3, a4] = process.argv.slice(2);
+  const browser = await chromium.launch();
+  if (mode === 'stills') {
+    fs.mkdirSync(out, { recursive: true });
+    const p = await openPage(browser);
+    for (const t of a3.split(',').map(Number)) {
+      const b64 = await p.evaluate(t => window.still(t), t);
+      fs.writeFileSync(path.join(out, `t${t.toFixed(2).padStart(6, '0')}.png`), Buffer.from(b64, 'base64'));
+    }
+  } else {
+    const audio = a3 && a3 !== '-' ? a3 : null, workers = Number(a4 || 3);
+    const p = await openPage(browser); const dur = await p.evaluate(() => window.DUR); await p.close();
+    const N = Math.round(dur * FPS), per = Math.ceil(N / workers), tmp = out + '.parts';
+    fs.mkdirSync(tmp, { recursive: true });
+    const parts = [];
+    const jobs = [];
+    for (let w = 0; w < workers; w++) {
+      const f0 = w * per, f1 = Math.min(N, f0 + per), file = path.join(tmp, `p${w}.mp4`);
+      parts.push(file); jobs.push(renderChunk(browser, f0, f1, file));
+    }
+    await Promise.all(jobs);
+    fs.writeFileSync(path.join(tmp, 'list.txt'), parts.map(f => `file '${path.resolve(f)}'`).join('\n'));
+    const args = ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt')];
+    if (audio) args.push('-i', audio, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest');
+    else args.push('-c', 'copy');
+    args.push('-movflags', '+faststart', out);
+    await new Promise((res, rej) => { const f = spawn('ffmpeg', args, { stdio: 'inherit' }); f.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))); });
+    fs.rmSync(tmp, { recursive: true });
+    console.log('pronto:', out);
+  }
+  await browser.close();
+})().catch(e => { console.error(e); process.exit(1); });
