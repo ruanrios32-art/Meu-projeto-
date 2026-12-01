@@ -407,14 +407,23 @@
   function pending(text) { return preview ? '<li class="is-pending">' + esc(text) + '</li>' : ''; }
   var tel = String(C.telefone || '').replace(/[^\d+]/g, '');
   var email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(C.email || '') ? C.email : '';
-  var contacts = (hasWhats ? li(waLink(), 'WhatsApp ' + (C.whatsappExibicao || ''), true) : pending('WhatsApp a configurar')) +
+  var contacts = (hasWhats ? '<li><a href="' + esc(waLink()) + '" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span class="nowrap">' + esc(C.whatsappExibicao || 'WhatsApp') + '</span><span class="sr-only"> (WhatsApp)</span></a></li>' : pending('WhatsApp a configurar')) +
     (tel.length >= 10 ? li('tel:' + tel, C.telefone) : '') + (email ? li('mailto:' + email, email) : '');
-  var social = (igProfile ? li(igProfile, 'Instagram @' + igUser, true) : pending('Instagram a configurar')) +
+  var social = (igProfile ? li(igProfile, '@' + igUser, true) : pending('Instagram a configurar')) +
     (validUrl(C.facebook) ? li(C.facebook, 'Facebook', true) : '') + (validUrl(C.tiktok) ? li(C.tiktok, 'TikTok', true) : '');
   $('[data-footer-contacts]').innerHTML = contacts;
   $('[data-footer-social]').innerHTML = social;
   if (!contacts) $('[data-footer-contacts]').parentNode.hidden = true;
   if (!social) $('[data-footer-social]').parentNode.hidden = true;
+  // Temas no rodapé: levam ao livro já filtrado.
+  $('[data-footer-themes]').innerHTML = cats.map(function (c) {
+    return '<li><a href="#catalogo" data-theme="' + esc(c.id) + '">' + esc(c.nome) + '</a></li>';
+  }).join('');
+  $('[data-footer-themes]').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-theme]'); if (!a) return;
+    var chip = $('[data-filter="' + a.getAttribute('data-theme') + '"]', catFilters);
+    if (chip) chip.click();
+  });
   var region = $('[data-footer-region]');
   if (C.regiao) region.textContent = C.regiao;
   else if (preview) { region.textContent = 'Região de atendimento a configurar'; region.className = 'is-pending'; }
