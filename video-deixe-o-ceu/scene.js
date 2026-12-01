@@ -794,3 +794,35 @@ window.READY = (async () => {
 window.DUR = DUR;
 window.frame = (t, q = 0.93) => { render(t); return MAIN.toDataURL('image/jpeg', q).split(',')[1]; };
 window.still = t => { render(t); return MAIN.toDataURL('image/png').split(',')[1]; };
+
+// ---------- capa ----------
+function cover() {
+  const t = 58.2, c = MAIN.getContext('2d');
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none';
+  drawScene(SC.length - 1, MAIN, t);
+  overlays(c, t);
+  // escurece o topo para o título respirar
+  const g = c.createLinearGradient(0, 0, 0, 900);
+  g.addColorStop(0, 'rgba(5,7,12,0.85)'); g.addColorStop(1, 'rgba(5,7,12,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, 900);
+  c.save(); c.textAlign = 'center';
+  c.font = `400 520px ${SCRIPT}`; c.fillStyle = INK(0.07); c.textBaseline = 'middle'; c.fillText('Céu', W / 2 - 20, 450);
+  c.textBaseline = 'alphabetic';
+  c.font = `500 104px ${SERIF}`; c.fillStyle = '#EFE6D2'; c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 18;
+  c.fillText('Deixe o', W / 2, 300);
+  c.font = `400 300px ${SCRIPT}`;
+  const gg = c.createLinearGradient(0, 330, 0, 560);
+  gg.addColorStop(0, '#FCE9B4'); gg.addColorStop(0.55, '#E8B65C'); gg.addColorStop(1, '#B98230');
+  c.fillStyle = gg; c.shadowColor = 'rgba(236,180,80,0.75)'; c.shadowBlur = 50; c.fillText('Céu', W / 2, 545);
+  c.shadowBlur = 0; c.fillText('Céu', W / 2, 545);
+  c.font = `500 104px ${SERIF}`; c.fillStyle = '#EFE6D2'; c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 18;
+  c.fillText('descer', W / 2, 680);
+  c.restore();
+  star4(c, W / 2 + 205, 345, 24, 0.95, GOLDL);
+  star4(c, W / 2 - 230, 600, 12, 0.7, GOLDL);
+  c.strokeStyle = GOLD(0.7); c.lineWidth = 2;
+  c.beginPath(); c.moveTo(W / 2 - 150, 735); c.lineTo(W / 2 - 22, 735); c.moveTo(W / 2 + 22, 735); c.lineTo(W / 2 + 150, 735); c.stroke();
+  star4(c, W / 2, 735, 10, 0.9, GOLDL);
+  return MAIN.toDataURL('image/png').split(',')[1];
+}
+window.cover = cover;

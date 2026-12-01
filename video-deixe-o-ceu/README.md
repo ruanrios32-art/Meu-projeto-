@@ -10,6 +10,8 @@ Tudo é desenhado por código em `scene.js` (canvas), sem imagens externas.
 ```bash
 # quadros de prévia (PNG) nos instantes indicados
 node render.cjs stills ./previa 3,10,20,57
+# capa (PNG 1080×1920)
+node render.cjs cover capa.png
 # vídeo completo (áudio opcional; 4 processos em paralelo)
 node render.cjs video saida.mp4 audio.m4a 4
 ```

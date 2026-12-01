@@ -35,7 +35,10 @@ async function renderChunk(browser, f0, f1, out) {
 (async () => {
   const [mode, out, a3, a4] = process.argv.slice(2);
   const browser = await chromium.launch();
-  if (mode === 'stills') {
+  if (mode === 'cover') {
+    const p = await openPage(browser);
+    fs.writeFileSync(out, Buffer.from(await p.evaluate(() => window.cover()), 'base64'));
+  } else if (mode === 'stills') {
     fs.mkdirSync(out, { recursive: true });
     const p = await openPage(browser);
     for (const t of a3.split(',').map(Number)) {
