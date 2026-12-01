@@ -1,56 +1,67 @@
 # João e Maria – Decoração de Festas · site institucional
 
-Site estático de página única (HTML, CSS e JavaScript puros, sem build).
-Para visualizar localmente: `python3 -m http.server` nesta pasta e abra http://localhost:8000.
-Para publicar: envie a pasta inteira para qualquer hospedagem estática (Netlify, Vercel, GitHub Pages, Hostinger…).
+Página única em HTML, CSS e JavaScript puros, sem etapa de build.
 
-## Estrutura
-```
-index.html              página com todas as seções
-assets/css/styles.css   visual (cores da marca nas variáveis do topo)
-assets/js/conteudo.js   ← CONTEÚDO E CONTATOS: o arquivo a editar
-assets/js/main.js       interações (filtros, lightbox, vídeos, formulário)
-assets/img/…            fotos (catalogo/, galeria/, instagram/)
-assets/video/           vídeos MP4 (ou use links do YouTube)
-```
+- Ver localmente: `python3 -m http.server` nesta pasta e abrir http://localhost:8000
+- Publicar: enviar a pasta inteira para uma hospedagem estática (Netlify, Vercel, GitHub Pages, Hostinger…).
 
-## Pendências antes de publicar
-Enquanto um item estiver vazio, o site mostra um espaço identificado
-("Foto pendente", "Depoimento pendente", "— pendente"). O console do navegador
-também lista o que falta.
+## Onde editar
 
-- [ ] **Cores e logotipo oficiais** — trocar as variáveis `:root` em `styles.css` (paleta provisória: vinho, creme, blush e dourado) e o logotipo em texto no `index.html`.
-- [ ] **Contatos** (`conteudo.js › config`): WhatsApp, Instagram, e-mail/telefone, região de atendimento.
-- [ ] **Foto principal** (hero) e **2 fotos da seção Sobre** — instruções em comentários no `index.html`.
-- [ ] **Categorias do catálogo** — confirmar se correspondem aos serviços da empresa.
-- [ ] **Catálogo** — nome, descrição e foto (4:5) de cada decoração.
-- [ ] **Galeria** — fotos de ambiente e de detalhe, e vídeos.
-- [ ] **Depoimentos reais**, com autorização dos clientes.
-- [ ] **6 publicações do Instagram** (imagem + link de cada post).
-- [ ] **Texto "Sobre"** — revisar com a marca.
-- [ ] Imagem de compartilhamento (`og:image`, 1200×630) no `<head>`.
+| O quê | Onde |
+|---|---|
+| Contatos, Instagram, região, envio do formulário, modo prévia | `assets/js/conteudo.js` → `config` |
+| Categorias, catálogo, galeria, depoimentos, posts do Instagram | `assets/js/conteudo.js` |
+| Foto de abertura e foto da seção Sobre | `index.html` (comentários `TROCAR FOTO`) e `<link rel="preload">` no `<head>` |
+| Cores e fontes | variáveis no topo de `assets/css/styles.css` |
+| Logotipo | `index.html` (cabeçalho e rodapé, comentários `PENDENTE`) |
 
-## Imagens: como otimizar
-Exporte cada foto em WebP em duas larguras e informe ambas no `srcset`:
+## Comportamentos que dependem da configuração
 
-| Uso | Proporção | Larguras sugeridas |
+- **WhatsApp:** botão flutuante e links só aparecem com `whatsapp` preenchido. O botão some sobre o formulário e o rodapé para não cobrir campos.
+- **Formulário:**
+  - Com `formEndpoint`, o botão mostra “Enviar pedido de orçamento” e o sucesso só aparece depois da confirmação do serviço. Se o envio falhar, as respostas continuam no formulário.
+  - Sem `formEndpoint` e com `whatsapp`, o botão vira “Enviar pelo WhatsApp”. O WhatsApp abre com a mensagem pronta, e a página avisa que o visitante precisa confirmar o envio por lá.
+  - Sem os dois, nada é enviado e a página avisa isso.
+- **Depoimentos:** a seção e o link do menu ficam ocultos enquanto a lista estiver vazia.
+- **Galeria:** o título “Festas que já ganharam vida” aparece quando há pelo menos uma foto real (`ilustrativa` ausente ou `false`). Até lá, aparece “Galeria de eventos”, com o aviso de prévia.
+- **Instagram:** fora do modo prévia, a seção só aparece com o perfil configurado. Posts sem link são exibidos sem link.
+- **`modoPrevia: true`:** mostra a faixa de prévia e os itens “a configurar” no rodapé. Mude para `false` na publicação.
+
+## Pendências para publicar
+
+**Material da marca**
+- [ ] Logotipo oficial (SVG, versões para fundo claro e escuro) e paleta oficial
+- [ ] Foto de abertura: montagem completa, horizontal, mín. 1800 px
+- [ ] Foto de detalhe para a seção Sobre (vertical 4:5)
+- [ ] Categorias reais de serviço e itens do catálogo (nome + foto de cada um)
+- [ ] Fotos e vídeos de eventos reais para a galeria
+- [ ] Depoimentos reais, com a identificação que cada cliente autorizou
+- [ ] Seis publicações do Instagram (imagem + link)
+- [ ] Imagem de compartilhamento 1200×630 (`assets/img/og-1200x630.jpg`) e domínio no `<head>`
+- [ ] Confirmar o texto da seção Sobre
+
+**Contatos e integrações**
+- [ ] WhatsApp oficial
+- [ ] Perfil oficial do Instagram
+- [ ] Telefone, e-mail e outras redes, se houver
+- [ ] Região de atendimento
+- [ ] Serviço de envio do formulário (opcional). O formulário não pede telefone nem e-mail; para responder pedidos recebidos por esse serviço, será preciso incluir um campo de contato.
+
+Depois de trocar todo o material: apagar `assets/img/ilustrativas/`, `assets/video/ilustrativo-01.mp4` e a lista `creditos`, e definir `modoPrevia: false`.
+
+## Imagens
+
+Exporte em WebP (qualidade ~72), com duas ou três larguras, e informe `larguras` no `conteudo.js`:
+
+| Uso | Formato | Larguras |
 |---|---|---|
-| Hero | horizontal 3:2 | 800, 1600, 2400 |
-| Catálogo | vertical 4:5 | 600, 1000 |
-| Galeria – ambiente | horizontal | 800, 1400 |
-| Galeria – detalhe | vertical | 500, 900 |
-| Instagram | 1:1 | 400, 700 |
+| Abertura | horizontal 3:2 | 800, 1200, 1800 |
+| Sobre | vertical 4:5 | 600, 900 |
+| Catálogo e galeria | original | 640, 1200 |
+| Instagram | 1:1 | 480, 760 |
 
-Exemplo com a ferramenta gratuita `sharp-cli`:
-`npx sharp-cli -i foto.jpg -o assets/img/galeria/festa-01-800.webp resize 800 --format webp --quality 78`
+A foto de abertura é pré-carregada; as demais carregam conforme a rolagem; vídeos só carregam ao abrir o visualizador.
 
-Todas as imagens fora da tela usam `loading="lazy"`; vídeos só carregam quando o visitante toca em reproduzir.
+## Imagens ilustrativas da prévia
 
-## Formulário de orçamento
-Campos: nome, data do evento, tema e localização (+ referência da decoração escolhida no catálogo).
-
-- **Padrão (sem configuração):** ao enviar, o pedido já formatado abre no WhatsApp oficial e a página exibe a confirmação. Assim a empresa recebe o contato do cliente junto com o pedido.
-- **Alternativa:** preencha `formEndpoint` com a URL de um serviço como Formspree para receber por e-mail. Atenção: o formulário não pede telefone; nesse modo, considere adicionar um campo de contato para conseguir responder.
-
-## Acessibilidade e desempenho
-Navegação por teclado, link "Pular para o conteúdo", foco visível, rótulos e mensagens de erro ligados aos campos, botões com no mínimo 44 px, contraste AA, e todas as animações desligadas quando o visitante prefere movimento reduzido.
+Fotos do Unsplash (licença Unsplash), identificadas com o selo “Imagem ilustrativa” e listadas nos créditos do rodapé. O vídeo ilustrativo foi montado a partir dessas fotos. Nenhuma delas é trabalho da João e Maria.
