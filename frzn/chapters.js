@@ -284,20 +284,144 @@
     pFlower.style.transform = `translateY(${-6 + q2 * 6}%)`;
   }
 
+
+  // =======================================================
+  // ABERTURA — nomes da equipe com zoom no centro
+  // Troque os nomes aqui ↓
+  // =======================================================
+  const NAMES = [
+    ["Nome Sobrenome", "participante 01"],
+    ["Nome Sobrenome", "participante 02"],
+    ["Nome Sobrenome", "participante 03"],
+    ["Nome Sobrenome", "participante 04"],
+    ["Nome Sobrenome", "participante 05"],
+    ["Nome Sobrenome", "professor(a)"],
+  ];
+  const opening = $("inicio"), opStage = $("opStage"), opNames = $("opNames");
+  opNames.innerHTML = NAMES.map(([n, r]) => `<li>${n}<small>${r}</small></li>`).join("");
+  const nameEls = [...opNames.children];
+  const lerpC = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  function drawOpening() {
+    const p = stickyProgress(opening);
+    const tp = seg(p, 0, .16);
+    const t = $("opTitle");
+    t.style.transform = `translate(-50%, -50%) scale(${1 + tp * tp * 3})`;
+    t.style.opacity = 1 - tp;
+    t.style.filter = `blur(${tp * 10}px)`;
+    $("opSub").style.opacity = .7 * (1 - seg(p, 0, .06));
+    $("opHint").style.opacity = .6 * (1 - seg(p, 0, .05));
+
+    const N = nameEls.length;
+    const c = seg(p, .16, .84) * (N - 1);
+    const vis = seg(p, .1, .18), exit = seg(p, .86, .97);
+    const gap = innerHeight * (innerWidth < 820 ? .15 : .19);
+    nameEls.forEach((el, i) => {
+      const d = i - c, ad = Math.abs(d);
+      const focus = Math.max(0, 1 - ad);
+      const isLast = i === N - 1;
+      let scale = .42 + .78 * focus;
+      let op = (1 - Math.min(ad, 2.4) / 2.4 * .85) * vis;
+      let blur = Math.min(ad, 2) * 1.6;
+      if (exit > 0) {                      // o último nome "atravessa" a tela
+        if (isLast) { scale += exit * exit * 6; op *= 1 - exit; blur += exit * 8; }
+        else op *= 1 - exit;
+      }
+      el.style.transform = `translate(-50%, calc(-50% + ${d * gap}px)) scale(${scale})`;
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = `blur(${blur.toFixed(2)}px)`;
+      el.style.color = focus > .5 ? "#f4f7fb" : "rgba(244,247,251,.75)";
+    });
+    const ci = Math.round(c);
+    $("opCount").textContent = `${String(ci + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
+    $("opCount").style.opacity = $("opLabel").style.opacity = (.7 * vis * (1 - exit)).toFixed(3);
+    // fundo escuro → azul da moda
+    const bg = lerpC([13, 20, 24], [175, 197, 218], ease(seg(p, .88, 1)));
+    opStage.style.background = `rgb(${bg})`;
+    opening.style.background = `rgb(${bg})`;
+  }
+
+  // =======================================================
+  // TRANSIÇÃO 3 — diafragma da câmera fecha e abre
+  // =======================================================
+  const tr3 = $("tr3"), cv4 = $("iris"), c4 = cv4.getContext("2d");
+  const irisA = tr3.querySelector(".iris__a"), irisB = tr3.querySelector(".iris__b");
+  function drawIris() {
+    const p = stickyProgress(tr3);
+    const W = cv4.width, H = cv4.height, D = Math.hypot(W, H) / 2;
+    const second = p >= .5;
+    irisA.style.visibility = second ? "hidden" : "visible";
+    irisB.style.visibility = second ? "visible" : "hidden";
+    const k = second ? ease(seg(p, .54, .92)) : 1 - ease(seg(p, .08, .46));
+    const R = k * D * 1.08;
+    const rot = p * 2.4;
+    c4.clearRect(0, 0, W, H);
+    if (k < 1) {
+      const n = 7, cx = W / 2, cy = H / 2, pts = [];
+      for (let i = 0; i < n; i++) { const a = rot + i * Math.PI * 2 / n; pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+      c4.fillStyle = "#0a0d10";
+      c4.beginPath(); c4.rect(0, 0, W, H);
+      c4.moveTo(...pts[0]); for (let i = 1; i < n; i++) c4.lineTo(...pts[i]); c4.closePath();
+      c4.fill("evenodd");
+      // lâminas
+      c4.strokeStyle = "rgba(255,255,255,.13)"; c4.lineWidth = 1.2 * DPR;
+      for (let i = 0; i < n; i++) {
+        const [x1, y1] = pts[i], [x0, y0] = pts[(i + n - 1) % n];
+        const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1;
+        c4.beginPath(); c4.moveTo(x1, y1); c4.lineTo(x1 + dx / L * D * 2, y1 + dy / L * D * 2); c4.stroke();
+      }
+      // brilho do anel
+      const g = c4.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.25 + 1);
+      g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.3, "rgba(255,255,255,.06)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      c4.fillStyle = g; c4.fillRect(0, 0, W, H);
+    }
+    $("irisFlash").style.opacity = Math.max(0, 1 - Math.abs(p - .5) / .04) * .7;
+    const title = tr3.querySelector(".iris__title");
+    const tp = easeOut(seg(p, .62, .9));
+    title.style.opacity = tp;
+    title.style.transform = `translate(-50%, calc(-50% + ${(1 - tp) * 24}px))`;
+  }
+
+  // =======================================================
+  // CAPÍTULO RETRATO — parallax e revelação das fotos
+  // =======================================================
+  const rhero = $("rhero"), rImg = $("rheroImg"), rTxt = rhero.querySelector(".rhero__txt");
+  const rImgs = [...document.querySelectorAll(".rimg")];
+  // observa o bloco (o clip-path da foto esconde a própria foto do observer)
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelector(".rimg").classList.add("in"); rio.unobserve(e.target); } }), { threshold: .3 });
+  rImgs.forEach(f => rio.observe(f.closest(".rblock")));
+  const RET = ["assets/ret-1.jpg", "assets/ret-2.jpg", "assets/ret-3.jpg"];
+  document.querySelectorAll(".rmore").forEach(b => b.addEventListener("click", () => openLB(RET[+b.dataset.i], b.closest(".rtext").querySelector("h3").textContent)));
+  rImgs.forEach((f, i) => f.addEventListener("click", () => openLB(RET[i], f.closest(".rblock").querySelector("h3").textContent)));
+  function drawRet() {
+    const r = rhero.getBoundingClientRect();
+    const q = clamp(-r.top / r.height);
+    rImg.style.transform = `translateY(${q * 18}%) scale(${1 + q * .08})`;
+    rTxt.style.transform = `translateY(${q * -60}px)`;
+    rTxt.style.opacity = 1 - q * 1.6;
+    rImgs.forEach(f => {
+      const b = f.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > innerHeight) return;
+      const k = clamp((b.top + b.height / 2) / innerHeight, -.2, 1.2) - .5;
+      f.firstElementChild.style.transform = `translateY(${-8 + k * 12}%)`;
+      const num = f.closest(".rblock").querySelector(".rnum");
+      num.style.transform = `translateY(${k * 80}px)`;
+    });
+  }
+
   // =======================================================
   // índice de capítulos
   // =======================================================
   const links = [...document.querySelectorAll(".chapters a")];
   function chapterNow() {
-    const mid = innerHeight * .5;
+    const ob = opening.getBoundingClientRect().bottom;
     const tops = {
-      moda: 0,
+      moda: ob - innerHeight * 1.05,
       vinho: tr1.getBoundingClientRect().top + tr1.offsetHeight * .55 - innerHeight * .5,
       perfume: tr2.getBoundingClientRect().top + tr2.offsetHeight * .6 - innerHeight * .5,
-      retrato: $("retrato").getBoundingClientRect().top - mid,
+      retrato: tr3.getBoundingClientRect().top + tr3.offsetHeight * .5 - innerHeight * .5,
     };
-    let cur = "moda";
-    for (const k of ["vinho", "perfume", "retrato"]) if (tops[k] <= 0) cur = k;
+    let cur = "inicio";
+    for (const k of ["moda", "vinho", "perfume", "retrato"]) if (tops[k] <= 0) cur = k;
     links.forEach(a => a.classList.toggle("on", a.dataset.ch === cur));
   }
 
@@ -310,6 +434,9 @@
     if (near(tr2)) { fit(cv2); drawMist(stickyProgress(tr2)); }
     if (near(whero)) drawWineHero(reduced ? 0 : time);
     if (near(phero) || near(pFlower)) drawPerf();
+    if (near(opening)) drawOpening();
+    if (near(tr3)) { fit(cv4); drawIris(); }
+    if (near($("retrato"))) drawRet();
     chapterNow();
     requestAnimationFrame(frame);
   }

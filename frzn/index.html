@@ -6,13 +6,28 @@
 <title>FRZN — Collection Artic 01</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Antonio:wght@100;200;400&family=Manrope:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Antonio:wght@100;200;400&family=Manrope:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="chapters.css">
 </head>
 <body>
 
 <!-- ============ TOPO / ENTRY POINT ============ -->
+<!-- ==========================================================
+     ABERTURA — título do trabalho + nomes dos participantes
+     ========================================================== -->
+<section class="opening" id="inicio">
+  <div class="op__stage" id="opStage">
+    <div class="op__top mono"><span>[ TRABALHO DE FOTOGRAFIA ]</span><span>[ FACULDADE · 2026 ]</span></div>
+    <h1 class="op__title display" id="opTitle">ENSAIOS<br>FOTOGRÁFICOS</h1>
+    <p class="op__sub mono" id="opSub">MODA · VINHO · PERFUME · RETRATO</p>
+    <span class="op__label mono" id="opLabel">[ EQUIPE ]</span>
+    <ol class="op__names" id="opNames"></ol>
+    <span class="op__count mono" id="opCount"></span>
+    <span class="op__hint mono" id="opHint">ROLE PARA BAIXO ↓</span>
+  </div>
+</section>
+
 <header class="entry" id="moda">
   <div class="entry__bg" aria-hidden="true"></div>
   <span class="tag entry__tl">[ HOME PAGE ]</span>
@@ -172,6 +187,7 @@
      ÍNDICE DE CAPÍTULOS (fixo)
      ========================================================== -->
 <nav class="chapters" aria-label="Capítulos">
+  <a href="#inicio" data-ch="inicio"><b>00</b><span>EQUIPE</span></a>
   <a href="#moda" data-ch="moda"><b>01</b><span>MODA</span></a>
   <a href="#vinho" data-ch="vinho"><b>02</b><span>VINHO</span></a>
   <a href="#perfume" data-ch="perfume"><b>03</b><span>PERFUME</span></a>
@@ -320,17 +336,91 @@
 </section>
 
 <!-- ==========================================================
-     CAPÍTULO 04 — RETRATO (placeholder) + créditos
+     TRANSIÇÃO 3 — PERFUME → RETRATO
+     diafragma de câmera fecha e abre
      ========================================================== -->
-<footer class="end" id="retrato">
-  <span class="end__num">04</span>
-  <h2 class="end__title">RETRATO</h2>
-  <p class="end__soon">[ EM BREVE — ESPERANDO AS FOTOS ]</p>
-  <div class="end__credits">
-    <span>TRABALHO DE FOTOGRAFIA · FACULDADE · 2026</span>
-    <span>MODA · VINHO · PERFUME · RETRATO</span>
+<section class="tr tr--iris" id="tr3" aria-hidden="true">
+  <div class="tr__stage">
+    <div class="iris__a"><span class="iris__word">Perfume</span></div>
+    <div class="iris__b" style="background-image:url(assets/ret-hero.jpg)">
+      <div class="iris__title"><span>04</span>RETRATO</div>
+    </div>
+    <canvas class="tr__canvas" id="iris"></canvas>
+    <div class="iris__flash" id="irisFlash"></div>
   </div>
-</footer>
+</section>
+
+<!-- ==========================================================
+     CAPÍTULO 04 — RETRATO
+     ========================================================== -->
+<section class="ret" id="retrato">
+  <div class="rhero" id="rhero">
+    <div class="rhero__img" id="rheroImg" style="background-image:url(assets/ret-hero.jpg)"></div>
+    <header class="rnav">
+      <a class="rlogo" href="#retrato">RETRATO</a>
+      <ul><li><a href="#r1">Ensaio</a></li><li><a href="#r2">Paisagem</a></li><li><a href="#r3">Detalhe</a></li></ul>
+      <a class="racc" href="#inicio"><svg viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.6"/><path d="M3 13.5c1-2.4 3-3.4 5-3.4s4 1 5 3.4"/><circle cx="8" cy="8" r="6.5"/></svg>Equipe</a>
+    </header>
+    <div class="rfollow"><span>Siga</span><i></i>
+      <svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="2.5"/><circle cx="8" cy="8" r="2"/></svg>
+    </div>
+    <ol class="rprog" id="rprog"><li class="on">Início</li><li>01</li><li>02</li><li>03</li></ol>
+    <div class="rhero__txt">
+      <span class="rkick"><i></i>UM ENSAIO DE RETRATO</span>
+      <h2>Pessoas, Luz<br>E O Que Fica Em Volta</h2>
+      <a class="rdown" href="#r1">role para baixo <span>↓</span></a>
+    </div>
+  </div>
+
+  <article class="rblock" id="r1">
+    <span class="rnum">01</span>
+    <div class="rtext">
+      <span class="rkick"><i></i>PRIMEIRA AULA</span>
+      <h3>Que tipo de retrato<br>você enxerga?</h3>
+      <p>Na primeira saída, cada um escolheu uma pessoa e um lugar. A regra era simples: a paisagem tinha que dizer algo sobre quem estava nela — escala, silêncio, direção do olhar.</p>
+      <button class="rmore" data-i="0">ver foto <span>→</span></button>
+    </div>
+    <figure class="rimg"><img src="assets/ret-1.jpg" alt="Pessoa caminhando numa trilha"></figure>
+  </article>
+
+  <article class="rblock rblock--flip" id="r2">
+    <span class="rnum">02</span>
+    <div class="rtext">
+      <span class="rkick"><i></i>LUZ NATURAL</span>
+      <h3>Escolhendo a luz<br>certa na hora certa</h3>
+      <p>Sem flash e sem rebatedor: só o céu nublado como softbox. Aprendemos a esperar a nuvem passar, a ler a direção da luz e a medir pela pele, não pelo fundo.</p>
+      <button class="rmore" data-i="1">ver foto <span>→</span></button>
+    </div>
+    <figure class="rimg"><img src="assets/ret-2.jpg" alt="Pessoa sobre uma pedra olhando as montanhas"></figure>
+  </article>
+
+  <article class="rblock" id="r3">
+    <span class="rnum">03</span>
+    <div class="rtext">
+      <span class="rkick"><i></i>O DETALHE É A CHAVE</span>
+      <h3>Entender o enquadre<br>e o tempo</h3>
+      <p>Mãos, objetos, um gesto: às vezes o retrato não mostra o rosto. Fechamos o enquadramento para contar a história por um detalhe — e esperamos o momento exato.</p>
+      <button class="rmore" data-i="2">ver foto <span>→</span></button>
+    </div>
+    <figure class="rimg"><img src="assets/ret-3.jpg" alt="Mão segurando uma bússola"></figure>
+  </article>
+
+  <footer class="rfoot">
+    <div>
+      <span class="rlogo">RETRATO</span>
+      <p>Um trabalho de fotografia em quatro<br>capítulos: moda, vinho, perfume e retrato.</p>
+    </div>
+    <div>
+      <h4>Capítulos</h4>
+      <a href="#moda">Moda</a><a href="#vinho">Vinho</a><a href="#perfume">Perfume</a><a href="#retrato">Retrato</a>
+    </div>
+    <div>
+      <h4>Equipe</h4>
+      <a href="#inicio">Participantes</a><a href="#inicio">Professor(a)</a><a href="#inicio">Curso</a>
+    </div>
+    <p class="rcopy">© 2026 · Trabalho acadêmico de fotografia · fotos dos alunos</p>
+  </footer>
+</section>
 
 <div class="lightbox" id="lightbox" hidden>
   <button class="lightbox__x" id="lbClose" aria-label="Fechar">×</button>
