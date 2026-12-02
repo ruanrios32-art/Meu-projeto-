@@ -357,7 +357,7 @@ function figBack(c, x, y, h, o = {}) {
   for (let k = 1; k < 7; k++) { const q = k / 7; c.beginPath(); c.moveTo(lerp(0.17, 0.26, q), lerp(-0.71, -0.49, q)); c.lineTo(lerp(0.165, 0.245, q), lerp(-0.62, -0.475, q)); c.stroke(); }
   c.fillStyle = '#3a2f25'; c.strokeStyle = INK(0.85); c.lineWidth = 1.4 * px;
   c.beginPath(); c.ellipse(0.284, -0.452, 0.013, 0.016, 0.3, 0, 7); c.fill(); c.stroke();
-  c.translate(0.284, -0.445); c.rotate(-L.ang); lantern(c, 0.13, lit, fl, px);
+  if (!o.noLantern) { c.translate(0.284, -0.445); c.rotate(-L.ang); lantern(c, 0.13, lit, fl, px); }
   c.restore();
   return L;
 }
@@ -445,6 +445,107 @@ function figFront(c, x, y, h, o = {}) {
   c.restore();
   return L;
 }
+
+// ---------- mar, fogo, chuva, figura de luz (compartilhados) ----------
+function sea(c, t, y0, o = {}) {
+  const amp = o.amp ?? 6, spd = o.spd ?? 1, N = o.n ?? 40, a0 = o.a ?? 1;
+  c.fillStyle = o.fill ?? '#080b12'; c.fillRect(-60, y0 - 2, W + 120, H - y0 + 80);
+  c.lineCap = 'round';
+  for (let i = 0; i < N; i++) {
+    const k = i / (N - 1), y = y0 + Math.pow(k, 1.8) * (H - y0 + 80), A = amp * (0.3 + 2.4 * k);
+    c.strokeStyle = INK(lerp(0.5, 0.24, k) * a0); c.lineWidth = lerp(1, 2.3, k);
+    c.beginPath();
+    for (let X = -30; X <= W + 30; X += 10) {
+      const yy = y + Math.sin(X * (0.012 - k * 0.006) + t * 1.3 * spd + i * 1.7) * A + Math.sin(X * 0.031 + t * 2.1 * spd + i) * A * 0.35;
+      X < -20 ? c.moveTo(X, yy) : c.lineTo(X, yy);
+    }
+    c.stroke();
+  }
+  c.strokeStyle = INK(0.8 * a0); c.lineWidth = 1.8; c.beginPath(); c.moveTo(-20, y0); c.lineTo(W + 20, y0); c.stroke();
+  if (o.glowX !== undefined && o.glowA > 0) {
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 28; i++) {
+      const k = i / 27, y = y0 + 4 + Math.pow(k, 1.8) * (H - y0), wd = lerp(24, 300, k) * (o.glowW ?? 1), xo = Math.sin(t * 2 + i * 1.3) * 12 * k;
+      c.strokeStyle = GOLDL(0.55 * (1 - k * 0.6) * o.glowA); c.lineWidth = 2 + 3 * k;
+      c.beginPath(); c.moveTo(o.glowX - wd / 2 + xo, y); c.lineTo(o.glowX + wd / 2 + xo, y); c.stroke();
+    }
+    c.restore();
+  }
+}
+function tongue(c, x, y, h, w, t, ph, a) {
+  const s1 = Math.sin(t * 3.3 + ph) * 0.16, s2 = Math.sin(t * 5.1 + ph * 1.7) * 0.08;
+  const tipX = x + h * (s1 + s2), tipY = y - h * (0.92 + 0.08 * Math.sin(t * 6 + ph));
+  const p = new Path2D();
+  p.moveTo(x - w, y);
+  p.bezierCurveTo(x - w * 1.2, y - h * 0.35, x - w * 0.2 + h * s1 * 0.6, y - h * 0.55, tipX - h * s2 * 0.5, tipY + h * 0.18);
+  p.quadraticCurveTo(tipX - h * s1 * 0.3, tipY + h * 0.05, tipX, tipY);
+  p.bezierCurveTo(tipX + w * 0.3, tipY + h * 0.3, x + w * 0.9 + h * s1 * 0.4, y - h * 0.4, x + w, y);
+  p.closePath();
+  const g = c.createLinearGradient(0, y, 0, tipY);
+  g.addColorStop(0, `rgba(220,118,46,${0.42 * a})`); g.addColorStop(0.7, `rgba(150,60,25,${0.15 * a})`); g.addColorStop(1, 'rgba(120,40,20,0)');
+  c.fillStyle = g; c.fill(p);
+  c.strokeStyle = `rgba(255,200,120,${0.9 * a})`; c.lineWidth = Math.max(1.1, h / 140); c.stroke(p);
+  c.strokeStyle = `rgba(255,220,160,${0.4 * a})`; c.lineWidth = Math.max(0.8, h / 220);
+  c.beginPath(); c.moveTo(x, y - h * 0.03); c.quadraticCurveTo(x + h * s1 * 0.5, y - h * 0.45, lerp(x, tipX, 0.85), lerp(y, tipY, 0.7)); c.stroke();
+}
+function flame(c, x, y, h, t, ph, a = 1) {
+  const w = h * 0.13;
+  tongue(c, x - w * 1.3, y, h * 0.62, w * 0.8, t, ph + 1.3, a * 0.85);
+  tongue(c, x + w * 1.3, y, h * 0.55, w * 0.8, t, ph + 2.6, a * 0.85);
+  tongue(c, x, y, h, w, t, ph, a);
+}
+function fireGlow(c, x, y, r, a) {
+  if (a <= 0) return;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(230,120,50,${a})`); g.addColorStop(0.5, `rgba(160,60,30,${a * 0.4})`); g.addColorStop(1, 'rgba(120,40,20,0)');
+  c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore();
+}
+function embers(c, t, x0, x1, yb, n, a = 1, rise = 1100) {
+  for (let i = 0; i < n; i++) {
+    const q = ((i * 0.137) + t * 0.18) % 1, x = lerp(x0, x1, (i * 0.618) % 1) + Math.sin(t * 2 + i) * 25, y = yb - q * rise;
+    c.fillStyle = `rgba(255,${180 + (i % 3) * 25},110,${a * 0.85 * Math.sin(q * Math.PI)})`;
+    c.beginPath(); c.arc(x, y, 1.5 + (i % 3), 0, 7); c.fill();
+  }
+}
+function robePath() {
+  const p = new Path2D();
+  p.moveTo(-0.055, -0.835);
+  p.bezierCurveTo(-0.12, -0.82, -0.17, -0.8, -0.19, -0.74);
+  p.bezierCurveTo(-0.215, -0.55, -0.24, -0.25, -0.27, 0);
+  p.bezierCurveTo(-0.1, 0.02, 0.1, 0.02, 0.27, 0);
+  p.bezierCurveTo(0.24, -0.25, 0.215, -0.55, 0.19, -0.74);
+  p.bezierCurveTo(0.17, -0.8, 0.12, -0.82, 0.055, -0.835);
+  p.closePath(); return p;
+}
+function lightFigure(c, x, y, h, t, a = 1) {
+  if (a <= 0) return;
+  glowAt(c, x, y - h * 0.55, h * 0.95, 0.38 * a);
+  c.save(); c.translate(x, y); c.scale(h, h); const px = 1 / h;
+  const robe = robePath();
+  const g = c.createLinearGradient(0, -0.9, 0, 0);
+  g.addColorStop(0, `rgba(255,232,176,${0.5 * a})`); g.addColorStop(1, `rgba(236,180,90,${0.1 * a})`);
+  c.fillStyle = g; c.fill(robe);
+  c.save(); c.clip(robe); c.strokeStyle = GOLDL(0.32 * a); c.lineWidth = 1.2 * px;
+  for (let i = 0; i <= 30; i++) { const u = i / 30, x0 = lerp(-0.3, 0.3, u); c.beginPath(); c.moveTo(x0 * 0.35, -0.84); c.quadraticCurveTo(x0 * 0.85, -0.45, x0, 0.02); c.stroke(); }
+  c.restore();
+  c.shadowColor = GOLD(a); c.shadowBlur = 22; c.strokeStyle = GOLDL(0.95 * a); c.lineWidth = 2.2 * px; c.stroke(robe);
+  c.beginPath(); c.ellipse(0, -0.905, 0.056, 0.068, 0, 0, 7); c.fillStyle = `rgba(255,238,196,${0.55 * a})`; c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(-0.056, -0.92); c.quadraticCurveTo(-0.074, -0.85, -0.06, -0.8); c.moveTo(0.056, -0.92); c.quadraticCurveTo(0.074, -0.85, 0.06, -0.8); c.stroke();
+  c.shadowBlur = 0;
+  c.strokeStyle = GOLDL(0.45 * a); c.lineWidth = 1.5 * px; c.beginPath(); c.arc(0, -0.905, 0.11, 0, 7); c.stroke();
+  c.strokeStyle = GOLDL(0.55 * a); c.beginPath(); c.moveTo(-0.2, -0.5); c.quadraticCurveTo(0, -0.47, 0.2, -0.5); c.stroke();
+  c.restore();
+}
+function rain(c, t, a, ang = 0.28, n = 160) {
+  c.strokeStyle = INK(0.2 * a); c.lineWidth = 1.2; c.beginPath();
+  for (let i = 0; i < n; i++) {
+    const L = 40 + (i % 5) * 18, x = ((i * 97.3 + t * 1500 * ang) % (W + 400)) - 200, y = ((i * 173.1 + t * 1500) % (H + 200)) - 100;
+    c.moveTo(x, y); c.lineTo(x - ang * L, y - L);
+  }
+  c.stroke();
+}
+function coldTint(c, a) { if (a <= 0) return; c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgba(120,150,200,${a})`; c.fillRect(0, 0, W, H); c.restore(); }
 
 // ---------- camadas pré-montadas ----------
 function engineInit() {
