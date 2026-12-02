@@ -118,12 +118,44 @@
           </div>
         </div>
       </article>
-      <!-- cards gerados via JS a partir de PRODUCTS -->
+      <div class="intro">
+        <span class="tag tiny">[ LOOKBOOK ] &nbsp;[ SERIES_01 ]</span>
+        <p class="display intro__title">SCROLL<br>THE LINE-UP</p>
+        <p class="mono intro__text">DESÇA A PÁGINA PARA PASSAR<br>OS LOOKS PARA O LADO.<br>O LOOK NO CENTRO É O SELECIONADO.</p>
+        <span class="mono intro__hint">↓ &nbsp;SCROLL &nbsp;/ &nbsp;← → &nbsp;/ &nbsp;DRAG</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RUNWAY (carrossel horizontal guiado pelo scroll) ============ -->
+  <section class="runway" id="runway" aria-label="Line-up da coleção">
+    <div class="stage" id="stage">
+      <div class="stage__top mono">
+        <span class="tag tiny">[ LINE-UP ] &nbsp;[ <span id="rwFilter">ALL</span> ]</span>
+        <span class="stage__count"><b id="rwNow">01</b> / <span id="rwTotal">08</span></span>
+      </div>
+      <div class="stage__ghost display" id="rwGhost" aria-hidden="true">AURORA</div>
+      <div class="stage__floor" aria-hidden="true"></div>
+      <div class="track" id="track"></div>
+
+      <button class="nav-arrow nav-arrow--l" id="rwPrev" aria-label="Look anterior"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="nav-arrow nav-arrow--r" id="rwNext" aria-label="Próximo look"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+
+      <div class="look-info" id="lookInfo" aria-live="polite">
+        <p class="mono look-info__name" id="liName"></p>
+        <p class="mono card__colors look-info__colors" id="liColors"></p>
+        <div class="look-info__buy">
+          <span class="mono look-info__price" id="liPrice"></span>
+          <button class="pill mono" id="liAdd">ADD TO CART</button>
+        </div>
+      </div>
+
+      <div class="stage__progress" aria-hidden="true"><i id="rwBar"></i></div>
     </div>
   </section>
 
   <!-- ============ MANIFESTO ============ -->
-  <section class="manifesto">
+  <section class="manifesto" id="manifesto">
     <p class="mono manifesto__l">FRZN WAS BORN IN<br>THE MOUNTAINS.NOT<br>AS A TREND, BUT AS<br>A RESPONSE</p>
     <span class="tag tiny manifesto__proto">[ PROTOCOL: ALTITUDE OPS_01 ]</span>
     <p class="mono manifesto__r">FOR THOSE WHO<br>CLIMB. NOT FOR<br>THE CROWD</p>

@@ -314,6 +314,107 @@ ul { list-style: none; }
 .card__colors i { display: inline-block; width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: 50%; }
 .card__price { font-size: calc(var(--u) * 6.2); color: var(--muted); margin-top: calc(var(--u) * 6); }
 
+/* ---------- intro ao lado do Aurora ---------- */
+.intro {
+  grid-column: span 3;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-left: calc(var(--u) * 40);
+  border-left: 1px solid rgba(232, 240, 247, .18);
+  margin-left: calc(var(--u) * 20);
+}
+.intro__title { font-size: calc(var(--u) * 30); margin: calc(var(--u) * 10) 0 calc(var(--u) * 12); }
+.intro__text { font-size: calc(var(--u) * 6.6); line-height: 1.55; color: var(--ice-2); }
+.intro__hint { font-size: calc(var(--u) * 6); margin-top: calc(var(--u) * 16); color: var(--muted); letter-spacing: .08em; }
+
+/* =========================================================
+   RUNWAY — carrossel horizontal guiado pelo scroll
+   ========================================================= */
+.runway {
+  position: relative;
+  background: var(--panel);
+  /* altura definida via JS: 100vh + n × passo */
+}
+.stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(48% 55% at 50% 58%, rgba(175, 197, 218, .28), transparent 72%),
+    linear-gradient(180deg, var(--panel) 0%, #48627a 100%);
+  touch-action: pan-y;
+  user-select: none;
+}
+.stage__top {
+  position: absolute; z-index: 6; inset: calc(var(--u) * 22) calc(var(--u) * 32) auto;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.stage__count { font-size: calc(var(--u) * 8); color: var(--ice-2); letter-spacing: .08em; }
+.stage__count b { color: var(--ice); font-weight: 500; font-size: 1.6em; }
+.stage__ghost {
+  position: absolute; left: 50%; top: 40%;
+  transform: translate(-50%, -50%);
+  font-size: calc(var(--u) * 150);
+  line-height: .8;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 240, 247, .16);
+  pointer-events: none;
+  transition: opacity .35s;
+}
+.stage__floor {
+  position: absolute; left: 0; right: 0; top: 79%;
+  height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 240, 247, .35), transparent);
+}
+
+.track { position: absolute; inset: 0; }
+.look {
+  position: absolute; left: 50%; top: 79%;
+  height: 64%;
+  aspect-ratio: 346 / 534;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+}
+.look img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; pointer-events: none; -webkit-user-drag: none; }
+.look::after { /* sombra no chão */
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -2.5%;
+  height: 6%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20, 32, 44, .55), transparent);
+  z-index: -1;
+}
+.look:focus-visible { outline: 1px dashed var(--ice); outline-offset: 6px; }
+
+.nav-arrow {
+  position: absolute; z-index: 6; top: 50%;
+  width: calc(var(--u) * 26); height: calc(var(--u) * 26);
+  border: 1px solid var(--line); border-radius: 50%;
+  display: grid; place-items: center;
+  transition: background .2s, opacity .2s;
+}
+.nav-arrow:hover { background: rgba(244, 247, 251, .12); }
+.nav-arrow:disabled { opacity: .25; cursor: default; }
+.nav-arrow svg { width: 40%; height: 40%; fill: none; stroke: var(--ice); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.nav-arrow--l { left: calc(var(--u) * 32); }
+.nav-arrow--r { right: calc(var(--u) * 32); }
+
+.look-info {
+  position: absolute; z-index: 6; left: 50%; top: 83%;
+  transform: translateX(-50%);
+  text-align: center;
+  transition: opacity .25s, transform .25s;
+}
+.look-info.swap { opacity: 0; transform: translate(-50%, 6px); }
+.look-info__name { font-size: calc(var(--u) * 7.4); line-height: 1.45; }
+.look-info__colors { justify-content: center; font-size: calc(var(--u) * 6.6); margin-top: calc(var(--u) * 3); }
+.look-info__buy { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 12); margin-top: calc(var(--u) * 8); }
+.look-info__price { font-size: calc(var(--u) * 9); color: var(--ice-2); }
+
+.stage__progress {
+  position: absolute; left: calc(var(--u) * 32); right: calc(var(--u) * 32); bottom: calc(var(--u) * 20);
+  height: 1px; background: rgba(232, 240, 247, .2);
+}
+.stage__progress i { display: block; height: 100%; width: 0; background: var(--ice); }
+
 /* ---------- MANIFESTO ---------- */
 .manifesto {
   position: relative;
@@ -344,13 +445,14 @@ ul { list-style: none; }
 /* ---------- toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 50;
-  transform: translate(-50%, 140%);
+  transform: translate(-50%, calc(100% + 40px));
+  visibility: hidden;
   background: var(--nav); color: var(--ice);
   font-size: 12px; padding: 10px 16px; border-radius: 6px;
   box-shadow: 0 10px 30px rgba(20, 35, 50, .35);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1);
 }
-.toast.show { transform: translate(-50%, 0); }
+.toast.show { transform: translate(-50%, 0); visibility: visible; }
 
 /* ---------- entrada ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -419,6 +521,24 @@ ul { list-style: none; }
   .card__media::after { font-size: 9px; padding: 4px 10px; }
   .card__name, .card__colors, .card__price { font-size: 9.5px; }
   .card__colors i { width: 8px; height: 8px; }
+
+  .intro { grid-column: 1 / -1; border-left: 0; margin: 0; padding: 4px 0 0; }
+  .intro__title { font-size: 34px; }
+  .intro__text { font-size: 10px; }
+  .intro__hint { font-size: 9px; }
+  .stage__top { inset: 18px 16px auto; }
+  .stage__count { font-size: 11px; }
+  .stage__ghost { font-size: 34vw; top: 36%; }
+  .look { height: 52%; top: 72%; }
+  .stage__floor { top: 72%; }
+  .look-info { top: 76%; width: 90%; }
+  .look-info__name { font-size: 11px; }
+  .look-info__colors { font-size: 10px; }
+  .look-info__price { font-size: 13px; }
+  .look-info .pill { font-size: 11px; padding: 8px 14px; border-radius: 6px; }
+  .nav-arrow { width: 38px; height: 38px; top: 44%; }
+  .nav-arrow--l { left: 10px; } .nav-arrow--r { right: 10px; }
+  .stage__progress { left: 16px; right: 16px; bottom: 16px; }
 
   .manifesto { height: 150vw; min-height: 520px; font-size: 10px; background-position: 60% center; }
   .manifesto__l { left: 16px; top: 28px; }
