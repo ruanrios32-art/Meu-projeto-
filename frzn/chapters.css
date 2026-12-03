@@ -729,3 +729,20 @@
   .wbig--r { writing-mode: vertical-rl; font-size: 64px; top: 120px; right: 12px; left: auto; }
   .wbig--r small { display: none; }
 }
+
+/* =========================================================
+   TRANSIÇÃO 3 — revelação no quarto escuro
+   ========================================================= */
+.dev { background: var(--cream); }
+.dev__lamp { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 60% 45% at 50% -5%, rgba(255, 60, 50, .55), rgba(255, 30, 30, .12) 55%, transparent 80%); }
+.dev__word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--serif); font-style: italic; font-size: min(18vw, 30vh); color: var(--brown); white-space: nowrap; }
+.tr--dev .tr__canvas { z-index: 1; }
+.dev__paper { position: absolute; z-index: 2; left: 50%; top: 50%; opacity: 0; background: #f4efe6; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .55); will-change: transform; transform-origin: 50% 50%; }
+.dev__paper img { position: absolute; inset: calc(var(--b, 12) * 1px); width: calc(100% - var(--b, 12) * 2px); height: calc(100% - var(--b, 12) * 2px); object-fit: cover; opacity: 0; }
+.dev__safe { position: absolute; inset: 0; background: #c0503f; mix-blend-mode: multiply; opacity: .6; pointer-events: none; }
+.dev__title { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; color: #f6ece4; text-align: center; white-space: nowrap;
+  font-family: "DM Serif Display", serif; font-size: min(15vw, 24vh); line-height: 1; text-shadow: 0 10px 50px rgba(0, 0, 0, .6); }
+.dev__title span { display: block; font-family: "Outfit", sans-serif; font-size: 12px; letter-spacing: .5em; color: #e9b27a; margin-bottom: 14px; text-transform: uppercase; }
+.dev__cap { position: absolute; z-index: 3; left: 50%; bottom: 7vh; transform: translateX(-50%); font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #ff8a7a; opacity: 0; }
