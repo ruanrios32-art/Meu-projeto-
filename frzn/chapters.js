@@ -191,7 +191,7 @@
 
     // bico do frasco (posição medida na foto)
     const r = mb.getBoundingClientRect(), cr = cv2.getBoundingClientRect();
-    const nx = (r.left - cr.left + r.width * .34) * DPR, ny = (r.top - cr.top + r.height * .08) * DPR;
+    const nx = (r.left - cr.left + r.width * .39) * DPR, ny = (r.top - cr.top + r.height * .08) * DPR;
     const D = Math.hypot(W, H);
 
     // névoa

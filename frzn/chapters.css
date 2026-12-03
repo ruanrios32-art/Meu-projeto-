@@ -757,3 +757,4 @@
 .pabout__img img { width: auto; height: 92%; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .5)); }
 @media (max-width: 820px) { .pabout__img { height: 380px; } }
 .pabout__img img { position: absolute; left: 50%; top: 12%; height: 80%; width: auto; translate: -50% 0; }
+.mist__bottle { aspect-ratio: 673 / 1464; -webkit-mask-image: none; mask-image: none; }
