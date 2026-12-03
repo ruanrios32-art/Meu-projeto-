@@ -341,79 +341,44 @@
   }
 
   // =======================================================
-  // TRANSIÇÃO 3 — revelação: a luz vermelha do quarto escuro
-  // acende, o papel cai na bandeja e o retrato aparece nele
+  // TRANSIÇÃO 3 — diafragma da câmera fecha e abre
   // =======================================================
-  const tr3 = $("tr3"), devStage = $("devStage"), cv4 = $("devCv"), c4 = cv4.getContext("2d");
-  const devPaper = $("devPaper"), devImg = $("devImg"), devSafe = $("devSafe"), devWord = $("devWord"),
-        devLamp = $("devLamp"), devTitle = $("devTitle"), devCap = $("devCap");
-  const CREAM = [240, 226, 208], RED = [46, 6, 8], END = [26, 13, 7];
-  const lerp3 = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  const R4 = rng(77);
-  const specks = Array.from({ length: 40 }, () => ({ x: R4(), y: R4(), r: .5 + R4() * 1.6, s: .2 + R4() * .8, ph: R4() * 6.28 }));
-  function drawDev(time) {
+  const tr3 = $("tr3"), cv4 = $("iris"), c4 = cv4.getContext("2d");
+  const irisA = tr3.querySelector(".iris__a"), irisB = tr3.querySelector(".iris__b");
+  function drawIris() {
     const p = stickyProgress(tr3);
-    const lamp = ease(seg(p, .02, .22));        // luz vermelha acende
-    const drop = easeOut(seg(p, .18, .36));     // papel cai na bandeja
-    const dev = seg(p, .34, .72);               // imagem revelando
-    const lights = ease(seg(p, .74, .9));       // luz normal volta
-    const zoom = ease(seg(p, .74, 1));          // aproxima até preencher
-
-    const bg = lights > 0 ? lerp3(RED, END, lights) : lerp3(CREAM, RED, lamp);
-    devStage.style.backgroundColor = `rgb(${bg})`;
-    devLamp.style.opacity = lamp * (1 - lights);
-    devWord.style.opacity = 1 - lamp;
-    devWord.style.transform = `translate(-50%, -50%) scale(${1 + lamp * .15})`;
-    devWord.style.filter = `blur(${lamp * 10}px)`;
-
-    // papel: cai girando, assenta, depois endireita e cresce
-    const W = innerWidth, H = innerHeight;
-    const ph = Math.min(H * .66, W * 1.05), pw = ph * .78;
-    const cover = H / ph;  // termina com a altura da tela, sem cortar o rosto
-    const sc = (1.25 - drop * .25) * (1 + (cover - 1) * zoom);
-    const rot = (1 - drop) * -14 + drop * (1 - zoom) * -3;
-    const ty = (1 - drop) * -H * .12;
-    devPaper.style.width = `${pw}px`; devPaper.style.height = `${ph}px`;
-    devPaper.style.opacity = drop > 0 ? Math.min(1, drop * 3) : 0;
-    devPaper.style.transform = `translate(-50%, calc(-50% + ${ty}px)) rotate(${rot}deg) scale(${sc})`;
-    devPaper.style.setProperty("--b", 12 * (1 - ease(seg(p, .74, .84))));
-    devPaper.style.boxShadow = `0 30px 70px rgba(0,0,0,${(.55 * (1 - zoom)).toFixed(3)})`;
-
-    // a imagem surge do papel branco: primeiro as sombras, depois os detalhes
-    const d1 = ease(dev);
-    devImg.style.opacity = Math.min(1, d1 * 1.6);
-    devImg.style.filter = `brightness(${(3 - d1 * 1.85 + lights * .1).toFixed(3)}) contrast(${(.3 + d1 * .78).toFixed(3)}) grayscale(${(1 - lights).toFixed(3)})`;
-    devSafe.style.opacity = (1 - lights) * .6;
-
-    // ondas do líquido e poeira na luz vermelha
-    const C = cv4.width, Hh = cv4.height;
-    c4.clearRect(0, 0, C, Hh);
-    const vis = lamp * (1 - lights);
-    if (vis > .01) {
-      const cx = C / 2, cy = Hh / 2, base = pw * DPR * .62;
-      for (let i = 0; i < 4; i++) {
-        const k = ((time / 3200 + i / 4) % 1);
-        const rr = base + k * Math.max(C, Hh) * .5;
-        c4.strokeStyle = `rgba(255,90,80,${(.22 * (1 - k) * vis * drop).toFixed(3)})`;
-        c4.lineWidth = 1.2 * DPR;
-        c4.beginPath(); c4.ellipse(cx, cy, rr, rr * .9, 0, 0, Math.PI * 2); c4.stroke();
+    const W = cv4.width, H = cv4.height, D = Math.hypot(W, H) / 2;
+    const second = p >= .5;
+    irisA.style.visibility = second ? "hidden" : "visible";
+    irisB.style.visibility = second ? "visible" : "hidden";
+    const k = second ? ease(seg(p, .54, .92)) : 1 - ease(seg(p, .08, .46));
+    const R = k * D * 1.08;
+    const rot = p * 2.4;
+    c4.clearRect(0, 0, W, H);
+    if (k < 1) {
+      const n = 7, cx = W / 2, cy = H / 2, pts = [];
+      for (let i = 0; i < n; i++) { const a = rot + i * Math.PI * 2 / n; pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+      c4.fillStyle = "#0a0d10";
+      c4.beginPath(); c4.rect(0, 0, W, H);
+      c4.moveTo(...pts[0]); for (let i = 1; i < n; i++) c4.lineTo(...pts[i]); c4.closePath();
+      c4.fill("evenodd");
+      // lâminas
+      c4.strokeStyle = "rgba(255,255,255,.13)"; c4.lineWidth = 1.2 * DPR;
+      for (let i = 0; i < n; i++) {
+        const [x1, y1] = pts[i], [x0, y0] = pts[(i + n - 1) % n];
+        const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1;
+        c4.beginPath(); c4.moveTo(x1, y1); c4.lineTo(x1 + dx / L * D * 2, y1 + dy / L * D * 2); c4.stroke();
       }
-      for (const s of specks) {
-        const x = (s.x + Math.sin(time / 4000 + s.ph) * .02) * C;
-        const y = ((s.y - time * s.s / 60000) % 1 + 1) % 1 * Hh;
-        c4.fillStyle = `rgba(255,120,100,${(.45 * vis * (.5 + .5 * Math.sin(time / 700 + s.ph))).toFixed(3)})`;
-        c4.beginPath(); c4.arc(x, y, s.r * DPR, 0, Math.PI * 2); c4.fill();
-      }
+      // brilho do anel
+      const g = c4.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.25 + 1);
+      g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.3, "rgba(255,255,255,.06)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      c4.fillStyle = g; c4.fillRect(0, 0, W, H);
     }
-
-    // título e cronômetro do revelador
-    const tp = easeOut(seg(p, .8, .97));
-    devTitle.style.opacity = tp;
-    devTitle.style.transform = `translate(-50%, calc(-50% + ${(1 - tp) * 30}px))`;
-    devTitle.style.letterSpacing = `${(.3 - tp * .28).toFixed(3)}em`;
-    const secs = Math.round(dev * 90);
-    devCap.textContent = `revelador · ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-    devCap.style.opacity = drop * (1 - lights);
+    $("irisFlash").style.opacity = Math.max(0, 1 - Math.abs(p - .5) / .04) * .7;
+    const title = tr3.querySelector(".iris__title");
+    const tp = easeOut(seg(p, .62, .9));
+    title.style.opacity = tp;
+    title.style.transform = `translate(-50%, calc(-50% + ${(1 - tp) * 24}px))`;
   }
 
   // =======================================================
@@ -560,7 +525,7 @@
     if (near(whero)) drawWineHero(reduced ? 0 : time);
     if (near(phero) || near(pFlower)) drawPerf();
     if (near(opening)) drawOpening();
-    if (near(tr3)) { fit(cv4); drawDev(reduced ? 0 : time); }
+    if (near(tr3)) { fit(cv4); drawIris(); }
     if (near(dark)) drawDark(reduced ? 0 : time);
     if (near($("wgal"))) drawWgal();
     chapterNow();
