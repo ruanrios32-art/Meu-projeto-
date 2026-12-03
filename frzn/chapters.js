@@ -100,9 +100,9 @@
 
   function drawVeins(p) {
     const W = cv1.width, H = cv1.height, ctx = c1;
-    // fundo: o azul da página escurecendo levemente
+    // fundo: o creme do perfume
     const blue = ctx.createLinearGradient(0, 0, 0, H);
-    blue.addColorStop(0, "#afc5da"); blue.addColorStop(1, "#8ea6bd");
+    blue.addColorStop(0, "#f5efe7"); blue.addColorStop(1, "#e6dccf");
     ctx.fillStyle = blue; ctx.fillRect(0, 0, W, H);
 
     const grow = seg(p, .02, .5) * 1.25;          // quanto as veias já cresceram
@@ -155,6 +155,86 @@
     }
 
     const t = $("tr1Title"), tp = easeOut(seg(p, .7, .92));
+    t.style.opacity = tp;
+    t.style.transform = `translate(-50%, -50%) scale(${1.12 - .12 * tp})`;
+    t.style.letterSpacing = `${(1 - tp) * .3}em`;
+  }
+
+  // =======================================================
+  // TRANSIÇÃO 4 — o vinho congela e vira o azul da moda
+  // =======================================================
+  const tr4 = $("tr4"), cv5 = $("frost"), c5 = cv5.getContext("2d");
+  let frost = [], flakes = [];
+  function buildFrost() {
+    const W = cv5.width, H = cv5.height, R = rng(31);
+    frost = [];
+    const reach = Math.hypot(W, H) * .6, step = Math.max(W, H) * .014;
+    function arm(x, y, ang, dist, depth, maxLen) {
+      let len = 0;
+      while (len < maxLen) {
+        ang += (R() - .5) * .18;                        // cristal: quase reto
+        const nx = x + Math.cos(ang) * step, ny = y + Math.sin(ang) * step;
+        frost.push({ x1: x, y1: y, x2: nx, y2: ny, t: dist / reach, w: Math.max(.5, 3.4 - depth * 1.1) * DPR });
+        x = nx; y = ny; len += step; dist += step;
+        if (depth < 3 && R() < .16) {                  // galhos a 60°, como gelo
+          const s = R() < .5 ? -1 : 1;
+          arm(x, y, ang + s * 1.05, dist, depth + 1, maxLen * (.22 + R() * .25));
+        }
+      }
+    }
+    const roots = [];
+    for (let i = 0; i < 6; i++) roots.push([-4, H * (i + .5) / 6, 0]);
+    for (let i = 0; i < 6; i++) roots.push([W + 4, H * (i + .5) / 6, Math.PI]);
+    for (let i = 0; i < 5; i++) roots.push([W * (i + .5) / 5, -4, Math.PI / 2]);
+    for (let i = 0; i < 5; i++) roots.push([W * (i + .5) / 5, H + 4, -Math.PI / 2]);
+    roots.forEach(([x, y, a]) => arm(x, y, a + (R() - .5) * .8, 0, 0, reach * (.4 + R() * .35)));
+    flakes = Array.from({ length: 90 }, () => ({ x: R(), y: R(), r: (1 + R() * 2.6) * DPR, sp: .3 + R() * .8, ph: R() * 6.28 }));
+  }
+  function drawFrost(p, time) {
+    const W = cv5.width, H = cv5.height, ctx = c5;
+    const red = ctx.createLinearGradient(0, 0, 0, H);
+    red.addColorStop(0, "#6d1024"); red.addColorStop(1, "#8e1530");
+    ctx.fillStyle = red; ctx.fillRect(0, 0, W, H);
+
+    const grow = seg(p, .04, .55) * 1.2, ice = seg(p, .25, .85);
+    // geada avançando das bordas para o centro
+    if (ice > 0) {
+      const R = Math.hypot(W, H) / 2, inner = (1 - ice) * R * .95;
+      const g = ctx.createRadialGradient(W / 2, H / 2, inner, W / 2, H / 2, inner + R * .55 + 1);
+      g.addColorStop(0, "rgba(200,220,236,0)"); g.addColorStop(.55, "rgba(200,220,236,.75)"); g.addColorStop(1, "rgba(214,230,242,.95)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.lineCap = "round";
+    for (const v of frost) {
+      if (v.t > grow) continue;
+      const part = clamp((grow - v.t) * 40);
+      ctx.strokeStyle = ice > .5 ? "rgba(255,255,255,.7)" : "rgba(235,245,255,.9)";
+      ctx.shadowColor = "rgba(190,225,255,.8)"; ctx.shadowBlur = 6 * DPR;
+      ctx.lineWidth = v.w;
+      ctx.beginPath(); ctx.moveTo(v.x1, v.y1);
+      ctx.lineTo(v.x1 + (v.x2 - v.x1) * part, v.y1 + (v.y2 - v.y1) * part); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    // fecha no azul da moda
+    const fin = seg(p, .76, .95);
+    if (fin > 0) {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "#afc5da"); g.addColorStop(1, "#8ea6bd");
+      ctx.globalAlpha = fin; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    }
+    // neve caindo
+    const sn = seg(p, .15, .35) * (1 - seg(p, .9, 1) * .6);
+    if (sn > 0) {
+      ctx.fillStyle = "#fff";
+      for (const f of flakes) {
+        const x = (f.x + Math.sin(time / 1800 + f.ph) * .015) * W;
+        const y = ((f.y + p * f.sp * 1.4 + time * f.sp / 90000) % 1) * H;
+        ctx.globalAlpha = sn * (.35 + .5 * f.sp);
+        ctx.beginPath(); ctx.arc(x, y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    const t = $("tr4Title"), tp = easeOut(seg(p, .7, .92));
     t.style.opacity = tp;
     t.style.transform = `translate(-50%, -50%) scale(${1.12 - .12 * tp})`;
     t.style.letterSpacing = `${(1 - tp) * .3}em`;
@@ -333,8 +413,8 @@
     const ci = Math.round(c);
     $("opCount").textContent = `${String(ci + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
     $("opCount").style.opacity = $("opLabel").style.opacity = (.7 * vis * (1 - exit)).toFixed(3);
-    // fundo escuro → azul da moda
-    const bg = lerpC([13, 20, 24], [175, 197, 218], ease(seg(p, .88, 1)));
+    // fundo escuro → creme (o mesmo da lente que vai fechar)
+    const bg = lerpC([13, 20, 24], [245, 239, 231], ease(seg(p, .88, 1)));
     opStage.style.background = `rgb(${bg})`;
     opening.style.background = `rgb(${bg})`;
   }
@@ -503,15 +583,10 @@
   // =======================================================
   const links = [...document.querySelectorAll(".chapters a")];
   function chapterNow() {
-    const ob = opening.getBoundingClientRect().bottom;
-    const tops = {
-      moda: ob - innerHeight * 1.05,
-      vinho: tr1.getBoundingClientRect().top + tr1.offsetHeight * .55 - innerHeight * .5,
-      perfume: tr2.getBoundingClientRect().top + tr2.offsetHeight * .6 - innerHeight * .5,
-      retrato: tr3.getBoundingClientRect().top + tr3.offsetHeight * .5 - innerHeight * .5,
-    };
+    const mid = (el, f) => el.getBoundingClientRect().top + el.offsetHeight * f - innerHeight * .5;
+    const tops = { retrato: mid(tr3, .5), perfume: mid(tr2, .6), vinho: mid(tr1, .55), moda: mid(tr4, .55) };
     let cur = "inicio";
-    for (const k of ["moda", "vinho", "perfume", "retrato"]) if (tops[k] <= 0) cur = k;
+    for (const k of ["retrato", "perfume", "vinho", "moda"]) if (tops[k] <= 0) cur = k;
     links.forEach(a => a.classList.toggle("on", a.dataset.ch === cur));
   }
 
@@ -526,6 +601,7 @@
     if (near(phero) || near(pFlower)) drawPerf();
     if (near(opening)) drawOpening();
     if (near(tr3)) { fit(cv4); drawIris(); }
+    if (near(tr4)) { if (fit(cv5) || !frost.length) buildFrost(); drawFrost(stickyProgress(tr4), reduced ? 0 : time); }
     if (near(dark)) drawDark(reduced ? 0 : time);
     if (near($("wgal"))) drawWgal();
     chapterNow();

@@ -758,3 +758,10 @@
 @media (max-width: 820px) { .pabout__img { height: 380px; } }
 .pabout__img img { position: absolute; left: 50%; top: 12%; height: 80%; width: auto; translate: -50% 0; }
 .mist__bottle { aspect-ratio: 673 / 1464; -webkit-mask-image: none; mask-image: none; }
+
+/* transição 4 — gelo (vinho → moda) */
+.tr__title--frost { color: #0f1b26; text-align: center; }
+.f-num { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .3em; margin-bottom: 1vh; }
+.f-word { display: block; font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; font-size: min(22vw, 34vh); line-height: .85; letter-spacing: -.02em; }
+.f-sub { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .22em; margin-top: 4vh; opacity: .8; }
+.ret--end { padding-top: 10px; }

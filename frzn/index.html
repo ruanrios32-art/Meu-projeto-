@@ -12,7 +12,7 @@
 </head>
 <body>
 
-<!-- ============ TOPO / ENTRY POINT ============ -->
+
 <!-- ==========================================================
      ABERTURA — título do trabalho + nomes dos participantes
      ========================================================== -->
@@ -20,7 +20,7 @@
   <div class="op__stage" id="opStage">
     <div class="op__top mono"><span>[ TRABALHO DE FOTOGRAFIA ]</span><span>[ FACULDADE · 2026 ]</span></div>
     <h1 class="op__title display" id="opTitle">ENSAIOS<br>FOTOGRÁFICOS</h1>
-    <p class="op__sub mono" id="opSub">MODA · VINHO · PERFUME · RETRATO</p>
+    <p class="op__sub mono" id="opSub">RETRATO · PERFUME · VINHO · MODA</p>
     <span class="op__label mono" id="opLabel">[ EQUIPE ]</span>
     <ol class="op__names" id="opNames"></ol>
     <span class="op__count mono" id="opCount"></span>
@@ -28,6 +28,221 @@
   </div>
 </section>
 
+<nav class="chapters" aria-label="Capítulos">
+  <a href="#inicio" data-ch="inicio"><b>00</b><span>EQUIPE</span></a>
+  <a href="#retrato" data-ch="retrato"><b>01</b><span>RETRATO</span></a>
+  <a href="#perfume" data-ch="perfume"><b>02</b><span>PERFUME</span></a>
+  <a href="#vinho" data-ch="vinho"><b>03</b><span>VINHO</span></a>
+  <a href="#moda" data-ch="moda"><b>04</b><span>MODA</span></a>
+</nav>
+
+<!-- ==========================================================
+     TRANSIÇÃO 1 — ABERTURA → RETRATO
+     diafragma de câmera fecha e abre
+     ========================================================== -->
+<section class="tr tr--iris" id="tr3" aria-hidden="true">
+  <div class="tr__stage">
+    <div class="iris__a"><span class="iris__word">Fotografia</span></div>
+    <div class="iris__b" style="background-image:url(assets/real/r6.jpg)">
+      <div class="iris__title"><span>01</span>RETRATO</div>
+    </div>
+    <canvas class="tr__canvas" id="iris"></canvas>
+    <div class="iris__flash" id="irisFlash"></div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CAPÍTULO 01 — RETRATO
+     ========================================================== -->
+<section class="ret" id="retrato">
+  <!-- quarto escuro: cada retrato aparece por uma fenda de luz;
+       o mouse (ou o dedo) é a lanterna -->
+  <div class="dark" id="dark">
+    <div class="dark__stage" id="darkStage">
+      <div class="dark__ghost" id="darkGhost" aria-hidden="true">RETRATO</div>
+      <div class="dark__photos" id="darkPhotos"></div>
+      <div class="dark__slit" id="darkSlit" aria-hidden="true"></div>
+      <div class="dark__spot" id="darkSpot" aria-hidden="true"></div>
+      <div class="dark__info">
+        <span class="d-chap">01 — RETRATO</span>
+        <span class="d-num" id="dNum">01</span>
+        <h3 class="d-light" id="dLight">LUZ VIOLETA</h3>
+        <p class="d-frase" id="dFrase"></p>
+      </div>
+      <ol class="dark__thumbs" id="dThumbs"></ol>
+      <div class="dark__count"><b id="dNow">01</b> / <span id="dTot">06</span></div>
+      <div class="dark__hint" id="dHint">role para revelar · clique para ampliar</div>
+      <div class="dark__grain" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     TRANSIÇÃO 2 — RETRATO → PERFUME
+     borrifo: a névoa do perfume clareia a tela
+     ========================================================== -->
+<section class="tr tr--mist" id="tr2" aria-hidden="true">
+  <div class="tr__stage">
+    <canvas class="tr__canvas" id="mist"></canvas>
+    <div class="mist__bottle" id="mistBottle"><img src="assets/real/p-heel2.png" alt=""></div>
+    <div class="tr__title tr__title--perf" id="tr2Title">
+      <span class="p-num">02</span>
+      <span class="p-word">Perfume</span>
+      <span class="p-sub">LUZ · TEXTURA · ESSÊNCIA</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CAPÍTULO 02 — PERFUME
+     ========================================================== -->
+<section class="perf" id="perfume">
+  <div class="pbar">——&nbsp; FOTOGRAFIA DE PRODUTO · TRABALHO ACADÊMICO &nbsp;——</div>
+  <header class="pnav">
+    <ul><li><a href="#pcol">Coleção</a></li><li><a href="#pabout">Processo</a></li><li><a href="#pabout">Sobre</a></li></ul>
+    <a class="plogo" href="#perfume"><span class="plogo__m">E</span>ESSÊNCIA</a>
+    <ul><li><a href="#pcol">Galeria</a></li><li><a href="#fim">Contato</a></li></ul>
+  </header>
+
+  <div class="phero" id="phero">
+    <div class="phero__img" id="pheroImg" style="background-image:url(assets/real/p3.jpg)"></div>
+    <div class="phero__txt">
+      <span class="pkicker">ESSÊNCIA</span>
+      <i class="prule"></i>
+      <h2 class="ph1">Um perfume<br><em>que fica em você</em></h2>
+      <i class="prule"></i>
+      <p>Uma série de still life sobre seda,<br>vidro e ouro — luz quente e dourada.</p>
+      <a class="pbtn" href="#pcol">VER COLEÇÃO <span>→</span></a>
+    </div>
+  </div>
+
+  <ul class="pfeat">
+    <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>LUZ NATURAL<small>fim de tarde</small></span></li>
+    <li><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><span>50 MM · F/2.8<small>lente fixa</small></span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg><span>TEXTURA<small>seda e vidro</small></span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg><span>PÓS-PRODUÇÃO<small>cor e retoque</small></span></li>
+  </ul>
+
+  <section class="pcol" id="pcol">
+    <h3 class="psec"><span>A COLEÇÃO</span></h3>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <section class="pabout" id="pabout">
+    <div class="pabout__txt">
+      <span class="pkicker">ESSÊNCIA</span>
+      <h3>Mais que uma fragrância.</h3>
+      <p>Um ensaio sobre os detalhes: a dobra da seda,<br>o brilho do ouro, o reflexo no vidro negro —<br>e o tempo que cada foto pediu.</p>
+      <a class="pbtn" href="#vinho">PRÓXIMO CAPÍTULO <span>→</span></a>
+    </div>
+    <div class="pabout__img"><img id="pflower" src="assets/real/p-libre.png" alt="Frasco de perfume dourado"></div>
+  </section>
+</section>
+
+<!-- ==========================================================
+     TRANSIÇÃO 3 — PERFUME → VINHO
+     veias vermelhas tomam o creme + gotas subindo
+     ========================================================== -->
+<section class="tr tr--veins" id="tr1" aria-hidden="true">
+  <div class="tr__stage">
+    <canvas class="tr__canvas" id="veins"></canvas>
+    <div class="tr__title tr__title--wine" id="tr1Title">
+      <span class="w-num">03</span>
+      <span class="w-word">VINHO</span>
+      <span class="w-sub">[ STILL · LÍQUIDO · MOVIMENTO ]</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CAPÍTULO 03 — VINHO
+     ========================================================== -->
+<section class="wine" id="vinho">
+  <article class="wcard whero" id="whero">
+    <header class="wnav">
+      <a class="wlogo" href="#vinho">ATELIÊ<br>VINHO</a>
+      <ul>
+        <li><a class="on" href="#vinho">Tintos</a></li>
+        <li><a href="#wduo">Brancos</a></li>
+        <li><a href="#wduo">Origem</a></li>
+        <li><a href="#wduo">Harmonização</a></li>
+        <li><a href="#fim">Contato</a></li>
+      </ul>
+      <button class="wplay" id="wplay" aria-label="Ver bastidores">
+        <span class="wplay__ring"><svg viewBox="0 0 16 16"><path d="M6 4.5v7l5.5-3.5z"/></svg></span>
+        <span class="wplay__q">“Não existe melhor apresentação<br>do que uma taça bem servida”</span>
+      </button>
+    </header>
+
+    <div class="wrail" aria-hidden="true">
+      <i></i>
+      <a href="#" aria-label="Twitter"><svg viewBox="0 0 16 16"><path d="M13 4.6a4 4 0 0 1-1.2.3 2 2 0 0 0 .9-1.1 4 4 0 0 1-1.3.5 2 2 0 0 0-3.5 1.8A5.8 5.8 0 0 1 3.7 4a2 2 0 0 0 .6 2.7 2 2 0 0 1-.9-.2 2 2 0 0 0 1.6 2 2 2 0 0 1-.9 0 2 2 0 0 0 1.9 1.4A4 4 0 0 1 3 10.8a5.7 5.7 0 0 0 8.8-5.1A4 4 0 0 0 13 4.6z"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 16 16"><path d="M9.2 13V8.4h1.6l.2-1.8H9.2V5.5c0-.5.2-.9.9-.9h1V3a12 12 0 0 0-1.4-.1c-1.4 0-2.3.8-2.3 2.4v1.3H5.8v1.8h1.6V13z"/></svg></a>
+    </div>
+
+    <h2 class="wbig wbig--l" id="wbigL">VINHO</h2>
+    <h2 class="wbig wbig--r" id="wbigR">RESERVADO<small>Cabernet Sauvignon · Concha y Toro</small></h2>
+    <div class="wglow" aria-hidden="true"></div>
+    <div class="wbottle" id="wbottle"><img src="assets/real/w-bottle.png" alt="Garrafa de vinho tinto"></div>
+    <canvas class="wdrops" id="wdrops" aria-hidden="true"></canvas>
+
+    <p class="wtext">O mais intenso da nossa série de still.<br>Fotografado com luz rasante e um único<br>respingo congelado em <em>1/8000 s</em> — o vinho<br>no instante exato antes de tocar a taça.</p>
+
+    <ol class="wdots" aria-hidden="true">
+      <li class="on">01</li><li>02</li><li>03</li><li>04</li><li>05</li>
+    </ol>
+  </article>
+
+  <article class="wcard wduo wduo--photos" id="wduo">
+    <div class="wduo__side wduo__ph" style="--img:url(assets/real/w-pour.jpg)" data-img="assets/real/w-pour.jpg" data-cap="O vinho sendo servido">
+      <div class="wduo__txt">
+        <span class="wy">01 — O VINHO</span>
+        <h3 class="wt">SERVIDO<br>NO ESCURO</h3>
+        <p>Fundo preto, uma única luz lateral<br>e o vinho caindo na taça.</p>
+      </div>
+    </div>
+    <div class="wduo__side wduo__ph" style="--img:url(assets/real/w-board.jpg)" data-img="assets/real/w-board.jpg" data-cap="Tábua de frios">
+      <div class="wduo__txt">
+        <span class="wy">02 — A TÁBUA</span>
+        <h3 class="wt">TÁBUA<br>DE FRIOS</h3>
+        <p>Queijo, salame, uva e azeitona<br>em luz quente e baixa.</p>
+      </div>
+    </div>
+    <span class="wduo__hint">← passe o mouse · clique para ampliar →</span>
+  </article>
+
+  <section class="wgal" id="wgal">
+    <header class="wgal__head">
+      <span class="wy">[ MESA POSTA ]</span>
+      <h3 class="wgal__title">VINHO &amp; TÁBUA DE FRIOS</h3>
+    </header>
+    <div class="wgal__grid">
+      <figure class="wph wph--a" data-img="assets/real/w-still.jpg" data-cap="Garrafa, taça e tábua"><img src="assets/real/w-still.jpg" alt="Garrafa de vinho, taça cheia e tábua de frios" loading="lazy"><figcaption><b>03</b> Still</figcaption></figure>
+      <figure class="wph wph--b" data-img="assets/real/w-scene.jpg" data-cap="A mesa"><img src="assets/real/w-scene.jpg" alt="Taça vazia, garrafa e tábua de frios em fundo escuro" loading="lazy"><figcaption><b>04</b> A mesa</figcaption></figure>
+      <figure class="wph wph--c" data-img="assets/real/w-hands.jpg" data-cap="Mãos à mesa"><img src="assets/real/w-hands.jpg" alt="Mãos pegando queijo e uva e erguendo a taça" loading="lazy"><figcaption><b>05</b> Mãos à mesa</figcaption></figure>
+      <figure class="wph wph--d" data-img="assets/real/w-board-close.jpg" data-cap="Detalhe da tábua"><img src="assets/real/w-board-close.jpg" alt="Detalhe da tábua de frios em luz vermelha" loading="lazy"><figcaption><b>06</b> Detalhe</figcaption></figure>
+    </div>
+  </section>
+</section>
+
+<!-- ==========================================================
+     TRANSIÇÃO 4 — VINHO → MODA
+     o vinho congela: cristais de gelo tomam o vermelho
+     ========================================================== -->
+<section class="tr tr--frost" id="tr4" aria-hidden="true">
+  <div class="tr__stage">
+    <canvas class="tr__canvas" id="frost"></canvas>
+    <div class="tr__title tr__title--frost" id="tr4Title">
+      <span class="f-num">04</span>
+      <span class="f-word">MODA</span>
+      <span class="f-sub">[ FRIO · TEXTURA · MOVIMENTO ]</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CAPÍTULO 04 — MODA
+     ========================================================== -->
 <header class="entry" id="moda">
   <div class="entry__bg" aria-hidden="true"></div>
   <span class="tag entry__tl">[ HOME PAGE ]</span>
@@ -184,204 +399,9 @@
 </main>
 
 <!-- ==========================================================
-     ÍNDICE DE CAPÍTULOS (fixo)
+     FINAL — folha de contato + rodapé
      ========================================================== -->
-<nav class="chapters" aria-label="Capítulos">
-  <a href="#inicio" data-ch="inicio"><b>00</b><span>EQUIPE</span></a>
-  <a href="#moda" data-ch="moda"><b>01</b><span>MODA</span></a>
-  <a href="#vinho" data-ch="vinho"><b>02</b><span>VINHO</span></a>
-  <a href="#perfume" data-ch="perfume"><b>03</b><span>PERFUME</span></a>
-  <a href="#retrato" data-ch="retrato"><b>04</b><span>RETRATO</span></a>
-</nav>
-
-<!-- ==========================================================
-     TRANSIÇÃO 1 — MODA → VINHO
-     veias vermelhas tomam o azul + gotas subindo
-     ========================================================== -->
-<section class="tr tr--veins" id="tr1" aria-hidden="true">
-  <div class="tr__stage">
-    <canvas class="tr__canvas" id="veins"></canvas>
-    <div class="tr__title tr__title--wine" id="tr1Title">
-      <span class="w-num">02</span>
-      <span class="w-word">VINHO</span>
-      <span class="w-sub">[ STILL · LÍQUIDO · MOVIMENTO ]</span>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================
-     CAPÍTULO 02 — VINHO
-     ========================================================== -->
-<section class="wine" id="vinho">
-  <article class="wcard whero" id="whero">
-    <header class="wnav">
-      <a class="wlogo" href="#vinho">ATELIÊ<br>VINHO</a>
-      <ul>
-        <li><a class="on" href="#vinho">Tintos</a></li>
-        <li><a href="#wduo">Brancos</a></li>
-        <li><a href="#wduo">Origem</a></li>
-        <li><a href="#wduo">Harmonização</a></li>
-        <li><a href="#perfume">Contato</a></li>
-      </ul>
-      <button class="wplay" id="wplay" aria-label="Ver bastidores">
-        <span class="wplay__ring"><svg viewBox="0 0 16 16"><path d="M6 4.5v7l5.5-3.5z"/></svg></span>
-        <span class="wplay__q">“Não existe melhor apresentação<br>do que uma taça bem servida”</span>
-      </button>
-    </header>
-
-    <div class="wrail" aria-hidden="true">
-      <i></i>
-      <a href="#" aria-label="Twitter"><svg viewBox="0 0 16 16"><path d="M13 4.6a4 4 0 0 1-1.2.3 2 2 0 0 0 .9-1.1 4 4 0 0 1-1.3.5 2 2 0 0 0-3.5 1.8A5.8 5.8 0 0 1 3.7 4a2 2 0 0 0 .6 2.7 2 2 0 0 1-.9-.2 2 2 0 0 0 1.6 2 2 2 0 0 1-.9 0 2 2 0 0 0 1.9 1.4A4 4 0 0 1 3 10.8a5.7 5.7 0 0 0 8.8-5.1A4 4 0 0 0 13 4.6z"/></svg></a>
-      <a href="#" aria-label="Facebook"><svg viewBox="0 0 16 16"><path d="M9.2 13V8.4h1.6l.2-1.8H9.2V5.5c0-.5.2-.9.9-.9h1V3a12 12 0 0 0-1.4-.1c-1.4 0-2.3.8-2.3 2.4v1.3H5.8v1.8h1.6V13z"/></svg></a>
-    </div>
-
-    <h2 class="wbig wbig--l" id="wbigL">VINHO</h2>
-    <h2 class="wbig wbig--r" id="wbigR">RESERVADO<small>Cabernet Sauvignon · Concha y Toro</small></h2>
-    <div class="wglow" aria-hidden="true"></div>
-    <div class="wbottle" id="wbottle"><img src="assets/real/w-bottle.png" alt="Garrafa de vinho tinto"></div>
-    <canvas class="wdrops" id="wdrops" aria-hidden="true"></canvas>
-
-    <p class="wtext">O mais intenso da nossa série de still.<br>Fotografado com luz rasante e um único<br>respingo congelado em <em>1/8000 s</em> — o vinho<br>no instante exato antes de tocar a taça.</p>
-
-    <ol class="wdots" aria-hidden="true">
-      <li class="on">01</li><li>02</li><li>03</li><li>04</li><li>05</li>
-    </ol>
-  </article>
-
-  <article class="wcard wduo wduo--photos" id="wduo">
-    <div class="wduo__side wduo__ph" style="--img:url(assets/real/w-pour.jpg)" data-img="assets/real/w-pour.jpg" data-cap="O vinho sendo servido">
-      <div class="wduo__txt">
-        <span class="wy">01 — O VINHO</span>
-        <h3 class="wt">SERVIDO<br>NO ESCURO</h3>
-        <p>Fundo preto, uma única luz lateral<br>e o vinho caindo na taça.</p>
-      </div>
-    </div>
-    <div class="wduo__side wduo__ph" style="--img:url(assets/real/w-board.jpg)" data-img="assets/real/w-board.jpg" data-cap="Tábua de frios">
-      <div class="wduo__txt">
-        <span class="wy">02 — A TÁBUA</span>
-        <h3 class="wt">TÁBUA<br>DE FRIOS</h3>
-        <p>Queijo, salame, uva e azeitona<br>em luz quente e baixa.</p>
-      </div>
-    </div>
-    <span class="wduo__hint">← passe o mouse · clique para ampliar →</span>
-  </article>
-
-  <section class="wgal" id="wgal">
-    <header class="wgal__head">
-      <span class="wy">[ MESA POSTA ]</span>
-      <h3 class="wgal__title">VINHO &amp; TÁBUA DE FRIOS</h3>
-    </header>
-    <div class="wgal__grid">
-      <figure class="wph wph--a" data-img="assets/real/w-still.jpg" data-cap="Garrafa, taça e tábua"><img src="assets/real/w-still.jpg" alt="Garrafa de vinho, taça cheia e tábua de frios" loading="lazy"><figcaption><b>03</b> Still</figcaption></figure>
-      <figure class="wph wph--b" data-img="assets/real/w-scene.jpg" data-cap="A mesa"><img src="assets/real/w-scene.jpg" alt="Taça vazia, garrafa e tábua de frios em fundo escuro" loading="lazy"><figcaption><b>04</b> A mesa</figcaption></figure>
-      <figure class="wph wph--c" data-img="assets/real/w-hands.jpg" data-cap="Mãos à mesa"><img src="assets/real/w-hands.jpg" alt="Mãos pegando queijo e uva e erguendo a taça" loading="lazy"><figcaption><b>05</b> Mãos à mesa</figcaption></figure>
-      <figure class="wph wph--d" data-img="assets/real/w-board-close.jpg" data-cap="Detalhe da tábua"><img src="assets/real/w-board-close.jpg" alt="Detalhe da tábua de frios em luz vermelha" loading="lazy"><figcaption><b>06</b> Detalhe</figcaption></figure>
-    </div>
-  </section>
-</section>
-
-<!-- ==========================================================
-     TRANSIÇÃO 2 — VINHO → PERFUME
-     borrifo: a névoa do perfume clareia a tela
-     ========================================================== -->
-<section class="tr tr--mist" id="tr2" aria-hidden="true">
-  <div class="tr__stage">
-    <canvas class="tr__canvas" id="mist"></canvas>
-    <div class="mist__bottle" id="mistBottle"><img src="assets/real/p-heel2.png" alt=""></div>
-    <div class="tr__title tr__title--perf" id="tr2Title">
-      <span class="p-num">03</span>
-      <span class="p-word">Perfume</span>
-      <span class="p-sub">LUZ · TEXTURA · ESSÊNCIA</span>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================
-     CAPÍTULO 03 — PERFUME
-     ========================================================== -->
-<section class="perf" id="perfume">
-  <div class="pbar">——&nbsp; FOTOGRAFIA DE PRODUTO · TRABALHO ACADÊMICO &nbsp;——</div>
-  <header class="pnav">
-    <ul><li><a href="#pcol">Coleção</a></li><li><a href="#pabout">Processo</a></li><li><a href="#pabout">Sobre</a></li></ul>
-    <a class="plogo" href="#perfume"><span class="plogo__m">E</span>ESSÊNCIA</a>
-    <ul><li><a href="#pcol">Galeria</a></li><li><a href="#retrato">Contato</a></li></ul>
-  </header>
-
-  <div class="phero" id="phero">
-    <div class="phero__img" id="pheroImg" style="background-image:url(assets/real/p3.jpg)"></div>
-    <div class="phero__txt">
-      <span class="pkicker">ESSÊNCIA</span>
-      <i class="prule"></i>
-      <h2 class="ph1">Um perfume<br><em>que fica em você</em></h2>
-      <i class="prule"></i>
-      <p>Uma série de still life sobre seda,<br>vidro e ouro — luz quente e dourada.</p>
-      <a class="pbtn" href="#pcol">VER COLEÇÃO <span>→</span></a>
-    </div>
-  </div>
-
-  <ul class="pfeat">
-    <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>LUZ NATURAL<small>fim de tarde</small></span></li>
-    <li><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><span>50 MM · F/2.8<small>lente fixa</small></span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg><span>TEXTURA<small>seda e vidro</small></span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg><span>PÓS-PRODUÇÃO<small>cor e retoque</small></span></li>
-  </ul>
-
-  <section class="pcol" id="pcol">
-    <h3 class="psec"><span>A COLEÇÃO</span></h3>
-    <div class="pgrid" id="pgrid"></div>
-  </section>
-
-  <section class="pabout" id="pabout">
-    <div class="pabout__txt">
-      <span class="pkicker">ESSÊNCIA</span>
-      <h3>Mais que uma fragrância.</h3>
-      <p>Um ensaio sobre os detalhes: a dobra da seda,<br>o brilho do ouro, o reflexo no vidro negro —<br>e o tempo que cada foto pediu.</p>
-      <a class="pbtn" href="#retrato">PRÓXIMO CAPÍTULO <span>→</span></a>
-    </div>
-    <div class="pabout__img"><img id="pflower" src="assets/real/p-heel.png" alt="Frasco de perfume em forma de salto alto"></div>
-  </section>
-</section>
-
-<!-- ==========================================================
-     TRANSIÇÃO 3 — PERFUME → RETRATO
-     diafragma de câmera fecha e abre
-     ========================================================== -->
-<section class="tr tr--iris" id="tr3" aria-hidden="true">
-  <div class="tr__stage">
-    <div class="iris__a"><span class="iris__word">Perfume</span></div>
-    <div class="iris__b" style="background-image:url(assets/real/r6.jpg)">
-      <div class="iris__title"><span>04</span>RETRATO</div>
-    </div>
-    <canvas class="tr__canvas" id="iris"></canvas>
-    <div class="iris__flash" id="irisFlash"></div>
-  </div>
-</section>
-
-<!-- ==========================================================
-     CAPÍTULO 04 — RETRATO
-     ========================================================== -->
-<section class="ret" id="retrato">
-  <!-- quarto escuro: cada retrato aparece por uma fenda de luz;
-       o mouse (ou o dedo) é a lanterna -->
-  <div class="dark" id="dark">
-    <div class="dark__stage" id="darkStage">
-      <div class="dark__ghost" id="darkGhost" aria-hidden="true">RETRATO</div>
-      <div class="dark__photos" id="darkPhotos"></div>
-      <div class="dark__slit" id="darkSlit" aria-hidden="true"></div>
-      <div class="dark__spot" id="darkSpot" aria-hidden="true"></div>
-      <div class="dark__info">
-        <span class="d-chap">04 — RETRATO</span>
-        <span class="d-num" id="dNum">01</span>
-        <h3 class="d-light" id="dLight">LUZ VIOLETA</h3>
-        <p class="d-frase" id="dFrase"></p>
-      </div>
-      <ol class="dark__thumbs" id="dThumbs"></ol>
-      <div class="dark__count"><b id="dNow">01</b> / <span id="dTot">06</span></div>
-      <div class="dark__hint" id="dHint">role para revelar · clique para ampliar</div>
-      <div class="dark__grain" aria-hidden="true"></div>
-    </div>
-  </div>
-
+<section class="ret ret--end" id="fim">
   <section class="contact" id="contact">
     <header class="contact__head">
       <span>[ FOLHA DE CONTATO ]</span>
@@ -394,11 +414,11 @@
   <footer class="rfoot">
     <div>
       <span class="rlogo">ENSAIOS FOTOGRÁFICOS</span>
-      <p>Um trabalho de fotografia em quatro<br>capítulos: moda, vinho, perfume e retrato.</p>
+      <p>Um trabalho de fotografia em quatro<br>capítulos: retrato, perfume, vinho e moda.</p>
     </div>
     <div>
       <h4>Capítulos</h4>
-      <a href="#moda">Moda</a><a href="#vinho">Vinho</a><a href="#perfume">Perfume</a><a href="#retrato">Retrato</a>
+      <a href="#retrato">Retrato</a><a href="#perfume">Perfume</a><a href="#vinho">Vinho</a><a href="#moda">Moda</a>
     </div>
     <div>
       <h4>Equipe</h4>
