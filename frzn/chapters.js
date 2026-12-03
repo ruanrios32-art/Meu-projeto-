@@ -191,7 +191,7 @@
 
     // bico do frasco (posição medida na foto)
     const r = mb.getBoundingClientRect(), cr = cv2.getBoundingClientRect();
-    const nx = (r.left - cr.left + r.width * .58) * DPR, ny = (r.top - cr.top + r.height * .1) * DPR;
+    const nx = (r.left - cr.left + r.width * .34) * DPR, ny = (r.top - cr.top + r.height * .08) * DPR;
     const D = Math.hypot(W, H);
 
     // névoa
@@ -252,17 +252,16 @@
   // CAPÍTULO PERFUME — coleção, parallax e lightbox
   // =======================================================
   const PERF = [
-    { img: "perf-1", name: "Âmbar Nº 1", meta: "Série Seda", rate: "4.8 (124)", price: "R$ 158,00" },
-    { img: "perf-2", name: "Noite de Baunilha", meta: "Série Seda", rate: "4.9 (98)", price: "R$ 178,00" },
-    { img: "perf-3", name: "Branco", meta: "Série Vidro", rate: "4.8 (76)", price: "R$ 165,00" },
-    { img: "perf-4", name: "Honra", meta: "Série Vidro", rate: "4.9 (62)", price: "R$ 210,00" },
+    { img: "real/p1", name: "Salto & Ouro", meta: "Série Salto", pos: "50% 40%" },
+    { img: "real/p2", name: "Silhueta", meta: "Série Salto", pos: "50% 30%" },
+    { img: "real/p4", name: "Entre a Seda", meta: "Série Ouro", pos: "50% 45%" },
+    { img: "real/p5", name: "Ouro Líquido", meta: "Série Ouro", pos: "45% 50%" },
   ];
   $("pgrid").innerHTML = PERF.map(p => `
     <article class="pitem" data-img="assets/${p.img}.jpg" data-cap="${p.name}">
-      <div class="pitem__img"><img src="assets/${p.img}.jpg" alt="${p.name}" loading="lazy"></div>
+      <div class="pitem__img"><img src="assets/${p.img}.jpg" alt="${p.name}" loading="lazy" style="object-position:${p.pos}"></div>
       <h4>${p.name}</h4><p class="pmeta">${p.meta}</p>
-      <p class="pstars">★★★★★<span>${p.rate}</span></p>
-      <p class="pprice">${p.price}</p>
+      <p class="pstars">Nº ${String(PERF.indexOf(p) + 1).padStart(2, "0")}</p>
       <span class="pview">VER FOTO</span>
     </article>`).join("");
 
