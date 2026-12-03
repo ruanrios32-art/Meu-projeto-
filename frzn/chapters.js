@@ -253,8 +253,8 @@
   // =======================================================
   const PERF = [
     { img: "real/p1", name: "Salto & Ouro", meta: "Série Salto", pos: "50% 40%" },
-    { img: "real/p2", name: "Silhueta", meta: "Série Salto", pos: "50% 30%" },
-    { img: "real/p4", name: "Entre a Seda", meta: "Série Ouro", pos: "50% 45%" },
+    { img: "real/p6", name: "Caixa de Flores", meta: "Série Salto", pos: "40% 66%" },
+    { img: "real/p7", name: "Entre a Seda", meta: "Série Ouro", pos: "50% 45%" },
     { img: "real/p5", name: "Ouro Líquido", meta: "Série Ouro", pos: "45% 50%" },
   ];
   $("pgrid").innerHTML = PERF.map(p => `
