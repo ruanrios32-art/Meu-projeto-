@@ -398,7 +398,7 @@
   const dark = $("dark"), dStage = $("darkStage"), dPhotos = $("darkPhotos"), dSlit = $("darkSlit"),
         dGhost = $("darkGhost"), dFrase = $("dFrase");
   const pad2 = n => String(n).padStart(2, "0");
-  dPhotos.innerHTML = DARK.map((d, i) => `<figure class="dark__ph" data-i="${i}"><img src="assets/real/${d.img}.jpg" alt="Retrato ${pad2(i + 1)} — ${d.light.toLowerCase()}"${i > 1 ? ' loading="lazy"' : ""}></figure>`).join("");
+  dPhotos.innerHTML = DARK.map((d, i) => `<figure class="dark__ph" data-i="${i}"><img src="assets/real/${d.img}.jpg" alt="Retrato ${pad2(i + 1)} — ${d.light.toLowerCase()}"${i > 1 ? ' loading="lazy"' : ""}><figcaption>nº ${pad2(i + 1)} · ${d.light.toLowerCase()}</figcaption></figure>`).join("");
   $("dThumbs").innerHTML = DARK.map((d, i) => `<li data-i="${i}" title="Retrato ${pad2(i + 1)}"><img src="assets/real/${d.img}.jpg" alt="" loading="lazy"></li>`).join("");
   $("dTot").textContent = pad2(DARK.length);
   const dPh = [...dPhotos.children], dTh = [...$("dThumbs").children];
@@ -426,26 +426,27 @@
     const i = Math.floor(f), t = ease(clamp((f - i) * 1.6 - .3)); // pausa em cada foto
     const next = Math.min(i + 1, DARK.length - 1);
 
+    // pilha de fotos impressas: a de cima é jogada para o lado
+    // e a de baixo sobe, endireita e acende
+    const pos = i + t, W = innerWidth;
     dPh.forEach((el, k) => {
-      if (k < i) { el.style.visibility = "hidden"; return; }
-      el.style.visibility = k <= next ? "visible" : "hidden";
-      el.style.zIndex = k;
+      const d = k - pos;
+      if (d < -1.05 || d > 3.2) { el.style.visibility = "hidden"; return; }
+      el.style.visibility = "visible";
+      el.style.zIndex = 100 - k;
+      const side = k % 2 ? 1 : -1;
+      if (d < 0) {                       // saindo: voa para a esquerda girando
+        const o = -d;
+        el.style.transform = `translate(${-o * W * .62}px, ${o * o * 60}px) rotate(${-o * 24}deg) scale(${1 + o * .04})`;
+        el.style.opacity = 1 - Math.max(0, o - .6) / .4;
+        el.style.filter = "none";
+      } else {                           // na pilha, um pouco torta embaixo
+        el.style.transform = `translate(${side * d * 14}px, ${d * 16}px) rotate(${side * Math.min(d, 3) * 3}deg) scale(${1 - d * .05})`;
+        el.style.opacity = 1;
+        el.style.filter = `brightness(${(1 - Math.min(d, 1) * .45).toFixed(3)})`;
+      }
     });
-    // foto atual: escurece e recua quando a próxima entra
-    const cur = dPh[i];
-    cur.style.clipPath = "inset(0 0 0 0)";
-    cur.style.filter = `brightness(${1 - t * .6}) saturate(${1 - t * .4})`;
-    // próxima: revelada pela fenda (da direita para a esquerda)
-    if (next !== i) {
-      const n = dPh[next];
-      n.style.clipPath = `inset(0 0 0 ${(1 - t) * 100}%)`;
-      n.style.filter = `brightness(${.6 + t * .4})`;
-    }
-    // fenda de luz alinhada à borda da revelação
-    const pr = dPhotos.getBoundingClientRect(), sr = dStage.getBoundingClientRect();
-    dSlit.style.left = `${pr.left - sr.left + pr.width * (1 - t)}px`;
-    dSlit.style.top = `${pr.top - sr.top - 20}px`; dSlit.style.bottom = "auto"; dSlit.style.height = `${pr.height + 40}px`;
-    dSlit.style.opacity = next !== i && t > .01 && t < .99 ? Math.sin(t * Math.PI) : 0;
+    dSlit.style.opacity = 0;
 
     // cores
     const k = t > .5 ? next : i;

@@ -729,3 +729,16 @@
   .wbig--r { writing-mode: vertical-rl; font-size: 64px; top: 120px; right: 12px; left: auto; }
   .wbig--r small { display: none; }
 }
+
+/* retrato — pilha de fotos impressas (substitui a fenda) */
+.dark__photos::after { display: none; }
+.dark__slit { display: none; }
+.dark__photos { height: 78vh; aspect-ratio: 4 / 5.6; }
+.dark__ph { background: #f3ede4; padding: 3.4% 3.4% 0; display: flex; flex-direction: column;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .3); transform-origin: 50% 60%; }
+.dark__ph img { flex: 1; min-height: 0; height: auto; }
+.dark__ph figcaption { flex: none; height: 15%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-style: italic; font-size: clamp(14px, 2.2vh, 22px); color: #3a2a24; }
+@media (max-width: 820px) {
+  .dark__photos { width: 74vw; height: auto; top: 41%; }
+}
