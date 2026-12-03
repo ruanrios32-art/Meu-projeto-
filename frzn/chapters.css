@@ -690,3 +690,34 @@
   .dark__hint { display: none; }
   .frame-ph { height: 180px; }
 }
+
+/* retrato — luz parada: vinheta, halo atrás da foto, marcas de visor e flash */
+.dark__spot {
+  mix-blend-mode: normal; z-index: 2;
+  background: radial-gradient(ellipse 70% 75% at 50% 50%, transparent 55%, rgba(0, 0, 0, .4) 100%);
+}
+.dark__photos::before {
+  content: ""; position: absolute; inset: -12%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--acc), .38), rgba(var(--acc), .1) 60%, transparent);
+  filter: blur(20px);
+  animation: halo 5s ease-in-out infinite;
+}
+@keyframes halo { 50% { opacity: .65; transform: scale(.96); } }
+.dark__photos::after {
+  content: ""; position: absolute; inset: -16px; z-index: 50; pointer-events: none;
+  --c: rgba(var(--acc), .9); --l: 26px;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--l) 1px, linear-gradient(var(--c), var(--c)) 0 0 / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) 1px, linear-gradient(var(--c), var(--c)) 100% 0 / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--l) 1px, linear-gradient(var(--c), var(--c)) 0 100% / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) 1px, linear-gradient(var(--c), var(--c)) 100% 100% / 1px var(--l);
+  background-repeat: no-repeat;
+}
+.dark__stage::after {
+  content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, #fff, rgba(var(--acc), .5) 40%, transparent 75%);
+  opacity: 0;
+}
+.dark__stage.flash::after { animation: flash .7s ease-out; }
+@keyframes flash { 0% { opacity: .55; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dark__photos::before { animation: none; } }

@@ -388,15 +388,15 @@
   // Troque as frases aqui ↓
   // =======================================================
   const DARK = [
-    { img: "r1", light: "LUZ VIOLETA",   bg: [42, 18, 48],  acc: [180, 108, 255], frase: "Frase do retrato 01 — em breve." },
-    { img: "r2", light: "LUZ VERMELHA",  bg: [58, 12, 16],  acc: [255, 74, 74],   frase: "Frase do retrato 02 — em breve." },
-    { img: "r3", light: "LUZ ÂMBAR",     bg: [46, 16, 10],  acc: [255, 122, 61],  frase: "Frase do retrato 03 — em breve." },
-    { img: "r4", light: "LUZ CARMIM",    bg: [51, 9, 12],   acc: [232, 51, 58],   frase: "Frase do retrato 04 — em breve." },
-    { img: "r5", light: "FUMAÇA E OURO", bg: [42, 20, 8],   acc: [255, 170, 85],  frase: "Frase do retrato 05 — em breve." },
-    { img: "r6", light: "FUMAÇA",        bg: [26, 13, 7],   acc: [217, 160, 102], frase: "Frase do retrato 06 — em breve." },
+    { img: "r6", light: "FUMAÇA",        bg: [26, 13, 7],   acc: [217, 160, 102], frase: "Frase do retrato 01 — em breve." },
+    { img: "r1", light: "LUZ VIOLETA",   bg: [42, 18, 48],  acc: [180, 108, 255], frase: "Frase do retrato 02 — em breve." },
+    { img: "r2", light: "LUZ VERMELHA",  bg: [58, 12, 16],  acc: [255, 74, 74],   frase: "Frase do retrato 03 — em breve." },
+    { img: "r3", light: "LUZ ÂMBAR",     bg: [46, 16, 10],  acc: [255, 122, 61],  frase: "Frase do retrato 04 — em breve." },
+    { img: "r4", light: "LUZ CARMIM",    bg: [51, 9, 12],   acc: [232, 51, 58],   frase: "Frase do retrato 05 — em breve." },
+    { img: "r5", light: "FUMAÇA E OURO", bg: [42, 20, 8],   acc: [255, 170, 85],  frase: "Frase do retrato 06 — em breve." },
   ];
   const dark = $("dark"), dStage = $("darkStage"), dPhotos = $("darkPhotos"), dSlit = $("darkSlit"),
-        dSpot = $("darkSpot"), dGhost = $("darkGhost"), dFrase = $("dFrase");
+        dGhost = $("darkGhost"), dFrase = $("dFrase");
   const pad2 = n => String(n).padStart(2, "0");
   dPhotos.innerHTML = DARK.map((d, i) => `<figure class="dark__ph" data-i="${i}"><img src="assets/real/${d.img}.jpg" alt="Retrato ${pad2(i + 1)} — ${d.light.toLowerCase()}"${i > 1 ? ' loading="lazy"' : ""}></figure>`).join("");
   $("dThumbs").innerHTML = DARK.map((d, i) => `<li data-i="${i}" title="Retrato ${pad2(i + 1)}"><img src="assets/real/${d.img}.jpg" alt="" loading="lazy"></li>`).join("");
@@ -444,6 +444,7 @@
     // fenda de luz alinhada à borda da revelação
     const pr = dPhotos.getBoundingClientRect(), sr = dStage.getBoundingClientRect();
     dSlit.style.left = `${pr.left - sr.left + pr.width * (1 - t)}px`;
+    dSlit.style.top = `${pr.top - sr.top - 20}px`; dSlit.style.bottom = "auto"; dSlit.style.height = `${pr.height + 40}px`;
     dSlit.style.opacity = next !== i && t > .01 && t < .99 ? Math.sin(t * Math.PI) : 0;
 
     // cores
@@ -454,15 +455,16 @@
 
     // luz: segue o mouse ou passeia
     const idle = performance.now() - lastMove > 2500;
-    const tx = idle ? .5 + Math.sin(time / 2300) * .22 : mx, ty = idle ? .42 + Math.cos(time / 1900) * .16 : my;
+    const tx = idle ? .5 + Math.sin(time / 4000) * .08 : mx, ty = idle ? .5 + Math.cos(time / 3400) * .06 : my;
     sx += (tx - sx) * .08; sy += (ty - sy) * .08;
-    dSpot.style.setProperty("--x", `${sx * 100}%`); dSpot.style.setProperty("--y", `${sy * 100}%`);
+    
     // inclinação 3D das fotos e texto fantasma
     const rx = (sy - .5) * -8, ry = (sx - .5) * 10;
     dPhotos.style.transform = `translate(-50%, -50%) rotateX(${rx}deg) rotateY(${ry}deg)`;
     dGhost.style.transform = `translate(calc(-50% + ${(.5 - sx) * 60 + (p - .5) * -200}px), calc(-50% + ${(.5 - sy) * 30}px))`;
 
     if (k !== dCur) {
+      if (dCur >= 0 && !reduced) { dStage.classList.remove("flash"); void dStage.offsetWidth; dStage.classList.add("flash"); }
       dCur = k;
       $("dNum").textContent = pad2(k + 1); $("dNow").textContent = pad2(k + 1);
       $("dLight").textContent = DARK[k].light;
