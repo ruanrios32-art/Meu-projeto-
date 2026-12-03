@@ -236,7 +236,7 @@
   function drawWineHero(time) {
     const r = whero.getBoundingClientRect();
     const q = clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1); // -1..1
-    wb.style.transform = `translateX(-46%) translateY(${q * 40}px) rotate(${q * -9}deg) scale(${1 - Math.abs(q) * .06})`;
+    wb.style.transform = `translateX(-50%) translateY(${q * 40}px) rotate(${q * -9}deg) scale(${1 - Math.abs(q) * .06})`;
     wl.style.transform = `translateX(${q * 70}px)`;
     wr.style.transform = `translateX(${q * -70}px)`;
     fit(cv3);
@@ -269,7 +269,7 @@
   const lb = $("lightbox");
   function openLB(src, cap) { $("lbImg").src = src; $("lbCap").textContent = cap; lb.hidden = false; }
   $("pgrid").addEventListener("click", e => { const it = e.target.closest(".pitem"); if (it) openLB(it.dataset.img, it.dataset.cap); });
-  $("wplay").addEventListener("click", () => openLB("assets/wine-hero.jpg", "Bastidores — o respingo congelado"));
+  $("wplay").addEventListener("click", () => openLB("assets/real/w-pour.jpg", "Bastidores — o vinho sendo servido"));
   $("lbClose").addEventListener("click", () => (lb.hidden = true));
   lb.addEventListener("click", e => { if (e.target === lb) lb.hidden = true; });
   addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
@@ -290,12 +290,12 @@
   // Troque os nomes aqui ↓
   // =======================================================
   const NAMES = [
+    ["Nome da Professora", "professora"],
     ["Nome Sobrenome", "participante 01"],
     ["Nome Sobrenome", "participante 02"],
     ["Nome Sobrenome", "participante 03"],
     ["Nome Sobrenome", "participante 04"],
     ["Nome Sobrenome", "participante 05"],
-    ["Nome Sobrenome", "professor(a)"],
   ];
   const opening = $("inicio"), opStage = $("opStage"), opNames = $("opNames");
   opNames.innerHTML = NAMES.map(([n, r]) => `<li>${n}<small>${r}</small></li>`).join("");
@@ -382,29 +382,117 @@
   }
 
   // =======================================================
-  // CAPÍTULO RETRATO — parallax e revelação das fotos
+  // CAPÍTULO RETRATO — "quarto escuro"
+  // Cada retrato é revelado por uma fenda de luz que corre
+  // pela tela; o fundo e a luz mudam de cor com a foto.
+  // Troque as frases aqui ↓
   // =======================================================
-  const rhero = $("rhero"), rImg = $("rheroImg"), rTxt = rhero.querySelector(".rhero__txt");
-  const rImgs = [...document.querySelectorAll(".rimg")];
-  // observa o bloco (o clip-path da foto esconde a própria foto do observer)
-  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelector(".rimg").classList.add("in"); rio.unobserve(e.target); } }), { threshold: .3 });
-  rImgs.forEach(f => rio.observe(f.closest(".rblock")));
-  const RET = ["assets/ret-1.jpg", "assets/ret-2.jpg", "assets/ret-3.jpg"];
-  document.querySelectorAll(".rmore").forEach(b => b.addEventListener("click", () => openLB(RET[+b.dataset.i], b.closest(".rtext").querySelector("h3").textContent)));
-  rImgs.forEach((f, i) => f.addEventListener("click", () => openLB(RET[i], f.closest(".rblock").querySelector("h3").textContent)));
-  function drawRet() {
-    const r = rhero.getBoundingClientRect();
-    const q = clamp(-r.top / r.height);
-    rImg.style.transform = `translateY(${q * 18}%) scale(${1 + q * .08})`;
-    rTxt.style.transform = `translateY(${q * -60}px)`;
-    rTxt.style.opacity = 1 - q * 1.6;
-    rImgs.forEach(f => {
+  const DARK = [
+    { img: "r1", light: "LUZ VIOLETA",   bg: [42, 18, 48],  acc: [180, 108, 255], frase: "Frase do retrato 01 — em breve." },
+    { img: "r2", light: "LUZ VERMELHA",  bg: [58, 12, 16],  acc: [255, 74, 74],   frase: "Frase do retrato 02 — em breve." },
+    { img: "r3", light: "LUZ ÂMBAR",     bg: [46, 16, 10],  acc: [255, 122, 61],  frase: "Frase do retrato 03 — em breve." },
+    { img: "r4", light: "LUZ CARMIM",    bg: [51, 9, 12],   acc: [232, 51, 58],   frase: "Frase do retrato 04 — em breve." },
+    { img: "r5", light: "FUMAÇA E OURO", bg: [42, 20, 8],   acc: [255, 170, 85],  frase: "Frase do retrato 05 — em breve." },
+    { img: "r6", light: "FUMAÇA",        bg: [26, 13, 7],   acc: [217, 160, 102], frase: "Frase do retrato 06 — em breve." },
+  ];
+  const dark = $("dark"), dStage = $("darkStage"), dPhotos = $("darkPhotos"), dSlit = $("darkSlit"),
+        dSpot = $("darkSpot"), dGhost = $("darkGhost"), dFrase = $("dFrase");
+  const pad2 = n => String(n).padStart(2, "0");
+  dPhotos.innerHTML = DARK.map((d, i) => `<figure class="dark__ph" data-i="${i}"><img src="assets/real/${d.img}.jpg" alt="Retrato ${pad2(i + 1)} — ${d.light.toLowerCase()}"${i > 1 ? ' loading="lazy"' : ""}></figure>`).join("");
+  $("dThumbs").innerHTML = DARK.map((d, i) => `<li data-i="${i}" title="Retrato ${pad2(i + 1)}"><img src="assets/real/${d.img}.jpg" alt="" loading="lazy"></li>`).join("");
+  $("dTot").textContent = pad2(DARK.length);
+  const dPh = [...dPhotos.children], dTh = [...$("dThumbs").children];
+  const SEG = 1 / DARK.length;
+  function darkGo(i) {
+    const top = dark.getBoundingClientRect().top + scrollY + (i + .5) * SEG * (dark.offsetHeight - innerHeight);
+    scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+  }
+  $("dThumbs").addEventListener("click", e => { const li = e.target.closest("li"); if (li) darkGo(+li.dataset.i); });
+  dPhotos.addEventListener("click", () => openLB(`assets/real/${DARK[dCur].img}.jpg`, `Retrato ${pad2(dCur + 1)} — ${DARK[dCur].light.toLowerCase()}`));
+  dPhotos.style.cursor = "zoom-in";
+
+  // luz que segue o mouse (e passeia sozinha quando parado)
+  let mx = .5, my = .4, sx = .5, sy = .4, lastMove = -1e9;
+  dStage.addEventListener("pointermove", e => {
+    const r = dStage.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; lastMove = performance.now();
+  });
+  let dCur = -1;
+  const mix = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t));
+  function drawDark(time) {
+    const p = stickyProgress(dark);
+    // posição contínua: cada foto ocupa um segmento; a fenda revela a próxima na 2ª metade
+    const f = clamp(p * DARK.length - .5, 0, DARK.length - 1);
+    const i = Math.floor(f), t = ease(clamp((f - i) * 1.6 - .3)); // pausa em cada foto
+    const next = Math.min(i + 1, DARK.length - 1);
+
+    dPh.forEach((el, k) => {
+      if (k < i) { el.style.visibility = "hidden"; return; }
+      el.style.visibility = k <= next ? "visible" : "hidden";
+      el.style.zIndex = k;
+    });
+    // foto atual: escurece e recua quando a próxima entra
+    const cur = dPh[i];
+    cur.style.clipPath = "inset(0 0 0 0)";
+    cur.style.filter = `brightness(${1 - t * .6}) saturate(${1 - t * .4})`;
+    // próxima: revelada pela fenda (da direita para a esquerda)
+    if (next !== i) {
+      const n = dPh[next];
+      n.style.clipPath = `inset(0 0 0 ${(1 - t) * 100}%)`;
+      n.style.filter = `brightness(${.6 + t * .4})`;
+    }
+    // fenda de luz alinhada à borda da revelação
+    const pr = dPhotos.getBoundingClientRect(), sr = dStage.getBoundingClientRect();
+    dSlit.style.left = `${pr.left - sr.left + pr.width * (1 - t)}px`;
+    dSlit.style.opacity = next !== i && t > .01 && t < .99 ? Math.sin(t * Math.PI) : 0;
+
+    // cores
+    const k = t > .5 ? next : i;
+    const bg = mix(DARK[i].bg, DARK[next].bg, t), acc = mix(DARK[i].acc, DARK[next].acc, t);
+    dStage.style.backgroundColor = `rgb(${bg})`;
+    dStage.style.setProperty("--acc", acc.join(","));
+
+    // luz: segue o mouse ou passeia
+    const idle = performance.now() - lastMove > 2500;
+    const tx = idle ? .5 + Math.sin(time / 2300) * .22 : mx, ty = idle ? .42 + Math.cos(time / 1900) * .16 : my;
+    sx += (tx - sx) * .08; sy += (ty - sy) * .08;
+    dSpot.style.setProperty("--x", `${sx * 100}%`); dSpot.style.setProperty("--y", `${sy * 100}%`);
+    // inclinação 3D das fotos e texto fantasma
+    const rx = (sy - .5) * -8, ry = (sx - .5) * 10;
+    dPhotos.style.transform = `translate(-50%, -50%) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    dGhost.style.transform = `translate(calc(-50% + ${(.5 - sx) * 60 + (p - .5) * -200}px), calc(-50% + ${(.5 - sy) * 30}px))`;
+
+    if (k !== dCur) {
+      dCur = k;
+      $("dNum").textContent = pad2(k + 1); $("dNow").textContent = pad2(k + 1);
+      $("dLight").textContent = DARK[k].light;
+      dFrase.classList.add("swap");
+      setTimeout(() => { dFrase.textContent = DARK[dCur].frase; dFrase.classList.remove("swap"); }, reduced ? 0 : 250);
+      dTh.forEach((li, j) => li.classList.toggle("on", j === k));
+    }
+  }
+
+  // folha de contato — tira de filme com todas as fotos
+  const ALL = [...DARK.map((d, i) => [`assets/real/${d.img}.jpg`, `Retrato ${pad2(i + 1)}`]),
+    ["assets/real/w-pour.jpg", "Vinho servido"], ["assets/real/w-still.jpg", "Still"], ["assets/real/w-board.jpg", "Tábua de frios"],
+    ["assets/real/w-hands.jpg", "Mãos à mesa"], ["assets/real/w-scene.jpg", "A mesa"], ["assets/real/w-board-close.jpg", "Detalhe"]];
+  const frames = ALL.map(([src, cap], i) => `<button class="frame-ph" data-img="${src}" data-cap="${cap}" aria-label="Ampliar: ${cap}"><img src="${src}" alt="" loading="lazy"><span>${pad2(i + 1)}A ▸</span></button>`).join("");
+  $("strip").innerHTML = frames + frames.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ');
+  $("strip").addEventListener("click", e => { const b = e.target.closest(".frame-ph"); if (b) openLB(b.dataset.img, b.dataset.cap); });
+
+  // fotos do vinho — ampliar, revelar e parallax
+  document.querySelectorAll(".wduo__ph, .wph").forEach(el => el.addEventListener("click", () => openLB(el.dataset.img, el.dataset.cap)));
+  const wphs = [...document.querySelectorAll(".wph")];
+  const wio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.querySelectorAll(".wph").forEach((f, j) => setTimeout(() => f.classList.add("in"), j * 140)); wio.unobserve(e.target); }
+  }), { threshold: .15 });
+  wio.observe($("wgal"));
+  function drawWgal() {
+    wphs.forEach(f => {
       const b = f.getBoundingClientRect();
       if (b.bottom < 0 || b.top > innerHeight) return;
-      const k = clamp((b.top + b.height / 2) / innerHeight, -.2, 1.2) - .5;
-      f.firstElementChild.style.transform = `translateY(${-8 + k * 12}%)`;
-      const num = f.closest(".rblock").querySelector(".rnum");
-      num.style.transform = `translateY(${k * 80}px)`;
+      const k = (b.top + b.height / 2) / innerHeight - .5;
+      f.firstElementChild.style.transform = `translateY(${-7 + k * 12}%)`;
     });
   }
 
@@ -436,7 +524,8 @@
     if (near(phero) || near(pFlower)) drawPerf();
     if (near(opening)) drawOpening();
     if (near(tr3)) { fit(cv4); drawIris(); }
-    if (near($("retrato"))) drawRet();
+    if (near(dark)) drawDark(reduced ? 0 : time);
+    if (near($("wgal"))) drawWgal();
     chapterNow();
     requestAnimationFrame(frame);
   }

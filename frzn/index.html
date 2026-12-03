@@ -237,7 +237,8 @@
 
     <h2 class="wbig wbig--l" id="wbigL">VINHO</h2>
     <h2 class="wbig wbig--r" id="wbigR">TINTO</h2>
-    <div class="wbottle" id="wbottle"><img src="assets/wine-hero.jpg" alt="Garrafa de vinho com respingo"></div>
+    <div class="wglow" aria-hidden="true"></div>
+    <div class="wbottle" id="wbottle"><img src="assets/real/w-bottle.png" alt="Garrafa de vinho tinto"></div>
     <canvas class="wdrops" id="wdrops" aria-hidden="true"></canvas>
 
     <p class="wtext">O mais intenso da nossa série de still.<br>Fotografado com luz rasante e um único<br>respingo congelado em <em>1/8000 s</em> — o vinho<br>no instante exato antes de tocar a taça.</p>
@@ -247,30 +248,36 @@
     </ol>
   </article>
 
-  <article class="wcard wduo" id="wduo">
-    <div class="wduo__side wduo__side--dark">
-      <h3 class="wt">SAFRA NOTURNA</h3>
-      <span class="wy">• 2019</span>
-      <p>Fotografado no estúdio com fundo bordô<br>e luz recortada lateral, para o vidro<br>escuro ganhar contorno sem perder<br>a cor profunda do tinto.</p>
-      <ul class="wspecs">
-        <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="9"/><path d="M4 9h16M4 15h16M8 3.5v17M16 3.5v17"/></svg><span>Guarda até 2035<small>10–15 °C</small></span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M10 2h4v5c2 1 3 3 3 5v9H7v-9c0-2 1-4 3-5z"/><path d="M7 13h10"/></svg><span>Aberto dura 2–3 dias<small>13–15 °C</small></span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8.5 21h7"/></svg><span>Servir 150 ml<small>9–13 °C</small></span></li>
-      </ul>
+  <article class="wcard wduo wduo--photos" id="wduo">
+    <div class="wduo__side wduo__ph" style="--img:url(assets/real/w-pour.jpg)" data-img="assets/real/w-pour.jpg" data-cap="O vinho sendo servido">
+      <div class="wduo__txt">
+        <span class="wy">01 — O VINHO</span>
+        <h3 class="wt">SERVIDO<br>NO ESCURO</h3>
+        <p>Fundo preto, uma única luz lateral<br>e o vinho caindo na taça.</p>
+      </div>
     </div>
-    <div class="wduo__side wduo__side--light">
-      <h3 class="wt">FLOR DE CAL</h3>
-      <span class="wy">• 2018</span>
-      <p>O branco foi fotografado em fundo<br>areia, com rebatedor dourado e luz<br>difusa por cima — o líquido fica<br>transparente e o rótulo, nítido.</p>
-      <ul class="wspecs">
-        <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="9"/><path d="M4 9h16M4 15h16M8 3.5v17M16 3.5v17"/></svg><span>Guarda até 2030<small>10–15 °C</small></span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M10 2h4v5c2 1 3 3 3 5v9H7v-9c0-2 1-4 3-5z"/><path d="M7 13h10"/></svg><span>Aberto dura 2–3 dias<small>13–15 °C</small></span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8.5 21h7"/></svg><span>Servir 150 ml<small>8–12 °C</small></span></li>
-      </ul>
+    <div class="wduo__side wduo__ph" style="--img:url(assets/real/w-board.jpg)" data-img="assets/real/w-board.jpg" data-cap="Tábua de frios">
+      <div class="wduo__txt">
+        <span class="wy">02 — A TÁBUA</span>
+        <h3 class="wt">TÁBUA<br>DE FRIOS</h3>
+        <p>Queijo, salame, uva e azeitona<br>em luz quente e baixa.</p>
+      </div>
     </div>
-    <div class="wduo__bottle" aria-hidden="true"><img src="assets/wine-duo.jpg" alt=""></div>
-    <span class="wduo__hint">← passe o mouse em cada lado →</span>
+    <span class="wduo__hint">← passe o mouse · clique para ampliar →</span>
   </article>
+
+  <section class="wgal" id="wgal">
+    <header class="wgal__head">
+      <span class="wy">[ MESA POSTA ]</span>
+      <h3 class="wgal__title">VINHO &amp; TÁBUA DE FRIOS</h3>
+    </header>
+    <div class="wgal__grid">
+      <figure class="wph wph--a" data-img="assets/real/w-still.jpg" data-cap="Garrafa, taça e tábua"><img src="assets/real/w-still.jpg" alt="Garrafa de vinho, taça cheia e tábua de frios" loading="lazy"><figcaption><b>03</b> Still</figcaption></figure>
+      <figure class="wph wph--b" data-img="assets/real/w-scene.jpg" data-cap="A mesa"><img src="assets/real/w-scene.jpg" alt="Taça vazia, garrafa e tábua de frios em fundo escuro" loading="lazy"><figcaption><b>04</b> A mesa</figcaption></figure>
+      <figure class="wph wph--c" data-img="assets/real/w-hands.jpg" data-cap="Mãos à mesa"><img src="assets/real/w-hands.jpg" alt="Mãos pegando queijo e uva e erguendo a taça" loading="lazy"><figcaption><b>05</b> Mãos à mesa</figcaption></figure>
+      <figure class="wph wph--d" data-img="assets/real/w-board-close.jpg" data-cap="Detalhe da tábua"><img src="assets/real/w-board-close.jpg" alt="Detalhe da tábua de frios em luz vermelha" loading="lazy"><figcaption><b>06</b> Detalhe</figcaption></figure>
+    </div>
+  </section>
 </section>
 
 <!-- ==========================================================
@@ -342,7 +349,7 @@
 <section class="tr tr--iris" id="tr3" aria-hidden="true">
   <div class="tr__stage">
     <div class="iris__a"><span class="iris__word">Perfume</span></div>
-    <div class="iris__b" style="background-image:url(assets/ret-hero.jpg)">
+    <div class="iris__b" style="background-image:url(assets/real/r1.jpg)">
       <div class="iris__title"><span>04</span>RETRATO</div>
     </div>
     <canvas class="tr__canvas" id="iris"></canvas>
@@ -354,60 +361,39 @@
      CAPÍTULO 04 — RETRATO
      ========================================================== -->
 <section class="ret" id="retrato">
-  <div class="rhero" id="rhero">
-    <div class="rhero__img" id="rheroImg" style="background-image:url(assets/ret-hero.jpg)"></div>
-    <header class="rnav">
-      <a class="rlogo" href="#retrato">RETRATO</a>
-      <ul><li><a href="#r1">Ensaio</a></li><li><a href="#r2">Paisagem</a></li><li><a href="#r3">Detalhe</a></li></ul>
-      <a class="racc" href="#inicio"><svg viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.6"/><path d="M3 13.5c1-2.4 3-3.4 5-3.4s4 1 5 3.4"/><circle cx="8" cy="8" r="6.5"/></svg>Equipe</a>
-    </header>
-    <div class="rfollow"><span>Siga</span><i></i>
-      <svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="2.5"/><circle cx="8" cy="8" r="2"/></svg>
-    </div>
-    <ol class="rprog" id="rprog"><li class="on">Início</li><li>01</li><li>02</li><li>03</li></ol>
-    <div class="rhero__txt">
-      <span class="rkick"><i></i>UM ENSAIO DE RETRATO</span>
-      <h2>Pessoas, Luz<br>E O Que Fica Em Volta</h2>
-      <a class="rdown" href="#r1">role para baixo <span>↓</span></a>
+  <!-- quarto escuro: cada retrato aparece por uma fenda de luz;
+       o mouse (ou o dedo) é a lanterna -->
+  <div class="dark" id="dark">
+    <div class="dark__stage" id="darkStage">
+      <div class="dark__ghost" id="darkGhost" aria-hidden="true">RETRATO</div>
+      <div class="dark__photos" id="darkPhotos"></div>
+      <div class="dark__slit" id="darkSlit" aria-hidden="true"></div>
+      <div class="dark__spot" id="darkSpot" aria-hidden="true"></div>
+      <div class="dark__info">
+        <span class="d-chap">04 — RETRATO</span>
+        <span class="d-num" id="dNum">01</span>
+        <h3 class="d-light" id="dLight">LUZ VIOLETA</h3>
+        <p class="d-frase" id="dFrase"></p>
+      </div>
+      <ol class="dark__thumbs" id="dThumbs"></ol>
+      <div class="dark__count"><b id="dNow">01</b> / <span id="dTot">06</span></div>
+      <div class="dark__hint" id="dHint">mova o mouse para iluminar · role para revelar</div>
+      <div class="dark__grain" aria-hidden="true"></div>
     </div>
   </div>
 
-  <article class="rblock" id="r1">
-    <span class="rnum">01</span>
-    <div class="rtext">
-      <span class="rkick"><i></i>PRIMEIRA AULA</span>
-      <h3>Que tipo de retrato<br>você enxerga?</h3>
-      <p>Na primeira saída, cada um escolheu uma pessoa e um lugar. A regra era simples: a paisagem tinha que dizer algo sobre quem estava nela — escala, silêncio, direção do olhar.</p>
-      <button class="rmore" data-i="0">ver foto <span>→</span></button>
-    </div>
-    <figure class="rimg"><img src="assets/ret-1.jpg" alt="Pessoa caminhando numa trilha"></figure>
-  </article>
-
-  <article class="rblock rblock--flip" id="r2">
-    <span class="rnum">02</span>
-    <div class="rtext">
-      <span class="rkick"><i></i>LUZ NATURAL</span>
-      <h3>Escolhendo a luz<br>certa na hora certa</h3>
-      <p>Sem flash e sem rebatedor: só o céu nublado como softbox. Aprendemos a esperar a nuvem passar, a ler a direção da luz e a medir pela pele, não pelo fundo.</p>
-      <button class="rmore" data-i="1">ver foto <span>→</span></button>
-    </div>
-    <figure class="rimg"><img src="assets/ret-2.jpg" alt="Pessoa sobre uma pedra olhando as montanhas"></figure>
-  </article>
-
-  <article class="rblock" id="r3">
-    <span class="rnum">03</span>
-    <div class="rtext">
-      <span class="rkick"><i></i>O DETALHE É A CHAVE</span>
-      <h3>Entender o enquadre<br>e o tempo</h3>
-      <p>Mãos, objetos, um gesto: às vezes o retrato não mostra o rosto. Fechamos o enquadramento para contar a história por um detalhe — e esperamos o momento exato.</p>
-      <button class="rmore" data-i="2">ver foto <span>→</span></button>
-    </div>
-    <figure class="rimg"><img src="assets/ret-3.jpg" alt="Mão segurando uma bússola"></figure>
-  </article>
+  <section class="contact" id="contact">
+    <header class="contact__head">
+      <span>[ FOLHA DE CONTATO ]</span>
+      <h3>Todas as fotos</h3>
+      <span>passe o mouse para parar · clique para ampliar</span>
+    </header>
+    <div class="strip"><div class="strip__track" id="strip"></div></div>
+  </section>
 
   <footer class="rfoot">
     <div>
-      <span class="rlogo">RETRATO</span>
+      <span class="rlogo">ENSAIOS FOTOGRÁFICOS</span>
       <p>Um trabalho de fotografia em quatro<br>capítulos: moda, vinho, perfume e retrato.</p>
     </div>
     <div>
@@ -416,7 +402,7 @@
     </div>
     <div>
       <h4>Equipe</h4>
-      <a href="#inicio">Participantes</a><a href="#inicio">Professor(a)</a><a href="#inicio">Curso</a>
+      <a href="#inicio">Professora</a><a href="#inicio">Participantes</a>
     </div>
     <p class="rcopy">© 2026 · Trabalho acadêmico de fotografia · fotos dos alunos</p>
   </footer>
