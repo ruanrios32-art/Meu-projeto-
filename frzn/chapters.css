@@ -721,3 +721,11 @@
 .dark__stage.flash::after { animation: flash .7s ease-out; }
 @keyframes flash { 0% { opacity: .55; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dark__photos::before { animation: none; } }
+
+/* nome do vinho da garrafa no lugar de "TINTO" */
+.wbig--r { font-size: calc(var(--u) * 84); top: calc(var(--u) * 300); left: calc(50% + var(--u) * 92); }
+.wbig--r small { display: block; margin-top: calc(var(--u) * 26); line-height: 1.4; font-family: "Outfit", sans-serif; font-weight: 400; font-size: calc(var(--u) * 8.5); letter-spacing: .32em; text-transform: uppercase; opacity: .75; }
+@media (max-width: 820px) {
+  .wbig--r { writing-mode: vertical-rl; font-size: 64px; top: 120px; right: 12px; left: auto; }
+  .wbig--r small { display: none; }
+}
