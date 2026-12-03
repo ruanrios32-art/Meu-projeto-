@@ -369,12 +369,18 @@
   // Troque os nomes aqui ↓
   // =======================================================
   const NAMES = [
-    ["Nome da Professora", "professora"],
-    ["Nome Sobrenome", "participante 01"],
-    ["Nome Sobrenome", "participante 02"],
-    ["Nome Sobrenome", "participante 03"],
-    ["Nome Sobrenome", "participante 04"],
-    ["Nome Sobrenome", "participante 05"],
+    ["Ana Terra", "professora"],
+    ["Ruan Rios da Silva", "estudante 01"],
+    ["Mayara Oliveira Lucena", "estudante 02"],
+    ["Mariana Gonçalves Navajas", "estudante 03"],
+    ["Matheus Rocha dos Santos", "estudante 04"],
+    ["Lyla Macedo Rodrigues", "estudante 05"],
+    ["Khailany da Silva Soares", "estudante 06"],
+    ["Michelly Cristina de Sousa", "estudante 07"],
+    ["Marcus Vinicius Alves de Oliveira", "estudante 08"],
+    ["Clara Mariana Alves Bertoldo", "estudante 09"],
+    ["Ana Julia Gomes dos Santos", "estudante 10"],
+    ["Marianna Moreira do Nascimento", "estudante 11"],
   ];
   const opening = $("inicio"), opStage = $("opStage"), opNames = $("opNames");
   opNames.innerHTML = NAMES.map(([n, r]) => `<li>${n}<small>${r}</small></li>`).join("");
@@ -393,7 +399,7 @@
     const N = nameEls.length;
     const c = seg(p, .16, .84) * (N - 1);
     const vis = seg(p, .1, .18), exit = seg(p, .86, .97);
-    const gap = innerHeight * (innerWidth < 820 ? .15 : .19);
+    const gap = innerHeight * (innerWidth < 820 ? .16 : .23);
     nameEls.forEach((el, i) => {
       const d = i - c, ad = Math.abs(d);
       const focus = Math.max(0, 1 - ad);
