@@ -161,83 +161,26 @@
   }
 
   // =======================================================
-  // TRANSIÇÃO 4 — o vinho congela e vira o azul da moda
+  // TRANSIÇÃO 4 — faixas de tecido cobrem o vinho; uma costura
+  // atravessa a tela e a moda aparece (só transform/opacity: leve no celular)
   // =======================================================
-  const tr4 = $("tr4"), cv5 = $("frost"), c5 = cv5.getContext("2d");
-  let frost = [], flakes = [];
-  function buildFrost() {
-    const W = cv5.width, H = cv5.height, R = rng(31);
-    frost = [];
-    const reach = Math.hypot(W, H) * .6, step = Math.max(W, H) * .014;
-    function arm(x, y, ang, dist, depth, maxLen) {
-      let len = 0;
-      while (len < maxLen) {
-        ang += (R() - .5) * .18;                        // cristal: quase reto
-        const nx = x + Math.cos(ang) * step, ny = y + Math.sin(ang) * step;
-        frost.push({ x1: x, y1: y, x2: nx, y2: ny, t: dist / reach, w: Math.max(.5, 3.4 - depth * 1.1) * DPR });
-        x = nx; y = ny; len += step; dist += step;
-        if (depth < 3 && R() < .16) {                  // galhos a 60°, como gelo
-          const s = R() < .5 ? -1 : 1;
-          arm(x, y, ang + s * 1.05, dist, depth + 1, maxLen * (.22 + R() * .25));
-        }
-      }
-    }
-    const roots = [];
-    for (let i = 0; i < 6; i++) roots.push([-4, H * (i + .5) / 6, 0]);
-    for (let i = 0; i < 6; i++) roots.push([W + 4, H * (i + .5) / 6, Math.PI]);
-    for (let i = 0; i < 5; i++) roots.push([W * (i + .5) / 5, -4, Math.PI / 2]);
-    for (let i = 0; i < 5; i++) roots.push([W * (i + .5) / 5, H + 4, -Math.PI / 2]);
-    roots.forEach(([x, y, a]) => arm(x, y, a + (R() - .5) * .8, 0, 0, reach * (.4 + R() * .35)));
-    flakes = Array.from({ length: 90 }, () => ({ x: R(), y: R(), r: (1 + R() * 2.6) * DPR, sp: .3 + R() * .8, ph: R() * 6.28 }));
-  }
-  function drawFrost(p, time) {
-    const W = cv5.width, H = cv5.height, ctx = c5;
-    const red = ctx.createLinearGradient(0, 0, 0, H);
-    red.addColorStop(0, "#6d1024"); red.addColorStop(1, "#8e1530");
-    ctx.fillStyle = red; ctx.fillRect(0, 0, W, H);
-
-    const grow = seg(p, .04, .55) * 1.2, ice = seg(p, .25, .85);
-    // geada avançando das bordas para o centro
-    if (ice > 0) {
-      const R = Math.hypot(W, H) / 2, inner = (1 - ice) * R * .95;
-      const g = ctx.createRadialGradient(W / 2, H / 2, inner, W / 2, H / 2, inner + R * .55 + 1);
-      g.addColorStop(0, "rgba(200,220,236,0)"); g.addColorStop(.55, "rgba(200,220,236,.75)"); g.addColorStop(1, "rgba(214,230,242,.95)");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    }
-    ctx.lineCap = "round";
-    for (const v of frost) {
-      if (v.t > grow) continue;
-      const part = clamp((grow - v.t) * 40);
-      ctx.strokeStyle = ice > .5 ? "rgba(255,255,255,.7)" : "rgba(235,245,255,.9)";
-      ctx.shadowColor = "rgba(190,225,255,.8)"; ctx.shadowBlur = 6 * DPR;
-      ctx.lineWidth = v.w;
-      ctx.beginPath(); ctx.moveTo(v.x1, v.y1);
-      ctx.lineTo(v.x1 + (v.x2 - v.x1) * part, v.y1 + (v.y2 - v.y1) * part); ctx.stroke();
-    }
-    ctx.shadowBlur = 0;
-    // fecha no azul da moda
-    const fin = seg(p, .76, .95);
-    if (fin > 0) {
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, "#afc5da"); g.addColorStop(1, "#8ea6bd");
-      ctx.globalAlpha = fin; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-    }
-    // neve caindo
-    const sn = seg(p, .15, .35) * (1 - seg(p, .9, 1) * .6);
-    if (sn > 0) {
-      ctx.fillStyle = "#fff";
-      for (const f of flakes) {
-        const x = (f.x + Math.sin(time / 1800 + f.ph) * .015) * W;
-        const y = ((f.y + p * f.sp * 1.4 + time * f.sp / 90000) % 1) * H;
-        ctx.globalAlpha = sn * (.35 + .5 * f.sp);
-        ctx.beginPath(); ctx.arc(x, y, f.r, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-    const t = $("tr4Title"), tp = easeOut(seg(p, .7, .92));
+  const tr4 = $("tr4"), bandsBox = $("clothBands"), seam = $("clothSeam");
+  const NB = innerWidth < 820 ? 6 : 10;
+  bandsBox.innerHTML = Array.from({ length: NB }, (_, i) => `<i style="--k:${i % 3}"></i>`).join("");
+  const bands = [...bandsBox.children];
+  function drawCloth(p) {
+    bands.forEach((el, i) => {
+      const o = i % 2 ? NB - 1 - i : i;                       // cai em zigue-zague
+      const q = easeOut(seg(p, .04 + o * .032, .34 + o * .032));
+      el.style.transform = `translate3d(0, ${(q - 1) * 104}%, 0)`;
+    });
+    seam.style.transform = `scaleX(${easeOut(seg(p, .5, .72))})`;
+    seam.style.opacity = 1 - seg(p, .86, .96);
+    $("clothFlat").style.opacity = seg(p, .74, .92);
+    const t = $("tr4Title"), tp = easeOut(seg(p, .62, .86));
     t.style.opacity = tp;
-    t.style.transform = `translate(-50%, -50%) scale(${1.12 - .12 * tp})`;
-    t.style.letterSpacing = `${(1 - tp) * .3}em`;
+    t.style.transform = `translate(-50%, -50%) translateY(${(1 - tp) * 30}px)`;
+    t.style.letterSpacing = `${(1 - tp) * .2}em`;
   }
 
   // =======================================================
@@ -609,7 +552,7 @@
     if (near(phero) || near(pFlower)) drawPerf();
     if (near(opening)) drawOpening();
     if (near(tr3)) { fit(cv4); drawIris(); }
-    if (near(tr4)) { if (fit(cv5) || !frost.length) buildFrost(); drawFrost(stickyProgress(tr4), reduced ? 0 : time); }
+    if (near(tr4)) drawCloth(stickyProgress(tr4));
     if (near(dark)) drawDark(reduced ? 0 : time);
     if (near($("wgal"))) drawWgal();
     chapterNow();

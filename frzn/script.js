@@ -58,7 +58,7 @@ function stepPx() { return innerHeight * (innerWidth < 820 ? 0.5 : 0.6); }
 
 function build() {
   track.innerHTML = list.map((p, i) =>
-    `<button class="look" data-i="${i}" aria-label="${p.name.join(" — ")}"><img src="assets/${p.img}.png" alt=""></button>`).join("");
+    `<button class="look" data-i="${i}" aria-label="${p.name.join(" — ")}"><img src="assets/${p.img}.webp" alt="" loading="lazy"></button>`).join("");
   els = [...track.children];
   $("rwTotal").textContent = String(list.length).padStart(2, "0");
   runway.style.height = `${innerHeight + stepPx() * Math.max(list.length - 1, 0)}px`;

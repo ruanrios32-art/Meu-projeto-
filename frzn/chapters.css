@@ -760,7 +760,23 @@
 .mist__bottle { aspect-ratio: 673 / 1464; -webkit-mask-image: none; mask-image: none; }
 
 /* transição 4 — gelo (vinho → moda) */
-.tr__title--frost { color: #0f1b26; text-align: center; }
+.tr__title--frost { color: #f3e6d6; text-align: center; z-index: 3; }
+.cloth { background: linear-gradient(180deg, #6d1024, #8e1530); }
+.cloth__bands { position: absolute; inset: 0; display: flex; }
+.cloth__bands i {
+  flex: 1; height: 100%; transform: translate3d(0, -104%, 0); will-change: transform;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #2f1d13, #4a3022 60%, #5b3b29);
+  box-shadow: -6px 0 18px rgba(0,0,0,.35);
+}
+.cloth__bands i:nth-child(3n+2) { background: repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 9px), linear-gradient(180deg, #3a2418, #5a3a29 60%, #6b4631); }
+.cloth__bands i:nth-child(3n) { background: repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 9px), linear-gradient(180deg, #27170f, #40291c 60%, #503323); }
+.cloth__flat { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, #2f1d13, #4a3022 60%, #5b3b29); z-index: 1; }
+.cloth__seam {
+  position: absolute; left: 6%; right: 6%; top: 50%; margin-top: calc(min(11vw, 17vh) + 9vh); height: 0;
+  border-top: 2px dashed rgba(243, 230, 214, .8); transform: scaleX(0); transform-origin: left; z-index: 2;
+}
 .f-num { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .3em; margin-bottom: 1vh; }
 .f-word { display: block; font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; font-size: min(22vw, 34vh); line-height: .85; letter-spacing: -.02em; }
 .f-sub { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .22em; margin-top: 4vh; opacity: .8; }
