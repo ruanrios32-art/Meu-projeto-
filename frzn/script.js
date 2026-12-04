@@ -1,15 +1,14 @@
 // ---------- dados dos looks (lidos da referência) ----------
 // Para trocar pelas suas fotos: substitua assets/cut-N.png (PNG com fundo transparente)
-const SW = { white: "#f4f7fb", blue: "#7fa3c4", silver: "#c9d3dc", black: "#1c242c", grey: "#b9c4ce", navy: "#26364a", "blue gloss": "#9db8d0" };
+const SW = { grafite: "#55585c", oliva: "#56653f", terra: "#5a3426", bege: "#e2cfa6", cinza: "#8b8784", marinho: "#1e2347", preto: "#141414", jeans: "#6f93bd" };
 const PRODUCTS = [
-  { img: "cut-1", name: ["AURORA SILVER", "REFLECTIVE PUFFER JACKET"], colors: ["white", "blue"], price: "$999.99", tag: "white" },
-  { img: "cut-2", name: ["ORBIT SILVER", "HIGH-GLOSS PUFFER"], colors: ["silver"], price: "$1,299.99", tag: "silver" },
-  { img: "cut-3", name: ["STEALTH BLACK", "HEAVY SHIELD PUFFER"], colors: ["black", "white"], price: "$1,199.99", tag: "black" },
-  { img: "cut-4", name: ["GLACIER WHITE", "INSULATED PUFFER JACKET"], colors: ["grey"], price: "$1,299.99", tag: "silver" },
-  { img: "cut-5", name: ["POLAR GLOSS", "BLUE PUFFER JACKET"], colors: ["blue gloss"], price: "$899.99", tag: "blue" },
-  { img: "cut-6", name: ["STEALTH BLACK", "HEAVY PUFFER JACKET"], colors: ["navy", "black"], price: "$1,199.99", tag: "black" },
-  { img: "cut-7", name: ["ICEFIELD BLUE", "TECH PUFFER JACKET"], colors: ["blue"], price: "$999.99", tag: "blue" },
-  { img: "cut-8", name: ["POLAR WHITE", "SHELL PUFFER JACKET"], colors: ["white"], price: "$1,499.99", tag: "white" },
+  { img: "moda/c2174", name: ["ENCONTRO", "GRAFITE + OLIVA"], colors: ["grafite", "oliva", "jeans"], price: "LOOK 01", tag: "dupla" },
+  { img: "moda/c2172", name: ["VIOLA", "CAMISETAS DW + JEANS"], colors: ["grafite", "oliva", "jeans"], price: "LOOK 02", tag: "dupla" },
+  { img: "moda/c2169", name: ["COSTAS", "BEGE + TERRA"], colors: ["bege", "terra", "jeans"], price: "LOOK 03", tag: "dupla" },
+  { img: "moda/c2170", name: ["POLOS", "CINZA + MARINHO"], colors: ["cinza", "marinho", "jeans"], price: "LOOK 04", tag: "dupla" },
+  { img: "moda/c2168", name: ["TERRA", "CAMISETA LISA + JEANS"], colors: ["terra", "jeans"], price: "LOOK 05", tag: "solo" },
+  { img: "moda/c2178", name: ["CHAPÉU", "PRETO TOTAL"], colors: ["preto"], price: "LOOK 06", tag: "solo" },
+  { img: "moda/c2180", name: ["BANQUETA", "GRAFITE + JEANS CLARO"], colors: ["grafite", "jeans"], price: "LOOK 07", tag: "solo" },
 ];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
@@ -21,7 +20,7 @@ function addToCart(name) {
   $("cartN").textContent = cart;
   $("cartN").classList.add("show");
   const t = $("toast");
-  t.textContent = `[ ${name} ] ADDED TO CART — ${cart} ITEM${cart > 1 ? "S" : ""}`;
+  t.textContent = `[ ${name} ] SALVO NOS FAVORITOS — ${cart} LOOK${cart > 1 ? "S" : ""}`;
   t.classList.add("show");
   clearTimeout(tId);
   tId = setTimeout(() => t.classList.remove("show"), 2200);
@@ -29,7 +28,7 @@ function addToCart(name) {
 $("addHero").addEventListener("click", () => {
   const size = document.querySelector('[data-group="size"] .on').textContent;
   const col = document.querySelector('[data-group="colour"] .on').textContent;
-  addToCart(`ARTIC 01 / ${size} / ${col}`);
+  addToCart(`DUPLA 01 / ${size} / ${col}`);
 });
 document.querySelectorAll(".add").forEach(b => b.addEventListener("click", () => addToCart(b.dataset.name)));
 
@@ -187,7 +186,7 @@ fBox.addEventListener("click", e => {
   fBox.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
   const f = b.dataset.f;
   list = PRODUCTS.filter(p => f === "all" || p.tag === f);
-  $("rwFilter").textContent = f.toUpperCase();
+  $("rwFilter").textContent = f === "all" ? "TODOS" : f.toUpperCase();
   build();
   goTo(0);
 });

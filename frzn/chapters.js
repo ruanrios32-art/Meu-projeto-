@@ -563,7 +563,9 @@
   // folha de contato — tira de filme com todas as fotos
   const ALL = [...DARK.map((d, i) => [`assets/real/${d.img}.jpg`, `Retrato ${pad2(i + 1)}`]),
     ["assets/real/w-pour.jpg", "Vinho servido"], ["assets/real/w-still.jpg", "Still"], ["assets/real/w-board.jpg", "Tábua de frios"],
-    ["assets/real/w-hands.jpg", "Mãos à mesa"], ["assets/real/w-scene.jpg", "A mesa"], ["assets/real/w-board-close.jpg", "Detalhe"]];
+    ["assets/real/w-hands.jpg", "Mãos à mesa"], ["assets/real/w-scene.jpg", "A mesa"], ["assets/real/w-board-close.jpg", "Detalhe"],
+    ["assets/moda/m2174.jpg", "Moda — a dupla"], ["assets/moda/m2172.jpg", "Moda — viola"], ["assets/moda/m2175.jpg", "Moda — ombro"],
+    ["assets/moda/m2178.jpg", "Moda — chapéu"], ["assets/moda/m2169.jpg", "Moda — costas"], ["assets/moda/m2180.jpg", "Moda — banqueta"]];
   const frames = ALL.map(([src, cap], i) => `<button class="frame-ph" data-img="${src}" data-cap="${cap}" aria-label="Ampliar: ${cap}"><img src="${src}" alt="" loading="lazy"><span>${pad2(i + 1)}A ▸</span></button>`).join("");
   $("strip").innerHTML = frames + frames.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ');
   $("strip").addEventListener("click", e => { const b = e.target.closest(".frame-ph"); if (b) openLB(b.dataset.img, b.dataset.cap); });
