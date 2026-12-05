@@ -1,0 +1,2278 @@
+{
+"palavras": [
+{
+"p": "Ontem",
+"ini": 4.2,
+"fim": 4.42,
+"quem": "Dudu"
+},
+{
+"p": "eu",
+"ini": 4.42,
+"fim": 4.64,
+"quem": "Dudu"
+},
+{
+"p": "quase",
+"ini": 4.64,
+"fim": 4.86,
+"quem": "Dudu"
+},
+{
+"p": "caí",
+"ini": 4.86,
+"fim": 5.08,
+"quem": "Dudu"
+},
+{
+"p": "num",
+"ini": 5.08,
+"fim": 5.3,
+"quem": "Dudu"
+},
+{
+"p": "poço,",
+"ini": 5.3,
+"fim": 5.52,
+"quem": "Dudu"
+},
+{
+"p": "mãe.",
+"ini": 5.52,
+"fim": 5.74,
+"quem": "Dudu"
+},
+{
+"p": "Aham.",
+"ini": 6.28,
+"fim": 6.66,
+"quem": "Mae"
+},
+{
+"p": "Eu",
+"ini": 7.49,
+"fim": 7.735,
+"quem": "Dudu"
+},
+{
+"p": "podia",
+"ini": 7.735,
+"fim": 7.98,
+"quem": "Dudu"
+},
+{
+"p": "ter",
+"ini": 7.98,
+"fim": 8.225,
+"quem": "Dudu"
+},
+{
+"p": "morrido.",
+"ini": 8.225,
+"fim": 8.47,
+"quem": "Dudu"
+},
+{
+"p": "Que",
+"ini": 9.2,
+"fim": 9.793,
+"quem": "Mae"
+},
+{
+"p": "legal,",
+"ini": 9.793,
+"fim": 10.387,
+"quem": "Mae"
+},
+{
+"p": "filho.",
+"ini": 10.387,
+"fim": 10.98,
+"quem": "Mae"
+},
+{
+"p": "Hm...",
+"ini": 12.79,
+"fim": 12.94,
+"quem": "Dudu"
+},
+{
+"p": "Então,",
+"ini": 12.79,
+"fim": 13.123,
+"quem": "Dudu"
+},
+{
+"p": "eu",
+"ini": 13.123,
+"fim": 13.457,
+"quem": "Dudu"
+},
+{
+"p": "posso",
+"ini": 13.457,
+"fim": 13.79,
+"quem": "Dudu"
+},
+{
+"p": "ir",
+"ini": 13.79,
+"fim": 13.94,
+"quem": "Dudu"
+},
+{
+"p": "lá",
+"ini": 13.79,
+"fim": 14.05,
+"quem": "Dudu"
+},
+{
+"p": "fora?",
+"ini": 14.05,
+"fim": 14.31,
+"quem": "Dudu"
+},
+{
+"p": "O",
+"ini": 14.31,
+"fim": 14.57,
+"quem": "Dudu"
+},
+{
+"p": "dia",
+"ini": 14.57,
+"fim": 14.83,
+"quem": "Dudu"
+},
+{
+"p": "tá",
+"ini": 14.83,
+"fim": 14.97,
+"quem": "Dudu"
+},
+{
+"p": "perfeito",
+"ini": 14.97,
+"fim": 15.59,
+"quem": "Dudu"
+},
+{
+"p": "pra",
+"ini": 15.59,
+"fim": 15.75,
+"quem": "Dudu"
+},
+{
+"p": "uma",
+"ini": 15.75,
+"fim": 16.043,
+"quem": "Dudu"
+},
+{
+"p": "boa",
+"ini": 16.043,
+"fim": 16.337,
+"quem": "Dudu"
+},
+{
+"p": "jardinagem.",
+"ini": 16.337,
+"fim": 16.63,
+"quem": "Dudu"
+},
+{
+"p": "Não,",
+"ini": 16.96,
+"fim": 17.202,
+"quem": "Mae"
+},
+{
+"p": "Dudu.",
+"ini": 17.202,
+"fim": 17.444,
+"quem": "Mae"
+},
+{
+"p": "A",
+"ini": 17.444,
+"fim": 17.685,
+"quem": "Mae"
+},
+{
+"p": "chuva",
+"ini": 17.685,
+"fim": 17.927,
+"quem": "Mae"
+},
+{
+"p": "tá",
+"ini": 17.927,
+"fim": 18.169,
+"quem": "Mae"
+},
+{
+"p": "muito",
+"ini": 18.169,
+"fim": 18.411,
+"quem": "Mae"
+},
+{
+"p": "forte,",
+"ini": 18.411,
+"fim": 18.653,
+"quem": "Mae"
+},
+{
+"p": "você",
+"ini": 18.653,
+"fim": 18.895,
+"quem": "Mae"
+},
+{
+"p": "vai",
+"ini": 18.895,
+"fim": 19.136,
+"quem": "Mae"
+},
+{
+"p": "se",
+"ini": 19.136,
+"fim": 19.378,
+"quem": "Mae"
+},
+{
+"p": "sujar",
+"ini": 19.378,
+"fim": 19.62,
+"quem": "Mae"
+},
+{
+"p": "todo.",
+"ini": 19.68,
+"fim": 19.88,
+"quem": "Mae"
+},
+{
+"p": "Mas",
+"ini": 20.45,
+"fim": 20.74,
+"quem": "Dudu"
+},
+{
+"p": "mãe,",
+"ini": 20.74,
+"fim": 21.03,
+"quem": "Dudu"
+},
+{
+"p": "eu",
+"ini": 21.03,
+"fim": 21.32,
+"quem": "Dudu"
+},
+{
+"p": "quero",
+"ini": 21.32,
+"fim": 21.61,
+"quem": "Dudu"
+},
+{
+"p": "minhas",
+"ini": 21.61,
+"fim": 21.9,
+"quem": "Dudu"
+},
+{
+"p": "plantinhas",
+"ini": 21.9,
+"fim": 22.19,
+"quem": "Dudu"
+},
+{
+"p": "grandes",
+"ini": 22.19,
+"fim": 22.48,
+"quem": "Dudu"
+},
+{
+"p": "quando",
+"ini": 22.48,
+"fim": 22.77,
+"quem": "Dudu"
+},
+{
+"p": "meus",
+"ini": 22.77,
+"fim": 23.06,
+"quem": "Dudu"
+},
+{
+"p": "amigos",
+"ini": 23.06,
+"fim": 23.35,
+"quem": "Dudu"
+},
+{
+"p": "vierem",
+"ini": 23.35,
+"fim": 23.59,
+"quem": "Dudu"
+},
+{
+"p": "me",
+"ini": 23.59,
+"fim": 23.816,
+"quem": "Dudu"
+},
+{
+"p": "ver.",
+"ini": 23.816,
+"fim": 24.042,
+"quem": "Dudu"
+},
+{
+"p": "Não",
+"ini": 24.042,
+"fim": 24.268,
+"quem": "Dudu"
+},
+{
+"p": "foi",
+"ini": 24.268,
+"fim": 24.495,
+"quem": "Dudu"
+},
+{
+"p": "por",
+"ini": 24.495,
+"fim": 24.721,
+"quem": "Dudu"
+},
+{
+"p": "isso",
+"ini": 24.721,
+"fim": 24.947,
+"quem": "Dudu"
+},
+{
+"p": "que",
+"ini": 24.947,
+"fim": 25.173,
+"quem": "Dudu"
+},
+{
+"p": "a",
+"ini": 25.173,
+"fim": 25.399,
+"quem": "Dudu"
+},
+{
+"p": "gente",
+"ini": 25.399,
+"fim": 25.625,
+"quem": "Dudu"
+},
+{
+"p": "se",
+"ini": 25.625,
+"fim": 25.852,
+"quem": "Dudu"
+},
+{
+"p": "mudou",
+"ini": 25.852,
+"fim": 26.078,
+"quem": "Dudu"
+},
+{
+"p": "pra",
+"ini": 26.078,
+"fim": 26.304,
+"quem": "Dudu"
+},
+{
+"p": "cá?",
+"ini": 26.304,
+"fim": 26.53,
+"quem": "Dudu"
+},
+{
+"p": "É,",
+"ini": 27.02,
+"fim": 27.456,
+"quem": "Mae"
+},
+{
+"p": "mais",
+"ini": 27.456,
+"fim": 27.891,
+"quem": "Mae"
+},
+{
+"p": "ou",
+"ini": 27.891,
+"fim": 28.327,
+"quem": "Mae"
+},
+{
+"p": "menos.",
+"ini": 28.327,
+"fim": 28.762,
+"quem": "Mae"
+},
+{
+"p": "Mas",
+"ini": 28.762,
+"fim": 29.198,
+"quem": "Mae"
+},
+{
+"p": "aí",
+"ini": 29.198,
+"fim": 29.633,
+"quem": "Mae"
+},
+{
+"p": "aconteceu",
+"ini": 29.633,
+"fim": 30.069,
+"quem": "Mae"
+},
+{
+"p": "o",
+"ini": 30.069,
+"fim": 30.504,
+"quem": "Mae"
+},
+{
+"p": "acidente.",
+"ini": 30.504,
+"fim": 30.94,
+"quem": "Mae"
+},
+{
+"p": "Não",
+"ini": 31.449,
+"fim": 31.658,
+"quem": "Dudu"
+},
+{
+"p": "foi",
+"ini": 31.658,
+"fim": 31.867,
+"quem": "Dudu"
+},
+{
+"p": "culpa",
+"ini": 31.867,
+"fim": 32.076,
+"quem": "Dudu"
+},
+{
+"p": "minha",
+"ini": 32.076,
+"fim": 32.285,
+"quem": "Dudu"
+},
+{
+"p": "você",
+"ini": 32.285,
+"fim": 32.493,
+"quem": "Dudu"
+},
+{
+"p": "ter",
+"ini": 32.493,
+"fim": 32.702,
+"quem": "Dudu"
+},
+{
+"p": "batido",
+"ini": 32.702,
+"fim": 32.911,
+"quem": "Dudu"
+},
+{
+"p": "no",
+"ini": 32.911,
+"fim": 33.12,
+"quem": "Dudu"
+},
+{
+"p": "caminhão.",
+"ini": 33.12,
+"fim": 33.329,
+"quem": "Dudu"
+},
+{
+"p": "Eu",
+"ini": 33.649,
+"fim": 33.837,
+"quem": "Mae"
+},
+{
+"p": "não",
+"ini": 33.837,
+"fim": 34.025,
+"quem": "Mae"
+},
+{
+"p": "disse",
+"ini": 34.025,
+"fim": 34.213,
+"quem": "Mae"
+},
+{
+"p": "que",
+"ini": 34.213,
+"fim": 34.401,
+"quem": "Mae"
+},
+{
+"p": "foi.",
+"ini": 34.401,
+"fim": 34.589,
+"quem": "Mae"
+},
+{
+"p": "Fala",
+"ini": 35.089,
+"fim": 35.415,
+"quem": "Dudu"
+},
+{
+"p": "sério.",
+"ini": 35.415,
+"fim": 35.74,
+"quem": "Dudu"
+},
+{
+"p": "Você",
+"ini": 35.74,
+"fim": 36.066,
+"quem": "Dudu"
+},
+{
+"p": "e",
+"ini": 36.066,
+"fim": 36.392,
+"quem": "Dudu"
+},
+{
+"p": "o",
+"ini": 36.392,
+"fim": 36.718,
+"quem": "Dudu"
+},
+{
+"p": "pai",
+"ini": 36.718,
+"fim": 37.043,
+"quem": "Dudu"
+},
+{
+"p": "ganham",
+"ini": 37.043,
+"fim": 37.369,
+"quem": "Dudu"
+},
+{
+"p": "pra",
+"ini": 37.369,
+"fim": 37.469,
+"quem": "Dudu"
+},
+{
+"p": "escrever",
+"ini": 37.469,
+"fim": 37.769,
+"quem": "Dudu"
+},
+{
+"p": "sobre",
+"ini": 37.769,
+"fim": 38.069,
+"quem": "Dudu"
+},
+{
+"p": "planta",
+"ini": 38.069,
+"fim": 38.369,
+"quem": "Dudu"
+},
+{
+"p": "e",
+"ini": 38.369,
+"fim": 38.669,
+"quem": "Dudu"
+},
+{
+"p": "odeiam",
+"ini": 38.669,
+"fim": 38.969,
+"quem": "Dudu"
+},
+{
+"p": "terra.",
+"ini": 38.969,
+"fim": 39.269,
+"quem": "Dudu"
+},
+{
+"p": "Dudu,",
+"ini": 39.729,
+"fim": 40.041,
+"quem": "Mae"
+},
+{
+"p": "eu",
+"ini": 40.041,
+"fim": 40.353,
+"quem": "Mae"
+},
+{
+"p": "não",
+"ini": 40.353,
+"fim": 40.665,
+"quem": "Mae"
+},
+{
+"p": "tenho",
+"ini": 40.665,
+"fim": 40.977,
+"quem": "Mae"
+},
+{
+"p": "tempo",
+"ini": 40.977,
+"fim": 41.289,
+"quem": "Mae"
+},
+{
+"p": "pra",
+"ini": 41.289,
+"fim": 41.489,
+"quem": "Mae"
+},
+{
+"p": "discutir",
+"ini": 41.489,
+"fim": 41.813,
+"quem": "Mae"
+},
+{
+"p": "com",
+"ini": 41.813,
+"fim": 42.137,
+"quem": "Mae"
+},
+{
+"p": "você.",
+"ini": 42.137,
+"fim": 42.46,
+"quem": "Mae"
+},
+{
+"p": "E",
+"ini": 42.46,
+"fim": 42.784,
+"quem": "Mae"
+},
+{
+"p": "você",
+"ini": 42.784,
+"fim": 43.108,
+"quem": "Mae"
+},
+{
+"p": "tem",
+"ini": 43.108,
+"fim": 43.432,
+"quem": "Mae"
+},
+{
+"p": "que",
+"ini": 43.432,
+"fim": 43.755,
+"quem": "Mae"
+},
+{
+"p": "arrumar",
+"ini": 43.755,
+"fim": 44.079,
+"quem": "Mae"
+},
+{
+"p": "as",
+"ini": 44.079,
+"fim": 44.403,
+"quem": "Mae"
+},
+{
+"p": "suas",
+"ini": 44.403,
+"fim": 44.727,
+"quem": "Mae"
+},
+{
+"p": "coisas.",
+"ini": 44.727,
+"fim": 45.05,
+"quem": "Mae"
+},
+{
+"p": "Aliás,",
+"ini": 45.05,
+"fim": 45.374,
+"quem": "Mae"
+},
+{
+"p": "um",
+"ini": 45.374,
+"fim": 45.698,
+"quem": "Mae"
+},
+{
+"p": "monte",
+"ini": 45.698,
+"fim": 46.022,
+"quem": "Mae"
+},
+{
+"p": "de",
+"ini": 46.022,
+"fim": 46.345,
+"quem": "Mae"
+},
+{
+"p": "coisas.",
+"ini": 46.345,
+"fim": 46.669,
+"quem": "Mae"
+},
+{
+"p": "Caramba,",
+"ini": 47.409,
+"fim": 47.877,
+"quem": "Dudu"
+},
+{
+"p": "mãe...",
+"ini": 47.877,
+"fim": 48.345,
+"quem": "Dudu"
+},
+{
+"p": "mas",
+"ini": 48.345,
+"fim": 48.813,
+"quem": "Dudu"
+},
+{
+"p": "que",
+"ini": 48.813,
+"fim": 49.281,
+"quem": "Dudu"
+},
+{
+"p": "legal.",
+"ini": 49.281,
+"fim": 49.749,
+"quem": "Dudu"
+},
+{
+"p": "Ah,",
+"ini": 50.859,
+"fim": 51.108,
+"quem": "Mae"
+},
+{
+"p": "um",
+"ini": 51.108,
+"fim": 51.357,
+"quem": "Mae"
+},
+{
+"p": "garoto",
+"ini": 51.357,
+"fim": 51.606,
+"quem": "Mae"
+},
+{
+"p": "deixou",
+"ini": 51.606,
+"fim": 51.855,
+"quem": "Mae"
+},
+{
+"p": "isso",
+"ini": 51.855,
+"fim": 52.104,
+"quem": "Mae"
+},
+{
+"p": "aqui",
+"ini": 52.104,
+"fim": 52.354,
+"quem": "Mae"
+},
+{
+"p": "pra",
+"ini": 52.354,
+"fim": 52.603,
+"quem": "Mae"
+},
+{
+"p": "você",
+"ini": 52.603,
+"fim": 52.852,
+"quem": "Mae"
+},
+{
+"p": "hoje",
+"ini": 52.852,
+"fim": 53.101,
+"quem": "Mae"
+},
+{
+"p": "de",
+"ini": 53.101,
+"fim": 53.35,
+"quem": "Mae"
+},
+{
+"p": "manhã.",
+"ini": 53.35,
+"fim": 53.599,
+"quem": "Mae"
+},
+{
+"p": "\"Olá,",
+"ini": 55.019,
+"fim": 55.319,
+"quem": "Dudu"
+},
+{
+"p": "senhor",
+"ini": 55.599,
+"fim": 55.779,
+"quem": "Dudu"
+},
+{
+"p": "Eduardo.",
+"ini": 56.059,
+"fim": 56.419,
+"quem": "Dudu"
+},
+{
+"p": "Achei",
+"ini": 57.539,
+"fim": 57.932,
+"quem": "Dudu"
+},
+{
+"p": "isso",
+"ini": 57.932,
+"fim": 58.326,
+"quem": "Dudu"
+},
+{
+"p": "no",
+"ini": 58.326,
+"fim": 58.719,
+"quem": "Dudu"
+},
+{
+"p": "baú",
+"ini": 58.719,
+"fim": 59.112,
+"quem": "Dudu"
+},
+{
+"p": "da",
+"ini": 59.112,
+"fim": 59.506,
+"quem": "Dudu"
+},
+{
+"p": "Vovó",
+"ini": 59.506,
+"fim": 59.899,
+"quem": "Dudu"
+},
+{
+"p": "hoje.",
+"ini": 59.899,
+"fim": 60.292,
+"quem": "Dudu"
+},
+{
+"p": "Tá",
+"ini": 60.292,
+"fim": 60.686,
+"quem": "Dudu"
+},
+{
+"p": "reconhecendo?",
+"ini": 60.686,
+"fim": 61.079,
+"quem": "Dudu"
+},
+{
+"p": "Bené.\"",
+"ini": 62.019,
+"fim": 62.499,
+"quem": "Dudu"
+},
+{
+"p": "Hã?",
+"ini": 65.409,
+"fim": 65.559,
+"quem": "Dudu"
+},
+{
+"p": "Uma",
+"ini": 65.409,
+"fim": 66.019,
+"quem": "Dudu"
+},
+{
+"p": "miniatura",
+"ini": 66.019,
+"fim": 66.629,
+"quem": "Dudu"
+},
+{
+"p": "de",
+"ini": 66.629,
+"fim": 67.239,
+"quem": "Dudu"
+},
+{
+"p": "mim?",
+"ini": 67.239,
+"fim": 67.849,
+"quem": "Dudu"
+},
+{
+"p": "Que",
+"ini": 67.849,
+"fim": 68.459,
+"quem": "Dudu"
+},
+{
+"p": "estranho...",
+"ini": 68.459,
+"fim": 69.069,
+"quem": "Dudu"
+},
+{
+"p": "Qual",
+"ini": 69.666,
+"fim": 69.806,
+"quem": "Mae"
+},
+{
+"p": "o",
+"ini": 69.806,
+"fim": 69.933,
+"quem": "Mae"
+},
+{
+"p": "nome",
+"ini": 69.933,
+"fim": 70.059,
+"quem": "Mae"
+},
+{
+"p": "dele?",
+"ini": 70.059,
+"fim": 70.186,
+"quem": "Mae"
+},
+{
+"p": "Você",
+"ini": 70.286,
+"fim": 70.366,
+"quem": "Mae"
+},
+{
+"p": "sabe?",
+"ini": 70.366,
+"fim": 70.606,
+"quem": "Mae"
+},
+{
+"p": "Bené.",
+"ini": 71.156,
+"fim": 71.656,
+"quem": "Dudu"
+},
+{
+"p": "E",
+"ini": 72.196,
+"fim": 72.409,
+"quem": "Dudu"
+},
+{
+"p": "eu",
+"ini": 72.409,
+"fim": 72.623,
+"quem": "Dudu"
+},
+{
+"p": "já",
+"ini": 72.623,
+"fim": 72.836,
+"quem": "Dudu"
+},
+{
+"p": "tô",
+"ini": 72.836,
+"fim": 72.956,
+"quem": "Dudu"
+},
+{
+"p": "velho",
+"ini": 72.956,
+"fim": 73.246,
+"quem": "Dudu"
+},
+{
+"p": "demais",
+"ini": 73.246,
+"fim": 73.536,
+"quem": "Dudu"
+},
+{
+"p": "pra",
+"ini": 73.536,
+"fim": 73.756,
+"quem": "Dudu"
+},
+{
+"p": "brincar",
+"ini": 73.756,
+"fim": 74.016,
+"quem": "Dudu"
+},
+{
+"p": "de",
+"ini": 74.016,
+"fim": 74.276,
+"quem": "Dudu"
+},
+{
+"p": "boneco.",
+"ini": 74.276,
+"fim": 74.536,
+"quem": "Dudu"
+},
+{
+"p": "Pode",
+"ini": 77.796,
+"fim": 78.486,
+"quem": "Pai"
+},
+{
+"p": "entrar.",
+"ini": 78.486,
+"fim": 79.176,
+"quem": "Pai"
+},
+{
+"p": "Oi,",
+"ini": 80.367,
+"fim": 80.552,
+"quem": "Dudu"
+},
+{
+"p": "pai!",
+"ini": 80.552,
+"fim": 80.737,
+"quem": "Dudu"
+},
+{
+"p": "Como",
+"ini": 80.737,
+"fim": 80.922,
+"quem": "Dudu"
+},
+{
+"p": "é",
+"ini": 80.922,
+"fim": 81.107,
+"quem": "Dudu"
+},
+{
+"p": "que",
+"ini": 81.107,
+"fim": 81.292,
+"quem": "Dudu"
+},
+{
+"p": "tá",
+"ini": 81.292,
+"fim": 81.477,
+"quem": "Dudu"
+},
+{
+"p": "o",
+"ini": 81.477,
+"fim": 81.662,
+"quem": "Dudu"
+},
+{
+"p": "trabalho?",
+"ini": 81.662,
+"fim": 81.847,
+"quem": "Dudu"
+},
+{
+"p": "PAI!",
+"ini": 84.61,
+"fim": 84.99,
+"quem": "Dudu"
+},
+{
+"p": "Oi,",
+"ini": 85.89,
+"fim": 86.73,
+"quem": "Pai"
+},
+{
+"p": "Dudu...",
+"ini": 87.31,
+"fim": 88.21,
+"quem": "Pai"
+},
+{
+"p": "E...",
+"ini": 88.21,
+"fim": 89.11,
+"quem": "Pai"
+},
+{
+"p": "Duduzinho?",
+"ini": 89.11,
+"fim": 90.01,
+"quem": "Pai"
+},
+{
+"p": "Onde",
+"ini": 90.54,
+"fim": 90.74,
+"quem": "Dudu"
+},
+{
+"p": "tão",
+"ini": 90.74,
+"fim": 90.88,
+"quem": "Dudu"
+},
+{
+"p": "as",
+"ini": 90.88,
+"fim": 91.17,
+"quem": "Dudu"
+},
+{
+"p": "ferramentas",
+"ini": 91.17,
+"fim": 91.46,
+"quem": "Dudu"
+},
+{
+"p": "de",
+"ini": 91.46,
+"fim": 91.75,
+"quem": "Dudu"
+},
+{
+"p": "jardinagem?",
+"ini": 91.75,
+"fim": 92.04,
+"quem": "Dudu"
+},
+{
+"p": "Tá",
+"ini": 92.52,
+"fim": 92.812,
+"quem": "Pai"
+},
+{
+"p": "chovendo",
+"ini": 92.812,
+"fim": 93.103,
+"quem": "Pai"
+},
+{
+"p": "muito",
+"ini": 93.103,
+"fim": 93.395,
+"quem": "Pai"
+},
+{
+"p": "lá",
+"ini": 93.395,
+"fim": 93.686,
+"quem": "Pai"
+},
+{
+"p": "fora,",
+"ini": 93.686,
+"fim": 93.978,
+"quem": "Pai"
+},
+{
+"p": "não",
+"ini": 93.978,
+"fim": 94.269,
+"quem": "Pai"
+},
+{
+"p": "tá?",
+"ini": 94.269,
+"fim": 94.56,
+"quem": "Pai"
+},
+{
+"p": "Ai,",
+"ini": 94.998,
+"fim": 95.178,
+"quem": "Dudu"
+},
+{
+"p": "é",
+"ini": 95.278,
+"fim": 95.538,
+"quem": "Dudu"
+},
+{
+"p": "só",
+"ini": 95.538,
+"fim": 95.798,
+"quem": "Dudu"
+},
+{
+"p": "uma",
+"ini": 95.798,
+"fim": 96.058,
+"quem": "Dudu"
+},
+{
+"p": "chuvinha!",
+"ini": 96.058,
+"fim": 96.318,
+"quem": "Dudu"
+},
+{
+"p": "O",
+"ini": 97.938,
+"fim": 98.098,
+"quem": "Pai"
+},
+{
+"p": "que",
+"ini": 98.098,
+"fim": 98.258,
+"quem": "Pai"
+},
+{
+"p": "a",
+"ini": 98.258,
+"fim": 98.418,
+"quem": "Pai"
+},
+{
+"p": "sua",
+"ini": 98.418,
+"fim": 98.578,
+"quem": "Pai"
+},
+{
+"p": "mãe",
+"ini": 98.578,
+"fim": 98.738,
+"quem": "Pai"
+},
+{
+"p": "disse?",
+"ini": 98.738,
+"fim": 98.898,
+"quem": "Pai"
+},
+{
+"p": "\"Eu",
+"ini": 99.338,
+"fim": 99.525,
+"quem": "Dudu"
+},
+{
+"p": "te",
+"ini": 99.525,
+"fim": 99.713,
+"quem": "Dudu"
+},
+{
+"p": "mato",
+"ini": 99.713,
+"fim": 99.9,
+"quem": "Dudu"
+},
+{
+"p": "se",
+"ini": 99.9,
+"fim": 100.088,
+"quem": "Dudu"
+},
+{
+"p": "for",
+"ini": 100.088,
+"fim": 100.275,
+"quem": "Dudu"
+},
+{
+"p": "na",
+"ini": 100.275,
+"fim": 100.463,
+"quem": "Dudu"
+},
+{
+"p": "chuva,",
+"ini": 100.463,
+"fim": 100.65,
+"quem": "Dudu"
+},
+{
+"p": "Eduardo!\"",
+"ini": 100.65,
+"fim": 100.838,
+"quem": "Dudu"
+},
+{
+"p": "Então",
+"ini": 101.498,
+"fim": 101.838,
+"quem": "Pai"
+},
+{
+"p": "não",
+"ini": 101.838,
+"fim": 102.178,
+"quem": "Pai"
+},
+{
+"p": "vai",
+"ini": 102.178,
+"fim": 102.518,
+"quem": "Pai"
+},
+{
+"p": "precisar",
+"ini": 102.518,
+"fim": 102.858,
+"quem": "Pai"
+},
+{
+"p": "das",
+"ini": 102.858,
+"fim": 103.198,
+"quem": "Pai"
+},
+{
+"p": "ferramentas.",
+"ini": 103.198,
+"fim": 103.538,
+"quem": "Pai"
+},
+{
+"p": "Nossa...",
+"ini": 104.526,
+"fim": 104.726,
+"quem": "Dudu"
+},
+{
+"p": "Olha,",
+"ini": 108.036,
+"fim": 108.433,
+"quem": "Pai"
+},
+{
+"p": "essa",
+"ini": 108.433,
+"fim": 108.83,
+"quem": "Pai"
+},
+{
+"p": "casa",
+"ini": 108.83,
+"fim": 109.226,
+"quem": "Pai"
+},
+{
+"p": "tem",
+"ini": 109.226,
+"fim": 109.623,
+"quem": "Pai"
+},
+{
+"p": "150",
+"ini": 109.623,
+"fim": 110.02,
+"quem": "Pai"
+},
+{
+"p": "anos.",
+"ini": 110.02,
+"fim": 110.416,
+"quem": "Pai"
+},
+{
+"p": "E",
+"ini": 111.059,
+"fim": 111.219,
+"quem": "Dudu"
+},
+{
+"p": "daí?",
+"ini": 111.219,
+"fim": 111.379,
+"quem": "Dudu"
+},
+{
+"p": "Aí...",
+"ini": 111.989,
+"fim": 112.474,
+"quem": "Pai"
+},
+{
+"p": "vai",
+"ini": 112.474,
+"fim": 112.959,
+"quem": "Pai"
+},
+{
+"p": "explorar",
+"ini": 112.959,
+"fim": 113.444,
+"quem": "Pai"
+},
+{
+"p": "ela!",
+"ini": 113.444,
+"fim": 113.929,
+"quem": "Pai"
+},
+{
+"p": "Sei",
+"ini": 114.678,
+"fim": 114.911,
+"quem": "Pai"
+},
+{
+"p": "lá,",
+"ini": 114.911,
+"fim": 115.145,
+"quem": "Pai"
+},
+{
+"p": "conta",
+"ini": 115.145,
+"fim": 115.378,
+"quem": "Pai"
+},
+{
+"p": "quantas",
+"ini": 115.378,
+"fim": 116.358,
+"quem": "Pai"
+},
+{
+"p": "portas",
+"ini": 116.358,
+"fim": 116.665,
+"quem": "Pai"
+},
+{
+"p": "e",
+"ini": 116.665,
+"fim": 116.971,
+"quem": "Pai"
+},
+{
+"p": "janelas",
+"ini": 116.971,
+"fim": 117.278,
+"quem": "Pai"
+},
+{
+"p": "tem",
+"ini": 117.278,
+"fim": 117.438,
+"quem": "Pai"
+},
+{
+"p": "aqui",
+"ini": 117.438,
+"fim": 117.828,
+"quem": "Pai"
+},
+{
+"p": "e",
+"ini": 117.828,
+"fim": 118.218,
+"quem": "Pai"
+},
+{
+"p": "lista",
+"ini": 118.218,
+"fim": 118.608,
+"quem": "Pai"
+},
+{
+"p": "tudo",
+"ini": 118.608,
+"fim": 118.998,
+"quem": "Pai"
+},
+{
+"p": "que",
+"ini": 119.198,
+"fim": 119.516,
+"quem": "Pai"
+},
+{
+"p": "for",
+"ini": 119.516,
+"fim": 119.834,
+"quem": "Pai"
+},
+{
+"p": "azul!",
+"ini": 119.834,
+"fim": 120.153,
+"quem": "Pai"
+},
+{
+"p": "Só...",
+"ini": 120.153,
+"fim": 120.471,
+"quem": "Pai"
+},
+{
+"p": "me",
+"ini": 120.471,
+"fim": 120.789,
+"quem": "Pai"
+},
+{
+"p": "deixa",
+"ini": 120.789,
+"fim": 121.107,
+"quem": "Pai"
+},
+{
+"p": "trabalhar,",
+"ini": 121.107,
+"fim": 121.425,
+"quem": "Pai"
+},
+{
+"p": "pelo",
+"ini": 121.425,
+"fim": 121.743,
+"quem": "Pai"
+},
+{
+"p": "amor",
+"ini": 121.743,
+"fim": 122.062,
+"quem": "Pai"
+},
+{
+"p": "de",
+"ini": 122.062,
+"fim": 122.38,
+"quem": "Pai"
+},
+{
+"p": "Deus.",
+"ini": 122.38,
+"fim": 122.698,
+"quem": "Pai"
+},
+{
+"p": "Ei,",
+"ini": 130.391,
+"fim": 130.698,
+"quem": "Dudu"
+},
+{
+"p": "mãe!",
+"ini": 130.698,
+"fim": 131.004,
+"quem": "Dudu"
+},
+{
+"p": "Onde",
+"ini": 131.004,
+"fim": 131.311,
+"quem": "Dudu"
+},
+{
+"p": "essa",
+"ini": 131.311,
+"fim": 131.618,
+"quem": "Dudu"
+},
+{
+"p": "portinha",
+"ini": 131.618,
+"fim": 131.924,
+"quem": "Dudu"
+},
+{
+"p": "dá?",
+"ini": 131.924,
+"fim": 132.231,
+"quem": "Dudu"
+},
+{
+"p": "Eu",
+"ini": 132.721,
+"fim": 133.021,
+"quem": "Mae"
+},
+{
+"p": "tô",
+"ini": 133.021,
+"fim": 133.121,
+"quem": "Mae"
+},
+{
+"p": "ocupada,",
+"ini": 133.121,
+"fim": 133.621,
+"quem": "Mae"
+},
+{
+"p": "Dudu.",
+"ini": 133.621,
+"fim": 134.061,
+"quem": "Mae"
+},
+{
+"p": "Muito",
+"ini": 134.061,
+"fim": 134.631,
+"quem": "Mae"
+},
+{
+"p": "ocupada.",
+"ini": 134.631,
+"fim": 135.201,
+"quem": "Mae"
+},
+{
+"p": "Acho",
+"ini": 135.881,
+"fim": 136.028,
+"quem": "Dudu"
+},
+{
+"p": "que",
+"ini": 136.028,
+"fim": 136.174,
+"quem": "Dudu"
+},
+{
+"p": "ela",
+"ini": 136.174,
+"fim": 136.321,
+"quem": "Dudu"
+},
+{
+"p": "tá",
+"ini": 136.321,
+"fim": 136.461,
+"quem": "Dudu"
+},
+{
+"p": "trancada...",
+"ini": 136.461,
+"fim": 137.034,
+"quem": "Dudu"
+},
+{
+"p": "vem",
+"ini": 137.034,
+"fim": 137.608,
+"quem": "Dudu"
+},
+{
+"p": "cá!",
+"ini": 137.608,
+"fim": 138.181,
+"quem": "Dudu"
+},
+{
+"p": "Você",
+"ini": 140.467,
+"fim": 140.673,
+"quem": "Mae"
+},
+{
+"p": "vai",
+"ini": 140.673,
+"fim": 140.879,
+"quem": "Mae"
+},
+{
+"p": "parar",
+"ini": 140.879,
+"fim": 141.086,
+"quem": "Mae"
+},
+{
+"p": "de",
+"ini": 141.086,
+"fim": 141.292,
+"quem": "Mae"
+},
+{
+"p": "me",
+"ini": 141.292,
+"fim": 141.498,
+"quem": "Mae"
+},
+{
+"p": "interromper",
+"ini": 141.498,
+"fim": 141.704,
+"quem": "Mae"
+},
+{
+"p": "se",
+"ini": 141.704,
+"fim": 141.91,
+"quem": "Mae"
+},
+{
+"p": "eu",
+"ini": 141.91,
+"fim": 142.116,
+"quem": "Mae"
+},
+{
+"p": "abrir",
+"ini": 142.116,
+"fim": 142.323,
+"quem": "Mae"
+},
+{
+"p": "a",
+"ini": 142.323,
+"fim": 142.529,
+"quem": "Mae"
+},
+{
+"p": "porta",
+"ini": 142.529,
+"fim": 142.735,
+"quem": "Mae"
+},
+{
+"p": "pra",
+"ini": 142.735,
+"fim": 142.941,
+"quem": "Mae"
+},
+{
+"p": "você?",
+"ini": 142.941,
+"fim": 143.147,
+"quem": "Mae"
+},
+{
+"p": "Eu",
+"ini": 143.747,
+"fim": 144.007,
+"quem": "Dudu"
+},
+{
+"p": "prometo!",
+"ini": 144.007,
+"fim": 144.267,
+"quem": "Dudu"
+},
+{
+"p": "Tijolos?",
+"ini": 148.887,
+"fim": 149.397,
+"quem": "Dudu"
+},
+{
+"p": "Eu",
+"ini": 149.397,
+"fim": 149.907,
+"quem": "Dudu"
+},
+{
+"p": "não",
+"ini": 149.907,
+"fim": 150.417,
+"quem": "Dudu"
+},
+{
+"p": "entendi.",
+"ini": 150.417,
+"fim": 150.927,
+"quem": "Dudu"
+},
+{
+"p": "Devem",
+"ini": 152.143,
+"fim": 152.401,
+"quem": "Mae"
+},
+{
+"p": "ter",
+"ini": 152.401,
+"fim": 152.658,
+"quem": "Mae"
+},
+{
+"p": "fechado",
+"ini": 152.658,
+"fim": 152.916,
+"quem": "Mae"
+},
+{
+"p": "aqui",
+"ini": 152.916,
+"fim": 153.173,
+"quem": "Mae"
+},
+{
+"p": "quando",
+"ini": 153.173,
+"fim": 153.431,
+"quem": "Mae"
+},
+{
+"p": "dividiram",
+"ini": 153.431,
+"fim": 153.688,
+"quem": "Mae"
+},
+{
+"p": "a",
+"ini": 153.688,
+"fim": 153.946,
+"quem": "Mae"
+},
+{
+"p": "casa.",
+"ini": 153.946,
+"fim": 154.203,
+"quem": "Mae"
+},
+{
+"p": "Fala",
+"ini": 154.723,
+"fim": 155.025,
+"quem": "Dudu"
+},
+{
+"p": "sério.",
+"ini": 155.025,
+"fim": 155.327,
+"quem": "Dudu"
+},
+{
+"p": "E",
+"ini": 155.327,
+"fim": 155.629,
+"quem": "Dudu"
+},
+{
+"p": "por",
+"ini": 155.629,
+"fim": 155.931,
+"quem": "Dudu"
+},
+{
+"p": "que",
+"ini": 155.931,
+"fim": 156.233,
+"quem": "Dudu"
+},
+{
+"p": "essa",
+"ini": 156.233,
+"fim": 156.535,
+"quem": "Dudu"
+},
+{
+"p": "porta",
+"ini": 156.535,
+"fim": 156.837,
+"quem": "Dudu"
+},
+{
+"p": "é",
+"ini": 156.837,
+"fim": 157.139,
+"quem": "Dudu"
+},
+{
+"p": "tão",
+"ini": 157.139,
+"fim": 157.441,
+"quem": "Dudu"
+},
+{
+"p": "pequena?",
+"ini": 157.441,
+"fim": 157.743,
+"quem": "Dudu"
+},
+{
+"p": "Nós",
+"ini": 158.143,
+"fim": 158.591,
+"quem": "Mae"
+},
+{
+"p": "fizemos",
+"ini": 158.591,
+"fim": 159.039,
+"quem": "Mae"
+},
+{
+"p": "um",
+"ini": 159.039,
+"fim": 159.487,
+"quem": "Mae"
+},
+{
+"p": "trato.",
+"ini": 159.487,
+"fim": 159.935,
+"quem": "Mae"
+},
+{
+"p": "Calado!",
+"ini": 159.935,
+"fim": 160.383,
+"quem": "Mae"
+},
+{
+"p": "Você",
+"ini": 162.925,
+"fim": 163.185,
+"quem": "Dudu"
+},
+{
+"p": "deixou",
+"ini": 163.185,
+"fim": 163.445,
+"quem": "Dudu"
+},
+{
+"p": "a",
+"ini": 163.445,
+"fim": 163.705,
+"quem": "Dudu"
+},
+{
+"p": "porta",
+"ini": 163.705,
+"fim": 163.965,
+"quem": "Dudu"
+},
+{
+"p": "aberta.",
+"ini": 163.965,
+"fim": 164.225,
+"quem": "Dudu"
+}
+],
+"falas": [
+{
+"quem": "Dudu",
+"n": 0,
+"ini": 4.2,
+"fim": 5.88
+},
+{
+"quem": "Mae",
+"n": 0,
+"ini": 6.28,
+"fim": 6.83
+},
+{
+"quem": "Dudu",
+"n": 1,
+"ini": 7.33,
+"fim": 8.6
+},
+{
+"quem": "Mae",
+"n": 1,
+"ini": 9.2,
+"fim": 11.33
+},
+{
+"quem": "Dudu",
+"n": 2,
+"ini": 11.93,
+"fim": 16.66
+},
+{
+"quem": "Mae",
+"n": 2,
+"ini": 16.96,
+"fim": 20.05
+},
+{
+"quem": "Dudu",
+"n": 3,
+"ini": 20.45,
+"fim": 26.62
+},
+{
+"quem": "Mae",
+"n": 3,
+"ini": 27.02,
+"fim": 31.149
+},
+{
+"quem": "Dudu",
+"n": 4,
+"ini": 31.449,
+"fim": 33.349
+},
+{
+"quem": "Mae",
+"n": 4,
+"ini": 33.649,
+"fim": 34.689
+},
+{
+"quem": "Dudu",
+"n": 5,
+"ini": 35.089,
+"fim": 39.429
+},
+{
+"quem": "Mae",
+"n": 5,
+"ini": 39.729,
+"fim": 46.909
+},
+{
+"quem": "Dudu",
+"n": 6,
+"ini": 47.409,
+"fim": 50.059
+},
+{
+"quem": "Mae",
+"n": 6,
+"ini": 50.859,
+"fim": 53.619
+},
+{
+"quem": "Dudu",
+"n": 7,
+"ini": 55.019,
+"fim": 62.529
+},
+{
+"quem": "Dudu",
+"n": 8,
+"ini": 64.529,
+"fim": 69.166
+},
+{
+"quem": "Mae",
+"n": 7,
+"ini": 69.666,
+"fim": 70.756
+},
+{
+"quem": "Dudu",
+"n": 9,
+"ini": 71.156,
+"fim": 74.596
+},
+{
+"quem": "Pai",
+"n": 0,
+"ini": 77.796,
+"fim": 79.767
+},
+{
+"quem": "Dudu",
+"n": 10,
+"ini": 80.367,
+"fim": 82.01
+},
+{
+"quem": "Dudu",
+"n": 11,
+"ini": 84.61,
+"fim": 85.29
+},
+{
+"quem": "Pai",
+"n": 1,
+"ini": 85.89,
+"fim": 90.14
+},
+{
+"quem": "Dudu",
+"n": 12,
+"ini": 90.54,
+"fim": 92.12
+},
+{
+"quem": "Pai",
+"n": 2,
+"ini": 92.52,
+"fim": 94.698
+},
+{
+"quem": "Dudu",
+"n": 13,
+"ini": 94.998,
+"fim": 96.478
+},
+{
+"quem": "Pai",
+"n": 3,
+"ini": 96.878,
+"fim": 99.038
+},
+{
+"quem": "Dudu",
+"n": 14,
+"ini": 99.338,
+"fim": 101.198
+},
+{
+"quem": "Pai",
+"n": 4,
+"ini": 101.498,
+"fim": 104.126
+},
+{
+"quem": "Dudu",
+"n": 15,
+"ini": 104.526,
+"fim": 105.036
+},
+{
+"quem": "Pai",
+"n": 5,
+"ini": 108.036,
+"fim": 110.759
+},
+{
+"quem": "Dudu",
+"n": 16,
+"ini": 111.059,
+"fim": 111.589
+},
+{
+"quem": "Pai",
+"n": 6,
+"ini": 111.989,
+"fim": 114.078
+},
+{
+"quem": "Pai",
+"n": 7,
+"ini": 114.678,
+"fim": 122.891
+},
+{
+"quem": "Dudu",
+"n": 17,
+"ini": 130.391,
+"fim": 132.321
+},
+{
+"quem": "Mae",
+"n": 8,
+"ini": 132.721,
+"fim": 135.581
+},
+{
+"quem": "Dudu",
+"n": 18,
+"ini": 135.881,
+"fim": 138.267
+},
+{
+"quem": "Mae",
+"n": 9,
+"ini": 140.467,
+"fim": 143.307
+},
+{
+"quem": "Dudu",
+"n": 19,
+"ini": 143.607,
+"fim": 144.287
+},
+{
+"quem": "Dudu",
+"n": 20,
+"ini": 148.887,
+"fim": 151.083
+},
+{
+"quem": "Mae",
+"n": 10,
+"ini": 151.483,
+"fim": 154.323
+},
+{
+"quem": "Dudu",
+"n": 21,
+"ini": 154.723,
+"fim": 157.843
+},
+{
+"quem": "Mae",
+"n": 11,
+"ini": 158.143,
+"fim": 160.525
+},
+{
+"quem": "Dudu",
+"n": 22,
+"ini": 162.925,
+"fim": 164.404
+}
+],
+"eventos": {
+"cozinha": 0.0,
+"pacote": 50.059,
+"bilhete": 53.619,
+"boneco": 62.529,
+"escritorio": 74.596,
+"silencio": 82.01,
+"balanca": 105.036,
+"bloco": 114.078,
+"explora": 122.891,
+"maevem": 138.267,
+"chave": 144.287,
+"saimae": 160.525
+},
+"fim_fala": 164.4,
+"total": 170.4
+}
