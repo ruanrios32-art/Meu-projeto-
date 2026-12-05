@@ -118,7 +118,7 @@ const angTo=(from,to)=>Math.atan2(to.x-from.x,to.z-from.z);
 const lerpV=(a,b,u)=>a.clone().lerp(b,u);
 function raio(t){let f=0;for(const r of [1.2,FF(24)+0.15]){const d=t-r;if(d>0&&d<0.5)f=Math.max(f,(d<0.08?1:d<0.16?0.2:d<0.24?0.8:0)*(1-d*1.5))}return f}
 function maePos(t){   // na sala de estar
-  const ent0=EV('maevem')+0.1,ent1=ent0+1.9, porta=V(LX+4.4,0,0), fica=V(LX+0.15,0,-2.95), chav=V(PX+0.45,0,-3.35);
+  const ent0=EV('maevem')+0.1,ent1=ent0+1.9, porta=V(LX+4.4,0,0), fica=V(LX+0.15,0,-2.95), chav=V(PX+0.7,0,-3.45);
   const s0=EV('chave')+0.2,s1=s0+1.4,v0=s1+0.5,v1=v0+1.1, sai0=EV('saimae')+0.1,sai1=sai0+1.8;
   if(t<ent0) return null;
   let p,anda=false,ry;
@@ -127,8 +127,8 @@ function maePos(t){   // na sala de estar
   else if(t<s1){const u=sm(s0,s1,t);p=lerpV(fica,porta,u);anda=true;ry=angTo(fica,porta)}
   else if(t<v0) return null;
   else if(t<v1){const u=sm(v0,v1,t);p=lerpV(porta,chav,u);anda=true;ry=angTo(porta,chav)}
-  else if(t<FI(38)+0.2){p=chav;ry=Math.PI*1.0}
-  else if(t<FI(38)+1.0){const u=sm(FI(38)+0.2,FI(38)+1.0,t);p=lerpV(chav,fica,u)}
+  else if(t<v1+1.0){p=chav;ry=Math.PI*1.0}
+  else if(t<v1+1.9){const u=sm(v1+1.0,v1+1.9,t);p=lerpV(chav,fica,u);anda=true;ry=angTo(chav,fica)}
   else if(t<sai0){p=fica}
   else if(t<sai1){const u=sm(sai0,sai1,t);p=lerpV(fica,porta,u);anda=true;ry=angTo(fica,porta)}
   else return null;
@@ -163,7 +163,7 @@ function rig(t){
     tg.lerp(ent,sm(FI(35)+1.3,FI(35)+1.8,t));
     const m=maePos(t);if(m){const hd=V(m.p.x,1.62,m.p.z);tg.lerp(hd,sm(EV('maevem')+0.2,EV('maevem')+0.8,t)*(t<EV('chave')+1.8?1:0))}
     if(t>EV('chave')){const c=EV('chave');let q=porti.clone();if(m&&t<c+1.8)q=V(m.p.x,1.5,m.p.z);else if(m&&t>c+2.1&&t<c+3.3)q=V(m.p.x,1.4,m.p.z).lerp(porti,sm(c+2.6,c+3.3,t));tg=q;
-      const ag2=sm(c+3.3,c+4.4,t)*(1-sm(FF(38)+0.1,FF(38)+0.7,t));eye.lerp(V(PX+0.08,0.66,-3.2),ag2);tg.lerp(V(PX,0.36,-4.3),ag2);
+      const ag2=sm(c+4.0,c+4.9,t)*(1-sm(FF(38)+0.1,FF(38)+0.7,t));eye.lerp(V(PX+0.08,0.66,-3.2),ag2);tg.lerp(V(PX,0.36,-4.3),ag2);
       const mae=m?V(m.p.x,1.62,m.p.z):V(LX+4,1.5,0);
       tg.lerp(mae,sm(FF(38)+0.1,FF(38)+0.7,t)*(1-sm(FI(40)-0.1,FI(40)+0.5,t)));
       tg.lerp(mae,sm(FI(41)-0.3,FI(41)+0.2,t)*(1-sm(EV('saimae')+1.9,EV('saimae')+2.6,t)));
@@ -206,7 +206,7 @@ function bloquinho(cx,cy,rot,t){O.save();O.translate(cx,cy);O.rotate(rot);rr(-17
 function overlay2D(t){
   const E=J.eventos;
   // --- cozinha: o pacote, o bilhete, o boneco
-  const pk=sm(EV('pacote')+2.9,EV('pacote')+3.5,t)*(1-sm(EV('boneco')+0.6,EV('boneco')+1.0,t));
+  const pk=sm(EV('pacote')+2.9,EV('pacote')+3.5,t)*(1-sm(EV('boneco')-0.2,EV('boneco')+0.35,t));
   if(pk>0.01){const y=lerp(1000,600,pk);bilhete(640,y-150,cl(sm(EV('bilhete')-0.1,EV('bilhete')+0.4,t)));mao(330,y,0.45,true);mao(950,y,-0.45,false)}
   const bn=sm(EV('boneco')+0.6,EV('boneco')+1.2,t)*(1-sm(FF(17)+0.2,FF(17)+0.9,t));
   if(bn>0.01){const z=1+0.45*sm(FI(15),FI(15)+0.6,t)*(1-sm(FI(16)-0.4,FI(16)+0.3,t)), baixa=150*sm(FI(16)-0.4,FI(16)+0.3,t);
