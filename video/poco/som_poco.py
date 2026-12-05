@@ -22,13 +22,13 @@ for s in np.arange(0.5,DUR,1.7):
     for j in range(rng.integers(2,5)):
         L=int(0.08*SR); tt=np.arange(L)/SR; put(fx,(np.sin(2*np.pi*np.cumsum(f0+900*np.sin(np.pi*tt/0.08))/SR)*np.sin(np.pi*tt/0.08)).astype(np.float32),s+j*0.11,0.035)
 # arbusto mexendo (pega o graveto) e passos na grama
-put(fx,lp(ruido(0.9),0.25)*env(int(0.9*SR),0.05,0.3),3.2,0.35)
-for s in np.arange(4.3,9.0,1/1.9): L=int(0.12*SR); put(fx,lp(ruido(0.12),0.3)*env(L,0.005,0.03),s,0.45)
+put(fx,lp(ruido(0.9),0.25)*env(int(0.9*SR),0.05,0.3),13.6,0.45)
+for s in list(np.arange(0.4,4.4,1/1.8))+list(np.arange(6.7,12.6,1/1.9)): L=int(0.12*SR); put(fx,lp(ruido(0.12),0.3)*env(L,0.005,0.03),s,0.45)
 # miado (susto com o gato)
 def miado(d=0.7,g=1):
     L=int(d*SR); tt=np.arange(L)/SR; f0=520+380*np.sin(np.pi*tt/d)**0.7; ph=2*np.pi*np.cumsum(f0)/SR
     s=np.sin(ph)+0.5*np.sin(2*ph)+0.25*np.sin(3*ph); return (lp((s*np.sin(np.pi*tt/d)).astype(np.float32),0.4)*g).astype(np.float32)
-put(fx,miado(),9.45,0.25); put(fx,miado(0.5),FI(26)+2.2,0.18)
+put(fx,miado(),13.7,0.3); put(fx,miado(0.5),FI(26)+2.2,0.18)
 # buzina da bicicleta (fom-fom), bicicleta chegando, tombo
 bz=E['buzina']+0.3
 def buzina(d=0.22):

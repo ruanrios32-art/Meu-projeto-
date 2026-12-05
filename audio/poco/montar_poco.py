@@ -24,7 +24,7 @@ TXT={'dudu':["Eu só tô procurando o poço velho. Cê conhece?","Caladão, né?
   "Porque essa varinha que você tá usando... é galho de urtiga."],
  'vo':["BENEDITOOO!","BENEDITO LACERDA!"]}
 # ordem do roteiro: (voz, nº da fala, pausa antes em s, evento)
-ORDEM=[('dudu',0,10.5,'gato'),('dudu',1,0.5,None),('dudu',2,1.4,'ergue'),('bene',0,2.6,'buzina'),('dudu',3,0.4,None),('bene',1,0.4,None),('dudu',4,0.4,None),
+ORDEM=[('dudu',0,16.6,'gato'),('dudu',1,0.5,None),('dudu',2,1.4,'ergue'),('bene',0,2.6,'buzina'),('dudu',3,0.4,None),('bene',1,0.4,None),('dudu',4,0.4,None),
  ('bene',2,0.4,None),('bene',3,2.2,'poco'),('dudu',5,0.4,None),('bene',4,0.4,None),('dudu',6,0.3,None),('bene',5,0.4,None),('dudu',7,0.3,None),('bene',6,0.4,None),
  ('dudu',8,0.3,None),('bene',7,0.3,None),('dudu',9,0.3,None),('vo',0,0.5,'vo1'),('dudu',10,0.4,None),('bene',8,0.3,None),('dudu',11,0.3,None),('vo',1,0.5,'vo2'),
  ('bene',9,0.4,None),('dudu',12,0.3,None),('bene',10,0.3,None),('dudu',13,0.5,'solta')]
