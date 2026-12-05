@@ -60,6 +60,7 @@ while s<DUR:
 mus/=np.abs(mus).max(); e=np.ones(n,np.float32)
 bz=E['buzina']+0.3; e*=1-0.85*np.clip((t-(E['ergue']+1.8))/0.5,0,1)*np.clip((bz+2.5-t)/1.0,0,1)   # silêncio de suspense antes da buzina
 e*=np.clip(t/2,0,1)*np.clip((DUR-t)/2.5,0,1)
+# musica final: audio/musica/musica-fundo.wav (enviada pelo usuario)
 salva(mus*e*0.8,'musica-poco.wav')
 # legenda karaokê 1920x1080
 COR={'Dudu':'&H0000E1FF','Bene':'&H0047B3FF','Vo':'&H006B6BFF'}
