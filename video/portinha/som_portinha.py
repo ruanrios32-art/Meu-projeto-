@@ -21,10 +21,10 @@ def env(L,a,d): tt=np.arange(L)/SR; return (np.minimum(1,tt/a)*np.exp(-tt/d)).as
 fx=np.zeros(n,np.float32)
 # chuva o tempo todo (mais forte perto das janelas), some no fim quando apaga a luz
 ch=lp(ruido(DUR)[:n],0.35)-lp(ruido(DUR)[:n],0.02); ch/=np.abs(ch).max()
-nivel=np.interp(t,[0,E['escritorio'],E['escritorio']+0.01,E['explora'],E['explora']+6.1,DUR],[0.16,0.16,0.13,0.13,0.08,0.08])
+nivel=np.interp(t,[0,E['escritorio'],E['escritorio']+0.01,E['explora'],E['explora']+6.1,DUR],[0.07,0.07,0.06,0.06,0.04,0.04])
 nivel*=np.clip((E['saimae']+5.2-t)/1.5,0.25,1)
 fx+=ch*nivel
-for s in rng.uniform(0,DUR,900): L=int(0.02*SR); put(fx,ruido(0.02)*env(L,0.001,0.004),s,0.05)   # pingos na janela
+for s in rng.uniform(0,DUR,900): L=int(0.02*SR); put(fx,ruido(0.02)*env(L,0.001,0.004),s,0.025)   # pingos na janela
 def trovao(at,g):
     L=int(4*SR); r=lp(ruido(4),0.01); r/=np.abs(r).max(); tt=np.arange(L)/SR
     put(fx,(r*(np.minimum(1,tt/0.05)*np.exp(-tt/1.2))*(1+0.6*np.sin(2*np.pi*1.7*tt))).astype(np.float32),at,g)
