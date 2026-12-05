@@ -39,8 +39,17 @@ def manip(x,fpitch,dur):
     call([pt,m],'Replace pitch tier');dt=call(m,'Extract duration tier');call(dt,'Add point',0,dur);call(dt,'Add point',snd.duration,dur);call([dt,m],'Replace duration tier')
     return call(m,'Get resynthesis (overlap-add)').values[0].astype(np.float32)
 def brilho(y,g):k=np.ones(9)/9;return y+g*(y-np.convolve(y,k,'same'))
-def grito(x):   # mais agudo, entonação mais aberta, mais rápido, forte e "rasgado"
-    y=manip(x,lambda f,m:(m+(f-m)*1.35)*1.2,0.95);y=brilho(y,0.5);y=y/np.abs(y).max();return (np.tanh(2.2*y)/np.tanh(2.2)*0.98).astype(np.float32)
+def grito(x):   # grito de verdade: voz bem mais aguda e tensa, vogal final esticada, forte, com eco da casa
+    snd=pm.Sound(x.astype(np.float64),SR);d=snd.duration
+    p=snd.to_pitch(time_step=0.01,pitch_floor=75,pitch_ceiling=600);f=p.selected_array['frequency'];med=float(np.median(f[f>0])) if (f>0).any() else 180
+    y=call(snd,'Change gender',75,600,1.1,med*1.5,1.7,1.0).values[0]
+    snd2=pm.Sound(y,SR);m=call(snd2,'To Manipulation',0.01,75,900);dt=call(m,'Extract duration tier')
+    call(dt,'Add point',0,1.0);call(dt,'Add point',d*0.72,1.0);call(dt,'Add point',d*0.8,1.7);call(dt,'Add point',d,1.7);call([dt,m],'Replace duration tier')
+    y=call(m,'Get resynthesis (overlap-add)').values[0].astype(np.float32)
+    k=np.ones(25)/25;y=y-np.convolve(y,k,'same')*0.6;y=brilho(y,0.8);y=y/np.abs(y).max();y=np.tanh(3.5*y)/np.tanh(3.5)
+    z=np.concatenate([y,np.zeros(int(0.5*SR),np.float32)])
+    for dl,g in [(0.045,0.32),(0.11,0.22),(0.19,0.14),(0.29,0.08)]:i=int(dl*SR);z[i:i+len(y)]+=g*y
+    return (z/np.abs(z).max()*1.0).astype(np.float32)
 def irritada(x):   # entonação mais marcada, mais rápida e mais forte
     y=manip(x,lambda f,m:(m+(f-m)*1.4)*1.03,0.9);y=brilho(y,0.3);y=y/np.abs(y).max();return (np.tanh(1.6*y)/np.tanh(1.6)*0.9).astype(np.float32)
 EFEITO={('dudu',17):grito,('dudu',18):grito,('dudu',22):grito,('mae',9):irritada}
@@ -64,7 +73,8 @@ for voz,n,pausa,ev in ORDEM:
     if voz=='mae' and n==8:   # grita da cozinha: eco e abafado
         d1,d2=int(0.13*SR),int(0.27*SR); y=np.concatenate([x,np.zeros(d2)]); y[d1:d1+len(x)]+=0.35*x; y[d2:d2+len(x)]+=0.18*x
         k=np.ones(5)/5; x=np.convolve(y,k,'same')*0.8
-    if (voz,n) in EFEITO: x=EFEITO[(voz,n)](x)
+    if (voz,n) in EFEITO: x=EFEITO[(voz,n)](x)*(0.8 if voz=='mae' else 1.0)   # gritos bem mais altos que as falas normais
+    else: x=x/max(1e-6,np.abs(x).max())*0.45
     pos+=pausa
     if ev: eventos[ev]=round(pos-pausa,3)
     trilha.append((pos,x)); porvoz.setdefault(QUEM[voz],[]).append((pos,x))
