@@ -166,8 +166,8 @@ function rig(t){
       const ag2=sm(c+4.0,c+4.9,t)*(1-sm(FF(38)+0.1,FF(38)+0.7,t));eye.lerp(V(PX+0.08,0.66,-3.2),ag2);tg.lerp(V(PX,0.36,-4.3),ag2);
       const mae=m?V(m.p.x,1.62,m.p.z):V(LX+4,1.5,0);
       tg.lerp(mae,sm(FF(38)+0.1,FF(38)+0.7,t)*(1-sm(FI(40)-0.1,FI(40)+0.5,t)));
-      tg.lerp(mae,sm(FI(41)-0.3,FI(41)+0.2,t)*(1-sm(EV('saimae')+1.9,EV('saimae')+2.6,t)));
-      const fim=sm(EV('saimae')+2.0,EV('saimae')+5.0,t);eye.lerp(V(PX+0.1,0.75,-3.05),fim)}
+      tg.lerp(mae,sm(FI(41)-0.3,FI(41)+0.2,t)*(1-sm(FF(42)+0.2,FF(42)+0.9,t)));
+      const fim=sm(FF(42)+0.4,FF(42)+3.2,t);eye.lerp(V(PX+0.1,0.75,-3.05),fim)}
   }
   eye.add(br);return {eye,tg,roll};
 }
@@ -227,7 +227,7 @@ function overlay2D(t){
 }
 function titulo(t){const a=sm(0.5,1.1,t)*(1-sm(3.5,4.1,t));
   if(a>0){O.save();O.globalAlpha=a;txt('O CASARÃO',W/2,250,78,'#ffffff');txt('COR-DE-ROSA',W/2,335,78,'#f7a8c4');txt('PARTE 2 · A PORTINHA',W/2,405,34,'#ffe27a');O.restore()}
-  const f0=EV('saimae')+3.7,b=sm(f0,f0+1.4,t);if(b>0){O.fillStyle=`rgba(0,0,0,${0.97*b})`;O.fillRect(0,0,W,H)}
+  const f0=FF(42)+1.6,b=sm(f0,f0+1.4,t);if(b>0){O.fillStyle=`rgba(0,0,0,${0.97*b})`;O.fillRect(0,0,W,H)}
   const c=sm(f0+1.6,f0+2.2,t);if(c>0){O.save();O.globalAlpha=c;txt('CONTINUA...',W/2,330,84,'#ffffff');txt('@dudu.aventuras_',W/2,400,30,'#ffe27a');O.restore()}}
 // ---------- quadro ----------
 window.setDados=(j,a)=>{J=j;AMP=a};
@@ -236,7 +236,7 @@ function pose(P,t,quem,cfg){   // boca, piscada, gestos
 window.draw=function(t){
   const k=rig(t);CAM.position.copy(k.eye);CAM.up.set(Math.sin(k.roll),Math.cos(k.roll),0);CAM.lookAt(k.tg);
   const ra=raio(t);for(const m of JANELAS)m.color.setScalar(1+ra*1.4);
-  const apaga=1-sm(EV('saimae')+3.7,EV('saimae')+5.1,t);LUZES.forEach((l,i)=>l.intensity=LUZ0[i]*apaga+(l===HEMI?ra*0.8:0));
+  const apaga=1-sm(FF(42)+1.6,FF(42)+3.0,t);LUZES.forEach((l,i)=>l.intensity=LUZ0[i]*apaga+(l===HEMI?ra*0.8:0));
   gotasT.offset.y=t*0.55;
   // ----- mãe -----
   const cozinha=t<EV('escritorio');MAE.G.visible=false;PACOTE.visible=false;

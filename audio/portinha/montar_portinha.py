@@ -28,6 +28,22 @@ ORDEM=[(D,0,4.2,'cozinha'),(M,0,0.4,None),(D,1,0.5,None),(M,1,0.6,None),(D,2,0.6
  (P,5,3.0,'balanca'),(D,16,0.3,None),(P,6,0.4,None),(P,7,0.6,'bloco'),
  (D,17,7.5,'explora'),(M,8,0.4,None),(D,18,0.3,None),(M,9,2.2,'maevem'),(D,19,0.3,None),(D,20,4.6,'chave'),(M,10,0.4,None),(D,21,0.4,None),(M,11,0.3,None),(D,22,2.4,'saimae')]
 QUEM={'dudu':'Dudu','mae':'Mae','pai':'Pai'}
+# interpretação ajustada a pedido do usuário: gritos e mãe irritada
+import parselmouth as pm
+from parselmouth.praat import call
+def manip(x,fpitch,dur):
+    snd=pm.Sound(x.astype(np.float64),SR);m=call(snd,'To Manipulation',0.01,75,600);pt=call(m,'Extract pitch tier');k=call(pt,'Get number of points')
+    pts=[(call(pt,'Get time from index',i),call(pt,'Get value at index',i)) for i in range(1,k+1)];call(pt,'Remove points between',0,snd.duration)
+    med=float(np.median([f for _,f in pts])) if pts else 200
+    for tt,f in pts: call(pt,'Add point',tt,fpitch(f,med))
+    call([pt,m],'Replace pitch tier');dt=call(m,'Extract duration tier');call(dt,'Add point',0,dur);call(dt,'Add point',snd.duration,dur);call([dt,m],'Replace duration tier')
+    return call(m,'Get resynthesis (overlap-add)').values[0].astype(np.float32)
+def brilho(y,g):k=np.ones(9)/9;return y+g*(y-np.convolve(y,k,'same'))
+def grito(x):   # mais agudo, entonação mais aberta, mais rápido, forte e "rasgado"
+    y=manip(x,lambda f,m:(m+(f-m)*1.35)*1.2,0.95);y=brilho(y,0.5);y=y/np.abs(y).max();return (np.tanh(2.2*y)/np.tanh(2.2)*0.98).astype(np.float32)
+def irritada(x):   # entonação mais marcada, mais rápida e mais forte
+    y=manip(x,lambda f,m:(m+(f-m)*1.4)*1.03,0.9);y=brilho(y,0.3);y=y/np.abs(y).max();return (np.tanh(1.6*y)/np.tanh(1.6)*0.9).astype(np.float32)
+EFEITO={('dudu',17):grito,('dudu',18):grito,('dudu',22):grito,('mae',9):irritada}
 m=WhisperModel('small',device='cpu',compute_type='int8')
 def alinhar(ww,texto):
     alvo=texto.split(); a=[re.sub(r'\W','',w['p'].lower()) for w in ww]; b=[re.sub(r'\W','',x.lower()) for x in alvo]
@@ -48,6 +64,7 @@ for voz,n,pausa,ev in ORDEM:
     if voz=='mae' and n==8:   # grita da cozinha: eco e abafado
         d1,d2=int(0.13*SR),int(0.27*SR); y=np.concatenate([x,np.zeros(d2)]); y[d1:d1+len(x)]+=0.35*x; y[d2:d2+len(x)]+=0.18*x
         k=np.ones(5)/5; x=np.convolve(y,k,'same')*0.8
+    if (voz,n) in EFEITO: x=EFEITO[(voz,n)](x)
     pos+=pausa
     if ev: eventos[ev]=round(pos-pausa,3)
     trilha.append((pos,x)); porvoz.setdefault(QUEM[voz],[]).append((pos,x))
