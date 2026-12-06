@@ -1,4 +1,4 @@
-# O Casarão Cor-de-Rosa 2: efeitos (chuva, trovão, portas, passos...) e legenda karaokê 16:9. Música: a do usuário (audio/musica/musica-fundo.wav), na montagem.
+# O Casarão Cor-de-Rosa 2: efeitos (chuva, trovão, portas, passos...) e legenda karaokê 16:9. Música: a do usuário (audio/musica/musica-fundo-longa.wav, sem a vinheta do TikTok), na montagem.
 import wave, json, re, numpy as np
 SR=48000; rng=np.random.default_rng(11)
 J=json.load(open('../../audio/portinha/tempos-portinha.json')); P=J['palavras']; F=J['falas']; E=J['eventos']; DUR=J['total']; n=int(DUR*SR); t=np.arange(n)/SR
