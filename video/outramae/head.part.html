@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Casarão Cor-de-Rosa 3</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head>
+<body><canvas id="out" width="1280" height="720"></canvas>
+<script type="module">
+// O CASARÃO COR-DE-ROSA, parte 3 "A Outra Mãe". POV do Dudu (só aparecem as mãos dele), cartoon 3D com contorno preto.
+// (arquivo gerado por montar_cena.sh: head.part.html + pessoa.part.js + corpo.part.js)
+import * as THREE from 'three';
+const W=1280,H=720, OUT=document.getElementById('out'), O=OUT.getContext('2d');
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(W,H); R.setPixelRatio(1); R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();
+const CAM=new THREE.PerspectiveCamera(58,W/H,0.03,200);
+let sd=777; const rnd=()=>((sd=Math.imul(sd^sd>>>15,2246822519)+0x9e3779b9|0)>>>0)/4294967296;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,u)=>a+(b-a)*u, sm=(a,b,t)=>{const u=cl((t-a)/(b-a));return u*u*(3-2*u)};
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+let J=null, AMP={}; const amp=(k,t)=>(AMP[k]||[])[Math.floor(t*30)]||0;
+const FI=i=>J.falas[i].ini, FF=i=>J.falas[i].fim, EV=k=>J.eventos[k];
+const grad=new THREE.DataTexture(new Uint8Array([90,160,220,255]),4,1,THREE.RedFormat); grad.minFilter=grad.magFilter=THREE.NearestFilter; grad.needsUpdate=true;
+const toon=o=>new THREE.MeshToonMaterial({gradientMap:grad,...(typeof o==='string'?{color:o}:o)});
+const INK=new THREE.MeshBasicMaterial({color:'#1a1210',side:THREE.BackSide});
+function tex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t}
+function box(w,h,d,m,x,y,z,k=0.04,p=S){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m));if(k)g.add(new THREE.Mesh(new THREE.BoxGeometry(w+2*k,h+2*k,d+2*k),INK));g.position.set(x,y,z);p.add(g);return g}
+function ball(r,m,x,y,z,k=0.025,p=S,s=24){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(r,s,s/2+4),m));if(k)g.add(new THREE.Mesh(new THREE.SphereGeometry(r+k,s,s/2+4),INK));g.position.set(x,y,z);p.add(g);return g}
+function cyl(r0,r1,h,m,x,y,z,k=0.025,p=S,s=16){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(r0,r1,h,s),m));if(k)g.add(new THREE.Mesh(new THREE.CylinderGeometry(r0+k,r1+k,h+2*k,s),INK));g.position.set(x,y,z);p.add(g);return g}
+// ---------- PESSOAS ----------
