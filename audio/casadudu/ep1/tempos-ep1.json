@@ -1,0 +1,2368 @@
+{
+"palavras": [
+{
+"p": "Atenção,",
+"ini": 2.6,
+"fim": 3.213,
+"quem": "Casa"
+},
+{
+"p": "Brasil!",
+"ini": 3.213,
+"fim": 3.827,
+"quem": "Casa"
+},
+{
+"p": "Começa",
+"ini": 3.827,
+"fim": 4.44,
+"quem": "Casa"
+},
+{
+"p": "agora",
+"ini": 4.44,
+"fim": 5.053,
+"quem": "Casa"
+},
+{
+"p": "A",
+"ini": 5.053,
+"fim": 5.667,
+"quem": "Casa"
+},
+{
+"p": "Casa",
+"ini": 5.667,
+"fim": 6.28,
+"quem": "Casa"
+},
+{
+"p": "do",
+"ini": 6.28,
+"fim": 6.7,
+"quem": "Casa"
+},
+{
+"p": "Dudu!",
+"ini": 6.7,
+"fim": 7.12,
+"quem": "Casa"
+},
+{
+"p": "Dez",
+"ini": 7.48,
+"fim": 7.848,
+"quem": "Casa"
+},
+{
+"p": "participantes,",
+"ini": 7.848,
+"fim": 8.216,
+"quem": "Casa"
+},
+{
+"p": "uma",
+"ini": 8.216,
+"fim": 8.584,
+"quem": "Casa"
+},
+{
+"p": "casa,",
+"ini": 8.584,
+"fim": 8.952,
+"quem": "Casa"
+},
+{
+"p": "câmeras",
+"ini": 8.952,
+"fim": 9.32,
+"quem": "Casa"
+},
+{
+"p": "em",
+"ini": 9.32,
+"fim": 9.688,
+"quem": "Casa"
+},
+{
+"p": "todo",
+"ini": 9.688,
+"fim": 10.056,
+"quem": "Casa"
+},
+{
+"p": "canto...",
+"ini": 10.056,
+"fim": 10.424,
+"quem": "Casa"
+},
+{
+"p": "e",
+"ini": 10.424,
+"fim": 10.792,
+"quem": "Casa"
+},
+{
+"p": "só",
+"ini": 10.792,
+"fim": 11.16,
+"quem": "Casa"
+},
+{
+"p": "um",
+"ini": 11.16,
+"fim": 11.528,
+"quem": "Casa"
+},
+{
+"p": "vai",
+"ini": 11.528,
+"fim": 11.896,
+"quem": "Casa"
+},
+{
+"p": "levar",
+"ini": 11.896,
+"fim": 12.264,
+"quem": "Casa"
+},
+{
+"p": "o",
+"ini": 12.264,
+"fim": 12.632,
+"quem": "Casa"
+},
+{
+"p": "prêmio!",
+"ini": 12.632,
+"fim": 13.0,
+"quem": "Casa"
+},
+{
+"p": "Caraca...",
+"ini": 18.53,
+"fim": 18.839,
+"quem": "Dudu"
+},
+{
+"p": "essa",
+"ini": 18.839,
+"fim": 19.148,
+"quem": "Dudu"
+},
+{
+"p": "casa",
+"ini": 19.148,
+"fim": 19.457,
+"quem": "Dudu"
+},
+{
+"p": "é",
+"ini": 19.457,
+"fim": 19.766,
+"quem": "Dudu"
+},
+{
+"p": "muito",
+"ini": 19.766,
+"fim": 20.074,
+"quem": "Dudu"
+},
+{
+"p": "maior",
+"ini": 20.074,
+"fim": 20.383,
+"quem": "Dudu"
+},
+{
+"p": "que",
+"ini": 20.383,
+"fim": 20.692,
+"quem": "Dudu"
+},
+{
+"p": "a",
+"ini": 20.692,
+"fim": 21.001,
+"quem": "Dudu"
+},
+{
+"p": "minha!",
+"ini": 21.001,
+"fim": 21.31,
+"quem": "Dudu"
+},
+{
+"p": "E",
+"ini": 22.29,
+"fim": 22.612,
+"quem": "Dudu"
+},
+{
+"p": "esse",
+"ini": 22.612,
+"fim": 22.935,
+"quem": "Dudu"
+},
+{
+"p": "sofá?",
+"ini": 22.935,
+"fim": 23.258,
+"quem": "Dudu"
+},
+{
+"p": "Cabe",
+"ini": 23.258,
+"fim": 23.58,
+"quem": "Dudu"
+},
+{
+"p": "umas",
+"ini": 23.58,
+"fim": 23.902,
+"quem": "Dudu"
+},
+{
+"p": "dez",
+"ini": 23.902,
+"fim": 24.225,
+"quem": "Dudu"
+},
+{
+"p": "pessoas",
+"ini": 24.225,
+"fim": 24.548,
+"quem": "Dudu"
+},
+{
+"p": "aqui!",
+"ini": 24.548,
+"fim": 24.87,
+"quem": "Dudu"
+},
+{
+"p": "Meu",
+"ini": 26.1,
+"fim": 26.454,
+"quem": "Dudu"
+},
+{
+"p": "nome",
+"ini": 26.454,
+"fim": 26.808,
+"quem": "Dudu"
+},
+{
+"p": "é",
+"ini": 26.808,
+"fim": 27.162,
+"quem": "Dudu"
+},
+{
+"p": "Dudu,",
+"ini": 27.162,
+"fim": 27.517,
+"quem": "Dudu"
+},
+{
+"p": "mas",
+"ini": 27.517,
+"fim": 27.871,
+"quem": "Dudu"
+},
+{
+"p": "aqui",
+"ini": 27.871,
+"fim": 28.225,
+"quem": "Dudu"
+},
+{
+"p": "dentro",
+"ini": 28.225,
+"fim": 28.579,
+"quem": "Dudu"
+},
+{
+"p": "podem",
+"ini": 28.579,
+"fim": 28.933,
+"quem": "Dudu"
+},
+{
+"p": "me",
+"ini": 28.933,
+"fim": 29.288,
+"quem": "Dudu"
+},
+{
+"p": "chamar",
+"ini": 29.288,
+"fim": 29.642,
+"quem": "Dudu"
+},
+{
+"p": "de",
+"ini": 29.642,
+"fim": 29.996,
+"quem": "Dudu"
+},
+{
+"p": "Espião.",
+"ini": 29.996,
+"fim": 30.35,
+"quem": "Dudu"
+},
+{
+"p": "Eu",
+"ini": 30.35,
+"fim": 30.704,
+"quem": "Dudu"
+},
+{
+"p": "vejo",
+"ini": 30.704,
+"fim": 31.058,
+"quem": "Dudu"
+},
+{
+"p": "tudo,",
+"ini": 31.058,
+"fim": 31.412,
+"quem": "Dudu"
+},
+{
+"p": "eu",
+"ini": 31.412,
+"fim": 31.767,
+"quem": "Dudu"
+},
+{
+"p": "escuto",
+"ini": 31.767,
+"fim": 32.121,
+"quem": "Dudu"
+},
+{
+"p": "tudo...",
+"ini": 32.121,
+"fim": 32.475,
+"quem": "Dudu"
+},
+{
+"p": "e",
+"ini": 32.475,
+"fim": 32.829,
+"quem": "Dudu"
+},
+{
+"p": "eu",
+"ini": 32.829,
+"fim": 33.183,
+"quem": "Dudu"
+},
+{
+"p": "conto",
+"ini": 33.183,
+"fim": 33.538,
+"quem": "Dudu"
+},
+{
+"p": "tudo",
+"ini": 33.538,
+"fim": 33.892,
+"quem": "Dudu"
+},
+{
+"p": "pra",
+"ini": 33.892,
+"fim": 34.246,
+"quem": "Dudu"
+},
+{
+"p": "vocês.",
+"ini": 34.246,
+"fim": 34.6,
+"quem": "Dudu"
+},
+{
+"p": "Atenção,",
+"ini": 35.68,
+"fim": 36.19,
+"quem": "Casa"
+},
+{
+"p": "Dudu!",
+"ini": 36.19,
+"fim": 36.7,
+"quem": "Casa"
+},
+{
+"p": "Chegou",
+"ini": 36.7,
+"fim": 37.21,
+"quem": "Casa"
+},
+{
+"p": "a",
+"ini": 37.21,
+"fim": 37.72,
+"quem": "Casa"
+},
+{
+"p": "segunda",
+"ini": 37.72,
+"fim": 38.23,
+"quem": "Casa"
+},
+{
+"p": "participante.",
+"ini": 38.23,
+"fim": 38.74,
+"quem": "Casa"
+},
+{
+"p": "Bom",
+"ini": 39.97,
+"fim": 40.393,
+"quem": "Rayssa"
+},
+{
+"p": "dia,",
+"ini": 40.393,
+"fim": 40.816,
+"quem": "Rayssa"
+},
+{
+"p": "bom",
+"ini": 40.816,
+"fim": 41.239,
+"quem": "Rayssa"
+},
+{
+"p": "dia!",
+"ini": 41.239,
+"fim": 41.661,
+"quem": "Rayssa"
+},
+{
+"p": "Eu",
+"ini": 41.661,
+"fim": 42.084,
+"quem": "Rayssa"
+},
+{
+"p": "sou",
+"ini": 42.084,
+"fim": 42.507,
+"quem": "Rayssa"
+},
+{
+"p": "a",
+"ini": 42.507,
+"fim": 42.93,
+"quem": "Rayssa"
+},
+{
+"p": "Rayssa,",
+"ini": 42.93,
+"fim": 43.33,
+"quem": "Rayssa"
+},
+{
+"p": "mas",
+"ini": 43.49,
+"fim": 43.776,
+"quem": "Rayssa"
+},
+{
+"p": "pode",
+"ini": 43.776,
+"fim": 44.062,
+"quem": "Rayssa"
+},
+{
+"p": "me",
+"ini": 44.062,
+"fim": 44.348,
+"quem": "Rayssa"
+},
+{
+"p": "chamar",
+"ini": 44.348,
+"fim": 44.634,
+"quem": "Rayssa"
+},
+{
+"p": "de",
+"ini": 44.634,
+"fim": 44.919,
+"quem": "Rayssa"
+},
+{
+"p": "Coordenadora.",
+"ini": 44.919,
+"fim": 45.205,
+"quem": "Rayssa"
+},
+{
+"p": "Aqui",
+"ini": 45.205,
+"fim": 45.491,
+"quem": "Rayssa"
+},
+{
+"p": "vai",
+"ini": 45.491,
+"fim": 45.777,
+"quem": "Rayssa"
+},
+{
+"p": "ter",
+"ini": 45.777,
+"fim": 46.063,
+"quem": "Rayssa"
+},
+{
+"p": "regra,",
+"ini": 46.063,
+"fim": 46.349,
+"quem": "Rayssa"
+},
+{
+"p": "vai",
+"ini": 46.349,
+"fim": 46.635,
+"quem": "Rayssa"
+},
+{
+"p": "ter",
+"ini": 46.635,
+"fim": 46.921,
+"quem": "Rayssa"
+},
+{
+"p": "horário",
+"ini": 46.921,
+"fim": 47.206,
+"quem": "Rayssa"
+},
+{
+"p": "e",
+"ini": 47.206,
+"fim": 47.492,
+"quem": "Rayssa"
+},
+{
+"p": "vai",
+"ini": 47.492,
+"fim": 47.778,
+"quem": "Rayssa"
+},
+{
+"p": "ter",
+"ini": 47.778,
+"fim": 48.064,
+"quem": "Rayssa"
+},
+{
+"p": "escala!",
+"ini": 48.064,
+"fim": 48.35,
+"quem": "Rayssa"
+},
+{
+"p": "Escala",
+"ini": 48.86,
+"fim": 49.053,
+"quem": "Dudu"
+},
+{
+"p": "de",
+"ini": 49.053,
+"fim": 49.247,
+"quem": "Dudu"
+},
+{
+"p": "quê?",
+"ini": 49.247,
+"fim": 49.44,
+"quem": "Dudu"
+},
+{
+"p": "De",
+"ini": 49.86,
+"fim": 50.28,
+"quem": "Rayssa"
+},
+{
+"p": "tudo!",
+"ini": 50.28,
+"fim": 50.7,
+"quem": "Rayssa"
+},
+{
+"p": "Louça,",
+"ini": 51.28,
+"fim": 52.02,
+"quem": "Rayssa"
+},
+{
+"p": "banheiro,",
+"ini": 52.08,
+"fim": 52.53,
+"quem": "Rayssa"
+},
+{
+"p": "lixo...",
+"ini": 52.53,
+"fim": 52.98,
+"quem": "Rayssa"
+},
+{
+"p": "até",
+"ini": 52.98,
+"fim": 53.43,
+"quem": "Rayssa"
+},
+{
+"p": "quem",
+"ini": 53.43,
+"fim": 53.88,
+"quem": "Rayssa"
+},
+{
+"p": "respira",
+"ini": 53.88,
+"fim": 54.33,
+"quem": "Rayssa"
+},
+{
+"p": "primeiro!",
+"ini": 54.33,
+"fim": 54.78,
+"quem": "Rayssa"
+},
+{
+"p": "Gente,",
+"ini": 55.89,
+"fim": 56.16,
+"quem": "Dudu"
+},
+{
+"p": "ela",
+"ini": 56.16,
+"fim": 56.43,
+"quem": "Dudu"
+},
+{
+"p": "chegou",
+"ini": 56.43,
+"fim": 56.7,
+"quem": "Dudu"
+},
+{
+"p": "faz",
+"ini": 56.7,
+"fim": 56.97,
+"quem": "Dudu"
+},
+{
+"p": "dez",
+"ini": 56.97,
+"fim": 57.31,
+"quem": "Dudu"
+},
+{
+"p": "segundos",
+"ini": 57.31,
+"fim": 57.536,
+"quem": "Dudu"
+},
+{
+"p": "e",
+"ini": 57.536,
+"fim": 57.761,
+"quem": "Dudu"
+},
+{
+"p": "já",
+"ini": 57.761,
+"fim": 57.987,
+"quem": "Dudu"
+},
+{
+"p": "tá",
+"ini": 57.987,
+"fim": 58.213,
+"quem": "Dudu"
+},
+{
+"p": "mandando",
+"ini": 58.213,
+"fim": 58.439,
+"quem": "Dudu"
+},
+{
+"p": "em",
+"ini": 58.439,
+"fim": 58.664,
+"quem": "Dudu"
+},
+{
+"p": "mim.",
+"ini": 58.664,
+"fim": 58.89,
+"quem": "Dudu"
+},
+{
+"p": "Cadê",
+"ini": 60.06,
+"fim": 60.416,
+"quem": "Gabriel"
+},
+{
+"p": "a",
+"ini": 60.416,
+"fim": 60.773,
+"quem": "Gabriel"
+},
+{
+"p": "cozinha?",
+"ini": 60.773,
+"fim": 61.129,
+"quem": "Gabriel"
+},
+{
+"p": "Eu",
+"ini": 61.129,
+"fim": 61.486,
+"quem": "Gabriel"
+},
+{
+"p": "sou",
+"ini": 61.486,
+"fim": 61.842,
+"quem": "Gabriel"
+},
+{
+"p": "o",
+"ini": 61.842,
+"fim": 62.199,
+"quem": "Gabriel"
+},
+{
+"p": "Gabriel,",
+"ini": 62.199,
+"fim": 62.555,
+"quem": "Gabriel"
+},
+{
+"p": "o",
+"ini": 62.555,
+"fim": 62.912,
+"quem": "Gabriel"
+},
+{
+"p": "Gabigol",
+"ini": 62.912,
+"fim": 63.268,
+"quem": "Gabriel"
+},
+{
+"p": "da",
+"ini": 63.268,
+"fim": 63.625,
+"quem": "Gabriel"
+},
+{
+"p": "Cozinha!",
+"ini": 63.625,
+"fim": 63.981,
+"quem": "Gabriel"
+},
+{
+"p": "Vim",
+"ini": 63.981,
+"fim": 64.338,
+"quem": "Gabriel"
+},
+{
+"p": "pelo",
+"ini": 64.338,
+"fim": 64.694,
+"quem": "Gabriel"
+},
+{
+"p": "prêmio...",
+"ini": 64.694,
+"fim": 65.051,
+"quem": "Gabriel"
+},
+{
+"p": "e",
+"ini": 65.051,
+"fim": 65.407,
+"quem": "Gabriel"
+},
+{
+"p": "pela",
+"ini": 65.407,
+"fim": 65.764,
+"quem": "Gabriel"
+},
+{
+"p": "geladeira!",
+"ini": 65.764,
+"fim": 66.12,
+"quem": "Gabriel"
+},
+{
+"p": "Ô!",
+"ini": 67.18,
+"fim": 67.42,
+"quem": "Rayssa"
+},
+{
+"p": "A",
+"ini": 67.42,
+"fim": 67.7,
+"quem": "Rayssa"
+},
+{
+"p": "cozinha",
+"ini": 67.7,
+"fim": 67.98,
+"quem": "Rayssa"
+},
+{
+"p": "só",
+"ini": 67.98,
+"fim": 68.26,
+"quem": "Rayssa"
+},
+{
+"p": "abre",
+"ini": 68.26,
+"fim": 68.54,
+"quem": "Rayssa"
+},
+{
+"p": "às",
+"ini": 68.54,
+"fim": 68.82,
+"quem": "Rayssa"
+},
+{
+"p": "oito",
+"ini": 68.82,
+"fim": 69.1,
+"quem": "Rayssa"
+},
+{
+"p": "horas!",
+"ini": 69.1,
+"fim": 69.38,
+"quem": "Rayssa"
+},
+{
+"p": "Tá",
+"ini": 69.38,
+"fim": 69.66,
+"quem": "Rayssa"
+},
+{
+"p": "na",
+"ini": 69.66,
+"fim": 69.94,
+"quem": "Rayssa"
+},
+{
+"p": "escala!",
+"ini": 69.94,
+"fim": 70.22,
+"quem": "Rayssa"
+},
+{
+"p": "Que",
+"ini": 70.61,
+"fim": 70.884,
+"quem": "Gabriel"
+},
+{
+"p": "oito",
+"ini": 70.884,
+"fim": 71.159,
+"quem": "Gabriel"
+},
+{
+"p": "horas?",
+"ini": 71.159,
+"fim": 71.433,
+"quem": "Gabriel"
+},
+{
+"p": "Eu",
+"ini": 71.433,
+"fim": 71.707,
+"quem": "Gabriel"
+},
+{
+"p": "tô",
+"ini": 71.707,
+"fim": 71.981,
+"quem": "Gabriel"
+},
+{
+"p": "com",
+"ini": 71.981,
+"fim": 72.256,
+"quem": "Gabriel"
+},
+{
+"p": "fome",
+"ini": 72.256,
+"fim": 72.53,
+"quem": "Gabriel"
+},
+{
+"p": "é",
+"ini": 72.53,
+"fim": 72.68,
+"quem": "Gabriel"
+},
+{
+"p": "agora!",
+"ini": 72.53,
+"fim": 72.83,
+"quem": "Gabriel"
+},
+{
+"p": "Gabriel...",
+"ini": 74.111,
+"fim": 74.458,
+"quem": "Dudu"
+},
+{
+"p": "isso",
+"ini": 74.458,
+"fim": 74.804,
+"quem": "Dudu"
+},
+{
+"p": "aí",
+"ini": 74.804,
+"fim": 75.151,
+"quem": "Dudu"
+},
+{
+"p": "no",
+"ini": 75.151,
+"fim": 75.498,
+"quem": "Dudu"
+},
+{
+"p": "seu",
+"ini": 75.498,
+"fim": 75.844,
+"quem": "Dudu"
+},
+{
+"p": "bolso",
+"ini": 75.844,
+"fim": 76.191,
+"quem": "Dudu"
+},
+{
+"p": "é",
+"ini": 76.191,
+"fim": 76.538,
+"quem": "Dudu"
+},
+{
+"p": "uma",
+"ini": 76.538,
+"fim": 76.884,
+"quem": "Dudu"
+},
+{
+"p": "coxinha?",
+"ini": 76.884,
+"fim": 77.231,
+"quem": "Dudu"
+},
+{
+"p": "Shhh!",
+"ini": 78.151,
+"fim": 78.466,
+"quem": "Gabriel"
+},
+{
+"p": "Ninguém",
+"ini": 78.466,
+"fim": 78.781,
+"quem": "Gabriel"
+},
+{
+"p": "viu",
+"ini": 78.781,
+"fim": 79.096,
+"quem": "Gabriel"
+},
+{
+"p": "nada.",
+"ini": 79.096,
+"fim": 79.411,
+"quem": "Gabriel"
+},
+{
+"p": "Oi,",
+"ini": 80.981,
+"fim": 81.525,
+"quem": "Lari"
+},
+{
+"p": "gente!",
+"ini": 81.525,
+"fim": 82.069,
+"quem": "Lari"
+},
+{
+"p": "Oi,",
+"ini": 82.069,
+"fim": 82.613,
+"quem": "Lari"
+},
+{
+"p": "meus",
+"ini": 82.613,
+"fim": 83.157,
+"quem": "Lari"
+},
+{
+"p": "seguidores!",
+"ini": 83.157,
+"fim": 83.701,
+"quem": "Lari"
+},
+{
+"p": "A",
+"ini": 84.081,
+"fim": 84.331,
+"quem": "Lari"
+},
+{
+"p": "Lari",
+"ini": 84.331,
+"fim": 84.581,
+"quem": "Lari"
+},
+{
+"p": "Influencer",
+"ini": 84.581,
+"fim": 84.897,
+"quem": "Lari"
+},
+{
+"p": "chegou",
+"ini": 84.897,
+"fim": 85.213,
+"quem": "Lari"
+},
+{
+"p": "na",
+"ini": 85.213,
+"fim": 85.529,
+"quem": "Lari"
+},
+{
+"p": "casa!",
+"ini": 85.529,
+"fim": 85.845,
+"quem": "Lari"
+},
+{
+"p": "Deixa",
+"ini": 85.845,
+"fim": 86.161,
+"quem": "Lari"
+},
+{
+"p": "o",
+"ini": 86.161,
+"fim": 86.477,
+"quem": "Lari"
+},
+{
+"p": "like",
+"ini": 86.477,
+"fim": 86.793,
+"quem": "Lari"
+},
+{
+"p": "e",
+"ini": 86.793,
+"fim": 87.109,
+"quem": "Lari"
+},
+{
+"p": "se",
+"ini": 87.109,
+"fim": 87.425,
+"quem": "Lari"
+},
+{
+"p": "inscreve!",
+"ini": 87.425,
+"fim": 87.741,
+"quem": "Lari"
+},
+{
+"p": "Larissa,",
+"ini": 88.371,
+"fim": 88.831,
+"quem": "Casa"
+},
+{
+"p": "celulares",
+"ini": 88.831,
+"fim": 89.251,
+"quem": "Casa"
+},
+{
+"p": "são",
+"ini": 89.251,
+"fim": 89.671,
+"quem": "Casa"
+},
+{
+"p": "proibidos",
+"ini": 89.671,
+"fim": 90.091,
+"quem": "Casa"
+},
+{
+"p": "na",
+"ini": 90.091,
+"fim": 90.511,
+"quem": "Casa"
+},
+{
+"p": "casa.",
+"ini": 90.511,
+"fim": 90.931,
+"quem": "Casa"
+},
+{
+"p": "Proibido?!",
+"ini": 91.391,
+"fim": 91.674,
+"quem": "Lari"
+},
+{
+"p": "Então",
+"ini": 91.674,
+"fim": 91.956,
+"quem": "Lari"
+},
+{
+"p": "como",
+"ini": 91.956,
+"fim": 92.239,
+"quem": "Lari"
+},
+{
+"p": "é",
+"ini": 92.239,
+"fim": 92.521,
+"quem": "Lari"
+},
+{
+"p": "que",
+"ini": 92.521,
+"fim": 92.804,
+"quem": "Lari"
+},
+{
+"p": "eu",
+"ini": 92.804,
+"fim": 93.086,
+"quem": "Lari"
+},
+{
+"p": "vou",
+"ini": 93.086,
+"fim": 93.369,
+"quem": "Lari"
+},
+{
+"p": "postar?",
+"ini": 93.369,
+"fim": 93.651,
+"quem": "Lari"
+},
+{
+"p": "Você",
+"ini": 94.591,
+"fim": 94.771,
+"quem": "Dudu"
+},
+{
+"p": "vai",
+"ini": 94.771,
+"fim": 94.951,
+"quem": "Dudu"
+},
+{
+"p": "ter",
+"ini": 94.951,
+"fim": 95.131,
+"quem": "Dudu"
+},
+{
+"p": "que",
+"ini": 95.131,
+"fim": 95.311,
+"quem": "Dudu"
+},
+{
+"p": "falar",
+"ini": 95.311,
+"fim": 95.491,
+"quem": "Dudu"
+},
+{
+"p": "com",
+"ini": 95.491,
+"fim": 95.671,
+"quem": "Dudu"
+},
+{
+"p": "a",
+"ini": 95.671,
+"fim": 95.851,
+"quem": "Dudu"
+},
+{
+"p": "parede,",
+"ini": 95.851,
+"fim": 96.031,
+"quem": "Dudu"
+},
+{
+"p": "igual",
+"ini": 96.031,
+"fim": 96.211,
+"quem": "Dudu"
+},
+{
+"p": "eu",
+"ini": 96.211,
+"fim": 96.391,
+"quem": "Dudu"
+},
+{
+"p": "faço.",
+"ini": 96.391,
+"fim": 96.571,
+"quem": "Dudu"
+},
+{
+"p": "Saudações.",
+"ini": 98.081,
+"fim": 98.837,
+"quem": "Murilo"
+},
+{
+"p": "Murilo,",
+"ini": 98.837,
+"fim": 99.593,
+"quem": "Murilo"
+},
+{
+"p": "também",
+"ini": 99.593,
+"fim": 100.349,
+"quem": "Murilo"
+},
+{
+"p": "conhecido",
+"ini": 100.349,
+"fim": 101.105,
+"quem": "Murilo"
+},
+{
+"p": "como",
+"ini": 101.105,
+"fim": 101.861,
+"quem": "Murilo"
+},
+{
+"p": "Professor",
+"ini": 102.061,
+"fim": 102.514,
+"quem": "Murilo"
+},
+{
+"p": "Pardal.",
+"ini": 102.514,
+"fim": 102.968,
+"quem": "Murilo"
+},
+{
+"p": "Já",
+"ini": 102.968,
+"fim": 103.421,
+"quem": "Murilo"
+},
+{
+"p": "fiz",
+"ini": 103.421,
+"fim": 103.874,
+"quem": "Murilo"
+},
+{
+"p": "as",
+"ini": 103.874,
+"fim": 104.328,
+"quem": "Murilo"
+},
+{
+"p": "contas:",
+"ini": 104.328,
+"fim": 104.781,
+"quem": "Murilo"
+},
+{
+"p": "tenho",
+"ini": 105.081,
+"fim": 105.338,
+"quem": "Murilo"
+},
+{
+"p": "noventa",
+"ini": 105.338,
+"fim": 105.594,
+"quem": "Murilo"
+},
+{
+"p": "e",
+"ini": 105.594,
+"fim": 105.851,
+"quem": "Murilo"
+},
+{
+"p": "oito",
+"ini": 105.851,
+"fim": 106.108,
+"quem": "Murilo"
+},
+{
+"p": "por",
+"ini": 106.108,
+"fim": 106.364,
+"quem": "Murilo"
+},
+{
+"p": "cento",
+"ini": 106.364,
+"fim": 106.621,
+"quem": "Murilo"
+},
+{
+"p": "de",
+"ini": 106.621,
+"fim": 106.931,
+"quem": "Murilo"
+},
+{
+"p": "chance",
+"ini": 106.931,
+"fim": 107.241,
+"quem": "Murilo"
+},
+{
+"p": "de",
+"ini": 107.241,
+"fim": 107.551,
+"quem": "Murilo"
+},
+{
+"p": "ganhar.",
+"ini": 107.551,
+"fim": 107.861,
+"quem": "Murilo"
+},
+{
+"p": "E",
+"ini": 109.591,
+"fim": 109.724,
+"quem": "Dudu"
+},
+{
+"p": "os",
+"ini": 109.724,
+"fim": 109.858,
+"quem": "Dudu"
+},
+{
+"p": "outros",
+"ini": 109.858,
+"fim": 109.991,
+"quem": "Dudu"
+},
+{
+"p": "dois",
+"ini": 109.991,
+"fim": 110.191,
+"quem": "Dudu"
+},
+{
+"p": "por",
+"ini": 110.191,
+"fim": 110.391,
+"quem": "Dudu"
+},
+{
+"p": "cento?",
+"ini": 110.391,
+"fim": 110.591,
+"quem": "Dudu"
+},
+{
+"p": "Erro",
+"ini": 111.171,
+"fim": 111.811,
+"quem": "Murilo"
+},
+{
+"p": "de",
+"ini": 111.811,
+"fim": 112.451,
+"quem": "Murilo"
+},
+{
+"p": "arredondamento.",
+"ini": 112.451,
+"fim": 113.091,
+"quem": "Murilo"
+},
+{
+"p": "Participantes,",
+"ini": 114.431,
+"fim": 114.821,
+"quem": "Casa"
+},
+{
+"p": "vocês",
+"ini": 114.821,
+"fim": 115.211,
+"quem": "Casa"
+},
+{
+"p": "têm",
+"ini": 115.211,
+"fim": 115.601,
+"quem": "Casa"
+},
+{
+"p": "um",
+"ini": 115.601,
+"fim": 115.991,
+"quem": "Casa"
+},
+{
+"p": "minuto",
+"ini": 115.991,
+"fim": 116.381,
+"quem": "Casa"
+},
+{
+"p": "para",
+"ini": 116.381,
+"fim": 116.771,
+"quem": "Casa"
+},
+{
+"p": "escolher",
+"ini": 116.771,
+"fim": 117.161,
+"quem": "Casa"
+},
+{
+"p": "os",
+"ini": 117.161,
+"fim": 117.551,
+"quem": "Casa"
+},
+{
+"p": "quartos.",
+"ini": 117.551,
+"fim": 117.941,
+"quem": "Casa"
+},
+{
+"p": "Valendo!",
+"ini": 117.941,
+"fim": 118.331,
+"quem": "Casa"
+},
+{
+"p": "Estatisticamente,",
+"ini": 118.781,
+"fim": 119.621,
+"quem": "Murilo"
+},
+{
+"p": "quem",
+"ini": 119.881,
+"fim": 120.143,
+"quem": "Murilo"
+},
+{
+"p": "corre",
+"ini": 120.143,
+"fim": 120.406,
+"quem": "Murilo"
+},
+{
+"p": "mais",
+"ini": 120.406,
+"fim": 120.668,
+"quem": "Murilo"
+},
+{
+"p": "rápido",
+"ini": 120.668,
+"fim": 120.93,
+"quem": "Murilo"
+},
+{
+"p": "fica",
+"ini": 120.93,
+"fim": 121.192,
+"quem": "Murilo"
+},
+{
+"p": "com",
+"ini": 121.192,
+"fim": 121.454,
+"quem": "Murilo"
+},
+{
+"p": "a",
+"ini": 121.454,
+"fim": 121.717,
+"quem": "Murilo"
+},
+{
+"p": "melhor",
+"ini": 121.717,
+"fim": 121.979,
+"quem": "Murilo"
+},
+{
+"p": "cama.",
+"ini": 121.979,
+"fim": 122.241,
+"quem": "Murilo"
+},
+{
+"p": "Corram!",
+"ini": 122.681,
+"fim": 122.961,
+"quem": "Murilo"
+},
+{
+"p": "Eu",
+"ini": 127.361,
+"fim": 127.629,
+"quem": "Rayssa"
+},
+{
+"p": "fico",
+"ini": 127.629,
+"fim": 127.896,
+"quem": "Rayssa"
+},
+{
+"p": "com",
+"ini": 127.896,
+"fim": 128.164,
+"quem": "Rayssa"
+},
+{
+"p": "a",
+"ini": 128.164,
+"fim": 128.431,
+"quem": "Rayssa"
+},
+{
+"p": "cama",
+"ini": 128.431,
+"fim": 128.699,
+"quem": "Rayssa"
+},
+{
+"p": "da",
+"ini": 128.699,
+"fim": 128.966,
+"quem": "Rayssa"
+},
+{
+"p": "janela,",
+"ini": 128.966,
+"fim": 129.234,
+"quem": "Rayssa"
+},
+{
+"p": "o",
+"ini": 129.234,
+"fim": 129.501,
+"quem": "Rayssa"
+},
+{
+"p": "Murilo",
+"ini": 129.501,
+"fim": 129.961,
+"quem": "Rayssa"
+},
+{
+"p": "fica",
+"ini": 129.961,
+"fim": 130.241,
+"quem": "Rayssa"
+},
+{
+"p": "com",
+"ini": 130.241,
+"fim": 130.521,
+"quem": "Rayssa"
+},
+{
+"p": "a",
+"ini": 130.521,
+"fim": 130.801,
+"quem": "Rayssa"
+},
+{
+"p": "do",
+"ini": 130.801,
+"fim": 131.081,
+"quem": "Rayssa"
+},
+{
+"p": "meio...",
+"ini": 131.081,
+"fim": 131.361,
+"quem": "Rayssa"
+},
+{
+"p": "e",
+"ini": 131.361,
+"fim": 131.641,
+"quem": "Rayssa"
+},
+{
+"p": "o",
+"ini": 131.641,
+"fim": 131.921,
+"quem": "Rayssa"
+},
+{
+"p": "Dudu",
+"ini": 131.921,
+"fim": 132.201,
+"quem": "Rayssa"
+},
+{
+"p": "dorme",
+"ini": 132.201,
+"fim": 132.481,
+"quem": "Rayssa"
+},
+{
+"p": "no",
+"ini": 132.481,
+"fim": 132.761,
+"quem": "Rayssa"
+},
+{
+"p": "chão.",
+"ini": 132.761,
+"fim": 133.041,
+"quem": "Rayssa"
+},
+{
+"p": "No",
+"ini": 133.371,
+"fim": 133.721,
+"quem": "Dudu"
+},
+{
+"p": "chão?!",
+"ini": 133.721,
+"fim": 134.071,
+"quem": "Dudu"
+},
+{
+"p": "E",
+"ini": 134.451,
+"fim": 134.571,
+"quem": "Dudu"
+},
+{
+"p": "por",
+"ini": 134.571,
+"fim": 134.761,
+"quem": "Dudu"
+},
+{
+"p": "que",
+"ini": 134.761,
+"fim": 134.951,
+"quem": "Dudu"
+},
+{
+"p": "eu?",
+"ini": 134.951,
+"fim": 135.131,
+"quem": "Dudu"
+},
+{
+"p": "Porque",
+"ini": 135.541,
+"fim": 135.765,
+"quem": "Rayssa"
+},
+{
+"p": "eu",
+"ini": 135.765,
+"fim": 135.989,
+"quem": "Rayssa"
+},
+{
+"p": "sou",
+"ini": 135.989,
+"fim": 136.213,
+"quem": "Rayssa"
+},
+{
+"p": "a",
+"ini": 136.213,
+"fim": 136.437,
+"quem": "Rayssa"
+},
+{
+"p": "Coordenadora!",
+"ini": 136.437,
+"fim": 136.661,
+"quem": "Rayssa"
+},
+{
+"p": "Hmm...",
+"ini": 138.031,
+"fim": 138.919,
+"quem": "Gabriel"
+},
+{
+"p": "cheguei",
+"ini": 138.919,
+"fim": 139.807,
+"quem": "Gabriel"
+},
+{
+"p": "primeiro...",
+"ini": 139.807,
+"fim": 140.695,
+"quem": "Gabriel"
+},
+{
+"p": "boa",
+"ini": 140.695,
+"fim": 141.583,
+"quem": "Gabriel"
+},
+{
+"p": "noite...",
+"ini": 141.583,
+"fim": 142.471,
+"quem": "Gabriel"
+},
+{
+"p": "Gabriel!",
+"ini": 143.452,
+"fim": 143.952,
+"quem": "Rayssa"
+},
+{
+"p": "Essa",
+"ini": 143.952,
+"fim": 144.452,
+"quem": "Rayssa"
+},
+{
+"p": "cama",
+"ini": 144.452,
+"fim": 144.592,
+"quem": "Rayssa"
+},
+{
+"p": "era",
+"ini": 144.592,
+"fim": 144.732,
+"quem": "Rayssa"
+},
+{
+"p": "minha!",
+"ini": 144.732,
+"fim": 144.992,
+"quem": "Rayssa"
+},
+{
+"p": "Gente,",
+"ini": 145.792,
+"fim": 146.145,
+"quem": "Lari"
+},
+{
+"p": "olha",
+"ini": 146.145,
+"fim": 146.498,
+"quem": "Lari"
+},
+{
+"p": "essa",
+"ini": 146.498,
+"fim": 146.852,
+"quem": "Lari"
+},
+{
+"p": "briga...",
+"ini": 146.852,
+"fim": 147.205,
+"quem": "Lari"
+},
+{
+"p": "isso",
+"ini": 147.205,
+"fim": 147.558,
+"quem": "Lari"
+},
+{
+"p": "dava",
+"ini": 147.558,
+"fim": 147.912,
+"quem": "Lari"
+},
+{
+"p": "um",
+"ini": 147.912,
+"fim": 148.265,
+"quem": "Lari"
+},
+{
+"p": "vídeo",
+"ini": 148.265,
+"fim": 148.618,
+"quem": "Lari"
+},
+{
+"p": "de",
+"ini": 148.618,
+"fim": 148.972,
+"quem": "Lari"
+},
+{
+"p": "um",
+"ini": 148.972,
+"fim": 149.292,
+"quem": "Lari"
+},
+{
+"p": "milhão",
+"ini": 149.292,
+"fim": 149.492,
+"quem": "Lari"
+},
+{
+"p": "de",
+"ini": 149.492,
+"fim": 149.692,
+"quem": "Lari"
+},
+{
+"p": "views!",
+"ini": 149.692,
+"fim": 149.892,
+"quem": "Lari"
+},
+{
+"p": "Primeiro",
+"ini": 152.433,
+"fim": 152.73,
+"quem": "Dudu"
+},
+{
+"p": "dia,",
+"ini": 152.73,
+"fim": 153.027,
+"quem": "Dudu"
+},
+{
+"p": "e",
+"ini": 153.027,
+"fim": 153.324,
+"quem": "Dudu"
+},
+{
+"p": "eu",
+"ini": 153.324,
+"fim": 153.621,
+"quem": "Dudu"
+},
+{
+"p": "já",
+"ini": 153.621,
+"fim": 153.918,
+"quem": "Dudu"
+},
+{
+"p": "perdi",
+"ini": 153.918,
+"fim": 154.215,
+"quem": "Dudu"
+},
+{
+"p": "a",
+"ini": 154.215,
+"fim": 154.512,
+"quem": "Dudu"
+},
+{
+"p": "cama,",
+"ini": 154.512,
+"fim": 154.809,
+"quem": "Dudu"
+},
+{
+"p": "a",
+"ini": 154.809,
+"fim": 155.106,
+"quem": "Dudu"
+},
+{
+"p": "coxinha",
+"ini": 155.106,
+"fim": 155.403,
+"quem": "Dudu"
+},
+{
+"p": "e",
+"ini": 155.403,
+"fim": 155.7,
+"quem": "Dudu"
+},
+{
+"p": "a",
+"ini": 155.7,
+"fim": 155.997,
+"quem": "Dudu"
+},
+{
+"p": "paciência.",
+"ini": 155.997,
+"fim": 156.293,
+"quem": "Dudu"
+},
+{
+"p": "Atenção!",
+"ini": 157.693,
+"fim": 158.102,
+"quem": "Casa"
+},
+{
+"p": "Amanhã",
+"ini": 158.102,
+"fim": 158.511,
+"quem": "Casa"
+},
+{
+"p": "chegam",
+"ini": 158.511,
+"fim": 158.92,
+"quem": "Casa"
+},
+{
+"p": "os",
+"ini": 158.92,
+"fim": 159.329,
+"quem": "Casa"
+},
+{
+"p": "outros",
+"ini": 159.329,
+"fim": 159.738,
+"quem": "Casa"
+},
+{
+"p": "cinco",
+"ini": 159.738,
+"fim": 160.147,
+"quem": "Casa"
+},
+{
+"p": "participantes...",
+"ini": 160.147,
+"fim": 160.556,
+"quem": "Casa"
+},
+{
+"p": "e",
+"ini": 160.556,
+"fim": 160.965,
+"quem": "Casa"
+},
+{
+"p": "um",
+"ini": 160.965,
+"fim": 161.374,
+"quem": "Casa"
+},
+{
+"p": "deles",
+"ini": 161.374,
+"fim": 161.783,
+"quem": "Casa"
+},
+{
+"p": "guarda",
+"ini": 161.783,
+"fim": 162.192,
+"quem": "Casa"
+},
+{
+"p": "um",
+"ini": 162.192,
+"fim": 162.601,
+"quem": "Casa"
+},
+{
+"p": "segredo",
+"ini": 162.601,
+"fim": 163.01,
+"quem": "Casa"
+},
+{
+"p": "sobre",
+"ini": 163.01,
+"fim": 163.419,
+"quem": "Casa"
+},
+{
+"p": "alguém",
+"ini": 163.419,
+"fim": 163.828,
+"quem": "Casa"
+},
+{
+"p": "que",
+"ini": 163.828,
+"fim": 164.237,
+"quem": "Casa"
+},
+{
+"p": "já",
+"ini": 164.237,
+"fim": 164.646,
+"quem": "Casa"
+},
+{
+"p": "está",
+"ini": 164.646,
+"fim": 165.055,
+"quem": "Casa"
+},
+{
+"p": "aqui",
+"ini": 165.055,
+"fim": 165.464,
+"quem": "Casa"
+},
+{
+"p": "dentro.",
+"ini": 165.464,
+"fim": 165.873,
+"quem": "Casa"
+},
+{
+"p": "Segredo?...",
+"ini": 167.223,
+"fim": 167.618,
+"quem": "Dudu"
+},
+{
+"p": "Pode",
+"ini": 167.618,
+"fim": 168.012,
+"quem": "Dudu"
+},
+{
+"p": "deixar.",
+"ini": 168.012,
+"fim": 168.406,
+"quem": "Dudu"
+},
+{
+"p": "O",
+"ini": 168.406,
+"fim": 168.801,
+"quem": "Dudu"
+},
+{
+"p": "Espião",
+"ini": 168.801,
+"fim": 169.195,
+"quem": "Dudu"
+},
+{
+"p": "vai",
+"ini": 169.195,
+"fim": 169.589,
+"quem": "Dudu"
+},
+{
+"p": "descobrir.",
+"ini": 169.589,
+"fim": 169.983,
+"quem": "Dudu"
+}
+],
+"falas": [
+{
+"quem": "Casa",
+"n": 0,
+"ini": 2.6,
+"fim": 13.03
+},
+{
+"quem": "Dudu",
+"n": 0,
+"ini": 18.53,
+"fim": 21.49
+},
+{
+"quem": "Dudu",
+"n": 1,
+"ini": 22.29,
+"fim": 25.0
+},
+{
+"quem": "Dudu",
+"n": 2,
+"ini": 26.1,
+"fim": 34.78
+},
+{
+"quem": "Casa",
+"n": 1,
+"ini": 35.68,
+"fim": 38.87
+},
+{
+"quem": "Rayssa",
+"n": 0,
+"ini": 39.97,
+"fim": 48.46
+},
+{
+"quem": "Dudu",
+"n": 3,
+"ini": 48.86,
+"fim": 49.56
+},
+{
+"quem": "Rayssa",
+"n": 1,
+"ini": 49.86,
+"fim": 54.99
+},
+{
+"quem": "Dudu",
+"n": 4,
+"ini": 55.89,
+"fim": 58.96
+},
+{
+"quem": "Gabriel",
+"n": 0,
+"ini": 60.06,
+"fim": 66.28
+},
+{
+"quem": "Rayssa",
+"n": 2,
+"ini": 67.18,
+"fim": 70.31
+},
+{
+"quem": "Gabriel",
+"n": 1,
+"ini": 70.61,
+"fim": 73.211
+},
+{
+"quem": "Dudu",
+"n": 5,
+"ini": 74.111,
+"fim": 77.311
+},
+{
+"quem": "Gabriel",
+"n": 2,
+"ini": 77.611,
+"fim": 79.581
+},
+{
+"quem": "Lari",
+"n": 0,
+"ini": 80.981,
+"fim": 87.771
+},
+{
+"quem": "Casa",
+"n": 2,
+"ini": 88.371,
+"fim": 91.091
+},
+{
+"quem": "Lari",
+"n": 1,
+"ini": 91.391,
+"fim": 93.771
+},
+{
+"quem": "Dudu",
+"n": 6,
+"ini": 94.171,
+"fim": 96.781
+},
+{
+"quem": "Murilo",
+"n": 0,
+"ini": 98.081,
+"fim": 108.091
+},
+{
+"quem": "Dudu",
+"n": 7,
+"ini": 109.591,
+"fim": 110.871
+},
+{
+"quem": "Murilo",
+"n": 1,
+"ini": 111.171,
+"fim": 113.231
+},
+{
+"quem": "Casa",
+"n": 3,
+"ini": 114.431,
+"fim": 118.481
+},
+{
+"quem": "Murilo",
+"n": 2,
+"ini": 118.781,
+"fim": 123.161
+},
+{
+"quem": "Rayssa",
+"n": 3,
+"ini": 127.361,
+"fim": 133.071
+},
+{
+"quem": "Dudu",
+"n": 8,
+"ini": 133.371,
+"fim": 134.151
+},
+{
+"quem": "Dudu",
+"n": 9,
+"ini": 134.451,
+"fim": 135.241
+},
+{
+"quem": "Rayssa",
+"n": 4,
+"ini": 135.541,
+"fim": 136.831
+},
+{
+"quem": "Gabriel",
+"n": 3,
+"ini": 138.031,
+"fim": 143.152
+},
+{
+"quem": "Rayssa",
+"n": 5,
+"ini": 143.452,
+"fim": 145.192
+},
+{
+"quem": "Lari",
+"n": 2,
+"ini": 145.792,
+"fim": 150.133
+},
+{
+"quem": "Dudu",
+"n": 10,
+"ini": 152.433,
+"fim": 156.393
+},
+{
+"quem": "Casa",
+"n": 4,
+"ini": 157.693,
+"fim": 166.023
+},
+{
+"quem": "Dudu",
+"n": 11,
+"ini": 167.223,
+"fim": 170.302
+}
+],
+"eventos": {
+"abertura": 0.0,
+"titulo": 13.43,
+"entrada": 16.83,
+"sofa": 21.99,
+"conf1": 25.6,
+"rayssa": 35.38,
+"rayssa_entra": 39.37,
+"conf2": 55.49,
+"gabriel": 59.56,
+"geladeira": 66.68,
+"coxinha": 73.711,
+"lari": 80.381,
+"celular": 88.071,
+"murilo": 97.581,
+"tropeca": 108.291,
+"corrida": 114.131,
+"correm": 123.361,
+"quarto": 126.961,
+"gabriel_cama": 137.431,
+"lari_briga": 145.492,
+"noite": 151.533,
+"gancho": 157.193,
+"pov_chao": 166.623,
+"continua": 171.102
+},
+"fim_fala": 170.3,
+"total": 174.8
+}
