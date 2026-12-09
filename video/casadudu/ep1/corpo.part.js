@@ -6,6 +6,11 @@ const SC=0.7;
 const HEMI=new THREE.HemisphereLight('#ffffff','#9a8a7a',1.4);S.add(HEMI);
 const SOL=new THREE.DirectionalLight('#fff4e0',1.3);SOL.position.set(-8,20,10);S.add(SOL);
 const FILL=new THREE.PointLight('#ffe2c8',0.7,5,1.5);CAM.add(FILL);S.add(CAM);
+// teto de todos os cômodos (forro claro por dentro) e laje/telhado por fora
+const FORRO=toon({map:tex(256,256,(x,w,h)=>{x.fillStyle='#f7f1e8';x.fillRect(0,0,w,h);x.strokeStyle='rgba(180,160,140,0.35)';x.lineWidth=3;for(let i=0;i<=w;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}},[15,6])});
+box(30.4,0.14,12.4,FORRO,-2,2.67,3,0.03);
+box(31.0,0.16,13.0,toon('#c8604a'),-2,2.82,3,0.04);box(31.0,0.3,0.2,toon('#a84a3a'),-2,3.05,-3.4,0.02);box(31.0,0.3,0.2,toon('#a84a3a'),-2,3.05,9.4,0.02);box(0.2,0.3,13.0,toon('#a84a3a'),-17.4,3.05,3,0.02);box(0.2,0.3,13.0,toon('#a84a3a'),13.4,3.05,3,0.02);
+for(const [x,z] of [[-0.5,1.6],[9,1.0],[-12.5,0],[7.6,7],[0,7],[-12.5,6]])cyl(0.35,0.35,0.04,toon('#fffbe8'),x,2.59,z,0.01);
 const CEU_DIA=new THREE.Color('#8fd0f2'),CEU_NOITE=new THREE.Color('#0b0f2a');
 const LUZCONF=S.children.filter(o=>o.isPointLight&&o.color.getHexString()==='ff6ad8')[0];
 // janela do quarto doce (a "cama da janela")
