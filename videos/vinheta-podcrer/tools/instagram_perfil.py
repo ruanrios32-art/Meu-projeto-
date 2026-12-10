@@ -19,7 +19,14 @@ def fundo():
         a = i / 18 * 2 * np.pi + .09
         dr.polygon([(S / 2, S / 2)] + [(S / 2 + np.cos(a + s) * 1500, S / 2 + np.sin(a + s) * 1500) for s in (-.05, .05)], fill=20)
     img.paste(Image.new('RGB', (S, S), (158, 240, 210)), (0, 0), raios.filter(ImageFilter.GaussianBlur(7)))
-    return img.convert('RGBA')
+    img = img.convert('RGBA')
+    sym = Image.open('assets/logo/simbolo.png').convert('RGBA'); sw = 1000
+    sym = sym.resize((sw, int(sw * sym.height / sym.width)), Image.LANCZOS)
+    rgb = Image.new('RGB', sym.size, (175, 245, 222))                 # tom menta claro, bem transparente
+    marca = Image.merge('RGBA', (*rgb.split(), sym.split()[3].point(lambda v: v * .10)))
+    marca = marca.filter(ImageFilter.GaussianBlur(1.5))
+    img.alpha_composite(marca, ((S - sw) // 2, (S - marca.height) // 2))
+    return img
 
 def estrela(dr, x, y, r, cor):
     dr.polygon([(x + np.cos(i * np.pi / 4 - np.pi / 2) * (r if i % 2 == 0 else r * .18),
@@ -51,7 +58,7 @@ def montar(com_slogan, largura):
     # halo turquesa atrás do símbolo + anel fino
     sx, sy = P(624, 459); r = 152 * esc
     halo = Image.new('RGBA', (S, S), (0, 0, 0, 0)); dh = ImageDraw.Draw(halo)
-    dh.ellipse((sx - r * 1.55, sy - r * 1.55, sx + r * 1.55, sy + r * 1.55), fill=(60, 220, 190, 120))
+    dh.ellipse((sx - r * 1.55, sy - r * 1.55, sx + r * 1.55, sy + r * 1.55), fill=(60, 220, 190, 80))
     img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(r * .45)))
     # sombra e brilho das letras
     sombra = Image.new('RGBA', (S, S), (0, 18, 22, 0)); sombra.putalpha(a.point(lambda v: v * .55))
@@ -60,11 +67,8 @@ def montar(com_slogan, largura):
     sh = sh.filter(ImageFilter.GaussianBlur(14)); img.alpha_composite(sh.transform(sh.size, Image.AFFINE, (1, 0, -4, 0, 1, -10)))
     glow = Image.new('RGBA', (S, S), (190, 255, 230, 0)); glow.putalpha(a.point(lambda v: v * .35))
     img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))
-    disco = Image.new('RGBA', (S, S), (0, 0, 0, 0))                     # disco escuro: o turquesa salta
-    ImageDraw.Draw(disco).ellipse((sx - r * 1.07, sy - r * 1.07, sx + r * 1.07, sy + r * 1.07), fill=(1, 34, 41, 255))
-    img.alpha_composite(disco.filter(ImageFilter.GaussianBlur(1.2)))
     anel = Image.new('RGBA', (S, S), (0, 0, 0, 0)); da = ImageDraw.Draw(anel)
-    da.ellipse((sx - r * 1.13, sy - r * 1.13, sx + r * 1.13, sy + r * 1.13), outline=(190, 255, 232, 210), width=max(4, round(6 * esc)))
+    da.ellipse((sx - r * 1.13, sy - r * 1.13, sx + r * 1.13, sy + r * 1.13), outline=(190, 255, 232, 95), width=max(3, round(4 * esc)))
     img.alpha_composite(anel.filter(ImageFilter.GaussianBlur(.6)))
     img.alpha_composite(tudo)
     dr = ImageDraw.Draw(img)
