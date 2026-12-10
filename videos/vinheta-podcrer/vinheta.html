@@ -30,14 +30,16 @@ const COR = {
   menta: '#9ef0d2', clarinho: '#e3fbf1', areia: '#f3dcae', coral: '#ee9a7e',
 };
 
-/* --------- PESSOAS (bonecos genéricos — depois viram as caricaturas) --------- */
+/* --------- PESSOAS: caricaturas (adesivos com fundo transparente, 2 expressões cada) ---------
+   a / b = as duas expressões. Os PNGs saem de tools/recortar_caricaturas.py.
+   Se "fotos" for null, entra o boneco desenhado por código (campos pele, cabelo...). */
 const PESSOAS = [
-  { nome: 'Pessoa 1', pele: '#c98e62', cabelo: '#2a1d17', estilo: 'topete', barba: true,  oculos: false,
-    camisa: COR.turquesa, calca: '#0b3940', sapato: '#1a1a1a', foto: null },
-  { nome: 'Pessoa 2', pele: '#f0c09c', cabelo: '#6b3b22', estilo: 'longo',  barba: false, oculos: false,
-    camisa: COR.coral, calca: '#31445a', sapato: '#f4f4f4', foto: null },
-  { nome: 'Pessoa 3', pele: '#8a5a3c', cabelo: '#171010', estilo: 'black',  barba: false, oculos: true,
-    camisa: COR.areia, calca: '#3a2f2a', sapato: '#1a1a1a', foto: null },
+  { nome: 'Menina cacheada', fotos: { a: 'assets/pessoas/cacheada-a.png', b: 'assets/pessoas/cacheada-b.png' },   // a = surpresa, b = joinha
+    pele: '#c98e62', cabelo: '#2a1d17', estilo: 'black', barba: false, oculos: false, camisa: '#6a2c9e', calca: '#31445a', sapato: '#1a1a1a' },
+  { nome: 'Menino', fotos: { a: 'assets/pessoas/menino-a.png', b: 'assets/pessoas/menino-b.png' },                 // a = sério, b = joinha
+    pele: '#c98e62', cabelo: '#2a1d17', estilo: 'topete', barba: true, oculos: true, camisa: COR.turquesa, calca: '#0b3940', sapato: '#1a1a1a' },
+  { nome: 'Menina cabelo liso', fotos: { a: 'assets/pessoas/lisa-a.png', b: 'assets/pessoas/lisa-b.png' },         // a = piscadinha, b = joinha
+    pele: '#e0a27a', cabelo: '#3b2219', estilo: 'longo', barba: false, oculos: false, camisa: '#c2247a', calca: '#31445a', sapato: '#1a1a1a' },
 ];
 
 /* ------------------------------ utilidades ------------------------------ */
@@ -81,7 +83,7 @@ function loadImg(src) { return new Promise((ok, err) => { const i = new Image();
 async function carregar() {
   LOGO = await (await fetch('assets/logo/pecas.json')).json();
   for (const k of Object.keys(LOGO.pieces)) IMG[k] = await loadImg(`assets/logo/${k}.png`);
-  for (const p of PESSOAS) if (p.foto) p.img = await loadImg(p.foto);
+  for (const p of PESSOAS) if (p.fotos) { p.imgA = await loadImg(p.fotos.a); p.imgB = await loadImg(p.fotos.b); }
 }
 
 /* =========================== BONECO (caricatura) ===========================
@@ -189,6 +191,29 @@ function boneco(p, x, y, s, st = {}) {
   ctx.restore();
 }
 
+/* ===================== ADESIVO (caricatura pronta) =====================
+   (x, y) = base do adesivo; h = altura em px; o.exp = 'a' | 'b'
+   o.esmaga >0 achata/alarga (aterrissagem), o.rot gira pela base, o.a = transparência */
+function adesivo(p, x, y, h, o = {}) {
+  if (h <= 1) return;
+  if (!p.imgA) { boneco(p, x, y, h / 480, { t: o.t }); return; }
+  const img = o.exp === 'a' ? p.imgA : p.imgB, w = h * img.width / img.height, e = o.esmaga || 0;
+  ctx.save(); ctx.globalAlpha = clamp(o.a ?? 1); ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot);
+  ctx.scale(1 + e, 1 - e); ctx.drawImage(img, -w / 2, -h, w, h); ctx.restore();
+}
+// risquinhos de ênfase (estilo quadrinho) em volta da cabeça quando a expressão muda
+function enfase(x, y, r, k) {
+  if (k <= 0 || k >= 1) return;
+  ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineWidth = 12 * (1 - k) + 3; ctx.globalAlpha = 1 - k * k;
+  for (const [a, l] of [[-2.5, 1], [-2.0, .8], [-1.1, .8], [-0.6, 1]]) {
+    const r0 = r * (1 + eOutC(k) * .25), r1 = r0 + 70 * l * (1 - k * .5);
+    ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); ctx.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); ctx.stroke();
+  }
+  ctx.restore();
+}
+// "respiração" e balanço de cada adesivo
+const balanco = (t, i) => ({ esmaga: Math.sin(t / BEAT * Math.PI * 2 + i * 2) * .008, rot: Math.sin(t * 1.7 + i) * .012 });
+
 // estado "vivo" padrão: respira, pisca de vez em quando, olhar
 function vivo(t, i, extra = {}) {
   const ph = (t + i * .37) % 2.7, pisc = ph < .12 ? Math.sin(ph / .12 * Math.PI) : 0;
@@ -271,47 +296,55 @@ function cenaCartoes(b) {
 }
 
 function cenaSolo(b, t) {
-  // cada pessoa aparece sozinha num lugar diferente, fundo troca na batida (corte seco)
-  const passos = [[4, 0, 470, 840, COR.clarinho], [5, 1, 1450, 840, COR.teal], [6, 2, 960, 870, COR.menta]];
+  // cada pessoa aparece sozinha num lugar diferente; fundo troca na batida e a expressão muda no contratempo
+  const passos = [[4, 0, 560, COR.menta, 'a', 'b'], [5, 1, 1360, COR.areia, 'a', 'b'], [6, 2, 960, COR.clarinho, 'b', 'a']];
   let at = passos[0]; for (const ps of passos) if (b >= ps[0]) at = ps;
-  const [b0, i, x, y, bg] = at;
+  const [b0, i, x, bg, e1, e2] = at, bt = b0 + .5;
   fundo(bg);
-  const k = pop(b, b0, .5);
-  const olharX = (960 - x) / 600;
-  boneco(PESSOAS[i], x, y, 1.4 * k, vivo(t, i, { estica: (1 - seg(b, b0, b0 + .5)) * .15, olhar: { x: olharX, y: 0 }, aceno: seg(b, b0 + .35, b0 + .6) }));
+  const k = pop(b, b0, .5), h = 920, y = 1050;
+  const ks = seg(b, bt, bt + .35), troca = b >= bt;
+  const bl = balanco(t, i);
+  adesivo(PESSOAS[i], x, y + (1 - k) * 80, h * k, { exp: troca ? e2 : e1, t,
+    esmaga: bl.esmaga + (troca ? Math.sin(ks * Math.PI) * .07 : 0) + (1 - seg(b, b0, b0 + .5)) * -.05,
+    rot: bl.rot + (1 - seg(b, b0, b0 + .5)) * (x < 960 ? -.12 : .12) });
+  enfase(x, y - h * .72, 230, ks);
 }
 
 function cenaTrio(b, t) {
   fundo(COR.clarinho);
-  const xs = [520, 960, 1400], y = 880;
-  // fileira de "fantasmas" coloridos atrás (eco das cadeiras em linha)
+  const xs = [400, 960, 1520], y = 1040, h = 700;
   for (let i = 0; i < 3; i++) {
     const k = pop(b, 7 + i * .5);
     if (k <= 0) continue;
-    const pj = seg(b, 8.5 + i * .5, 9 + i * .5), pulo = Math.sin(pj * Math.PI) * 140;
-    const esmaga = pj > 0 && pj < 1 ? -Math.sin(pj * Math.PI * 2) * .08 : 0;
-    const ac = seg(b, 9.9, 10.15) * (1 - seg(b, 10.35, 10.5));
-    boneco(PESSOAS[i], xs[i], y, 1.12 * k, vivo(t, i, { pulo, estica: esmaga, sombra: 1 - pulo / 400, aceno: ac,
-      olhar: { x: i === 1 ? 0 : (i === 0 ? .6 : -.6), y: 0 }, boca: pulo > 40 ? 'aberta' : 'sorriso', sobrancelha: pulo > 40 ? 8 : 0 }));
+    const pj = seg(b, 8.5 + i * .5, 9.1 + i * .5), pulo = Math.sin(pj * Math.PI) * 150;
+    const pt = seg(b, 10, 10.45), juntos = Math.sin(pt * Math.PI);              // os três quicam juntos na b10
+    const bl = balanco(t, i);
+    const exp = (pj > 0 && pj < 1) ? (i === 1 ? 'a' : 'a') : (b >= 10 && i === 2 ? 'a' : 'b');
+    adesivo(PESSOAS[i], xs[i], y - pulo - juntos * 60, h * k, { exp, t,
+      esmaga: bl.esmaga + (pj > 0 && pj < 1 ? -Math.sin(pj * Math.PI * 2) * .06 : 0) + juntos * -.04,
+      rot: bl.rot + (pj > 0 && pj < 1 ? Math.sin(pj * Math.PI * 2) * .06 : 0) });
+    enfase(xs[i], y - h * .72 - pulo, 180, seg(b, 8.5 + i * .5, 8.9 + i * .5));
   }
+  if (b >= 10) for (let i = 0; i < 6; i++) { const kk = seg(b, 10 + i * .04, 10.6 + i * .04);
+    if (kk > 0 && kk < 1) estrela4(260 + rnd(i) * 1400, 140 + rnd(i + 3) * 300, 40 * Math.sin(kk * Math.PI), i % 2 ? COR.turquesa : COR.areia, 1); }
 }
 
 function cenaCiclo(b, t) {
-  const seq = [[10.5, 0, COR.areia], [11, 1, COR.menta], [11.5, 2, COR.teal]];
+  const seq = [[10.5, 1, COR.areia, 'b'], [11, 0, COR.menta, 'b'], [11.5, 2, COR.teal, 'a']];
   let at = seq[0]; for (const s of seq) if (b >= s[0]) at = s;
   fundo(at[2]);
-  const k = seg(b, at[0], at[0] + .25);
-  boneco(PESSOAS[at[1]], 960, 880, 1.45 * (1 + (1 - eOutC(k)) * .12), vivo(t, at[1], { estica: (1 - k) * .1 }));
+  const k = seg(b, at[0], at[0] + .3), bl = balanco(t, at[1]);
+  adesivo(PESSOAS[at[1]], 960, 1060, 960 * (1 + (1 - eOutC(k)) * .1), { exp: at[3], t, esmaga: bl.esmaga + (1 - k) * .06, rot: bl.rot });
 }
 
 function cenaBalao(b, t) {
   fundo(COR.petroleo); vinheta(.3);
   poeira(t, 40, COR.menta, .25);
-  const xs = [520, 960, 1400];
+  const xs = [430, 960, 1490];
   const desce = eInC(seg(b, 13.2, 13.9));
   for (let i = 0; i < 3; i++) {
-    const k = b < 12.2 ? pop(b, 12 + i * .08, .3) : 1;
-    boneco(PESSOAS[i], xs[i], 960 + desce * 700, 1.0 * k, vivo(t, i, { olhar: { x: (960 - xs[i]) / 900, y: -1 }, sobrancelha: 6, boca: 'aberta' }));
+    const k = b < 12.3 ? pop(b, 12 + i * .08, .3) : 1, bl = balanco(t, i);
+    adesivo(PESSOAS[i], xs[i], 1070 + desce * 800, 560 * k, { exp: i === 0 ? 'a' : 'b', t, esmaga: bl.esmaga, rot: bl.rot + (960 - xs[i]) / 9000 });
   }
   // balão
   const pb = pop(b, 12.4, .5), cresce = eIOC(seg(b, 13.1, 13.8));

@@ -154,7 +154,10 @@ for b, f in [(4, 300), (5, 340), (6, 380), (7, 300), (7.5, 340), (8, 380), (10.5
     add(boing(f, f * 2.2), bt(b), pan=0, gain=.55)
 for b, f in [(8.5, 260), (9, 300), (9.5, 340)]:
     add(boing(f, f * 3, .5), bt(b), gain=.6)
-add(sino(hz(86), 1.2), bt(10), pan=.3, gain=.18)                # aceno: brilhinho
+add(sino(hz(86), 1.2), bt(10), pan=.3, gain=.18)
+# troca de expressão das caricaturas (contratempo): estalinho + brilho
+for b, n in [(4.5, 81), (5.5, 85), (6.5, 88)]:
+    add(pop_som(900, 2600, .08), bt(b), gain=.6); add(sino(hz(n), .9), bt(b), pan=.25, gain=.14)                # aceno: brilhinho
 
 # balão com a cruz: pop + sino
 add(pop_som(300, 1800, .18), bt(12.4), gain=.8)
