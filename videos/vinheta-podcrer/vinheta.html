@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vinheta POD CRER</title>
+<style>
+  html,body{margin:0;background:#000;overflow:hidden}
+  canvas{display:block;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;margin:auto}
+  #ui{position:fixed;left:8px;bottom:8px;color:#fff;font:14px sans-serif;background:#0008;padding:6px 10px;border-radius:6px}
+  body.render #ui{display:none}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ui">Espaço = play/pause · ← → = andar · <span id="tm"></span></div>
+<script>
+/* =====================================================================
+   VINHETA "POD CRER — Ouvir para crer"
+   Tudo desenhado por código. Para trocar os bonecos pelas caricaturas
+   reais, edite PESSOAS abaixo (ou coloque "foto": "assets/pessoas/x.png"
+   com fundo transparente, que a imagem substitui o boneco).
+   ===================================================================== */
+
+const W = 1920, H = 1080;
+const BPM = 100, BEAT = 60 / BPM;          // 0,6 s por batida — a música segue a mesma grade
+const DURACAO = 15.0;                       // segundos
+
+const COR = {
+  petroleo: '#012f36', fundo2: '#06414a', teal: '#138a8a', turquesa: '#2cc4ad',
+  menta: '#9ef0d2', clarinho: '#e3fbf1', areia: '#f3dcae', coral: '#ee9a7e',
+};
+
+/* --------- PESSOAS (bonecos genéricos — depois viram as caricaturas) --------- */
+const PESSOAS = [
+  { nome: 'Pessoa 1', pele: '#c98e62', cabelo: '#2a1d17', estilo: 'topete', barba: true,  oculos: false,
+    camisa: COR.turquesa, calca: '#0b3940', sapato: '#1a1a1a', foto: null },
+  { nome: 'Pessoa 2', pele: '#f0c09c', cabelo: '#6b3b22', estilo: 'longo',  barba: false, oculos: false,
+    camisa: COR.coral, calca: '#31445a', sapato: '#f4f4f4', foto: null },
+  { nome: 'Pessoa 3', pele: '#8a5a3c', cabelo: '#171010', estilo: 'black',  barba: false, oculos: true,
+    camisa: COR.areia, calca: '#3a2f2a', sapato: '#1a1a1a', foto: null },
+];
+
+/* ------------------------------ utilidades ------------------------------ */
+const cv = document.getElementById('c'); let ctx = cv.getContext('2d');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (x, a, b) => clamp((x - a) / (b - a));               // progresso 0..1 entre a e b
+const eOutC = k => 1 - Math.pow(1 - k, 3);
+const eInC = k => k * k * k;
+const eIOC = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eOutBack = (k, s = 1.70158) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+const eOutElastic = k => k === 0 ? 0 : k === 1 ? 1 : Math.pow(2, -10 * k) * Math.sin((k * 10 - .75) * (2 * Math.PI / 3)) + 1;
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function shade(hex, k) {             // k<0 escurece, k>0 clareia
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const t = k < 0 ? 0 : 255, p = Math.abs(k);
+  r = Math.round(r + (t - r) * p); g = Math.round(g + (t - g) * p); b = Math.round(b + (t - b) * p);
+  return `rgb(${r},${g},${b})`;
+}
+function rrect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function ell(x, y, rx, ry, rot = 0) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); }
+
+function fundo(cor) {                 // fundo chapado com leve degradê embaixo (como na referência)
+  ctx.fillStyle = cor; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, H * .45, 0, H);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.10)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function vinheta(alpha = .35) {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * 1.05);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${alpha})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+/* ------------------------------ imagens ------------------------------ */
+const IMG = {}; let LOGO = null;
+function loadImg(src) { return new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; }); }
+async function carregar() {
+  LOGO = await (await fetch('assets/logo/pecas.json')).json();
+  for (const k of Object.keys(LOGO.pieces)) IMG[k] = await loadImg(`assets/logo/${k}.png`);
+  for (const p of PESSOAS) if (p.foto) p.img = await loadImg(p.foto);
+}
+
+/* =========================== BONECO (caricatura) ===========================
+   Desenhado em unidades locais: (0,0) = chão entre os pés; cabeça em y≈-300.
+   st: { piscar, olhar:{x,y}, aceno:0..1, boca:'sorriso'|'aberta', estica }   */
+function boneco(p, x, y, s, st = {}) {
+  ctx.save(); ctx.translate(x, y);
+  // sombra no chão
+  ctx.fillStyle = 'rgba(0,0,0,0.14)'; ell(0, 6 * s, 105 * s * (st.sombra ?? 1), 15 * s * (st.sombra ?? 1)); ctx.fill();
+  if (st.pulo) ctx.translate(0, -st.pulo * s);
+  const est = st.estica ?? 0;               // >0 estica, <0 achata
+  ctx.scale(s * (1 - est * .5), s * (1 + est));
+  if (st.rot) ctx.rotate(st.rot);
+  if (p.img) {                               // caricatura pronta (PNG)
+    const ih = 440, iw = ih * p.img.width / p.img.height;
+    ctx.drawImage(p.img, -iw / 2, -ih, iw, ih); ctx.restore(); return;
+  }
+  const pele = p.pele, peleS = shade(pele, -.18), cab = p.cabelo;
+
+  // pernas e sapatos
+  ctx.fillStyle = p.calca; rrect(-52, -78, 46, 74, 18); ctx.fill(); rrect(6, -78, 46, 74, 18); ctx.fill();
+  ctx.fillStyle = p.sapato; ell(-32, -4, 36, 15); ctx.fill(); ell(32, -4, 36, 15); ctx.fill();
+  // cabelo longo atrás do corpo
+  if (p.estilo === 'longo') { ctx.fillStyle = shade(cab, -.08); rrect(-118, -380, 236, 250, 90); ctx.fill(); }
+  // braço esquerdo (parado)
+  ctx.fillStyle = shade(p.camisa, -.12);
+  ctx.save(); ctx.translate(-92, -178); ctx.rotate(.18); rrect(-20, 0, 40, 92, 20); ctx.fill();
+  ctx.fillStyle = pele; ell(0, 98, 20, 20); ctx.fill(); ctx.restore();
+  // braço direito (acena)
+  const ac = st.aceno ?? 0;
+  ctx.save(); ctx.translate(92, -178);
+  const ang = -.18 - ac * 2.6 + Math.sin((st.t ?? 0) * 16) * .28 * ac;
+  ctx.rotate(ang); ctx.fillStyle = shade(p.camisa, -.12); rrect(-20, 0, 40, 92, 20); ctx.fill();
+  ctx.fillStyle = pele; ell(0, 98, 20, 20); ctx.fill(); ctx.restore();
+  // tronco
+  ctx.fillStyle = p.camisa; rrect(-95, -200, 190, 135, 55); ctx.fill();
+  ctx.fillStyle = shade(p.camisa, -.1); rrect(-95, -95, 190, 30, 14); ctx.fill();         // barra da camisa
+  // pescoço + gola
+  ctx.fillStyle = peleS; rrect(-24, -228, 48, 40, 14); ctx.fill();
+  ctx.fillStyle = shade(p.camisa, -.2); ell(0, -198, 34, 12); ctx.fill();
+  ctx.fillStyle = peleS; ell(0, -201, 26, 9); ctx.fill();
+
+  // cabelo "black" (atrás da cabeça)
+  if (p.estilo === 'black') {
+    ctx.fillStyle = cab;
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; ell(Math.cos(a) * 112, -330 + Math.sin(a) * 100, 52, 52); ctx.fill(); }
+    ell(0, -335, 125, 115); ctx.fill();
+  }
+  // orelhas
+  ctx.fillStyle = pele; ell(-104, -292, 22, 28); ctx.fill(); ell(104, -292, 22, 28); ctx.fill();
+  ctx.fillStyle = peleS; ell(-104, -292, 10, 15); ctx.fill(); ell(104, -292, 10, 15); ctx.fill();
+  // cabeça
+  ctx.fillStyle = pele; ell(0, -300, 104, 118); ctx.fill();
+  // barba
+  if (p.barba) {
+    ctx.fillStyle = cab; ctx.beginPath();
+    ctx.moveTo(-100, -300); ctx.bezierCurveTo(-100, -170, 100, -170, 100, -300);
+    ctx.bezierCurveTo(88, -255, 60, -238, 0, -236); ctx.bezierCurveTo(-60, -238, -88, -255, -100, -300); ctx.fill();
+    ctx.fillStyle = pele; ell(0, -245, 34, 16); ctx.fill();                                  // espaço da boca
+  }
+  // cabelo da frente
+  ctx.fillStyle = cab;
+  if (p.estilo === 'topete') {
+    ctx.beginPath(); ctx.moveTo(-104, -305); ctx.bezierCurveTo(-112, -400, -40, -440, 20, -436);
+    ctx.bezierCurveTo(90, -440, 135, -400, 104, -310); ctx.bezierCurveTo(96, -350, 70, -372, 30, -372);
+    ctx.bezierCurveTo(-20, -374, -80, -365, -104, -305); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-30, -420); ctx.bezierCurveTo(10, -470, 80, -462, 95, -425); ctx.bezierCurveTo(60, -440, 20, -436, -30, -420); ctx.fill();
+  } else if (p.estilo === 'longo') {
+    ctx.beginPath(); ctx.moveTo(-110, -280); ctx.bezierCurveTo(-120, -400, -50, -430, 0, -428);
+    ctx.bezierCurveTo(70, -430, 125, -390, 110, -280); ctx.bezierCurveTo(100, -340, 70, -360, 40, -362);
+    ctx.bezierCurveTo(10, -330, -60, -330, -96, -300); ctx.closePath(); ctx.fill();
+  } else if (p.estilo === 'black') {
+    ell(0, -398, 92, 40); ctx.fill();
+  }
+  // bochechas
+  ctx.fillStyle = 'rgba(230,90,90,0.18)'; ell(-62, -262, 20, 12); ctx.fill(); ell(62, -262, 20, 12); ctx.fill();
+  // sobrancelhas
+  ctx.strokeStyle = shade(cab, .05); ctx.lineWidth = 11; ctx.lineCap = 'round';
+  const sob = st.sobrancelha ?? 0;
+  ctx.beginPath(); ctx.moveTo(-62, -345 - sob); ctx.quadraticCurveTo(-42, -356 - sob, -22, -347 - sob); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(22, -347 - sob); ctx.quadraticCurveTo(42, -356 - sob, 62, -345 - sob); ctx.stroke();
+  // olhos
+  const pis = st.piscar ?? 0, ox = (st.olhar?.x ?? 0) * 7, oy = (st.olhar?.y ?? 0) * 7;
+  for (const sx of [-42, 42]) {
+    ctx.fillStyle = '#fff'; ell(sx, -305, 19, 23 * (1 - pis * .92)); ctx.fill();
+    if (pis < .7) { ctx.fillStyle = '#1d1a1a'; ell(sx + ox, -303 + oy, 10.5, 12 * (1 - pis)); ctx.fill();
+      ctx.fillStyle = '#fff'; ell(sx + ox + 4, -308 + oy, 3.5, 3.5); ctx.fill(); }
+  }
+  if (p.oculos) {
+    ctx.strokeStyle = '#1d1a1a'; ctx.lineWidth = 7;
+    ell(-42, -304, 34, 32); ctx.stroke(); ell(42, -304, 34, 32); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-9, -308); ctx.quadraticCurveTo(0, -316, 9, -308); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-76, -306); ctx.lineTo(-100, -300); ctx.moveTo(76, -306); ctx.lineTo(100, -300); ctx.stroke();
+  }
+  // nariz
+  ctx.fillStyle = peleS; ctx.beginPath(); ctx.moveTo(0, -292); ctx.quadraticCurveTo(14, -262, 2, -258); ctx.quadraticCurveTo(-10, -258, -8, -266); ctx.fill();
+  // boca
+  if (st.boca === 'aberta') {
+    ctx.fillStyle = '#6b1f24'; ell(0, -240, 22, 18); ctx.fill();
+    ctx.fillStyle = '#e8727a'; ell(0, -232, 13, 7); ctx.fill();
+  } else {
+    ctx.fillStyle = '#6b1f24'; ctx.beginPath(); ctx.moveTo(-30, -250); ctx.quadraticCurveTo(0, -212, 30, -250); ctx.quadraticCurveTo(0, -240, -30, -250); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-24, -248); ctx.quadraticCurveTo(0, -240, 24, -248); ctx.lineTo(20, -242); ctx.quadraticCurveTo(0, -236, -20, -242); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// estado "vivo" padrão: respira, pisca de vez em quando, olhar
+function vivo(t, i, extra = {}) {
+  const ph = (t + i * .37) % 2.7, pisc = ph < .12 ? Math.sin(ph / .12 * Math.PI) : 0;
+  return Object.assign({ t, piscar: pisc, estica: Math.sin((t / BEAT) * Math.PI * 2 + i) * .012 }, extra);
+}
+// entrada com "pop" elástico
+function pop(b, b0, dur = .45) { const k = seg(b, b0, b0 + dur); return k <= 0 ? 0 : eOutBack(k, 2.2); }
+
+/* ============================ balão de fala ============================ */
+function balao(x, y, s, brilho = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = 'rgba(0,0,0,0.18)'; ell(6, 14, 120, 108); ctx.fill();
+  ctx.fillStyle = COR.clarinho; ell(0, 0, 120, 108); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-70, 70); ctx.quadraticCurveTo(-110, 130, -150, 140); ctx.quadraticCurveTo(-95, 120, -30, 98); ctx.fill();
+  if (brilho > 0) { ctx.shadowColor = COR.turquesa; ctx.shadowBlur = 40 * brilho; }
+  ctx.fillStyle = COR.teal; rrect(-11, -62, 22, 124, 8); ctx.fill(); rrect(-42, -30, 84, 22, 8); ctx.fill();
+  ctx.restore();
+}
+
+/* ============================ peças do logo ============================ */
+const LS = 1.12;                                    // escala final do logo
+const LX = lx => W / 2 + (lx - 627) * LS, LY = ly => H / 2 + (ly - 671) * LS;
+function peca(nome, o = {}) {
+  const pc = LOGO.pieces[nome], img = IMG[nome];
+  const cx = LX(pc.x + pc.w / 2) + (o.dx || 0), cy = LY(pc.y + pc.h / 2) + (o.dy || 0);
+  const sc = (o.s ?? 1) * LS, w = pc.w * sc * (o.sx ?? 1), h = pc.h * sc;
+  if ((o.a ?? 1) <= 0 || sc <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(o.a ?? 1);
+  if (o.clipMundo) { ctx.beginPath(); o.clipMundo(); ctx.clip(); }      // máscara fixa na tela
+  ctx.translate(cx, cy); if (o.rot) ctx.rotate(o.rot);
+  if (o.clip) { ctx.beginPath(); o.clip(w, h); ctx.clip(); }
+  ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore();
+}
+
+/* ============================ partículas ============================ */
+function poeira(t, n, cor, alpha) {
+  ctx.fillStyle = cor;
+  for (let i = 0; i < n; i++) {
+    const x = (rnd(i) * W + t * (12 + rnd(i + 50) * 25)) % W, y = (rnd(i + 9) * H - t * (18 + rnd(i + 3) * 30) + H * 10) % H;
+    const r = 1.5 + rnd(i + 7) * 3.5, a = alpha * (.4 + .6 * Math.sin(t * 2 + i));
+    ctx.globalAlpha = clamp(a); ell(x, y, r, r); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+function estrela4(x, y, r, cor, a = 1) {           // brilho de 4 pontas (eco da estrela do símbolo)
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.fillStyle = cor; ctx.translate(x, y); ctx.beginPath();
+  for (let i = 0; i < 4; i++) { const an = i * Math.PI / 2; ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r);
+    ctx.quadraticCurveTo(0, 0, Math.cos(an + Math.PI / 4) * r * .12, Math.sin(an + Math.PI / 4) * r * .12);
+    ctx.quadraticCurveTo(0, 0, Math.cos(an + Math.PI / 2) * r, Math.sin(an + Math.PI / 2) * r); }
+  ctx.fill(); ctx.restore();
+}
+
+/* ======================================================================
+   ROTEIRO (em batidas; 1 batida = 0,6 s)
+   b0–4     cartões em cascata nas cores do logo
+   b4–7     cada pessoa aparece sozinha, trocando o fundo na batida
+   b7–10.5  as três lado a lado: entram, pulam uma de cada vez, acenam
+   b10.5–12 uma por vez no centro, trocando a cada meia batida
+   b12–13.5 as três olham pra cima: surge o balão com a cruz
+   b13.5–15.5 o balão solta ondas de som → redemoinho fecha a tela
+   b15.5–16 respiro escuro
+   b16      HIT: o símbolo gira e vira o "O"; POD CRER se monta
+   b19–25   logo parado com brilho
+   ====================================================================== */
+const CARTOES = [COR.clarinho, COR.petroleo, COR.turquesa, COR.fundo2, COR.menta, COR.teal, COR.areia, COR.petroleo];
+
+function cenaCartoes(b) {
+  let base = '#000';
+  const ativos = [];
+  CARTOES.forEach((c, k) => { const k0 = k * .5, p = seg(b, k0, k0 + .85); if (p >= 1) base = c; else if (b >= k0) ativos.push([c, p, k]); });
+  fundo(base);
+  for (const [c, p, k] of ativos) {
+    const e = eIOC(p), sc = lerp(.04, 1.35, e) + Math.sin(p * Math.PI) * .03;
+    const rot = (1 - eOutC(p)) * (k % 2 ? .22 : -.22);
+    ctx.save(); ctx.translate(W / 2 + (1 - e) * (k % 2 ? 40 : -40), H / 2 - (1 - e) * 20); ctx.rotate(rot); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(0,0,0,0.18)'; rrect(-W / 2 + 14, -H / 2 + 22, W, H, 120); ctx.fill();
+    ctx.fillStyle = c; rrect(-W / 2, -H / 2, W, H, 120); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function cenaSolo(b, t) {
+  // cada pessoa aparece sozinha num lugar diferente, fundo troca na batida (corte seco)
+  const passos = [[4, 0, 470, 840, COR.clarinho], [5, 1, 1450, 840, COR.teal], [6, 2, 960, 870, COR.menta]];
+  let at = passos[0]; for (const ps of passos) if (b >= ps[0]) at = ps;
+  const [b0, i, x, y, bg] = at;
+  fundo(bg);
+  const k = pop(b, b0, .5);
+  const olharX = (960 - x) / 600;
+  boneco(PESSOAS[i], x, y, 1.4 * k, vivo(t, i, { estica: (1 - seg(b, b0, b0 + .5)) * .15, olhar: { x: olharX, y: 0 }, aceno: seg(b, b0 + .35, b0 + .6) }));
+}
+
+function cenaTrio(b, t) {
+  fundo(COR.clarinho);
+  const xs = [520, 960, 1400], y = 880;
+  // fileira de "fantasmas" coloridos atrás (eco das cadeiras em linha)
+  for (let i = 0; i < 3; i++) {
+    const k = pop(b, 7 + i * .5);
+    if (k <= 0) continue;
+    const pj = seg(b, 8.5 + i * .5, 9 + i * .5), pulo = Math.sin(pj * Math.PI) * 140;
+    const esmaga = pj > 0 && pj < 1 ? -Math.sin(pj * Math.PI * 2) * .08 : 0;
+    const ac = seg(b, 9.9, 10.15) * (1 - seg(b, 10.35, 10.5));
+    boneco(PESSOAS[i], xs[i], y, 1.12 * k, vivo(t, i, { pulo, estica: esmaga, sombra: 1 - pulo / 400, aceno: ac,
+      olhar: { x: i === 1 ? 0 : (i === 0 ? .6 : -.6), y: 0 }, boca: pulo > 40 ? 'aberta' : 'sorriso', sobrancelha: pulo > 40 ? 8 : 0 }));
+  }
+}
+
+function cenaCiclo(b, t) {
+  const seq = [[10.5, 0, COR.areia], [11, 1, COR.menta], [11.5, 2, COR.teal]];
+  let at = seq[0]; for (const s of seq) if (b >= s[0]) at = s;
+  fundo(at[2]);
+  const k = seg(b, at[0], at[0] + .25);
+  boneco(PESSOAS[at[1]], 960, 880, 1.45 * (1 + (1 - eOutC(k)) * .12), vivo(t, at[1], { estica: (1 - k) * .1 }));
+}
+
+function cenaBalao(b, t) {
+  fundo(COR.petroleo); vinheta(.3);
+  poeira(t, 40, COR.menta, .25);
+  const xs = [520, 960, 1400];
+  const desce = eInC(seg(b, 13.2, 13.9));
+  for (let i = 0; i < 3; i++) {
+    const k = b < 12.2 ? pop(b, 12 + i * .08, .3) : 1;
+    boneco(PESSOAS[i], xs[i], 960 + desce * 700, 1.0 * k, vivo(t, i, { olhar: { x: (960 - xs[i]) / 900, y: -1 }, sobrancelha: 6, boca: 'aberta' }));
+  }
+  // balão
+  const pb = pop(b, 12.4, .5), cresce = eIOC(seg(b, 13.1, 13.8));
+  const by = lerp(300, 540, cresce), bs = pb * lerp(.95, 1.5, cresce) * (1 + Math.sin(t * 6) * .01 * (1 - cresce));
+  // a cor turquesa "inunda" a tela a partir do balão
+  const inv = eInC(seg(b, 13.4, 14.4));
+  if (inv > 0) { ctx.fillStyle = COR.teal; ell(960, by, inv * 1300, inv * 1300); ctx.fill();
+    ctx.fillStyle = COR.turquesa; ctx.globalAlpha = .5; ell(960, by, inv * 900, inv * 900); ctx.fill(); ctx.globalAlpha = 1; }
+  // ondas de som
+  for (let r = 0; r < 3; r++) {
+    const pr = seg(b, 13.6 + r * .45, 14.9 + r * .45);
+    if (pr <= 0 || pr >= 1) continue;
+    ctx.strokeStyle = r % 2 ? COR.turquesa : COR.menta; ctx.globalAlpha = (1 - pr) * .9; ctx.lineWidth = 26 * (1 - pr) + 4;
+    ell(960, by, 180 + eOutC(pr) * 1100, 160 + eOutC(pr) * 1000); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  if (bs > 0) balao(960, by, bs, cresce);
+}
+
+function redemoinho(b) {
+  // íris orgânica que gira e fecha a tela, com pinceladas em forma de cometa (b14.5–15.6)
+  const p = seg(b, 14.5, 15.6); if (p <= 0) return;
+  const R = lerp(1250, -80, eInC(p) * .8 + p * .2), giro = eInC(p) * 7 + p * 2;
+  const raio = a => Math.max(0, R) * (1 + .07 * Math.sin(5 * a + giro * 3) + .045 * Math.sin(9 * a - giro * 5) + .03 * Math.sin(14 * a + giro));
+  ctx.save(); ctx.translate(W / 2, H / 2);
+  ctx.fillStyle = COR.petroleo; ctx.beginPath(); ctx.rect(-W, -H, W * 2, H * 2);
+  if (R > 0) { for (let j = 0; j <= 200; j++) { const a = -j / 200 * Math.PI * 2, r = raio(a); j ? ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); }
+  ctx.fill('evenodd');
+  // cometas: crescentes afilados girando em volta da borda
+  for (let i = 0; i < 26; i++) {
+    const dentro = rnd(i + 11) < .55;                       // alguns entram no buraco, outros ficam na borda
+    const a0 = rnd(i) * Math.PI * 2 + giro * (1 + rnd(i + 4) * .8), len = .5 + rnd(i + 2) * 1.1;
+    const rr = Math.max(0, R) * (dentro ? .78 + rnd(i + 6) * .2 : 1.0 + rnd(i + 6) * .12), th = (14 + rnd(i + 8) * 34) * (1 - p * .3);
+    if (rr <= 2) continue;
+    ctx.fillStyle = i % 4 === 0 ? COR.fundo2 : COR.petroleo; ctx.beginPath();
+    for (let j = 0; j <= 24; j++) { const u = j / 24, a = a0 + u * len, w = th * Math.pow(Math.sin(u * Math.PI), .8) * (u < .5 ? 1 : 1 - (u - .5) * .6), r = rr + w / 2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    for (let j = 24; j >= 0; j--) { const u = j / 24, a = a0 + u * len, w = th * Math.pow(Math.sin(u * Math.PI), .8) * (u < .5 ? 1 : 1 - (u - .5) * .6), r = rr - w / 2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* --------------------------- montagem do logo --------------------------- */
+let offLogo = null;
+function cenaLogo(b, t) {
+  fundo(COR.petroleo);
+  // brilho suave atrás do símbolo
+  const hit = seg(b, 16, 16.2), pós = seg(b, 16, 19);
+  const g = ctx.createRadialGradient(W / 2, H / 2 - 40, 0, W / 2, H / 2 - 40, 900);
+  g.addColorStop(0, `rgba(44,196,173,${.10 + .25 * (1 - pós) * hit})`); g.addColorStop(1, 'rgba(44,196,173,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  vinheta(.4);
+  poeira(t, 55, COR.menta, .22 * seg(b, 16, 17.5));
+
+  // flash + anel de choque no hit
+  const fl = seg(b, 16, 16.9);
+  if (fl > 0 && fl < 1) {
+    ctx.strokeStyle = COR.menta; ctx.globalAlpha = (1 - fl) * .8; ctx.lineWidth = 30 * (1 - fl) + 2;
+    ell(W / 2, H / 2, 120 + eOutC(fl) * 1000, 120 + eOutC(fl) * 1000); ctx.stroke();
+    ctx.globalAlpha = 1;
+    estrela4(W / 2, H / 2, 260 * Math.sin(fl * Math.PI) + 10, '#ffffff', (1 - fl) * .9);
+  }
+
+  // desenha as peças em uma camada separada (para o reflexo passar só por cima delas)
+  if (!offLogo) { offLogo = document.createElement('canvas'); offLogo.width = W; offLogo.height = H; }
+  const main = ctx; ctx = offLogo.getContext('2d'); ctx.clearRect(0, 0, W, H);
+
+  const sym = LOGO.pieces.simbolo, sx = LX(sym.x + sym.w / 2), sy = LY(sym.y + sym.h / 2);
+  // símbolo: nasce no centro girando, depois sobe pro lugar do "O"
+  const ps = seg(b, 16, 16.9), mv = eIOC(seg(b, 16.8, 17.6));
+  const symS = eOutBack(ps, 1.6) * lerp(1.7, 1, mv), symRot = (1 - eOutC(ps)) * -Math.PI * 3;
+  // P e D saem de trás do símbolo
+  const pd = eOutBack(seg(b, 17.45, 18.1), 1.2);
+  if (pd > 0) {   // saem "de dentro" do O: máscara na borda do símbolo
+    peca('P', { dx: (1 - pd) * 300, clipMundo: () => ctx.rect(0, 0, LX(486), H) });
+    peca('D', { dx: -(1 - pd) * 300, clipMundo: () => ctx.rect(LX(764), 0, W, H) });
+  }
+  if (ps > 0) peca('simbolo', { dx: lerp(W / 2 - sx, 0, mv), dy: lerp(H / 2 - sy, 0, mv), s: symS, rot: symRot });
+  // CRER sobe com máscara
+  const pc = eOutC(seg(b, 17.6, 18.4));
+  if (pc > 0) peca('CRER', { dy: (1 - pc) * 90, a: clamp(pc * 2), clip: (w, h) => ctx.rect(-w / 2 - 20, -h / 2 - 200 + (1 - pc) * 0, w + 40, h + 200 - (1 - pc) * 90) });
+  // balão com a cruz: pop
+  const pbal = seg(b, 18.2, 18.7);
+  if (pbal > 0) peca('balao', { s: eOutBack(pbal, 2.6), rot: (1 - pbal) * -.5 });
+  // slogan abre do centro
+  const psl = eOutC(seg(b, 18.6, 19.4));
+  if (psl > 0) peca('slogan', { a: psl, sx: lerp(1.25, 1, psl), clip: (w, h) => ctx.rect(-w / 2 * psl - 10, -h, w * psl + 20, h * 2) });
+  // linhas crescem do centro pra fora + PODCAST
+  const pl = eIOC(seg(b, 19.1, 19.9));
+  if (pl > 0) {
+    peca('linha_esq', { clip: (w, h) => ctx.rect(w / 2 - w * pl, -h, w * pl + 2, h * 2) });
+    peca('linha_dir', { clip: (w, h) => ctx.rect(-w / 2, -h, w * pl, h * 2) });
+    peca('podcast', { a: seg(b, 19.3, 19.9), dy: (1 - pl) * 10 });
+  }
+  // reflexo diagonal passando pelo logo (b20.5–22)
+  const rf = seg(b, 20.6, 22.2);
+  if (rf > 0 && rf < 1) {
+    ctx.save(); ctx.globalCompositeOperation = 'source-atop';
+    const x = lerp(-500, W + 500, eIOC(rf)), gr = ctx.createLinearGradient(x - 220, 0, x + 220, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.translate(x, H / 2); ctx.rotate(.35); ctx.translate(-x, -H / 2); ctx.fillStyle = gr; ctx.fillRect(x - 260, -600, 520, H + 1200);
+    ctx.restore();
+  }
+  ctx = main; ctx.drawImage(offLogo, 0, 0);
+
+  // brilhinhos na estrela do símbolo e no balão
+  const tw = (c, a, b0) => { const k = seg(b, b0, b0 + .9); if (k > 0 && k < 1) estrela4(c[0], c[1], 34 * Math.sin(k * Math.PI), '#ffffff', Math.sin(k * Math.PI)); };
+  tw([LX(640), LY(450)], 0, 17.5); tw([LX(1100), LY(640)], 0, 19.0); tw([LX(730), LY(330)], 0, 22.6); tw([LX(250), LY(330)], 0, 23.4);
+}
+
+/* ============================== quadro ============================== */
+function quadro(t) {
+  const b = t / BEAT;
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (b < 4) cenaCartoes(b);
+  else if (b < 7) cenaSolo(b, t);
+  else if (b < 10.5) cenaTrio(b, t);
+  else if (b < 12) cenaCiclo(b, t);
+  else if (b < 16) { cenaBalao(b, t); redemoinho(b); if (b >= 15.6) { fundo(COR.petroleo); vinheta(.4); poeira(t, 30, COR.menta, .15); } }
+  else cenaLogo(b, t);
+  // fade in/out mínimos
+  const fi = 1 - seg(t, 0, .12);
+  if (fi > 0) { ctx.fillStyle = `rgba(0,0,0,${fi})`; ctx.fillRect(0, 0, W, H); }
+}
+
+/* ======================= modo prévia / modo render ======================= */
+window.DURACAO = DURACAO;
+window.desenhar = t => quadro(t);
+window.pronto = carregar().then(() => {
+  if (location.hash === '#render') { document.body.classList.add('render'); quadro(0); return true; }
+  let t = 0, play = true, last = performance.now();
+  const audio = new Audio('musica.wav');
+  const tm = document.getElementById('tm');
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') { play = !play; if (play) { audio.currentTime = t; audio.play().catch(() => {}); } else audio.pause(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DURACAO, t + BEAT); audio.currentTime = t; }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - BEAT); audio.currentTime = t; }
+  });
+  audio.play().catch(() => {});
+  (function loop(now) {
+    if (play) { t += (now - last) / 1000; if (t > DURACAO + .8) { t = 0; audio.currentTime = 0; audio.play().catch(() => {}); } }
+    last = now; quadro(Math.min(t, DURACAO)); tm.textContent = `${t.toFixed(2)} s · batida ${(t / BEAT).toFixed(1)}`;
+    requestAnimationFrame(loop);
+  })(performance.now());
+  return true;
+});
+</script>
+</body>
+</html>
