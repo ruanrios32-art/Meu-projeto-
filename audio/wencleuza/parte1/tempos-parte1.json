@@ -1,0 +1,1240 @@
+{
+"palavras": [
+{
+"p": "Era",
+"ini": 3.9,
+"fim": 4.28,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 4.28,
+"fim": 4.66,
+"quem": "Narrador"
+},
+{
+"p": "vez",
+"ini": 4.66,
+"fim": 5.04,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 5.04,
+"fim": 5.42,
+"quem": "Narrador"
+},
+{
+"p": "moça",
+"ini": 5.42,
+"fim": 5.94,
+"quem": "Narrador"
+},
+{
+"p": "chamada",
+"ini": 5.94,
+"fim": 6.6,
+"quem": "Narrador"
+},
+{
+"p": "Wencleuza,",
+"ini": 6.6,
+"fim": 7.66,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 8.2,
+"fim": 8.595,
+"quem": "Narrador"
+},
+{
+"p": "morava",
+"ini": 8.595,
+"fim": 8.99,
+"quem": "Narrador"
+},
+{
+"p": "num",
+"ini": 8.99,
+"fim": 9.385,
+"quem": "Narrador"
+},
+{
+"p": "castelo",
+"ini": 9.385,
+"fim": 9.78,
+"quem": "Narrador"
+},
+{
+"p": "cor-de-rosa.",
+"ini": 9.78,
+"fim": 10.86,
+"quem": "Narrador"
+},
+{
+"p": "Um",
+"ini": 11.44,
+"fim": 11.876,
+"quem": "Narrador"
+},
+{
+"p": "dia,",
+"ini": 11.876,
+"fim": 12.311,
+"quem": "Narrador"
+},
+{
+"p": "ela",
+"ini": 12.311,
+"fim": 12.747,
+"quem": "Narrador"
+},
+{
+"p": "saiu",
+"ini": 12.747,
+"fim": 13.182,
+"quem": "Narrador"
+},
+{
+"p": "escondida",
+"ini": 13.182,
+"fim": 13.618,
+"quem": "Narrador"
+},
+{
+"p": "pra",
+"ini": 13.618,
+"fim": 14.053,
+"quem": "Narrador"
+},
+{
+"p": "brincar",
+"ini": 14.053,
+"fim": 14.489,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 14.489,
+"fim": 14.924,
+"quem": "Narrador"
+},
+{
+"p": "bosque.",
+"ini": 14.924,
+"fim": 15.36,
+"quem": "Narrador"
+},
+{
+"p": "E",
+"ini": 16.49,
+"fim": 16.886,
+"quem": "Narrador"
+},
+{
+"p": "foi",
+"ini": 16.886,
+"fim": 17.283,
+"quem": "Narrador"
+},
+{
+"p": "lá,",
+"ini": 17.283,
+"fim": 17.679,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 17.679,
+"fim": 18.075,
+"quem": "Narrador"
+},
+{
+"p": "meio",
+"ini": 18.075,
+"fim": 18.471,
+"quem": "Narrador"
+},
+{
+"p": "das",
+"ini": 18.471,
+"fim": 18.868,
+"quem": "Narrador"
+},
+{
+"p": "flores,",
+"ini": 18.868,
+"fim": 19.264,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 19.264,
+"fim": 19.66,
+"quem": "Narrador"
+},
+{
+"p": "ela",
+"ini": 19.66,
+"fim": 20.056,
+"quem": "Narrador"
+},
+{
+"p": "encontrou",
+"ini": 20.056,
+"fim": 20.452,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 20.452,
+"fim": 20.849,
+"quem": "Narrador"
+},
+{
+"p": "cavalo",
+"ini": 20.849,
+"fim": 21.245,
+"quem": "Narrador"
+},
+{
+"p": "branco",
+"ini": 21.245,
+"fim": 21.641,
+"quem": "Narrador"
+},
+{
+"p": "deitado",
+"ini": 21.641,
+"fim": 22.038,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 22.038,
+"fim": 22.434,
+"quem": "Narrador"
+},
+{
+"p": "chão.",
+"ini": 22.434,
+"fim": 22.83,
+"quem": "Narrador"
+},
+{
+"p": "Que",
+"ini": 23.85,
+"fim": 24.313,
+"quem": "Wencleuza"
+},
+{
+"p": "cavalo",
+"ini": 24.313,
+"fim": 24.776,
+"quem": "Wencleuza"
+},
+{
+"p": "lindo...",
+"ini": 24.776,
+"fim": 25.239,
+"quem": "Wencleuza"
+},
+{
+"p": "será",
+"ini": 25.239,
+"fim": 25.701,
+"quem": "Wencleuza"
+},
+{
+"p": "que",
+"ini": 25.701,
+"fim": 26.164,
+"quem": "Wencleuza"
+},
+{
+"p": "tá",
+"ini": 26.164,
+"fim": 26.627,
+"quem": "Wencleuza"
+},
+{
+"p": "dormindo?",
+"ini": 26.627,
+"fim": 27.09,
+"quem": "Wencleuza"
+},
+{
+"p": "Wencleuza...",
+"ini": 29.19,
+"fim": 30.53,
+"quem": "Cavalo"
+},
+{
+"p": "você",
+"ini": 31.19,
+"fim": 31.693,
+"quem": "Cavalo"
+},
+{
+"p": "vai",
+"ini": 31.693,
+"fim": 32.196,
+"quem": "Cavalo"
+},
+{
+"p": "se",
+"ini": 32.196,
+"fim": 32.699,
+"quem": "Cavalo"
+},
+{
+"p": "casar",
+"ini": 32.699,
+"fim": 33.202,
+"quem": "Cavalo"
+},
+{
+"p": "com",
+"ini": 33.202,
+"fim": 33.705,
+"quem": "Cavalo"
+},
+{
+"p": "um",
+"ini": 33.705,
+"fim": 34.208,
+"quem": "Cavalo"
+},
+{
+"p": "homem",
+"ini": 34.208,
+"fim": 34.712,
+"quem": "Cavalo"
+},
+{
+"p": "feio...",
+"ini": 34.712,
+"fim": 35.215,
+"quem": "Cavalo"
+},
+{
+"p": "só",
+"ini": 35.215,
+"fim": 35.718,
+"quem": "Cavalo"
+},
+{
+"p": "que",
+"ini": 35.718,
+"fim": 36.221,
+"quem": "Cavalo"
+},
+{
+"p": "rico.",
+"ini": 36.221,
+"fim": 36.724,
+"quem": "Cavalo"
+},
+{
+"p": "Não",
+"ini": 36.724,
+"fim": 37.227,
+"quem": "Cavalo"
+},
+{
+"p": "recuse!",
+"ini": 37.227,
+"fim": 37.73,
+"quem": "Cavalo"
+},
+{
+"p": "Um",
+"ini": 38.615,
+"fim": 40.095,
+"quem": "Wencleuza"
+},
+{
+"p": "cavalo",
+"ini": 40.095,
+"fim": 40.62,
+"quem": "Wencleuza"
+},
+{
+"p": "que",
+"ini": 40.62,
+"fim": 41.145,
+"quem": "Wencleuza"
+},
+{
+"p": "fala?!",
+"ini": 41.145,
+"fim": 41.67,
+"quem": "Wencleuza"
+},
+{
+"p": "Socorro!",
+"ini": 41.67,
+"fim": 42.195,
+"quem": "Wencleuza"
+},
+{
+"p": "Wencleuza",
+"ini": 43.185,
+"fim": 43.745,
+"quem": "Narrador"
+},
+{
+"p": "saiu",
+"ini": 43.745,
+"fim": 44.089,
+"quem": "Narrador"
+},
+{
+"p": "correndo...",
+"ini": 44.089,
+"fim": 44.433,
+"quem": "Narrador"
+},
+{
+"p": "e,",
+"ini": 44.433,
+"fim": 44.777,
+"quem": "Narrador"
+},
+{
+"p": "bem",
+"ini": 44.777,
+"fim": 45.121,
+"quem": "Narrador"
+},
+{
+"p": "pertinho",
+"ini": 45.121,
+"fim": 45.465,
+"quem": "Narrador"
+},
+{
+"p": "do",
+"ini": 45.465,
+"fim": 45.809,
+"quem": "Narrador"
+},
+{
+"p": "castelo,",
+"ini": 45.809,
+"fim": 46.153,
+"quem": "Narrador"
+},
+{
+"p": "trombou",
+"ini": 46.153,
+"fim": 46.497,
+"quem": "Narrador"
+},
+{
+"p": "com",
+"ini": 46.497,
+"fim": 46.841,
+"quem": "Narrador"
+},
+{
+"p": "um",
+"ini": 46.841,
+"fim": 47.185,
+"quem": "Narrador"
+},
+{
+"p": "mendigo",
+"ini": 47.185,
+"fim": 47.685,
+"quem": "Narrador"
+},
+{
+"p": "e",
+"ini": 47.685,
+"fim": 47.955,
+"quem": "Narrador"
+},
+{
+"p": "caiu",
+"ini": 47.955,
+"fim": 48.225,
+"quem": "Narrador"
+},
+{
+"p": "no",
+"ini": 48.225,
+"fim": 48.495,
+"quem": "Narrador"
+},
+{
+"p": "chão.",
+"ini": 48.495,
+"fim": 48.765,
+"quem": "Narrador"
+},
+{
+"p": "Ai!",
+"ini": 49.685,
+"fim": 50.177,
+"quem": "Wencleuza"
+},
+{
+"p": "Desculpa,",
+"ini": 50.177,
+"fim": 50.668,
+"quem": "Wencleuza"
+},
+{
+"p": "moço!",
+"ini": 50.668,
+"fim": 51.16,
+"quem": "Wencleuza"
+},
+{
+"p": "O",
+"ini": 51.16,
+"fim": 51.651,
+"quem": "Wencleuza"
+},
+{
+"p": "senhor",
+"ini": 51.651,
+"fim": 52.143,
+"quem": "Wencleuza"
+},
+{
+"p": "se",
+"ini": 52.143,
+"fim": 52.634,
+"quem": "Wencleuza"
+},
+{
+"p": "machucou?",
+"ini": 52.634,
+"fim": 53.125,
+"quem": "Wencleuza"
+},
+{
+"p": "Ai,",
+"ini": 53.705,
+"fim": 54.305,
+"quem": "Higlobento"
+},
+{
+"p": "que",
+"ini": 54.485,
+"fim": 55.424,
+"quem": "Higlobento"
+},
+{
+"p": "fome...",
+"ini": 55.424,
+"fim": 56.362,
+"quem": "Higlobento"
+},
+{
+"p": "eu",
+"ini": 56.362,
+"fim": 57.3,
+"quem": "Higlobento"
+},
+{
+"p": "queria",
+"ini": 57.3,
+"fim": 58.239,
+"quem": "Higlobento"
+},
+{
+"p": "comer",
+"ini": 58.239,
+"fim": 59.177,
+"quem": "Higlobento"
+},
+{
+"p": "acerola,",
+"ini": 59.177,
+"fim": 60.115,
+"quem": "Higlobento"
+},
+{
+"p": "goiaba,",
+"ini": 60.115,
+"fim": 61.054,
+"quem": "Higlobento"
+},
+{
+"p": "morango,",
+"ini": 61.054,
+"fim": 61.992,
+"quem": "Higlobento"
+},
+{
+"p": "abacaxi,",
+"ini": 61.992,
+"fim": 62.93,
+"quem": "Higlobento"
+},
+{
+"p": "laranja...",
+"ini": 62.93,
+"fim": 63.869,
+"quem": "Higlobento"
+},
+{
+"p": "E",
+"ini": 63.869,
+"fim": 64.807,
+"quem": "Higlobento"
+},
+{
+"p": "aí?",
+"ini": 64.807,
+"fim": 65.745,
+"quem": "Higlobento"
+},
+{
+"p": "E",
+"ini": 67.555,
+"fim": 67.865,
+"quem": "Narrador"
+},
+{
+"p": "lá",
+"ini": 67.865,
+"fim": 68.174,
+"quem": "Narrador"
+},
+{
+"p": "foram",
+"ini": 68.174,
+"fim": 68.483,
+"quem": "Narrador"
+},
+{
+"p": "os",
+"ini": 68.483,
+"fim": 68.792,
+"quem": "Narrador"
+},
+{
+"p": "dois,",
+"ini": 68.792,
+"fim": 69.101,
+"quem": "Narrador"
+},
+{
+"p": "comer",
+"ini": 69.101,
+"fim": 69.41,
+"quem": "Narrador"
+},
+{
+"p": "frutas",
+"ini": 69.41,
+"fim": 69.719,
+"quem": "Narrador"
+},
+{
+"p": "debaixo",
+"ini": 69.719,
+"fim": 70.028,
+"quem": "Narrador"
+},
+{
+"p": "de",
+"ini": 70.028,
+"fim": 70.337,
+"quem": "Narrador"
+},
+{
+"p": "uma",
+"ini": 70.337,
+"fim": 70.646,
+"quem": "Narrador"
+},
+{
+"p": "árvore.",
+"ini": 70.646,
+"fim": 70.955,
+"quem": "Narrador"
+},
+{
+"p": "Prazer,",
+"ini": 71.735,
+"fim": 72.295,
+"quem": "Higlobento"
+},
+{
+"p": "Higlobento.",
+"ini": 72.295,
+"fim": 73.795,
+"quem": "Higlobento"
+},
+{
+"p": "E",
+"ini": 74.295,
+"fim": 74.645,
+"quem": "Higlobento"
+},
+{
+"p": "a",
+"ini": 74.645,
+"fim": 74.995,
+"quem": "Higlobento"
+},
+{
+"p": "mocinha,",
+"ini": 74.995,
+"fim": 75.345,
+"quem": "Higlobento"
+},
+{
+"p": "como",
+"ini": 75.345,
+"fim": 75.695,
+"quem": "Higlobento"
+},
+{
+"p": "se",
+"ini": 75.695,
+"fim": 76.045,
+"quem": "Higlobento"
+},
+{
+"p": "chama?",
+"ini": 76.045,
+"fim": 76.395,
+"quem": "Higlobento"
+},
+{
+"p": "Meu",
+"ini": 77.425,
+"fim": 77.639,
+"quem": "Wencleuza"
+},
+{
+"p": "nome",
+"ini": 77.639,
+"fim": 77.852,
+"quem": "Wencleuza"
+},
+{
+"p": "é",
+"ini": 77.852,
+"fim": 78.065,
+"quem": "Wencleuza"
+},
+{
+"p": "Wencleuza.",
+"ini": 78.065,
+"fim": 79.105,
+"quem": "Wencleuza"
+},
+{
+"p": "Sabe",
+"ini": 79.815,
+"fim": 80.221,
+"quem": "Higlobento"
+},
+{
+"p": "qual",
+"ini": 80.221,
+"fim": 80.626,
+"quem": "Higlobento"
+},
+{
+"p": "é",
+"ini": 80.626,
+"fim": 81.032,
+"quem": "Higlobento"
+},
+{
+"p": "o",
+"ini": 81.032,
+"fim": 81.437,
+"quem": "Higlobento"
+},
+{
+"p": "meu",
+"ini": 81.437,
+"fim": 81.843,
+"quem": "Higlobento"
+},
+{
+"p": "sonho?",
+"ini": 81.843,
+"fim": 82.248,
+"quem": "Higlobento"
+},
+{
+"p": "Me",
+"ini": 82.248,
+"fim": 82.654,
+"quem": "Higlobento"
+},
+{
+"p": "casar",
+"ini": 82.654,
+"fim": 83.059,
+"quem": "Higlobento"
+},
+{
+"p": "com",
+"ini": 83.059,
+"fim": 83.465,
+"quem": "Higlobento"
+},
+{
+"p": "uma",
+"ini": 83.465,
+"fim": 83.87,
+"quem": "Higlobento"
+},
+{
+"p": "jardineira.",
+"ini": 83.87,
+"fim": 84.275,
+"quem": "Higlobento"
+},
+{
+"p": "Jardineira?",
+"ini": 85.845,
+"fim": 86.033,
+"quem": "Wencleuza"
+},
+{
+"p": "Eu",
+"ini": 86.033,
+"fim": 86.22,
+"quem": "Wencleuza"
+},
+{
+"p": "sei",
+"ini": 86.22,
+"fim": 86.408,
+"quem": "Wencleuza"
+},
+{
+"p": "subir",
+"ini": 86.408,
+"fim": 86.595,
+"quem": "Wencleuza"
+},
+{
+"p": "em",
+"ini": 86.595,
+"fim": 86.783,
+"quem": "Wencleuza"
+},
+{
+"p": "pé",
+"ini": 86.783,
+"fim": 86.97,
+"quem": "Wencleuza"
+},
+{
+"p": "de",
+"ini": 86.97,
+"fim": 87.158,
+"quem": "Wencleuza"
+},
+{
+"p": "coco!",
+"ini": 87.158,
+"fim": 87.345,
+"quem": "Wencleuza"
+},
+{
+"p": "Que",
+"ini": 88.015,
+"fim": 88.432,
+"quem": "Higlobento"
+},
+{
+"p": "beleza!",
+"ini": 88.432,
+"fim": 88.849,
+"quem": "Higlobento"
+},
+{
+"p": "Eu",
+"ini": 88.849,
+"fim": 89.266,
+"quem": "Higlobento"
+},
+{
+"p": "tenho",
+"ini": 89.266,
+"fim": 89.683,
+"quem": "Higlobento"
+},
+{
+"p": "dois",
+"ini": 89.683,
+"fim": 90.1,
+"quem": "Higlobento"
+},
+{
+"p": "coqueiros",
+"ini": 90.1,
+"fim": 90.517,
+"quem": "Higlobento"
+},
+{
+"p": "bem",
+"ini": 90.517,
+"fim": 90.934,
+"quem": "Higlobento"
+},
+{
+"p": "altos",
+"ini": 90.934,
+"fim": 91.351,
+"quem": "Higlobento"
+},
+{
+"p": "pra",
+"ini": 91.351,
+"fim": 91.768,
+"quem": "Higlobento"
+},
+{
+"p": "você",
+"ini": 91.768,
+"fim": 92.185,
+"quem": "Higlobento"
+},
+{
+"p": "subir",
+"ini": 92.185,
+"fim": 92.602,
+"quem": "Higlobento"
+},
+{
+"p": "e",
+"ini": 92.602,
+"fim": 93.019,
+"quem": "Higlobento"
+},
+{
+"p": "trabalhar.",
+"ini": 93.019,
+"fim": 93.435,
+"quem": "Higlobento"
+},
+{
+"p": "Ah,",
+"ini": 95.215,
+"fim": 95.415,
+"quem": "Wencleuza"
+},
+{
+"p": "mas",
+"ini": 95.415,
+"fim": 95.615,
+"quem": "Wencleuza"
+},
+{
+"p": "eu",
+"ini": 95.615,
+"fim": 95.815,
+"quem": "Wencleuza"
+},
+{
+"p": "sou",
+"ini": 95.815,
+"fim": 96.015,
+"quem": "Wencleuza"
+},
+{
+"p": "da",
+"ini": 96.015,
+"fim": 96.215,
+"quem": "Wencleuza"
+},
+{
+"p": "igreja",
+"ini": 96.215,
+"fim": 96.415,
+"quem": "Wencleuza"
+},
+{
+"p": "do",
+"ini": 96.415,
+"fim": 96.615,
+"quem": "Wencleuza"
+},
+{
+"p": "pastor",
+"ini": 96.615,
+"fim": 96.815,
+"quem": "Wencleuza"
+},
+{
+"p": "Pedrorposo,",
+"ini": 96.815,
+"fim": 97.555,
+"quem": "Wencleuza"
+},
+{
+"p": "viu?",
+"ini": 97.555,
+"fim": 97.715,
+"quem": "Wencleuza"
+},
+{
+"p": "Pedrorposo?",
+"ini": 98.445,
+"fim": 98.955,
+"quem": "Higlobento"
+},
+{
+"p": "Hmm...",
+"ini": 98.955,
+"fim": 99.465,
+"quem": "Higlobento"
+},
+{
+"p": "sabe",
+"ini": 101.085,
+"fim": 101.305,
+"quem": "Higlobento"
+},
+{
+"p": "que",
+"ini": 101.305,
+"fim": 101.525,
+"quem": "Higlobento"
+},
+{
+"p": "você",
+"ini": 101.525,
+"fim": 101.745,
+"quem": "Higlobento"
+},
+{
+"p": "não",
+"ini": 101.745,
+"fim": 101.965,
+"quem": "Higlobento"
+},
+{
+"p": "tem",
+"ini": 101.965,
+"fim": 102.185,
+"quem": "Higlobento"
+},
+{
+"p": "cara",
+"ini": 102.185,
+"fim": 102.405,
+"quem": "Higlobento"
+},
+{
+"p": "de",
+"ini": 102.405,
+"fim": 102.625,
+"quem": "Higlobento"
+},
+{
+"p": "Wencleuza?",
+"ini": 102.625,
+"fim": 103.365,
+"quem": "Higlobento"
+},
+{
+"p": "Mas",
+"ini": 105.555,
+"fim": 105.735,
+"quem": "Narrador"
+},
+{
+"p": "a",
+"ini": 105.735,
+"fim": 106.045,
+"quem": "Narrador"
+},
+{
+"p": "Wencleuza",
+"ini": 106.045,
+"fim": 106.355,
+"quem": "Narrador"
+},
+{
+"p": "ainda",
+"ini": 106.355,
+"fim": 106.853,
+"quem": "Narrador"
+},
+{
+"p": "não",
+"ini": 106.853,
+"fim": 107.351,
+"quem": "Narrador"
+},
+{
+"p": "sabia...",
+"ini": 107.351,
+"fim": 107.849,
+"quem": "Narrador"
+},
+{
+"p": "que",
+"ini": 107.849,
+"fim": 108.347,
+"quem": "Narrador"
+},
+{
+"p": "aquele",
+"ini": 108.347,
+"fim": 108.844,
+"quem": "Narrador"
+},
+{
+"p": "cavalo",
+"ini": 108.844,
+"fim": 109.342,
+"quem": "Narrador"
+},
+{
+"p": "nunca",
+"ini": 109.342,
+"fim": 109.84,
+"quem": "Narrador"
+},
+{
+"p": "erra.",
+"ini": 109.84,
+"fim": 110.338,
+"quem": "Narrador"
+},
+{
+"p": "Continua...",
+"ini": 110.338,
+"fim": 110.835,
+"quem": "Narrador"
+}
+],
+"falas": [
+{
+"quem": "Narrador",
+"n": 0,
+"ini": 3.9,
+"fim": 15.39
+},
+{
+"quem": "Narrador",
+"n": 1,
+"ini": 16.49,
+"fim": 22.85
+},
+{
+"quem": "Wencleuza",
+"n": 0,
+"ini": 23.85,
+"fim": 27.19
+},
+{
+"quem": "Cavalo",
+"n": 0,
+"ini": 29.19,
+"fim": 38.115
+},
+{
+"quem": "Wencleuza",
+"n": 1,
+"ini": 38.615,
+"fim": 42.385
+},
+{
+"quem": "Narrador",
+"n": 2,
+"ini": 43.185,
+"fim": 48.785
+},
+{
+"quem": "Wencleuza",
+"n": 2,
+"ini": 49.685,
+"fim": 53.205
+},
+{
+"quem": "Higlobento",
+"n": 0,
+"ini": 53.705,
+"fim": 65.955
+},
+{
+"quem": "Narrador",
+"n": 3,
+"ini": 67.555,
+"fim": 71.035
+},
+{
+"quem": "Higlobento",
+"n": 1,
+"ini": 71.735,
+"fim": 76.925
+},
+{
+"quem": "Wencleuza",
+"n": 3,
+"ini": 77.425,
+"fim": 79.215
+},
+{
+"quem": "Higlobento",
+"n": 2,
+"ini": 79.815,
+"fim": 84.465
+},
+{
+"quem": "Wencleuza",
+"n": 4,
+"ini": 84.965,
+"fim": 87.515
+},
+{
+"quem": "Higlobento",
+"n": 3,
+"ini": 88.015,
+"fim": 93.875
+},
+{
+"quem": "Wencleuza",
+"n": 5,
+"ini": 94.775,
+"fim": 97.845
+},
+{
+"quem": "Higlobento",
+"n": 4,
+"ini": 98.445,
+"fim": 103.555
+},
+{
+"quem": "Narrador",
+"n": 4,
+"ini": 105.555,
+"fim": 111.275
+}
+],
+"eventos": {
+"abertura": 0.0,
+"titulo": 0.3,
+"bosque": 15.89,
+"carinho": 23.25,
+"acorda": 27.99,
+"susto": 38.415,
+"corre": 42.685,
+"chao": 49.085,
+"piquenique": 66.855,
+"coqueiros": 87.715,
+"pisca": 104.755,
+"continua": 112.075
+},
+"fim_fala": 111.28,
+"total": 116.28
+}
