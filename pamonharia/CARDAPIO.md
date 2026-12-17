@@ -26,3 +26,10 @@
 | Item | Preço |
 |---|---|
 | Curau (com canela) | 8,00 |
+
+## 5. Chica doida (fotos em fotos-recebidas/05-chica-doida)
+| Item | Descrição | Preço |
+|---|---|---|
+| Chica doida frango | azeitona, palmito, catupiry, mussarela e frango desfiado | 25,00 |
+| Chica doida frango com bacon | azeitona, palmito, catupiry, mussarela, bacon e frango desfiado | 25,00 |
+| Chica doida carne seca | azeitona, palmito, catupiry, mussarela e carne de sol desfiada | 25,00 |
