@@ -40,3 +40,8 @@
 | Item | Preço |
 |---|---|
 | Bolinho frito de milho | 6,00 |
+
+## 7. Milho (fotos em fotos-recebidas/07-milho)
+| Item | Preço |
+|---|---|
+| Milho (espiga) | 2,00 a unidade |
