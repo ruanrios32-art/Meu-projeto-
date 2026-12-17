@@ -45,3 +45,10 @@
 | Item | Preço |
 |---|---|
 | Milho (espiga) | 2,00 a unidade |
+
+## Marca e pedidos de layout (mensagem de 2026-12-17)
+- Logo: fotos-recebidas/00-marca (círculo verde-escuro, espiga amarela, "Pamonha Godoi", "O Melhor do milho para você!", "Jesus te ama"). Instagram: @pamonhagodoi.
+- Design verde com amarelo.
+- Intro bem no começo, no estilo da vinheta de referencia/modelo-intro-vinheta.mov (círculo abre, símbolo se monta, logo aparece com o slogan), com um milhozinho no lugar do símbolo.
+- Cada tela de produtos fica de 5 a 10 s, para dar tempo de ler (como no BK), mas sem demorar demais.
+- Seção "vídeos mais viralizados do Instagram": 6 vídeos (3 em cima, 3 embaixo), cada um num cartão no modelo de post do Instagram (referencia/modelo-post-instagram.jpg: avatar + pamonhagodoi). Rodam juntos e aparece pelo menos metade de cada vídeo (os vídeos estão em videos-instagram/, de 9 s a 81 s).
