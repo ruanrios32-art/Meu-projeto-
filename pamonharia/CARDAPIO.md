@@ -1,0 +1,11 @@
+# Cardápio recebido (em ordem)
+
+## 1. Pamonha — PRODUTO PRINCIPAL (fotos em fotos-recebidas/01-pamonha)
+| Item | Preço |
+|---|---|
+| Sal com queijo | 14,00 |
+| Doce com queijo | 14,00 |
+| À moda com queijo e pimenta | 16,00 |
+| À moda com queijo, sem pimenta | 16,00 |
+| Carne seca com queijo (cebolinha) | 18,00 |
+| Frango com catupiry | 18,00 |
