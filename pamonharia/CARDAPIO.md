@@ -9,3 +9,8 @@
 | À moda com queijo, sem pimenta | 16,00 |
 | Carne seca com queijo (cebolinha) | 18,00 |
 | Frango com catupiry | 18,00 |
+
+## 2. Massa de milho (fotos em fotos-recebidas/02-massa)
+| Item | Preço |
+|---|---|
+| Massa de milho (para bolinho frito, caldo, angu, pamonha etc.) | 25,00 o kg |
