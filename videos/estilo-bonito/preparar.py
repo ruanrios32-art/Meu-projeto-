@@ -9,8 +9,8 @@ import json, os, subprocess, sys, glob
 import numpy as np
 
 
-TONEMAP = ('zscale=tin={tin}:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=100,format=gbrpf32le,'
-           'zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p')
+TONEMAP = ('zscale=tin={tin}:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,'
+           'zscale=p=bt709,tonemap=reinhard:param=0.6:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=saturation=1.1')
 
 def sh(*a):
     subprocess.run(a, check=True)
