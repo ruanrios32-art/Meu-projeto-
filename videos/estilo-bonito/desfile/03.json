@@ -34,8 +34,9 @@
   ],
   [
    "2.mov",
-   9.65,
-   11.0
+   5.4,
+   11.0,
+   "manter"
   ],
   [
    "2.mov",
@@ -445,7 +446,7 @@
    ]
   },
   {
-   "cam": "medio",
+   "cam": "largo",
    "linhas": [
     [
      "Presta",
@@ -459,7 +460,7 @@
    ]
   },
   {
-   "cam": "medio",
+   "cam": "largo",
    "linhas": [
     [
      "Olha a",

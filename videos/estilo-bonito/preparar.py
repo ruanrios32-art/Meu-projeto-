@@ -9,6 +9,9 @@ import json, os, subprocess, sys, glob
 import numpy as np
 
 
+TONEMAP = ('zscale=tin={tin}:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=100,format=gbrpf32le,'
+           'zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p')
+
 def sh(*a):
     subprocess.run(a, check=True)
 
@@ -19,9 +22,11 @@ def main():
     os.makedirs(trab, exist_ok=True)
     # 0) tirar pausas: divide cada segmento onde a fala para por mais de 0,6 s (usa <clipe>.words.json)
     segs = []
-    for k, (c, a, b) in enumerate(P['segmentos']):
+    for k, sg in enumerate(P['segmentos']):
+        c, a, b = sg[:3]
+        manter = len(sg) > 3 and sg[3] == 'manter'   # trecho sem fala que deve ficar (ex.: pulo na piscina)
         wj = os.path.join(clipes, c.rsplit('.', 1)[0] + '.words.json')
-        if P.get('tirar_pausas') and os.path.exists(wj):
+        if P.get('tirar_pausas') and not manter and os.path.exists(wj):
             ws = [w for w in json.load(open(wj, encoding='utf-8')) if w['s'] >= a - 0.05 and w['e'] <= b + 0.3]
             ini = a
             for w0, w1 in zip(ws, ws[1:]):
@@ -34,16 +39,21 @@ def main():
     json.dump(segs, open(os.path.join(trab, 'segmentos.json'), 'w'))
     # 1) corte
     f, ins, n = '', [], len(segs)
+    # vídeo de iPhone vem em HDR (HLG/PQ): converte para cor normal (SDR) com tonemap, senão fica esbranquiçado
+    def cor(c):
+        tr = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer',
+                             '-of', 'csv=p=0', os.path.join(clipes, c)], capture_output=True, text=True).stdout.strip()
+        return TONEMAP.format(tin=tr) + ',' if tr in ('arib-std-b67', 'smpte2084') else ''
     for i, (c, a, b, _) in enumerate(segs):
         d = b - a
         ins += ['-ss', f'{a:.3f}', '-t', f'{d:.3f}', '-i', os.path.join(clipes, c)]   # pula direto pro trecho
-        f += (f"[{i}:v]setpts=PTS-STARTPTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase,"
+        f += (f"[{i}:v]{cor(c)}setpts=PTS-STARTPTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase,"
               f"crop=1080:1920,setsar=1[v{i}];"
               f"[{i}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=mono,"
               f"afade=t=in:d=0.02,afade=t=out:st={d - 0.03:.3f}:d=0.03[a{i}];")
     f += ''.join(f'[v{i}][a{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=1[v][a]'
     sh('ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', f, '-map', '[v]', '-map', '[a]',
-       '-c:v', 'libx264', '-crf', '14', '-c:a', 'pcm_s16le', os.path.join(trab, 'corte.mov'))
+       '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'pcm_s16le', os.path.join(trab, 'corte.mov'))
     sh('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(trab, 'corte.mov'), '-vn', '-c:a', 'pcm_s16le', os.path.join(trab, 'voz.wav'))
     q = os.path.join(trab, 'q'); os.makedirs(q, exist_ok=True)
     sh('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(trab, 'corte.mov'), '-q:v', '2', os.path.join(q, '%04d.jpg'))
