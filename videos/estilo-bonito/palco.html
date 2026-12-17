@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Motor do "estilo mais bonito": fundo -> letra de trás -> pessoa recortada -> letra da frente -->
+<style>
+@font-face{font-family:Mont;src:url(fontes/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:ISerif;src:url(fontes/InstrumentSerif-Italic.ttf);font-style:italic}
+@font-face{font-family:Anton;src:url(fontes/Anton.ttf)}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const pessoa = new OffscreenCanvas(W, H), pctx = pessoa.getContext('2d');
+let R = null;                         // roteiro
+const FONTES = {
+  leve:  t => `300 ${t}px Mont`,
+  medio: t => `600 ${t}px Mont`,
+  forte: t => `900 ${t}px Mont`,
+  fina:  t => `200 ${t}px Mont`,
+  serif: t => `italic 400 ${t}px ISerif`,
+  anton: t => `400 ${t}px Anton`,
+};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const easeOut = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+function carregar(src) {
+  return new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
+}
+
+window.iniciar = async (roteiro) => {
+  R = roteiro;
+  await document.fonts.load('900 40px Mont'); await document.fonts.load('300 40px Mont');
+  await document.fonts.load('200 40px Mont'); await document.fonts.load('600 40px Mont');
+  await document.fonts.load('italic 40px ISerif'); await document.fonts.load('40px Anton');
+  return true;
+};
+
+// câmera virtual: zoom + foco (0..1) com interpolação dentro do plano
+function camera(t) {
+  const c = R.cameras.find(c => t >= c.de && t < c.ate) || R.cameras[R.cameras.length - 1];
+  const x = easeOut((t - c.de) / (c.ate - c.de));
+  return { z: lerp(c.zoom[0], c.zoom[1], (t - c.de) / (c.ate - c.de)), fx: c.foco[0], fy: c.foco[1] };
+}
+function desenharQuadro(g, img, cam, extraZoom = 1) {
+  const z = cam.z * extraZoom;
+  const w = W * z, h = H * z;
+  let x = W / 2 - cam.fx * w, y = H * 0.42 - cam.fy * h;   // o foco fica um pouco acima do meio
+  x = clamp(x, W - w, 0); y = clamp(y, H - h, 0);
+  g.drawImage(img, x, y, w, h);
+}
+// chicote: desfoque de zoom perto dos cortes
+function forcaChicote(t) {
+  let f = 0;
+  for (const c of R.chicotes) f = Math.max(f, 1 - Math.abs(t - c) / 0.13);
+  return clamp(f, 0, 1);
+}
+
+function fonte(it) { return FONTES[it.fonte || 'leve'](it.tam || 60); }
+function cor(it) { return it.cor === 'acento' ? R.acento : (it.cor || '#ffffff'); }
+
+// estado de entrada de uma palavra: 0 = invisível, 1 = pronta
+function entrada(t, em) { return easeOut((t - em) / 0.24); }
+
+function desenharTexto(g, it, t, sumir) {
+  const partes = it.palavras || [[it.t, it.em]];
+  g.save();
+  g.font = fonte(it);
+  if (it.espaco) g.letterSpacing = it.espaco + 'px';
+  g.textBaseline = 'alphabetic';
+  const sep = g.measureText(' ').width;
+  const larg = partes.map(p => g.measureText(p[0]).width);
+  const total = larg.reduce((a, b) => a + b, 0) + sep * (partes.length - 1);
+  let x = it.alinhar === 'esq' ? it.x : it.alinhar === 'dir' ? it.x - total : it.x - total / 2;
+  if (it.vidro) {                               // faixa de vidro fosco atrás da frase
+    const a = entrada(t, partes[0][1]) * (1 - sumir);
+    if (a > 0) {
+      const pad = 34, alt = (it.tam || 60) * 1.45;
+      g.save(); g.globalAlpha = a;
+      g.beginPath(); g.roundRect(x - pad, it.y - alt * 0.72, total + pad * 2, alt, alt / 2);
+      g.fillStyle = 'rgba(20,24,28,0.42)'; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 2; g.stroke();
+      g.restore();
+    }
+  }
+  partes.forEach((p, i) => {
+    const e = entrada(t, p[1]);
+    if (e > 0) {
+      const a = e * (1 - sumir);
+      g.save();
+      g.globalAlpha = a * (it.opac || 1);
+      const blur = (1 - e) * 14 + sumir * 16;
+      g.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
+      const s = lerp(1.1, 1, e);
+      const cx = x + larg[i] / 2, cy = it.y + (1 - e) * 26 - sumir * 20;
+      g.translate(cx, cy); g.scale(s, s);
+      if (!it.semSombra) { g.shadowColor = 'rgba(0,0,0,0.38)'; g.shadowBlur = 22; g.shadowOffsetY = 5; }
+      g.fillStyle = cor(it);
+      g.textAlign = 'center';
+      g.fillText(p[0], 0, 0);
+      g.restore();
+    }
+    x += larg[i] + sep;
+  });
+  g.restore();
+}
+
+function desenharIcone(g, it, t, sumir) {
+  const e = entrada(t, it.em) * (1 - sumir);
+  if (e <= 0) return;
+  const s = it.tam || 70;
+  g.save(); g.globalAlpha = e;
+  g.translate(it.x, it.y + (1 - e) * 20); g.scale(lerp(0.6, 1, e), lerp(0.6, 1, e));
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 18; g.shadowOffsetY = 4;
+  g.strokeStyle = '#fff'; g.lineWidth = s * 0.09; g.lineJoin = 'round';
+  if (it.icone === 'insta') {
+    g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, s * 0.28); g.stroke();
+    g.beginPath(); g.arc(0, 0, s * 0.22, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(s * 0.27, -s * 0.27, s * 0.05, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+  } else if (it.icone === 'camera') {
+    g.beginPath(); g.roundRect(-s / 2, -s * 0.32, s, s * 0.68, s * 0.14); g.stroke();
+    g.beginPath(); g.roundRect(-s * 0.16, -s * 0.44, s * 0.32, s * 0.14, s * 0.05); g.fillStyle = '#fff'; g.fill();
+    g.beginPath(); g.arc(0, s * 0.02, s * 0.19, 0, Math.PI * 2); g.stroke();
+  }
+  g.restore();
+}
+
+// cartão de contato de vidro (fim do vídeo)
+function desenharCartao(g, c, t) {
+  const e = easeOut((t - c.em) / 0.4);
+  if (e <= 0) return;
+  const w = 760, h = 190, x = (W - w) / 2, y = c.y + (1 - e) * 60;
+  g.save(); g.globalAlpha = e;
+  g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 40; g.shadowOffsetY = 12;
+  g.beginPath(); g.roundRect(x, y, w, h, h / 2);
+  g.fillStyle = 'rgba(18,22,26,0.55)'; g.fill();
+  g.shadowColor = 'transparent';
+  g.strokeStyle = 'rgba(255,255,255,0.3)'; g.lineWidth = 2; g.stroke();
+  // bolinha com ícone
+  g.beginPath(); g.arc(x + h / 2, y + h / 2, h * 0.36, 0, Math.PI * 2); g.fillStyle = R.acento; g.fill();
+  g.restore();
+  desenharIcone(g, { icone: c.icone || 'camera', em: c.em, x: x + h / 2, y: y + h / 2, tam: 62 }, t, 0);
+  g.save(); g.globalAlpha = e; g.fillStyle = '#fff'; g.textAlign = 'left';
+  g.font = '800 54px Mont'; g.fillText(c.titulo, x + h + 10, y + 88);
+  g.font = '300 36px Mont'; g.globalAlpha = e * 0.85; g.fillText(c.sub, x + h + 12, y + 140);
+  g.restore();
+}
+
+window.desenhar = async (t, srcQuadro, srcMascara) => {
+  const [img, msk] = await Promise.all([carregar(srcQuadro), carregar(srcMascara)]);
+  const cam = camera(t);
+  const ch = forcaChicote(t);
+
+  // 1) fundo (com chicote)
+  ctx.filter = 'none'; ctx.globalAlpha = 1;
+  if (ch > 0.02) {
+    const n = 7;
+    for (let i = 0; i < n; i++) {
+      ctx.globalAlpha = i === 0 ? 1 : 0.32;
+      desenharQuadro(ctx, img, cam, 1 + ch * 0.05 * i);
+    }
+    ctx.globalAlpha = 1;
+    ctx.filter = `blur(${(ch * 10).toFixed(1)}px)`; ctx.globalAlpha = ch * 0.8;
+    desenharQuadro(ctx, img, cam, 1 + ch * 0.12);
+    ctx.filter = 'none'; ctx.globalAlpha = 1;
+  } else desenharQuadro(ctx, img, cam);
+
+  const blocos = R.blocos.filter(b => t >= b.de - 0.01 && t < b.ate + 0.2);
+  const sumir = b => clamp((t - b.ate) / 0.18, 0, 1);
+
+  // 2) letra de trás
+  for (const b of blocos) for (const it of b.itens) if (it.atras) desenharTexto(ctx, it, t, sumir(b));
+
+  // 3) pessoa recortada por cima (mesma câmera)
+  if (ch < 0.5 && blocos.some(b => b.itens.some(i => i.atras))) {
+    pctx.globalCompositeOperation = 'source-over'; pctx.clearRect(0, 0, W, H);
+    desenharQuadro(pctx, img, cam);
+    pctx.globalCompositeOperation = 'destination-in';
+    desenharQuadro(pctx, msk, cam);
+    ctx.drawImage(pessoa, 0, 0);
+  }
+
+  // 4) letra da frente, ícones e cartão
+  for (const b of blocos) for (const it of b.itens) {
+    if (it.atras) continue;
+    if (it.icone) desenharIcone(ctx, it, t, sumir(b)); else desenharTexto(ctx, it, t, sumir(b));
+  }
+  if (R.cartao) desenharCartao(ctx, R.cartao, t);
+
+  // 5) vinheta suave nas bordas (acabamento de "comercial")
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.28)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  return true;
+};
+</script></body></html>

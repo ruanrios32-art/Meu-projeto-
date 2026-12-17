@@ -1,0 +1,53 @@
+// Renderiza um vídeo no "estilo mais bonito".
+// Uso:
+//   node render.js <roteiro.json> <pasta_quadros> <pasta_mascaras> <voz.wav> <saida.mp4> [--previa]
+//   node render.js <roteiro.json> <pasta_quadros> <pasta_mascaras> --fotos <pasta_saida> t1 t2 ...
+// pasta_quadros: JPGs 1080x1920 (0001.jpg...), já cortados, 30 fps
+// pasta_mascaras: PNGs com alfa = pessoa, mesmos nomes
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
+const url = p => 'file://' + path.resolve(p);
+
+(async () => {
+  const [rot, qd, md, a4, a5, ...resto] = process.argv.slice(2);
+  const R = JSON.parse(fs.readFileSync(rot, 'utf8'));
+  const fps = R.fps || 30;
+  const Q = fs.readdirSync(qd).filter(f => f.endsWith('.jpg')).sort();
+  const b = await chromium.launch();
+  const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  await pg.goto(url(path.join(__dirname, 'palco.html')));
+  await pg.evaluate(r => window.iniciar(r), R);
+  const desenhar = async t => {
+    const q = Q[Math.min(Math.round(t * fps), Q.length - 1)];
+    await pg.evaluate(([t, q, m]) => window.desenhar(t, q, m),
+      [t, url(path.join(qd, q)), url(path.join(md, q.replace('.jpg', '.png')))]);
+  };
+
+  if (a4 === '--fotos') {                     // só alguns quadros, para conferir
+    for (const t of resto.map(Number)) {
+      await desenhar(t);
+      await pg.screenshot({ path: path.join(a5, `t${t.toFixed(2).padStart(5, '0')}.png`) });
+    }
+    await b.close(); return;
+  }
+
+  const previa = resto.includes('--previa');
+  const passo = previa ? 2 : 1, fpsOut = fps / passo;
+  const total = Math.round(R.duracao * fps);
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fpsOut), '-c:v', 'mjpeg', '-i', '-',
+    '-i', a4, '-filter_complex',
+    `[1:a]apad,atrim=0:${R.duracao},loudnorm=I=-14:TP=-1.5:LRA=11[a]${previa ? ';[0:v]scale=540:960[v]' : ';[0:v]null[v]'}`,
+    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', previa ? '26' : '17',
+    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', a5],
+    { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let f = 0; f < total; f += passo) {
+    await desenhar(f / fps);
+    const img = await pg.screenshot({ type: 'jpeg', quality: 93 });
+    if (!ff.stdin.write(img)) await new Promise(r => ff.stdin.once('drain', r));
+    if (f % 60 === 0) console.log(`  quadro ${f}/${total}`);
+  }
+  ff.stdin.end();
+  await new Promise(r => ff.on('close', r));
+  await b.close();
+  console.log('pronto:', a5);
+})();
