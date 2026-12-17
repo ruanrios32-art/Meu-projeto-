@@ -121,10 +121,19 @@
   }
  ],
  "cartao": {
-  "titulo": "NM Mods",
-  "sub": "Parceira · Almeida Brasil Fashion",
-  "icone": "insta"
+  "titulo": "MM Modas",
+  "sub": "@mm_modas_go · Parceira",
+  "icone": "insta",
+  "foto": "mmmodas"
  },
  "tirar_pausas": true,
- "contraste": true
+ "contraste": true,
+ "imagens": {
+  "mmmodas": "fotos/mmmodas.png"
+ },
+ "nomes_na_tela": {
+  "Lorraine": "Lohany",
+  "NM": "MM",
+  "MODS": "MODAS"
+ }
 }

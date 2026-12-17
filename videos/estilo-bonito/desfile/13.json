@@ -99,9 +99,18 @@
   }
  ],
  "cartao": {
-  "titulo": "Lorraine Baby",
-  "sub": "Looks para meninos · Desfile 19/12",
-  "icone": "insta"
+  "titulo": "Lohany Baby Kids",
+  "sub": "@lohanybaby1 · Looks para meninos",
+  "icone": "insta",
+  "foto": "lohany"
  },
- "contraste": true
+ "contraste": true,
+ "imagens": {
+  "lohany": "fotos/lohany.png"
+ },
+ "nomes_na_tela": {
+  "Lorraine": "Lohany",
+  "NM": "MM",
+  "MODS": "MODAS"
+ }
 }

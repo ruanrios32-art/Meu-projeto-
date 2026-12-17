@@ -160,10 +160,19 @@
   }
  ],
  "cartao": {
-  "titulo": "Lorraine Baby",
-  "sub": "Parceira · Almeida Brasil Fashion",
-  "icone": "insta"
+  "titulo": "Lohany Baby Kids",
+  "sub": "@lohanybaby1 · Parceira",
+  "icone": "insta",
+  "foto": "lohany"
  },
  "tirar_pausas": true,
- "contraste": true
+ "contraste": true,
+ "imagens": {
+  "lohany": "fotos/lohany.png"
+ },
+ "nomes_na_tela": {
+  "Lorraine": "Lohany",
+  "NM": "MM",
+  "MODS": "MODAS"
+ }
 }
