@@ -30,8 +30,10 @@ function carregar(src) {
   return new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
 }
 
+const IMGS = {};
 window.iniciar = async (roteiro) => {
   R = roteiro;
+  for (const [k, u] of Object.entries(R.imagensUrl || {})) IMGS[k] = await carregar(u);
   await document.fonts.load('900 40px Mont'); await document.fonts.load('300 40px Mont');
   await document.fonts.load('200 40px Mont'); await document.fonts.load('600 40px Mont');
   await document.fonts.load('italic 40px ISerif'); await document.fonts.load('40px Anton');
@@ -127,6 +129,26 @@ function desenharIcone(g, it, t, sumir) {
   g.restore();
 }
 
+// foto redonda com anel do Instagram (entra com "pop")
+function desenharFoto(g, it, t, sumir) {
+  const x0 = (t - it.em) / 0.32;
+  if (x0 <= 0 || !IMGS[it.foto]) return;
+  const e = clamp(x0, 0, 1);
+  const pop = e < 1 ? 1 + Math.sin(e * Math.PI) * 0.12 : 1;   // passa um pouco do tamanho e volta
+  const r = (it.tam || 150) / 2, a = clamp(e * 2, 0, 1) * (1 - sumir);
+  g.save(); g.globalAlpha = a;
+  g.translate(it.x, it.y); g.scale(easeOut(e) * pop, easeOut(e) * pop);
+  g.shadowColor = 'rgba(0,0,0,0.4)'; g.shadowBlur = 30; g.shadowOffsetY = 8;
+  const gr = g.createLinearGradient(-r, r, r, -r);
+  gr.addColorStop(0, '#FEDA75'); gr.addColorStop(0.35, '#FA7E1E'); gr.addColorStop(0.65, '#D62976'); gr.addColorStop(1, '#962FBF');
+  g.beginPath(); g.arc(0, 0, r + 12, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
+  g.shadowColor = 'transparent';
+  g.beginPath(); g.arc(0, 0, r + 4, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+  g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.clip();
+  g.drawImage(IMGS[it.foto], -r, -r, r * 2, r * 2);
+  g.restore();
+}
+
 // cartão de contato de vidro (fim do vídeo)
 function desenharCartao(g, c, t) {
   const e = easeOut((t - c.em) / 0.4);
@@ -140,8 +162,12 @@ function desenharCartao(g, c, t) {
   g.strokeStyle = 'rgba(255,255,255,0.3)'; g.lineWidth = 2; g.stroke();
   // bolinha com ícone
   g.beginPath(); g.arc(x + h / 2, y + h / 2, h * 0.36, 0, Math.PI * 2); g.fillStyle = R.acento; g.fill();
+  if (c.foto && IMGS[c.foto]) {
+    g.save(); g.beginPath(); g.arc(x + h / 2, y + h / 2, h * 0.33, 0, Math.PI * 2); g.clip();
+    const r = h * 0.33; g.drawImage(IMGS[c.foto], x + h / 2 - r, y + h / 2 - r, r * 2, r * 2); g.restore();
+  }
   g.restore();
-  desenharIcone(g, { icone: c.icone || 'camera', em: c.em, x: x + h / 2, y: y + h / 2, tam: 62 }, t, 0);
+  if (!c.foto) desenharIcone(g, { icone: c.icone || 'camera', em: c.em, x: x + h / 2, y: y + h / 2, tam: 62 }, t, 0);
   g.save(); g.globalAlpha = e; g.fillStyle = '#fff'; g.textAlign = 'left';
   g.font = '800 54px Mont'; g.fillText(c.titulo, x + h + 10, y + 88);
   g.font = '300 36px Mont'; g.globalAlpha = e * 0.85; g.fillText(c.sub, x + h + 12, y + 140);
@@ -185,7 +211,8 @@ window.desenhar = async (t, srcQuadro, srcMascara) => {
   // 4) letra da frente, ícones e cartão
   for (const b of blocos) for (const it of b.itens) {
     if (it.atras) continue;
-    if (it.icone) desenharIcone(ctx, it, t, sumir(b)); else desenharTexto(ctx, it, t, sumir(b));
+    if (it.foto) desenharFoto(ctx, it, t, sumir(b));
+    else if (it.icone) desenharIcone(ctx, it, t, sumir(b)); else desenharTexto(ctx, it, t, sumir(b));
   }
   if (R.cartao) desenharCartao(ctx, R.cartao, t);
 

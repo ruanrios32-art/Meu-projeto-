@@ -11,6 +11,9 @@ const url = p => 'file://' + path.resolve(p);
 (async () => {
   const [rot, qd, md, a4, a5, ...resto] = process.argv.slice(2);
   const R = JSON.parse(fs.readFileSync(rot, 'utf8'));
+  R.imagensUrl = {};
+  for (const [k, f] of Object.entries(R.imagens || {}))
+    R.imagensUrl[k] = url(path.isAbsolute(f) ? f : path.join(path.dirname(rot), f));
   const fps = R.fps || 30;
   const Q = fs.readdirSync(qd).filter(f => f.endsWith('.jpg')).sort();
   const b = await chromium.launch();
@@ -34,9 +37,16 @@ const url = p => 'file://' + path.resolve(p);
   const previa = resto.includes('--previa');
   const passo = previa ? 2 : 1, fpsOut = fps / passo;
   const total = Math.round(R.duracao * fps);
+  // efeitos sonoros: cliques, whoosh, riser, pop (sfx.py), mixados ~13 dB abaixo da voz
+  const sfxWav = a5.replace(/\.mp4$/, '') + '-sfx.wav';
+  require('child_process').execFileSync('python3', [path.join(__dirname, 'sfx.py'), rot, sfxWav], { stdio: 'inherit' });
+  const sfxVol = R.sfxVolume ?? 0.22;
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fpsOut), '-c:v', 'mjpeg', '-i', '-',
-    '-i', a4, '-filter_complex',
-    `[1:a]apad,atrim=0:${R.duracao},loudnorm=I=-14:TP=-1.5:LRA=11[a]${previa ? ';[0:v]scale=540:960[v]' : ';[0:v]null[v]'}`,
+    '-i', a4, '-i', sfxWav, '-filter_complex',
+    `[1:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:${R.duracao}[voz];` +
+    `[2:a]volume=${sfxVol},atrim=0:${R.duracao}[sfx];` +
+    `[voz][sfx]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-12.5:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]` +
+    (previa ? ';[0:v]scale=540:960[v]' : ';[0:v]null[v]'),
     '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', previa ? '26' : '17',
     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', a5],
     { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -49,5 +59,19 @@ const url = p => 'file://' + path.resolve(p);
   ff.stdin.end();
   await new Promise(r => ff.on('close', r));
   await b.close();
+  // 2ª passada de volume: mede e corrige para -14 LUFS (o loudnorm sozinho fica baixo em vídeo curto)
+  const { execFileSync, spawnSync } = require('child_process');
+  const m = [...(spawnSync('ffmpeg', ['-v', 'info', '-i', a5, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g))].pop();
+  if (m) {
+    const ganho = -14 - parseFloat(m[1]);
+    if (Math.abs(ganho) > 0.4) {
+      const tmp = a5.replace(/\.mp4$/, '') + '-tmp.mp4';
+      fs.renameSync(a5, tmp);
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-c:v', 'copy', '-af', `volume=${ganho.toFixed(2)}dB,alimiter=limit=0.89:level=false`,
+        '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', a5]);
+      fs.unlinkSync(tmp);
+      console.log(`  volume corrigido em ${ganho.toFixed(1)} dB`);
+    }
+  }
   console.log('pronto:', a5);
 })();

@@ -405,11 +405,11 @@
      "atras": true
     },
     {
-     "icone": "insta",
+     "foto": "marcia",
      "em": 12.86,
      "x": 540,
-     "y": 1110,
-     "tam": 84
+     "y": 1135,
+     "tam": 170
     },
     {
      "palavras": [
@@ -429,7 +429,7 @@
      "fonte": "medio",
      "tam": 60,
      "x": 540,
-     "y": 1250
+     "y": 1320
     }
    ]
   }
@@ -439,6 +439,10 @@
   "y": 1190,
   "titulo": "Márcia Gomes",
   "sub": "@studiio1989 · Fotógrafa",
-  "icone": "camera"
+  "icone": "camera",
+  "foto": "marcia"
+ },
+ "imagens": {
+  "marcia": "fotos/marcia.png"
  }
 }
