@@ -7,7 +7,7 @@
    11.6
   ]
  ],
- "dica": "Desfile da Almeida Brasil Fashion, Bela Archi, vestidos de gala, vestido de festa, conjuntinhos.",
+ "dica": "Desfile da Almeida Brasil Fashion, Bela Arte, vestidos de gala, vestido de festa, conjuntinhos.",
  "acento": "#E9C8FF",
  "blocos": [
   {
@@ -60,7 +60,7 @@
      "acento"
     ],
     [
-     "ARCHI",
+     "ARTE",
      "anton",
      "atras"
     ]
@@ -120,10 +120,11 @@
   }
  ],
  "cartao": {
-  "titulo": "Bela Archi",
+  "titulo": "Bela Arte",
   "sub": "Parceira · Almeida Brasil Fashion",
   "icone": "insta"
  },
  "tirar_pausas": true,
- "contraste": true
+ "contraste": true,
+ "hdr": true
 }
