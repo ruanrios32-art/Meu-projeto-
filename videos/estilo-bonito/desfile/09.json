@@ -7,7 +7,7 @@
    15.4
   ]
  ],
- "dica": "Desfile da Almeida Brasil Fashion, patrocínio, Espaço Jardim Secreto, Cátia da Saúde, mesas e cadeiras.",
+ "dica": "Desfile da Almeida Brasil Fashion, patrocínio, Espaço Jardim Secreto, Katia da Saúde, mesas e cadeiras.",
  "acento": "#B9F2C9",
  "blocos": [
   {
@@ -82,7 +82,7 @@
      "leve"
     ],
     [
-     "Cátia",
+     "Katia",
      "serif",
      "acento"
     ],
@@ -128,10 +128,14 @@
   }
  ],
  "cartao": {
-  "titulo": "Obrigada, Cátia da Saúde!",
-  "sub": "Patrocínio · Espaço Jardim Secreto",
-  "icone": "pin"
+  "titulo": "Obrigada, Katia da Saúde!",
+  "sub": "@katiadasaude_ · Patrocínio",
+  "icone": "pin",
+  "foto": "katia"
  },
  "tirar_pausas": true,
- "contraste": true
+ "contraste": true,
+ "imagens": {
+  "katia": "fotos/katia.png"
+ }
 }

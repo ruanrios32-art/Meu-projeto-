@@ -505,8 +505,13 @@
  ],
  "cartao": {
   "titulo": "Espaço Jardim Secreto",
-  "sub": "Setor São Pedro · Goianira",
-  "icone": "pin"
+  "sub": "@espacojardimsecreto_ · Goianira",
+  "icone": "pin",
+  "foto": "jardim"
  },
- "contraste": true
+ "contraste": true,
+ "imagens": {
+  "jardim": "fotos/jardim.png"
+ },
+ "ajuste_cor": "eq=contrast=1.10:saturation=1.22:gamma=0.94"
 }
