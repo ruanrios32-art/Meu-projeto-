@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Menu Board TV 4K — Brasa Burger</title>
+<style>
+@font-face{font-family:Anton;src:url(assets/fontes/anton-latin-400-normal.woff2)}
+@font-face{font-family:Bebas;src:url(assets/fontes/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Brush;src:url(assets/fontes/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(assets/fontes/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(assets/fontes/inter-latin-700-normal.woff2)}
+:root{--laranja:#ff7a00;--vermelho:#c8321c;--creme:#f6ead8;--escuro:#141010;--amarelo:#ffc531}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;width:3840px;height:2160px;overflow:hidden;background:var(--escuro);transform-origin:0 0}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.abs{position:absolute}
+.col{position:absolute;top:0;width:1280px;height:2160px;overflow:hidden}
+.anton{font-family:Anton;font-weight:400;line-height:.9;text-transform:uppercase}
+.bebas{font-family:Bebas;letter-spacing:.04em}
+.brush{font-family:Brush}
+.inter{font-family:Inter;font-weight:500}
+img.cut{position:absolute;filter:drop-shadow(0 60px 50px rgba(0,0,0,.55))}
+.badge{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a0f08;text-align:center}
+.badge .rs{font-family:Anton;font-size:70px;line-height:1}
+.badge .v{font-family:Anton;font-size:200px;line-height:.85}
+.badge .v sup{font-size:.42em;vertical-align:top;position:relative;top:.18em}
+/* ---- intro ---- */
+#s1{background:radial-gradient(ellipse at 50% 60%,#4a1a06 0%,#1a0c07 45%,#070505 80%)}
+/* ---- menu list ---- */
+.item{position:absolute;left:110px;width:1060px;height:228px;border-bottom:4px dashed rgba(60,35,20,.22)}
+.item .nm{position:absolute;left:0;top:34px;font-size:100px;color:#231a14}
+.item .ds{position:absolute;left:4px;top:142px;font-size:44px;color:#7a6553;width:720px;white-space:nowrap}
+.item .pr{position:absolute;right:0;top:40px;font-size:108px;color:#e0560a;text-align:right}
+.item .pr small{font-size:.5em;margin-right:8px;vertical-align:.55em}
+.item .hl{position:absolute;inset:6px -40px 6px -40px;border-radius:28px;background:rgba(255,122,0,.12);opacity:0}
+.dark .item{border-bottom-color:rgba(246,234,216,.16)}
+.dark .item .nm{color:var(--creme)}
+.dark .item .ds{color:#b39a86}
+.dark .item .pr{color:var(--laranja)}
+.marq{position:absolute;left:0;white-space:nowrap;font-family:Anton;text-transform:uppercase;line-height:1}
+.outline{color:transparent;-webkit-text-stroke:6px rgba(246,234,216,.32)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(0deg,rgba(60,8,2,.92) 0%,rgba(60,8,2,.75) 55%,rgba(60,8,2,0) 100%)}
+.bar{position:absolute;left:0;right:0;height:180px;background:#000;z-index:5}
+.shot{position:absolute;inset:0;overflow:hidden}
+.shot img{position:absolute;width:100%;height:100%;object-fit:cover;filter:saturate(1.18) contrast(1.08) brightness(.92)}
+.shot .shade{position:absolute;inset:0}
+.word{position:absolute;font-family:Anton;font-size:520px;line-height:.86;color:var(--creme);text-transform:uppercase;white-space:nowrap;text-shadow:0 20px 80px rgba(0,0,0,.45)}
+.word span{display:inline-block}
+.sub{position:absolute;font-family:Brush;font-size:170px;color:var(--laranja);text-shadow:0 10px 40px rgba(0,0,0,.5);white-space:nowrap}
+#wipe i{position:absolute;top:0;width:1281px;height:2160px;display:block}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%)}
+#fx{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.pill{position:absolute;white-space:nowrap;padding:22px 56px;border-radius:999px;font-family:Bebas;font-size:96px;letter-spacing:.06em;line-height:1}
+#ticker{position:absolute;left:0;right:0;bottom:0;height:170px;background:#141010;overflow:hidden}
+#ticker div{position:absolute;top:28px;white-space:nowrap;font-family:Bebas;font-size:120px;letter-spacing:.06em;color:var(--creme);line-height:1}
+#ticker b{color:var(--laranja);font-weight:400;margin:0 50px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ===================== CENA 1: ABERTURA ===================== -->
+<section class="scene" id="s1">
+  <div class="abs" id="s1wrap" style="inset:0">
+    <div class="abs inter" id="s1tag" style="left:0;right:0;top:560px;text-align:center;font-weight:700;font-size:72px;letter-spacing:.42em;color:var(--laranja)">HAMBÚRGUER ARTESANAL NA BRASA</div>
+    <div class="abs anton" id="s1logo" style="left:0;right:0;top:700px;text-align:center;font-size:680px;color:var(--creme);letter-spacing:.02em"></div>
+    <div class="abs brush" id="s1burger" style="left:0;right:0;top:1250px;text-align:center;font-size:420px;color:var(--laranja);transform:rotate(-5deg)">Burger</div>
+    <div class="abs inter" id="s1since" style="left:0;right:0;top:1830px;text-align:center;font-size:58px;letter-spacing:.3em;color:#b39a86">— DESDE 2018 · FEITO NA HORA —</div>
+  </div>
+</section>
+
+<!-- ===================== CENA 2: BOARD HAMBÚRGUERES ===================== -->
+<section class="scene" id="s2">
+  <!-- coluna esquerda: destaque smash -->
+  <div class="col" style="left:0;background:radial-gradient(circle at 50% 58%,#5a2208 0%,#1d0f09 48%,#100c0b 80%)">
+    <div class="abs brush" id="s2a_t1" style="z-index:3;left:110px;top:110px;font-size:250px;color:var(--laranja);transform:rotate(-6deg)">Smash</div>
+    <div class="abs anton" id="s2a_t2" style="left:100px;top:390px;font-size:400px;color:var(--creme)">DUPLO</div>
+    <img class="cut" id="s2a_img" src="assets/cut/1607013251379-e6eecfffe234.webp" style="left:90px;top:830px;width:1100px">
+    <div class="badge" id="s2a_badge" style="left:830px;top:1430px;width:400px;height:400px;background:var(--laranja);box-shadow:0 30px 60px rgba(0,0,0,.45)">
+      <div class="rs">R$</div><div class="v">36<sup>,90</sup></div></div>
+    <div class="abs inter" id="s2a_desc" style="left:110px;top:1890px;width:1060px;font-size:50px;line-height:1.3;color:#d8c4b0">2 carnes smash, cheddar duplo, picles e molho da casa no pão brioche</div>
+  </div>
+  <!-- coluna do meio: lista -->
+  <div class="col" style="left:1280px;background:var(--creme)">
+    <div class="abs bebas" id="s2m_h1" style="left:110px;top:130px;font-size:120px;color:#e0560a;letter-spacing:.18em">NOSSOS</div>
+    <div class="abs anton" id="s2m_h2" style="left:104px;top:240px;font-size:200px;color:var(--vermelho)">HAMBÚRGUERES</div>
+    <div class="abs" id="s2m_line" style="left:110px;top:470px;width:1060px;height:12px;background:var(--vermelho);border-radius:6px;transform-origin:0 50%"></div>
+    <div id="s2m_list"></div>
+  </div>
+  <!-- coluna direita: bacon -->
+  <div class="col" style="left:2560px;background:linear-gradient(160deg,#e8571e 0%,#c8321c 55%,#9d2412 100%)">
+    <div id="s2r_marq"></div>
+    <div class="pill" id="s2r_pill" style="left:50%;top:130px;background:var(--creme);color:var(--vermelho)">★ MAIS PEDIDO</div>
+    <div class="fade"></div>
+    <img class="cut" id="s2r_img" src="assets/cut/1553979459-d2229ba7433b.webp" style="left:80px;top:560px;width:1120px">
+    <div class="abs anton" id="s2r_name" style="left:0;right:0;top:1690px;text-align:center;font-size:170px;color:var(--creme)">BACON LOVERS</div>
+    <div class="abs anton" id="s2r_price" style="left:0;right:0;top:1880px;text-align:center;font-size:190px;color:var(--amarelo)"><span style="font-size:.5em;vertical-align:.6em">R$</span> 34,90</div>
+  </div>
+</section>
+
+<!-- ===================== CENA 3: FOOD PORN / B-ROLL ===================== -->
+<section class="scene" id="s3">
+  <div class="shot" id="sh0"><img src="assets/foto/1607013251379-e6eecfffe234.jpg" style="object-position:50% 52%"><div class="shade" style="background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,0) 55%)"></div>
+    <div class="word" style="left:200px;top:640px">SUCULENTO</div><div class="sub" style="left:230px;top:1180px">carne na brasa, no ponto certo</div></div>
+  <div class="shot" id="sh1"><img src="assets/foto/1568901346375-23c9450c58cd.jpg" style="object-position:50% 45%"><div class="shade" style="background:linear-gradient(270deg,rgba(0,0,0,.7),rgba(0,0,0,0) 55%)"></div>
+    <div class="word" style="right:200px;top:640px;text-align:right">DERRETENDO</div><div class="sub" style="right:230px;top:1180px;text-align:right">cheddar de verdade</div></div>
+  <div class="shot" id="sh2"><img src="assets/foto/1573080496219-bb080dd4f877.jpg" style="object-position:50% 50%"><div class="shade" style="background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,0) 60%)"></div>
+    <div class="word" style="left:200px;top:640px">CROCANTE</div><div class="sub" style="left:230px;top:1180px">fritas com parmesão</div></div>
+  <div class="shot" id="sh3"><img src="assets/foto/1626082927389-6cd097cdc6ec.jpg" style="object-position:50% 50%"><div class="shade" style="background:linear-gradient(270deg,rgba(0,0,0,.72),rgba(0,0,0,0) 58%)"></div>
+    <div class="word" style="right:200px;top:640px;text-align:right">DOURADINHO</div><div class="sub" style="right:230px;top:1180px;text-align:right">frango empanado na hora</div></div>
+  <div class="abs" id="s3flash" style="inset:0;background:#ffb060;mix-blend-mode:screen;opacity:0"></div>
+  <div class="bar" id="s3top" style="top:0"></div><div class="bar" id="s3bot" style="bottom:0"></div>
+</section>
+
+<!-- ===================== CENA 4: BOARD PORÇÕES / BEBIDAS ===================== -->
+<section class="scene" id="s4">
+  <!-- esquerda: batata -->
+  <div class="col" style="left:0;background:var(--creme)">
+    <div class="abs anton" id="s4a_t1" style="left:0;right:0;top:120px;text-align:center;font-size:230px;color:#231a14">BATATA FRITA</div>
+    <div class="abs anton" id="s4a_t2" style="left:-60px;right:-60px;top:350px;text-align:center;font-size:330px;color:#e0560a">CROCANTE</div>
+    <img class="cut" id="s4a_img" src="assets/cut/1630384060421-cb20d0e0649d.webp" style="left:0px;top:800px;width:1340px">
+    <div class="badge" id="s4a_badge" style="left:110px;top:1600px;width:380px;height:380px;background:var(--vermelho);color:var(--creme);box-shadow:0 30px 60px rgba(0,0,0,.25)">
+      <div class="rs">R$</div><div class="v" style="font-size:190px">18<sup>,90</sup></div></div>
+  </div>
+  <!-- meio: lista escura -->
+  <div class="col dark" style="left:1280px;background:#141010">
+    <div class="abs anton" id="s4m_h1" style="left:110px;top:120px;font-size:190px;color:var(--laranja)">PORÇÕES</div>
+    <div id="s4m_list1"></div>
+    <div class="abs anton" id="s4m_h2" style="left:110px;top:1100px;font-size:190px;color:var(--laranja)">BEBIDAS</div>
+    <div id="s4m_list2"></div>
+  </div>
+  <!-- direita: frango -->
+  <div class="col" style="left:2560px;background:linear-gradient(200deg,#ff8a1a 0%,#e8571e 50%,#c8321c 100%)">
+    <div id="s4r_marq"></div>
+    <div class="fade"></div>
+    <img class="cut" id="s4r_img" src="assets/cut/1626082927389-6cd097cdc6ec.webp" style="left:20px;top:620px;width:1260px">
+    <div class="pill" id="s4r_pill" style="left:50%;top:130px;background:#141010;color:var(--amarelo)">NOVIDADE</div>
+    <div class="abs anton" id="s4r_name" style="left:0;right:0;top:1640px;text-align:center;font-size:160px;color:var(--creme)">BALDE CROCANTE</div>
+    <div class="abs inter" id="s4r_desc" style="left:0;right:0;top:1810px;text-align:center;font-size:52px;color:#ffe6cf">8 pedaços + 2 molhos</div>
+    <div class="abs anton" id="s4r_price" style="left:0;right:0;top:1900px;text-align:center;font-size:170px;color:var(--amarelo)"><span style="font-size:.5em;vertical-align:.6em">R$</span> 42,90</div>
+  </div>
+</section>
+
+<!-- ===================== CENA 5: COMBO ===================== -->
+<section class="scene" id="s5" style="background:radial-gradient(ellipse at 50% 55%,#ff9a2a 0%,#e8571e 40%,#b02a14 85%)">
+  <div class="abs anton" id="s5word" style="left:0;right:0;top:330px;text-align:center;font-size:1250px;color:var(--creme);letter-spacing:.01em">COMBO</div>
+  <div class="pill" id="s5pill" style="left:50%;top:110px;background:#141010;color:var(--creme)">OFERTA DA CASA · SÓ HOJE</div>
+  <img class="cut" id="s5shake" src="assets/cut/1572490122747-3968b75cc699.webp" style="left:150px;top:720px;width:760px">
+  <img class="cut" id="s5tray" src="assets/cut/1610614819513-58e34989848b.webp" style="left:620px;top:930px;width:2600px">
+  <div class="abs" id="s5star" style="left:2940px;top:330px;width:760px;height:760px">
+    <svg viewBox="-100 -100 200 200" style="position:absolute;inset:0;width:100%;height:100%"><polygon id="s5poly" fill="#ffc531" stroke="#141010" stroke-width="3"/></svg>
+    <div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141010;text-align:center">
+      <div class="anton" style="font-size:72px">3 BURGERS + FRITAS</div>
+      <div class="anton" style="font-size:240px;line-height:.9"><span style="font-size:.4em;vertical-align:.9em">R$</span>79<span style="font-size:.45em;vertical-align:.8em">,90</span></div>
+    </div>
+  </div>
+  <div class="abs anton" id="s5sub" style="left:0;right:0;top:1770px;text-align:center;font-size:150px;color:var(--creme);text-shadow:0 10px 40px rgba(0,0,0,.35)">COMBO FAMÍLIA <span style="color:var(--amarelo)">· DIVIDA COM A GALERA</span></div>
+  <div id="ticker"><div id="tick"></div></div>
+</section>
+
+<canvas id="fx" width="1920" height="1080" style="width:3840px;height:2160px"></canvas>
+<div id="vig"></div>
+<div id="wipe" class="abs" style="inset:0;pointer-events:none"><i></i><i></i><i></i></div>
+</div>
+
+<script>
+/* ======================= CONTEÚDO (edite aqui) ======================= */
+const BRAND = "BRASA";
+const BURGERS = [
+  ["Clássico",       "pão, carne 160g, queijo e salada",   "28,90"],
+  ["Cheddar Melt",   "cheddar cremoso e cebola caramelizada","32,90"],
+  ["Bacon Lovers",   "bacon crocante em dobro",            "34,90"],
+  ["Smash Duplo",    "2 smash, cheddar duplo e picles",    "36,90"],
+  ["Crispy Chicken", "frango empanado e maionese verde",   "29,90"],
+  ["Monstro Triplo", "3 carnes, 3 queijos, bacon",         "44,90"],
+];
+const PORCOES = [
+  ["Fritas Rústicas",   "porção 400g",               "18,90"],
+  ["Cheddar & Bacon",   "fritas cobertas",           "26,90"],
+  ["Fritas Parmesão",   "com ervas finas",           "24,90"],
+];
+const BEBIDAS = [
+  ["Milkshake",       "chocolate, morango ou ovomaltine","19,90"],
+  ["Refrigerante",    "lata 350ml",                  "7,00"],
+  ["Suco Natural",    "laranja ou limão 500ml",      "9,90"],
+];
+const TICKER = "PEÇA NO CAIXA <b>•</b> ACEITAMOS PIX E CARTÃO <b>•</b> PEDIU, CHEGOU QUENTINHO <b>•</b> WI-FI GRÁTIS <b>•</b> ";
+/* ===================================================================== */
+
+const DUR = 48, FPS = 30;
+const SCENES = [["s1",0,3],["s2",3,15],["s3",15,27],["s4",27,39],["s5",39,48]];
+const CUTS = [0,3,15,27,39,48];
+
+const $ = id => document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eo5=x=>1-Math.pow(1-x,5);
+const ei=x=>x*x*x;
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const L=(a,b,x)=>a+(b-a)*x;
+function tf(el,{x=0,y=0,s=1,r=0,o}={},extra=""){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s}) ${extra}`;if(o!==undefined)el.style.opacity=o;}
+
+/* ---- build dynamic DOM ---- */
+$("s1logo").innerHTML=[...BRAND].map(c=>`<span style="display:inline-block">${c}</span>`).join("");
+function buildList(host,items,top,step){
+  host.innerHTML=items.map((it,i)=>`<div class="item" style="top:${top+i*step}px"><div class="hl"></div><div class="nm anton">${it[0]}</div><div class="ds inter">${it[1]}</div><div class="pr anton"><small>R$</small>${it[2]}</div></div>`).join("");
+}
+buildList($("s2m_list"),BURGERS,540,262);
+buildList($("s4m_list1"),PORCOES,330,240);
+buildList($("s4m_list2"),BEBIDAS,1310,240);
+function buildMarq(host,word,rows,size,top){
+  let h="";for(let r=0;r<rows;r++){h+=`<div class="marq ${r%2?'':'outline'}" style="top:${top+r*size*0.92}px;font-size:${size}px;color:${r%2?'rgba(120,20,6,.38)':''}">${(word+" ").repeat(6)}</div>`}
+  host.innerHTML=h;
+}
+buildMarq($("s2r_marq"),"BACON",4,520,40);
+buildMarq($("s4r_marq"),"FRANGO",4,520,40);
+document.querySelectorAll(".word").forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span>${c}</span>`).join("")});
+$("tick").innerHTML=TICKER.repeat(4);
+{ // star polygon
+  let pts=[];const n=18;for(let i=0;i<n*2;i++){const a=Math.PI*i/n,rr=i%2?80:96;pts.push((Math.cos(a)*rr).toFixed(2)+","+(Math.sin(a)*rr).toFixed(2))}
+  $("s5poly").setAttribute("points",pts.join(" "));
+}
+
+/* ---- particles (brasas) ---- */
+const fx=$("fx"),cx=fx.getContext("2d");
+const spr=document.createElement("canvas");spr.width=spr.height=64;
+{const g=spr.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,230,170,1)");gr.addColorStop(.25,"rgba(255,150,40,.9)");gr.addColorStop(1,"rgba(255,80,0,0)");g.fillStyle=gr;g.fillRect(0,0,64,64);}
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function embers(t,amount){
+  cx.clearRect(0,0,1920,1080);if(amount<=0)return;
+  const N=110;
+  for(let i=0;i<N*amount;i++){
+    const sp=60+rnd(i)*140, sz=6+rnd(i+9)*22, per=1080+200;
+    const y=1080+100-((t*sp+rnd(i+3)*per)%per);
+    const x=rnd(i+5)*1920+Math.sin(t*(0.6+rnd(i+7))+i)*40;
+    const a=(0.35+0.65*Math.abs(Math.sin(t*3*rnd(i+11)+i)))*Math.min(1,(1080-y)/300+0.3);
+    cx.globalAlpha=clamp(a);cx.drawImage(spr,x-sz/2,y-sz/2,sz,sz);
+  }
+  cx.globalAlpha=1;
+}
+
+/* ---- scenes ---- */
+function scene1(lt){ // 0..3
+  const z=L(1,1.06,lt/3); tf($("s1wrap"),{s:z});
+  [...$("s1logo").children].forEach((c,i)=>{const p=P(lt,0.15+i*0.08,0.6+i*0.08);tf(c,{y:L(-260,0,eo(p)),s:L(1.6,1,eo(p)),o:p});});
+  const pb=P(lt,0.75,1.25); $("s1burger").style.clipPath=`inset(0 ${100-pb*100}% 0 0)`; tf($("s1burger"),{r:-5,s:L(1.15,1,eo(pb))});
+  const pt=P(lt,1.1,1.6); tf($("s1tag"),{y:L(40,0,eo(pt)),o:pt});
+  const ps=P(lt,1.4,1.9); $("s1since").style.opacity=ps;
+}
+function popIn(el,lt,t0,dur=.55,{fromS=.3,r0=-12,x=0,y=0}={}){const p=P(lt,t0,t0+dur);tf(el,{x,y,s:L(fromS,1,back(p)),r:L(r0,0,eo(p)),o:clamp(p*3)});return p}
+function listAnim(host,lt,t0,period){
+  const items=[...host.children];
+  items.forEach((it,i)=>{
+    const p=P(lt,t0+i*0.1,t0+i*0.1+.5);tf(it,{x:L(260,0,eo5(p)),o:p});
+    // destaque suave rotativo
+    const k=Math.floor(Math.max(0,lt-t0-1.2)/period)%items.length, ph=((Math.max(0,lt-t0-1.2))%period)/period;
+    const on=(k===i&&lt>t0+1.2)?Math.sin(Math.PI*ph):0; it.querySelector(".hl").style.opacity=on;
+    it.querySelector(".pr").style.transform=`scale(${1+0.06*on})`;it.querySelector(".pr").style.transformOrigin="100% 50%";
+  });
+}
+function marqAnim(host,lt,speed){[...host.children].forEach((m,i)=>{const d=i%2?1:-1;m.style.transform=`translateX(${(d>0?-1600:0)+d*lt*speed}px)`})}
+function scene2(lt){ // 0..12
+  const p1=P(lt,0.2,0.7);tf($("s2a_t1"),{x:L(-300,0,eo(p1)),r:-6,o:p1});
+  const p2=P(lt,0.3,0.8);tf($("s2a_t2"),{y:L(120,0,eo(p2)),o:p2});
+  const pi=P(lt,0.35,1.1);tf($("s2a_img"),{y:L(500,0,eo5(pi))+Math.sin(lt*1.7)*16,r:L(10,0,eo(pi))+Math.sin(lt*1.1)*1.2,s:L(.8,1,eo(pi))*(1+lt*0.004),o:clamp(pi*2)});
+  const pb=popIn($("s2a_badge"),lt,1.0,.6,{r0:-40}); if(pb>=1){tf($("s2a_badge"),{s:1+0.05*Math.sin(lt*4),r:Math.sin(lt*2)*3})}
+  const pd=P(lt,1.2,1.7);tf($("s2a_desc"),{y:L(40,0,eo(pd)),o:pd});
+  const ph=P(lt,0.25,0.75);tf($("s2m_h1"),{y:L(-60,0,eo(ph)),o:ph});tf($("s2m_h2"),{x:L(-120,0,eo(ph)),o:ph});
+  $("s2m_line").style.transform=`scaleX(${eo(P(lt,0.5,1.1))})`;
+  listAnim($("s2m_list"),lt,0.6,1.6);
+  marqAnim($("s2r_marq"),lt,90);
+  tf($("s2r_pill"),{x:-310,y:L(-200,0,back(P(lt,0.5,1))),o:1},"");$("s2r_pill").style.transform=`translateX(-50%) translateY(${L(-260,0,back(P(lt,0.5,1)))}px)`;
+  const pr=P(lt,0.45,1.25);tf($("s2r_img"),{x:L(600,0,eo5(pr)),y:Math.sin(lt*1.5+1)*18,r:L(25,0,eo(pr))+Math.sin(lt*.9)*1.3,s:1+lt*0.004,o:clamp(pr*2)});
+  const pn=P(lt,1.1,1.6);tf($("s2r_name"),{y:L(80,0,eo(pn)),o:pn});
+  const pp=P(lt,1.3,1.9);tf($("s2r_price"),{s:L(.4,1,back(pp))*(pp>=1?1+0.04*Math.sin(lt*4.2):1),o:clamp(pp*3)});
+}
+function scene3(lt){ // 0..12, 4 shots × 3s
+  const D=3, idx=Math.min(3,Math.floor(lt/D));
+  for(let i=0;i<4;i++){
+    const sh=$("sh"+i), st=lt-i*D;
+    const vis = st>-0.25 && st<D+0.25;
+    sh.style.display=vis?"block":"none"; if(!vis)continue;
+    // whip: entra de +x com blur, sai para -x
+    let x=0,b=0;
+    if(st<0.25 && i>0){const q=eo(P(st,-0.25,0.25));x=L(1400,0,q);b=L(60,0,q);}
+    if(st>D-0.25 && i<3){const q=ei(P(st,D-0.25,D+0.25));x=L(0,-1400,q);b=L(0,60,q);}
+    const img=sh.querySelector("img");
+    const s=L(1.06,1.2,st/D), dir=i%2?-1:1;
+    img.style.transform=`scale(${s}) translate(${dir*L(-30,30,st/D)}px,${L(10,-20,st/D)}px)`;
+    sh.style.transform=`translateX(${x}px)`;sh.style.filter=b>0.5?`blur(${b}px)`:"none";
+    sh.style.zIndex= i===idx?2:1;
+    const spans=[...sh.querySelectorAll(".word span")];
+    spans.forEach((sp,k)=>{const p=P(st,0.25+k*0.04,0.6+k*0.04);sp.style.transform=`translateY(${L(180,0,eo5(p))}px) scale(${L(1.3,1,eo(p))})`;sp.style.opacity=p;});
+    const sub=sh.querySelector(".sub");const ps=P(st,0.8,1.25);sub.style.clipPath=`inset(-20% ${100-ps*100}% -20% 0)`;
+    const w=sh.querySelector(".word");w.style.transform=`translateX(${dir*L(0,-60,st/D)}px)`;
+  }
+  // flash nas trocas
+  let f=0;[3,6,9].forEach(c=>{f=Math.max(f,1-Math.abs(lt-c)/0.18)});$("s3flash").style.opacity=clamp(f)*0.55;
+  // barras cinema
+  const bi=eo(P(lt,0,0.5)), bo=ei(P(lt,11.5,12));const bh=180*bi*(1-bo);$("s3top").style.height=bh+"px";$("s3bot").style.height=bh+"px";
+}
+function scene4(lt){
+  const p1=P(lt,0.2,0.7);tf($("s4a_t1"),{y:L(-120,0,eo(p1)),o:p1});
+  const p2=P(lt,0.3,0.85);tf($("s4a_t2"),{s:L(1.5,1,eo5(p2)),o:p2});
+  const pi=P(lt,0.4,1.2);tf($("s4a_img"),{y:L(700,0,eo5(pi))+Math.sin(lt*1.6)*14,r:L(-14,0,eo(pi))+Math.sin(lt)*1,s:1+lt*0.004,o:clamp(pi*2)});
+  const pb=popIn($("s4a_badge"),lt,1.1,.6,{r0:30});if(pb>=1)tf($("s4a_badge"),{s:1+0.05*Math.sin(lt*4),r:Math.sin(lt*2)*3});
+  const ph=P(lt,0.25,0.75);tf($("s4m_h1"),{x:L(-150,0,eo(ph)),o:ph});
+  const ph2=P(lt,0.9,1.4);tf($("s4m_h2"),{x:L(-150,0,eo(ph2)),o:ph2});
+  listAnim($("s4m_list1"),lt,0.5,1.5);listAnim($("s4m_list2"),lt,1.0,1.5);
+  marqAnim($("s4r_marq"),lt,90);
+  $("s4r_pill").style.transform=`translateX(-50%) translateY(${L(-260,0,back(P(lt,0.5,1)))}px) rotate(${Math.sin(lt*3)*2}deg)`;
+  const pr=P(lt,0.45,1.25);tf($("s4r_img"),{x:L(700,0,eo5(pr)),y:Math.sin(lt*1.4+2)*16,r:L(-20,0,eo(pr))+Math.sin(lt*.8)*1.2,s:1+lt*0.004,o:clamp(pr*2)});
+  const pn=P(lt,1.1,1.6);tf($("s4r_name"),{y:L(80,0,eo(pn)),o:pn});
+  const pd=P(lt,1.25,1.75);$("s4r_desc").style.opacity=pd;
+  const pp=P(lt,1.4,2);tf($("s4r_price"),{s:L(.4,1,back(pp))*(pp>=1?1+0.04*Math.sin(lt*4.2):1),o:clamp(pp*3)});
+}
+function scene5(lt){ // 0..9
+  const pw=P(lt,0.1,0.8);tf($("s5word"),{s:L(1.35,1,eo5(pw))*(1+lt*0.006),o:pw});
+  $("s5pill").style.transform=`translateX(-50%) translateY(${L(-300,0,back(P(lt,0.4,0.9)))}px)`;
+  const pt=P(lt,0.3,1.2);tf($("s5tray"),{y:L(900,0,eo5(pt))+Math.sin(lt*1.3)*12,s:L(.85,1,eo(pt))*(1+lt*0.005),o:clamp(pt*2)});
+  const pk=P(lt,0.8,1.5);tf($("s5shake"),{x:L(-700,0,eo5(pk)),y:Math.sin(lt*1.8)*20,r:L(-30,-6,eo(pk))+Math.sin(lt*1.2)*2,o:clamp(pk*2)});
+  const ps=P(lt,1.3,1.9);tf($("s5star"),{s:L(0,1,back(ps))*(1+0.05*Math.sin(lt*5)),r:L(-180,0,eo(ps))+lt*4,o:clamp(ps*3)});
+  $("s5star").lastElementChild.style.transform=`rotate(${-(L(-180,0,eo(ps))+lt*4)}deg)`;
+  const pu=P(lt,1.8,2.3);tf($("s5sub"),{y:L(80,0,eo(pu)),o:pu});
+  const pti=P(lt,0.6,1.1);$("ticker").style.transform=`translateY(${L(170,0,eo(pti))}px)`;
+  const tw=$("tick").scrollWidth/4;$("tick").style.transform=`translateX(${-((lt*520)%tw)}px)`;
+}
+const FN={s1:scene1,s2:scene2,s3:scene3,s4:scene4,s5:scene5};
+const WIPE_COLORS={3:["#ff7a00","#c8321c","#ff7a00"],15:["#141010","#141010","#141010"],27:["#c8321c","#ff7a00","#c8321c"],39:["#141010","#ff7a00","#141010"],48:["#ff7a00","#141010","#ff7a00"],0:["#ff7a00","#141010","#ff7a00"]};
+function wipe(t){
+  const bars=[...$("wipe").children];const H=0.38,ST=0.07;
+  let best=null;
+  for(const c of CUTS){ if(Math.abs(t-c)<H+ST*2+0.02){best=c;break;} }
+  bars.forEach((b,i)=>{
+    b.style.left=(i*1280)+"px";
+    if(best===null){b.style.transform="translateY(-110%)";return;}
+    const cols=WIPE_COLORS[best];b.style.background=cols[i];
+    // cobre (desce) até o corte, todas fechadas no instante do corte; depois revela escalonado
+    let y;
+    if(t<best){y=L(-100,0,eio(P(t,best-H-i*ST,best-i*ST)));}
+    else      {y=L(0,100,eio(P(t,best+i*ST,best+H+i*ST)));}
+    b.style.transform=`translateY(${y}%)`;
+  });
+}
+function render(t){
+  t=((t%DUR)+DUR)%DUR;
+  for(const [id,a,b] of SCENES){
+    const on=t>=a&&t<b;$(id).style.display=on?"block":"none";
+    if(on)FN[id](t-a);
+  }
+  const em = t<3?1: t<15?0.45: t<27?0.35: t<39?0.4:0.8;
+  embers(t,em);
+  wipe(t);
+}
+window.render=render;window.DUR=DUR;window.FPS=FPS;
+
+/* pré-visualização ao vivo no navegador (sem ?render) */
+if(!location.search.includes("render")){
+  const fit=()=>{const s=Math.min(innerWidth/3840,innerHeight/2160);$("stage").style.transform=`scale(${s})`};
+  addEventListener("resize",fit);fit();
+  const t0=performance.now();(function loop(){render((performance.now()-t0)/1000);requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
