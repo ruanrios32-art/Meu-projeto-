@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Menu Board TV 4K — Pamonha Godoi</title>
+<style>
+@font-face{font-family:Anton;src:url(assets/fontes/anton-latin-400-normal.woff2)}
+@font-face{font-family:Brush;src:url(assets/fontes/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:Pop;font-weight:500;src:url(assets/fontes/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Pop;font-weight:700;src:url(assets/fontes/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(assets/fontes/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(assets/fontes/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Pop;font-weight:600;font-style:italic;src:url(assets/fontes/poppins-latin-600-italic.woff2)}
+:root{--verde:#1f4d1a;--verde2:#163d12;--verde3:#2e6a22;--folha:#7ab32e;--amarelo:#f5c22f;--amarelo2:#ffd84d;--creme:#fff4d6;--marrom:#3a2a10}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;width:3840px;height:2160px;overflow:hidden;background:var(--verde);transform-origin:0 0}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.abs{position:absolute}
+.col{position:absolute;top:0;height:2160px;overflow:hidden}
+.anton{font-family:Anton;line-height:.92;text-transform:uppercase}
+.pop{font-family:Pop;font-weight:700}
+.brush{font-family:Brush}
+img.cut{position:absolute;filter:drop-shadow(0 50px 45px rgba(0,0,0,.45))}
+.frame{position:absolute;border:22px solid #fff;border-radius:40px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4);background:#fff}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 26px 50px rgba(0,0,0,.35)}
+.badge .a{font-family:Pop;font-weight:700;font-size:54px;line-height:1}
+.badge .v{font-family:Anton;font-size:190px;line-height:.9}
+.badge .v small{font-size:.45em;vertical-align:.95em;margin-right:6px}
+.pill{position:absolute;padding:22px 60px;border-radius:999px;font-family:Pop;font-weight:800;font-size:76px;letter-spacing:.04em;line-height:1;white-space:nowrap}
+/* listas */
+.item{position:absolute;left:100px;width:1080px;border-bottom:4px dashed rgba(31,77,26,.22)}
+.item .nm{position:absolute;left:0;top:26px;font-size:96px;color:var(--verde);white-space:nowrap}
+.item .ds{position:absolute;left:2px;font-family:Pop;font-weight:500;font-size:var(--ds,42px);color:#6b6a45;white-space:nowrap}
+.item .pr{position:absolute;right:0;top:30px;font-family:Anton;font-size:104px;line-height:.92;color:#c98a00;text-align:right;transform-origin:100% 50%}
+.item .pr small{font-size:.5em;margin-right:8px;vertical-align:.55em}
+.item .hl{position:absolute;inset:4px -40px 4px -40px;border-radius:28px;background:rgba(245,194,47,.28);opacity:0}
+.hdr{position:absolute;left:100px;font-family:Anton;text-transform:uppercase;line-height:.9}
+.marq{position:absolute;left:0;white-space:nowrap;font-family:Anton;text-transform:uppercase;line-height:1}
+.outline{color:transparent;-webkit-text-stroke:6px rgba(31,77,26,.28)}
+/* closes */
+.close-img{position:absolute;top:0;height:2160px;overflow:hidden}
+.close-img img{position:absolute;width:100%;height:100%;object-fit:cover;filter:saturate(1.15) contrast(1.06)}
+.word{position:absolute;font-family:Anton;font-size:470px;line-height:.86;color:var(--amarelo);text-transform:uppercase;white-space:nowrap;text-shadow:0 20px 70px rgba(0,0,0,.45)}
+.word span{display:inline-block}
+.sub{position:absolute;font-family:Brush;font-size:160px;color:var(--creme);white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+/* instagram */
+.card{position:absolute;width:498px;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.card .hd{height:96px;display:flex;align-items:center;padding:0 22px;gap:16px;font-family:Pop;font-weight:700;font-size:34px;color:#111}
+.card .hd img{width:62px;height:62px;border-radius:50%}
+.card .hd .dots{margin-left:auto;font-size:40px;letter-spacing:2px;color:#333;line-height:0;transform:translateY(-8px)}
+.card .vd{width:498px;height:886px;display:block;background:#000}
+#wipe i{position:absolute;top:0;width:1281px;height:2160px;display:block}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(0,0,0,.32) 100%)}
+.fx{position:absolute;inset:0;pointer-events:none;width:3840px;height:2160px}
+#ticker{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--verde2);overflow:hidden;z-index:4}
+#ticker div{position:absolute;top:30px;white-space:nowrap;font-family:Pop;font-weight:800;font-size:84px;color:var(--creme);line-height:1}
+#ticker b{color:var(--amarelo);margin:0 46px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============ 1. INTRO ============ -->
+<section class="scene" id="sIntro" style="background:radial-gradient(ellipse at 50% 50%,#2e6a22 0%,#1f4d1a 45%,#0f2b0c 100%)">
+  <div class="abs" id="inGlow" style="left:0;top:0;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle,rgba(245,194,47,.32) 0%,rgba(245,194,47,.10) 40%,rgba(245,194,47,0) 70%)"></div>
+  <svg id="corn" class="abs" viewBox="0 0 300 360" style="left:0;top:0;width:900px;height:1080px;overflow:visible"></svg>
+  <div class="abs" id="inText" style="left:1640px;top:560px;width:2100px">
+    <div class="pop" id="inP" style="font-weight:800;font-size:330px;line-height:1;color:#fff;letter-spacing:-.01em"></div>
+    <div class="pop" id="inG" style="font-weight:800;font-size:420px;line-height:.95;color:var(--amarelo);letter-spacing:-.01em;margin-top:-20px"></div>
+    <div class="pop" id="inT" style="font-weight:600;font-style:italic;font-size:118px;color:#fff;margin-top:30px;white-space:nowrap">O Melhor do milho para você!</div>
+    <div class="pop" id="inJ" style="font-weight:700;font-size:92px;color:#f6e7a8;margin-top:24px;margin-left:820px;white-space:nowrap">Jesus te ama</div>
+  </div>
+    <div class="abs" id="inCircle" style="border-radius:50%;background:var(--amarelo);overflow:hidden"></div>
+  <svg id="cornMini" class="abs" viewBox="0 0 300 360" style="left:1770px;top:900px;width:300px;height:360px;overflow:visible"></svg>
+</section>
+
+<!-- ============ 2. CLOSE: PAMONHA QUENTINHA ============ -->
+<section class="scene" id="sC1" style="background:radial-gradient(ellipse at 20% 50%,#2e6a22,#12330f 80%)">
+  <div class="close-img" style="left:2220px;width:1620px"><img src="assets/foto/pamonha-panela.jpg" style="object-position:50% 45%"></div>
+  <div class="abs" style="left:1900px;top:0;width:700px;height:2160px;background:linear-gradient(90deg,#163d12,rgba(22,61,18,0))"></div>
+  <div class="word" style="left:150px;top:560px">QUENTINHA</div>
+  <div class="sub" style="left:180px;top:1020px">saindo da panela agora</div>
+  <div class="abs pop" style="left:185px;top:1260px;font-weight:600;font-style:italic;font-size:80px;color:var(--folha)">feita na hora, com milho fresco</div>
+</section>
+
+<!-- ============ 3. BOARD PAMONHAS ============ -->
+<section class="scene" id="sB1">
+  <div class="col" style="left:0;width:1280px;background:radial-gradient(circle at 50% 55%,#3a7d2a 0%,#1f4d1a 45%,#12330f 85%)">
+    <div class="abs brush" id="b1t1" style="z-index:3;left:110px;top:120px;font-size:190px;color:var(--amarelo);transform:rotate(-5deg)">Feita na hora</div>
+    <div class="abs anton" id="b1t2" style="left:100px;top:370px;font-size:290px;color:var(--creme)">PAMONHA</div>
+    <img class="cut" id="b1img" src="assets/cut/pamonha-01.webp" style="left:90px;top:860px;width:1100px">
+    <div class="badge" id="b1badge" style="left:840px;top:1440px;width:390px;height:390px;background:var(--amarelo);color:var(--verde)"><div class="a">a partir de</div><div class="v"><small>R$</small>14</div></div>
+    <div class="abs pop" id="b1desc" style="left:110px;top:1880px;width:1060px;font-weight:500;font-size:50px;line-height:1.3;color:#d9e8c4">Milho fresco ralado na hora e enrolado na palha</div>
+  </div>
+  <div class="col" style="left:1280px;width:1280px;background:var(--creme)">
+    <div class="hdr" id="b1h1" style="top:120px;font-family:Pop;font-weight:800;font-size:96px;color:var(--folha);letter-spacing:.16em">NOSSAS</div>
+    <div class="hdr" id="b1h2" style="top:225px;font-size:250px;color:var(--verde)">PAMONHAS</div>
+    <div class="abs" id="b1line" style="left:100px;top:480px;width:1080px;height:12px;background:var(--amarelo);border-radius:6px;transform-origin:0 50%"></div>
+    <div id="b1list"></div>
+  </div>
+  <div class="col" style="left:2560px;width:1280px;background:linear-gradient(165deg,#ffd84d 0%,#f5c22f 55%,#e2a91a 100%)">
+    <div id="b1marq"></div>
+    <div class="abs" style="left:0;right:0;bottom:0;height:700px;background:linear-gradient(0deg,rgba(245,194,47,1) 40%,rgba(245,194,47,0))"></div>
+    <div class="pill" id="b1pill" style="left:50%;top:130px;background:var(--verde);color:var(--amarelo)">★ A MAIS PEDIDA</div>
+    <img class="cut" id="b1img2" src="assets/cut/pamonha-08.webp" style="left:200px;top:470px;width:880px">
+    <div class="abs anton" id="b1name" style="left:0;right:0;top:1580px;text-align:center;font-size:190px;color:var(--verde)">À MODA</div>
+    <div class="abs pop" id="b1sub" style="left:0;right:0;top:1770px;text-align:center;font-weight:600;font-style:italic;font-size:56px;color:var(--verde3)">queijo, com ou sem pimenta</div>
+    <div class="abs anton" id="b1price" style="left:0;right:0;top:1870px;text-align:center;font-size:190px;color:var(--verde2)"><span style="font-size:.5em;vertical-align:.6em">R$</span> 16,00</div>
+  </div>
+</section>
+
+<!-- ============ 4. CLOSES: GRATINADA / DERRETENDO ============ -->
+<section class="scene" id="sC2" style="background:#12330f">
+  <div class="shot" id="c2a" style="position:absolute;inset:0">
+    <div class="close-img" style="left:1165px;width:2675px"><img src="assets/foto/chica-gratinada.jpg"></div>
+    <div class="abs" style="left:1000px;top:0;width:900px;height:2160px;background:linear-gradient(90deg,#12330f 15%,rgba(18,51,15,0))"></div>
+    <div class="word" style="left:140px;top:600px">GRATINADA</div>
+    <div class="sub" style="left:170px;top:1060px">chica doida no forno</div>
+  </div>
+  <div class="shot" id="c2b" style="position:absolute;inset:0">
+    <div class="close-img" style="left:0;width:3840px"><img src="assets/foto/cachapa-lado.jpg" style="object-position:50% 50%"></div>
+    <div class="abs" style="inset:0;background:linear-gradient(0deg,rgba(10,30,8,.85) 0%,rgba(10,30,8,.25) 45%,rgba(10,30,8,0) 70%)"></div>
+    <div class="word" style="left:0;right:0;top:1300px;text-align:center">DERRETENDO</div>
+    <div class="sub" style="left:0;right:0;top:1760px;text-align:center">cachapa com mussarela de verdade</div>
+  </div>
+  <div class="abs" id="c2flash" style="inset:0;background:#fff3c0;mix-blend-mode:screen;opacity:0"></div>
+</section>
+
+<!-- ============ 5. BOARD CHICA DOIDA + CACHAPA ============ -->
+<section class="scene" id="sB2">
+  <div class="col" style="left:0;width:1280px;background:radial-gradient(circle at 50% 55%,#3a7d2a 0%,#1f4d1a 45%,#12330f 85%)">
+    <div class="abs anton" id="b2t1" style="left:100px;top:140px;font-size:215px;color:var(--amarelo)">CHICA DOIDA</div>
+    <div class="abs brush" id="b2t2" style="left:110px;top:390px;font-size:160px;color:var(--creme);transform:rotate(-4deg)">gratinada no forno</div>
+    <img class="cut" id="b2img" src="assets/cut/chica-doida-03.webp" style="left:110px;top:760px;width:1060px">
+    <div class="badge" id="b2badge" style="left:860px;top:1540px;width:370px;height:370px;background:var(--amarelo);color:var(--verde)"><div class="a">todas</div><div class="v"><small>R$</small>25</div></div>
+  </div>
+  <div class="col" style="left:1280px;width:1280px;background:var(--creme)">
+    <div class="hdr" id="b2h1" style="top:110px;font-size:170px;color:var(--verde)">CHICA DOIDA</div>
+    <div id="b2list1" style="--ds:34px"></div>
+    <div class="hdr" id="b2h2" style="top:1060px;font-size:170px;color:var(--verde)">CACHAPA</div>
+    <div id="b2list2" style="--ds:34px"></div>
+  </div>
+  <div class="col" style="left:2560px;width:1280px;background:linear-gradient(200deg,#8cc63f 0%,#7ab32e 45%,#4e8d22 100%)">
+    <div class="abs anton" id="b2r1" style="left:0;right:0;top:120px;text-align:center;font-size:330px;color:var(--verde2)">CACHAPA</div>
+    <div class="abs pop" id="b2r2" style="left:0;right:0;top:460px;text-align:center;font-weight:600;font-style:italic;font-size:64px;color:#fff">massa de milho dourada na chapa</div>
+    <div class="frame" id="b2frame" style="left:90px;top:640px;width:1100px;height:700px"><img src="assets/foto/cachapa-lado.jpg"></div>
+    <div class="badge" id="b2badge2" style="left:810px;top:1320px;width:380px;height:380px;background:var(--verde);color:var(--amarelo)"><div class="a">a partir de</div><div class="v"><small>R$</small>20</div></div>
+    <div class="abs pop" id="b2r3" style="left:110px;top:1780px;width:1060px;font-weight:700;font-size:58px;line-height:1.3;color:var(--verde2)">presunto, mussarela, bacon, requeijão cremoso e tomate</div>
+  </div>
+</section>
+
+<!-- ============ 6. CLOSE BOLINHO ============ -->
+<section class="scene" id="sC3" style="background:radial-gradient(ellipse at 80% 50%,#2e6a22,#12330f 80%)">
+  <div class="close-img" style="left:0;width:1620px"><img src="assets/foto/bolinho.jpg" style="object-position:50% 70%"></div>
+  <div class="abs" style="left:1240px;top:0;width:700px;height:2160px;background:linear-gradient(270deg,#163d12,rgba(22,61,18,0))"></div>
+  <div class="word" style="right:150px;top:600px;text-align:right">CROCANTE</div>
+  <div class="sub" style="right:180px;top:1060px;text-align:right">bolinho frito de milho</div>
+  <div class="abs pop" style="right:185px;top:1300px;font-weight:600;font-style:italic;font-size:80px;color:var(--folha)">sequinho por fora, macio por dentro</div>
+</section>
+
+<!-- ============ 7. BOARD 4 ITENS ============ -->
+<section class="scene" id="sB3">
+  <div class="col q" style="left:0;width:960px;background:radial-gradient(circle at 50% 50%,#2e6a22,#12330f 90%)">
+    <div class="abs anton qt" style="left:0;right:0;top:140px;text-align:center;font-size:190px;color:var(--amarelo)">BOLINHO</div>
+    <div class="abs brush qs" style="left:0;right:0;top:330px;text-align:center;font-size:120px;color:var(--creme)">frito de milho</div>
+    <div class="frame qi" style="left:150px;top:580px;width:660px;height:820px"><img src="assets/foto/bolinho-close.jpg" style="object-position:50% 50%"></div>
+    <div class="abs anton qp" style="left:0;right:0;top:1600px;text-align:center;font-size:250px;color:var(--amarelo)"><span style="font-size:.45em;vertical-align:.85em">R$</span> 6,00</div>
+    <div class="abs pop qd" style="left:0;right:0;top:1890px;text-align:center;font-weight:600;font-style:italic;font-size:56px;color:#d9e8c4">a unidade</div>
+  </div>
+  <div class="col q" style="left:960px;width:960px;background:var(--creme)">
+    <div class="abs anton qt" style="left:0;right:0;top:140px;text-align:center;font-size:190px;color:var(--verde)">CURAU</div>
+    <div class="abs brush qs" style="left:0;right:0;top:330px;text-align:center;font-size:120px;color:#c98a00">cremoso, com canela</div>
+    <img class="cut qi" src="assets/cut/curau-01.webp" style="left:40px;top:620px;width:900px">
+    <div class="abs anton qp" style="left:0;right:0;top:1600px;text-align:center;font-size:250px;color:var(--verde)"><span style="font-size:.45em;vertical-align:.85em">R$</span> 8,00</div>
+    <div class="abs pop qd" style="left:0;right:0;top:1890px;text-align:center;font-weight:600;font-style:italic;font-size:56px;color:#6b6a45">o pote</div>
+  </div>
+  <div class="col q" style="left:1920px;width:960px;background:linear-gradient(165deg,#ffd84d 0%,#f5c22f 60%,#e2a91a 100%)">
+    <div class="abs anton qt" style="left:0;right:0;top:140px;text-align:center;font-size:190px;color:var(--verde)">MILHO</div>
+    <div class="abs brush qs" style="left:0;right:0;top:330px;text-align:center;font-size:120px;color:var(--verde3)">verdinho, da roça</div>
+    <div class="frame qi" style="left:205px;top:560px;width:550px;height:900px"><img src="assets/foto/milho.jpg"></div>
+    <div class="abs anton qp" style="left:0;right:0;top:1600px;text-align:center;font-size:250px;color:var(--verde2)"><span style="font-size:.45em;vertical-align:.85em">R$</span> 2,00</div>
+    <div class="abs pop qd" style="left:0;right:0;top:1890px;text-align:center;font-weight:600;font-style:italic;font-size:56px;color:var(--verde3)">a espiga</div>
+  </div>
+  <div class="col q" style="left:2880px;width:960px;background:radial-gradient(circle at 50% 50%,#3a7d2a,#1f4d1a 90%)">
+    <div class="abs anton qt" style="left:0;right:0;top:140px;text-align:center;font-size:190px;color:var(--amarelo)">MASSA</div>
+    <div class="abs brush qs" style="left:0;right:0;top:330px;text-align:center;font-size:120px;color:var(--creme)">de milho pra levar</div>
+    <img class="cut qi" src="assets/cut/massa-01.webp" style="left:190px;top:560px;width:600px">
+    <div class="abs anton qp" style="left:0;right:0;top:1600px;text-align:center;font-size:250px;color:var(--amarelo)"><span style="font-size:.45em;vertical-align:.85em">R$</span> 25,00</div>
+    <div class="abs pop qd" style="left:40px;right:40px;top:1890px;text-align:center;font-weight:600;font-style:italic;font-size:50px;color:#d9e8c4">o quilo · pra bolinho, caldo, angu e pamonha</div>
+  </div>
+</section>
+
+<!-- ============ 8. BEBIDAS ============ -->
+<section class="scene" id="sB4">
+  <div class="col q" style="left:0;width:1280px;background:radial-gradient(circle at 50% 50%,#3a7d2a,#12330f 90%)">
+    <div class="abs anton qt" style="left:0;right:0;top:160px;text-align:center;font-size:250px;color:var(--amarelo)">CAFÉ</div>
+    <div class="abs brush qs" style="left:0;right:0;top:420px;text-align:center;font-size:130px;color:var(--creme)">passado na hora</div>
+    <img class="cut qi" id="cafeImg" src="assets/cut/cafe.webp" style="left:140px;top:900px;width:1000px">
+    <div class="abs anton qp" id="pCafe" style="left:0;right:0;top:1640px;text-align:center;font-size:210px;color:var(--amarelo)"></div>
+  </div>
+  <div class="col q" style="left:1280px;width:1280px;background:var(--creme)">
+    <div class="abs anton qt" style="left:0;right:0;top:160px;text-align:center;font-size:250px;color:var(--verde)">REFRIGERANTE</div>
+    <div class="abs brush qs" style="left:0;right:0;top:420px;text-align:center;font-size:130px;color:#c98a00">geladinho</div>
+    <img class="cut qi" src="assets/cut/refri.webp" style="left:260px;top:640px;width:760px">
+    <div class="abs anton qp" id="pRefri" style="left:0;right:0;top:1640px;text-align:center;font-size:210px;color:var(--verde)"></div>
+  </div>
+  <div class="col q" style="left:2560px;width:1280px;background:linear-gradient(165deg,#ffd84d 0%,#f5c22f 60%,#e2a91a 100%)">
+    <div class="abs anton qt" style="left:0;right:0;top:160px;text-align:center;font-size:250px;color:var(--verde)">SUCO</div>
+    <div class="abs brush qs" style="left:0;right:0;top:420px;text-align:center;font-size:130px;color:var(--verde3)">natural da fruta</div>
+    <img class="cut qi" src="assets/cut/suco.webp" style="left:340px;top:560px;width:620px">
+    <div class="abs anton qp" id="pSuco" style="left:0;right:0;top:1640px;text-align:center;font-size:210px;color:var(--verde2)"></div>
+  </div>
+</section>
+
+<!-- ============ 9. INSTAGRAM ============ -->
+<section class="scene" id="sIG" style="background:radial-gradient(ellipse at 30% 40%,#2e6a22 0%,#1f4d1a 45%,#0f2b0c 100%)">
+  <div class="abs" id="igLeft" style="left:150px;top:0;width:1800px;height:2160px">
+    <div class="abs pill" id="igPill" style="left:0;top:300px;background:var(--amarelo);color:var(--verde);font-size:70px">
+      <svg viewBox="0 0 24 24" style="width:70px;height:70px;vertical-align:-14px;margin-right:18px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#1f4d1a" stroke-width="2.4"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="#1f4d1a" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4" fill="#1f4d1a"/></svg>NO NOSSO INSTAGRAM</div>
+    <div class="abs anton" id="igT1" style="left:0;top:480px;font-size:300px;color:var(--creme)">OS VÍDEOS</div>
+    <div class="abs anton" id="igT2" style="left:0;top:770px;font-size:300px;color:var(--amarelo)">MAIS VISTOS</div>
+    <div class="abs brush" id="igT3" style="left:10px;top:1100px;font-size:150px;color:var(--folha)">da Pamonha Godoi</div>
+    <div class="abs" id="igHandle" style="left:0;top:1420px;display:flex;align-items:center;gap:40px">
+      <img src="assets/foto/avatar.png" style="width:260px;height:260px;border-radius:50%;box-shadow:0 0 0 10px rgba(245,194,47,.6)">
+      <div><div class="pop" style="font-weight:800;font-size:130px;color:#fff;line-height:1">@pamonhagodoi</div>
+      <div class="pop" style="font-weight:600;font-style:italic;font-size:70px;color:var(--amarelo);margin-top:16px">Siga a gente e marque os amigos!</div></div>
+    </div>
+  </div>
+  <div id="igCards"></div>
+</section>
+
+<!-- ============ 10. ENCERRAMENTO ============ -->
+<section class="scene" id="sOut" style="background:transparent;z-index:2">
+  <div class="abs pill" id="outT1" style="left:50%;top:1800px;background:var(--amarelo);color:var(--verde);font-size:90px">Faça seu pedido no balcão! · @pamonhagodoi</div>
+  <div id="ticker"><div id="tick"></div></div>
+</section>
+
+<canvas id="steam" class="fx" width="1920" height="1080"></canvas>
+<canvas id="parts" class="fx" width="1920" height="1080"></canvas>
+<div id="vig"></div>
+<div id="wipe" class="abs" style="inset:0;pointer-events:none"><i></i><i></i><i></i></div>
+</div>
+
+<script>
+/* ======================= CONTEÚDO (edite aqui) ======================= */
+const PAMONHAS=[
+ ["Sal","com queijo","14,00"],
+ ["Doce","com queijo","14,00"],
+ ["À Moda","queijo e pimenta","16,00"],
+ ["À Moda","queijo, sem pimenta","16,00"],
+ ["Carne Seca","com queijo e cebolinha","18,00"],
+ ["Frango","com catupiry","18,00"],
+];
+const CHICA=[
+ ["Frango","frango desfiado, azeitona, palmito, catupiry e mussarela","25,00"],
+ ["Frango c/ Bacon","frango + bacon, azeitona, palmito, catupiry e mussarela","25,00"],
+ ["Carne Seca","carne seca, azeitona, palmito, catupiry e mussarela","25,00"],
+];
+const CACHAPA=[
+ ["Simples","presunto, mussarela, bacon, requeijão cremoso e tomate","20,00"],
+ ["Frango","completa: frango desfiado + recheio da simples","25,00"],
+ ["Carne de Sol","completa: carne de sol desfiada + recheio da simples","25,00"],
+];
+const BEBIDAS={pCafe:"CONSULTE",pRefri:"CONSULTE",pSuco:"CONSULTE"}; // ex.: "R$ 5,00"
+const TICKER="PEÇA NO BALCÃO <b>•</b> ACEITAMOS PIX E CARTÃO <b>•</b> O MELHOR DO MILHO PARA VOCÊ <b>•</b> JESUS TE AMA <b>•</b> ";
+/* ===================================================================== */
+
+const FPS=30;
+const SCENES=[["sIntro",0,7],["sC1",7,13],["sB1",13,23],["sC2",23,33],["sB2",33,43],["sC3",43,48],["sB3",48,58],["sB4",58,66],["sIG",66,106],["sOut",106,111]];
+const DUR=111;
+const CUTS=SCENES.map(s=>s[1]).concat([DUR]);
+
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), ei=x=>x*x*x;
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=2.0,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const L=(a,b,x)=>a+(b-a)*x;
+function tf(el,{x=0,y=0,s=1,r=0,o}={},pre=""){el.style.transform=`${pre} translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;if(o!==undefined)el.style.opacity=o;}
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+/* ---------- monta DOM ---------- */
+function buildList(host,items,top,step,descTop){
+  host.innerHTML=items.map((it,i)=>`<div class="item" style="top:${top+i*step}px;height:${step}px"><div class="hl"></div><div class="nm anton">${it[0]}</div><div class="ds" style="top:${descTop}px">${it[1]}</div><div class="pr"><small>R$</small>${it[2]}</div></div>`).join("");
+}
+buildList($("b1list"),PAMONHAS,540,262,135);
+buildList($("b2list1"),CHICA,300,240,128);
+buildList($("b2list2"),CACHAPA,1250,240,128);
+for(const k in BEBIDAS){$(k).innerHTML=BEBIDAS[k].startsWith("R$")?`<span style="font-size:.45em;vertical-align:.85em">R$</span> ${BEBIDAS[k].slice(2).trim()}`:`<span style="font-size:.55em">${BEBIDAS[k]}</span>`}
+function buildMarq(host,word,rows,size,top){let h="";for(let r=0;r<rows;r++)h+=`<div class="marq ${r%2?'':'outline'}" style="top:${top+r*size*.92}px;font-size:${size}px;color:${r%2?'rgba(31,77,26,.16)':''}">${(word+" ").repeat(6)}</div>`;host.innerHTML=h}
+buildMarq($("b1marq"),"PAMONHA",4,480,40);
+document.querySelectorAll(".word").forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span>${c===" "?"&nbsp;":c}</span>`).join("")});
+$("inP").innerHTML=[..."Pamonha"].map(c=>`<span style="display:inline-block">${c}</span>`).join("");
+$("inG").innerHTML=[..."Godoi"].map(c=>`<span style="display:inline-block">${c}</span>`).join("");
+$("tick").innerHTML=TICKER.repeat(5);
+// milho em SVG
+(function(){
+  const svg=$("corn");let h="";
+  h+=`<g id="cornCob" transform="rotate(-24 150 190)"><path id="cobBase" style="transform-box:fill-box;transform-origin:center" d="M150 22 C 205 40, 218 150, 205 250 C 195 275, 105 275, 95 250 C 82 150, 95 40, 150 22 Z" fill="#e5a817"/>`;
+  let k=0;
+  for(let y=40;y<=250;y+=23){
+    const tip=clamp((y-28)/70), base=clamp((268-y)/30);
+    const hw=58*Math.sqrt(tip)*(0.75+0.25*base);
+    const n=Math.max(1,Math.floor((2*hw)/27));
+    const off=(y/23)%2?13:0;
+    for(let c=0;c<n;c++){
+      const x=150-(n*27)/2+c*27+2+(n>2?(off-6.5)*.3:0);
+      h+=`<rect class="kern" data-k="${k++}" x="${x.toFixed(1)}" y="${y}" width="24" height="20" rx="8" fill="#f5c22f" stroke="#d99a10" stroke-width="2.2" style="transform-box:fill-box;transform-origin:center"/>`;
+    }
+  }
+  h+=`</g>`;
+  h+=`<path id="leafL" d="M150 300 C 92 270, 58 205, 72 120 C 100 180, 128 222, 166 255 Z" fill="#4e8d22" style="transform-origin:150px 300px"/>`;
+  h+=`<path id="leafR" d="M138 305 C 215 285, 268 210, 262 95 C 240 175, 200 225, 112 255 Z" fill="#7ab32e" style="transform-origin:138px 305px"/>`;
+  h+=`<path id="leafV" d="M148 298 C 205 270, 240 205, 254 118" stroke="#a8d860" stroke-width="5" fill="none" stroke-linecap="round" style="transform-origin:138px 305px"/>`;
+  svg.innerHTML=h;
+  $("cornMini").innerHTML=h.replace(/fill="#[0-9a-f]{6}"/g,'fill="#1f4d1a"').replace(/stroke="#[0-9a-f]{6}"/g,'stroke="#1f4d1a"').replace(/id="[^"]+"/g,"").replace(/class="kern"/g,"");
+})();
+const KERNS=[...document.querySelectorAll(".kern")];
+
+/* ---------- efeitos: vapor, grãos, brilhos, corações ---------- */
+const sc=$("steam").getContext("2d"), pc=$("parts").getContext("2d");
+function sprite(stops){const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),gr=g.createRadialGradient(64,64,0,64,64,64);stops.forEach(s=>gr.addColorStop(s[0],s[1]));g.fillStyle=gr;g.fillRect(0,0,128,128);return c}
+const SMOKE=sprite([[0,"rgba(255,255,255,.55)"],[.4,"rgba(255,255,255,.22)"],[1,"rgba(255,255,255,0)"]]);
+const GLINT=sprite([[0,"rgba(255,250,210,1)"],[.15,"rgba(255,230,140,.8)"],[1,"rgba(255,210,60,0)"]]);
+let EMIT=[],GRAIN=0,DUST=0,HEARTS=[];
+// emissor de vapor: x,y (px 4K), largura, intensidade
+function steam(x,y,w,amt){EMIT.push([x,y,w,amt])}
+function drawSteam(t){
+  sc.clearRect(0,0,1920,1080);
+  EMIT.forEach(([x,y,w,amt],e)=>{
+    const N=Math.round(46*amt), Lf=4.2;
+    for(let i=0;i<N;i++){
+      const seed=e*97+i, age=((t+rnd(seed)*Lf*3)%Lf), a=age/Lf;
+      const px=(x+(rnd(seed+1)-.5)*w+Math.sin(age*1.4+i)*60*a+Math.sin(t*.7+i)*20)/2;
+      const py=(y-age*220-rnd(seed+2)*40)/2;
+      const sz=(70+a*330*(0.6+rnd(seed+3)))/2;
+      sc.globalAlpha=Math.sin(Math.PI*a)*0.5*Math.min(1,amt+.2);
+      sc.drawImage(SMOKE,px-sz/2,py-sz/2,sz,sz);
+    }
+  });
+  sc.globalAlpha=1;
+}
+function drawParts(t){
+  pc.clearRect(0,0,1920,1080);
+  // grãos de milho caindo
+  const NG=Math.round(40*GRAIN);
+  for(let i=0;i<NG;i++){
+    const sp=70+rnd(i)*90, per=1250;
+    const y=((t*sp+rnd(i+3)*per)%per)-80;
+    const x=rnd(i+5)*1920+Math.sin(t*(.5+rnd(i+7))+i)*30;
+    pc.save();pc.translate(x,y);pc.rotate(t*(rnd(i+9)-.5)*3+i);
+    pc.globalAlpha=.85;pc.fillStyle="#f5c22f";pc.strokeStyle="#c98a00";pc.lineWidth=1.5;
+    const s=7+rnd(i+11)*7;pc.beginPath();pc.roundRect(-s,-s*.8,s*2,s*1.6,s*.6);pc.fill();pc.stroke();pc.restore();
+  }
+  // poeira dourada / brilhos
+  const ND=Math.round(70*DUST);
+  for(let i=0;i<ND;i++){
+    const sp=20+rnd(i+20)*50, per=1200;
+    const y=1100-((t*sp+rnd(i+23)*per)%per);
+    const x=rnd(i+25)*1920+Math.sin(t*.6+i)*25;
+    const tw=.3+.7*Math.abs(Math.sin(t*2.2*rnd(i+27)+i));
+    const s=(6+rnd(i+29)*16)*tw;pc.globalAlpha=tw*.9;pc.drawImage(GLINT,x-s,y-s,s*2,s*2);
+  }
+  // corações (instagram)
+  HEARTS.forEach(([hx,hy],j)=>{
+    for(let i=0;i<5;i++){
+      const seed=j*31+i, Lf=3.2, age=(t+rnd(seed)*Lf)%Lf, a=age/Lf;
+      const x=(hx+Math.sin(age*2+i)*40)/2, y=(hy-age*160)/2, s=(26+a*20)/2;
+      pc.globalAlpha=Math.sin(Math.PI*a)*.95;pc.fillStyle=i%2?"#ff4d6d":"#f5c22f";
+      pc.beginPath();pc.moveTo(x,y+s*.35);pc.bezierCurveTo(x,y-s*.3,x-s,y-s*.3,x-s,y+s*.2);pc.bezierCurveTo(x-s,y+s*.7,x,y+s,x,y+s*1.25);
+      pc.bezierCurveTo(x,y+s,x+s,y+s*.7,x+s,y+s*.2);pc.bezierCurveTo(x+s,y-s*.3,x,y-s*.3,x,y+s*.35);pc.fill();
+    }
+  });
+  pc.globalAlpha=1;
+}
+
+/* ---------- animações utilitárias ---------- */
+function popIn(el,lt,t0,dur=.6,{fromS=.3,r0=-12}={}){const p=P(lt,t0,t0+dur);tf(el,{s:L(fromS,1,back(p)),r:L(r0,0,eo(p)),o:clamp(p*3)});return p}
+function pulse(el,lt,t0,{r=3}={}){if(lt>=t0+.6)tf(el,{s:1+.045*Math.sin(lt*3.2),r:Math.sin(lt*1.6)*r})}
+function rise(el,lt,t0,d=60,dur=.6){const p=P(lt,t0,t0+dur);tf(el,{y:L(d,0,eo(p)),o:p})}
+function floatIn(el,lt,t0,{fx=0,fy=500,r0=10,ph=0}={}){const p=P(lt,t0,t0+.9);tf(el,{x:L(fx,0,eo5(p)),y:L(fy,0,eo5(p))+Math.sin(lt*1.5+ph)*22,r:L(r0,0,eo(p))+Math.sin(lt*1.05+ph)*1.6,s:L(.8,1,eo(p))*(1+lt*.003),o:clamp(p*2)})}
+// pulinho: a cada "period" segundos, a peça dá um pulo
+function hop(lt,period=3.2,h=110){const k=(lt%period)/period;return k<.22?-Math.sin(Math.PI*k/.22)*h:0}
+function listAnim(host,lt,t0,period){
+  const items=[...host.children];
+  items.forEach((it,i)=>{
+    const p=P(lt,t0+i*.1,t0+i*.1+.55);tf(it,{x:L(240,0,eo5(p)),o:p});
+    const st=Math.max(0,lt-t0-1.4),k=Math.floor(st/period)%items.length,ph=(st%period)/period;
+    const on=(k===i&&lt>t0+1.4)?Math.sin(Math.PI*ph):0;
+    it.querySelector(".hl").style.opacity=on;it.querySelector(".pr").style.transform=`scale(${1+.07*on})`;
+  });
+}
+function words(sh,st,D,dir){
+  sh.querySelectorAll(".word span").forEach((sp,k)=>{const p=P(st,.3+k*.05,.75+k*.05);sp.style.transform=`translateY(${L(200,0,eo5(p))}px) scale(${L(1.3,1,eo(p))})`;sp.style.opacity=p;});
+  const sub=sh.querySelector(".sub");const ps=P(st,1,1.6);sub.style.clipPath=`inset(-20% ${dir>0?100-ps*100:0}% -20% ${dir>0?0:100-ps*100}%)`;
+  const w=sh.querySelector(".word");w.style.transform=`translateX(${dir*L(0,-50,st/D)}px)`;
+}
+
+/* ---------- cenas ---------- */
+function sIntro(lt){
+  DUST=.8;
+  // 1) círculo amarelo cresce e depois fecha
+  const c=$("inCircle");let R;
+  if(lt<1.05)R=L(0,2600,eo(P(lt,0,.8)));else R=L(2600,0,eio(P(lt,1.05,1.6)));
+  c.style.left=(1920-R)+"px";c.style.top=(1080-R)+"px";c.style.width=c.style.height=(2*R)+"px";c.style.opacity=R>2?1:0;
+  const mp=lt<1.05?eo(P(lt,.25,.75)):1-eio(P(lt,1.05,1.4));$("cornMini").style.transform=`scale(${L(.2,1,back(clamp(mp)))}) rotate(${Math.sin(lt*4)*4}deg)`;$("cornMini").style.opacity=clamp(mp*2);
+  // 2) milho se monta no centro, depois vai para a esquerda
+  const corn=$("corn"), mv=eio(P(lt,3.0,3.9));
+  const cx=L(1920,980,mv), cy=L(1080,1110,mv), sc_=L(1.25,1,mv)*(1+.02*Math.sin(lt*2));
+  corn.style.transform=`translate(${cx-450}px,${cy-540}px) scale(${sc_}) rotate(${Math.sin(lt*1.3)*2}deg)`;
+  corn.style.opacity=lt<1.35?0:1;
+  KERNS.forEach((k,i)=>{const t0=1.45+i/KERNS.length*1.1;const p=P(lt,t0,t0+.3);k.style.transform=`scale(${back(p)})`;k.style.opacity=p>0?1:0;});
+  const pcb=P(lt,1.4,1.9);$("cobBase").style.transform=`scale(${L(.3,1,eo(pcb))})`;$("cobBase").style.opacity=pcb;
+  const pl=P(lt,2.3,2.9),pr=P(lt,2.45,3.05);
+  $("leafL").style.transform=`scale(${back(pl)}) rotate(${L(-40,0,eo(pl))}deg)`;$("leafL").style.opacity=pl>0?1:0;
+  $("leafR").style.transform=`scale(${back(pr)}) rotate(${L(40,0,eo(pr))}deg)`;$("leafR").style.opacity=pr>0?1:0;
+  $("leafV").style.transform=$("leafR").style.transform;$("leafV").style.opacity=pr>0?1:0;
+  const g=$("inGlow");const gp=P(lt,1.4,2.4);g.style.left=(cx-700)+"px";g.style.top=(cy-700)+"px";g.style.opacity=eo(gp)*(.85+.15*Math.sin(lt*3));
+  // 3) texto
+  [...$("inP").children].forEach((s,i)=>{const p=P(lt,3.5+i*.06,3.95+i*.06);s.style.transform=`translateY(${L(120,0,eo5(p))}px)`;s.style.opacity=p});
+  [...$("inG").children].forEach((s,i)=>{const p=P(lt,3.85+i*.08,4.35+i*.08);s.style.transform=`scale(${L(.2,1,back(p))})`;s.style.opacity=clamp(p*3)});
+  const pt=P(lt,4.6,5.3);$("inT").style.clipPath=`inset(-20% ${100-pt*100}% -20% 0)`;
+  const pj=P(lt,5.3,5.8);tf($("inJ"),{y:L(40,0,eo(pj)),o:pj});
+    tf($("inText"),{s:1+Math.max(0,lt-4)*.006});
+  if(lt>1.5&&lt<3.4)steam(cx,cy-430,260,.35);
+}
+function closeScene(sec,lt,D,dir,{steamAt}={}){
+  const img=sec.querySelector(".close-img img");
+  img.style.transform=`scale(${L(1.04,1.16,lt/D)}) translate(${dir*L(-25,25,lt/D)}px,${L(10,-15,lt/D)}px)`;
+  words(sec,lt,D,dir);
+  if(steamAt)steamAt.forEach(s=>steam(...s));
+}
+function sC1(lt){GRAIN=0;DUST=.3;closeScene($("sC1"),lt,6,1,{steamAt:[[3000,1250,700,1],[3000,900,500,.6]]});}
+function sB1(lt){
+  DUST=.25;
+  const p1=P(lt,.2,.7);tf($("b1t1"),{x:L(-300,0,eo(p1)),r:-5,o:p1});rise($("b1t2"),lt,.3,120);
+  const pi=P(lt,.35,1.2);tf($("b1img"),{y:L(500,0,eo5(pi))+Math.sin(lt*1.5)*22+hop(Math.max(0,lt-1.4),3.4,90),r:L(10,0,eo(pi))+Math.sin(lt*1.1)*1.5,s:L(.8,1,eo(pi)),o:clamp(pi*2)});
+  popIn($("b1badge"),lt,1.1,.6,{r0:-40});pulse($("b1badge"),lt,1.1);
+  rise($("b1desc"),lt,1.3,40);
+  rise($("b1h1"),lt,.25,-60);rise($("b1h2"),lt,.3,80);$("b1line").style.transform=`scaleX(${eo(P(lt,.5,1.1))})`;
+  listAnim($("b1list"),lt,.6,1.4);
+  [...$("b1marq").children].forEach((m,i)=>{const d=i%2?1:-1;m.style.transform=`translateX(${(d>0?-1600:0)+d*lt*70}px)`});
+  $("b1pill").style.transform=`translateX(-50%) translateY(${L(-260,0,back(P(lt,.5,1)))}px)`;
+  const pr=P(lt,.45,1.3);tf($("b1img2"),{x:L(600,0,eo5(pr)),y:Math.sin(lt*1.4+1)*20+hop(Math.max(0,lt-2.9),3.4,90),r:L(25,0,eo(pr))+Math.sin(lt*.9)*1.5,o:clamp(pr*2)});
+  rise($("b1name"),lt,1.1,80);rise($("b1sub"),lt,1.25,40);
+  const pp=P(lt,1.4,2);tf($("b1price"),{s:L(.4,1,back(pp))*(pp>=1?1+.04*Math.sin(lt*3.5):1),o:clamp(pp*3)});
+  steam(640,1160,600,1);steam(3200,820,420,.6);
+}
+function sC2(lt){
+  DUST=.2;const D=5,a=$("c2a"),b=$("c2b");
+  const i=lt<D?0:1;a.style.display=i===0||lt<D+.3?"block":"none";b.style.display=i===1||lt>D-.3?"block":"none";
+  if(lt<D+.3)closeScene(a,lt,D,1,{steamAt:lt<D?[[2400,900,900,.8]]:[]});
+  if(lt>D-.3)closeScene(b,lt-D,D,1,{steamAt:lt>D?[[1920,700,1400,.7]]:[]});
+  // transição em chicote
+  const q=P(lt,D-.3,D+.3);
+  if(q>0&&q<1){a.style.transform=`translateX(${L(0,-1400,ei(clamp(q*2)))}px)`;a.style.filter=`blur(${L(0,50,clamp(q*2))}px)`;
+    b.style.transform=`translateX(${L(1400,0,eo(clamp(q*2-1)))}px)`;b.style.filter=`blur(${L(50,0,clamp(q*2-1))}px)`;b.style.zIndex=q>.5?2:0;}
+  else{a.style.transform=b.style.transform="";a.style.filter=b.style.filter="none";}
+  $("c2flash").style.opacity=clamp(1-Math.abs(lt-D)/.18)*.5;
+}
+function sB2(lt){
+  DUST=.25;
+  rise($("b2t1"),lt,.2,-100);const p2=P(lt,.4,.9);tf($("b2t2"),{x:L(-300,0,eo(p2)),r:-4,o:p2});
+  const pi=P(lt,.4,1.3);tf($("b2img"),{y:L(500,0,eo5(pi))+Math.sin(lt*1.5)*20+hop(Math.max(0,lt-1.6),3.6,80),r:L(-10,0,eo(pi))+Math.sin(lt)*1.4,s:L(.8,1,eo(pi)),o:clamp(pi*2)});
+  popIn($("b2badge"),lt,1.2,.6,{r0:40});pulse($("b2badge"),lt,1.2);
+  rise($("b2h1"),lt,.25,80);listAnim($("b2list1"),lt,.5,1.3);
+  rise($("b2h2"),lt,.9,80);listAnim($("b2list2"),lt,1.1,1.3);
+  rise($("b2r1"),lt,.3,-120);rise($("b2r2"),lt,.6,40);
+  const pf=P(lt,.5,1.3);tf($("b2frame"),{y:L(600,0,eo5(pf))+Math.sin(lt*1.3)*14,r:L(12,-3,eo(pf))+Math.sin(lt*.9)*.8,o:clamp(pf*2)});
+  popIn($("b2badge2"),lt,1.4,.6,{r0:-40});pulse($("b2badge2"),lt,1.4);
+  rise($("b2r3"),lt,1.5,40);
+  steam(640,1000,600,.9);steam(3200,820,700,.6);
+}
+function sC3(lt){DUST=.3;closeScene($("sC3"),lt,5,-1,{steamAt:[[800,1100,900,.7]]});}
+function quad(sec,lt,t0=0){
+  [...sec.querySelectorAll(".col.q")].forEach((c,i)=>{
+    const d=t0+i*.15;rise(c.querySelector(".qt"),lt,d+.15,-120);
+    const s=c.querySelector(".qs");const ps=P(lt,d+.4,d+.9);s.style.clipPath=`inset(-30% ${100-ps*100}% -30% 0)`;
+    const im=c.querySelector(".qi");const pi=P(lt,d+.3,d+1.1);
+    tf(im,{y:L(600,0,eo5(pi))+Math.sin(lt*1.4+i)*18+hop(Math.max(0,lt-1.6-i*.8),3.4,70),r:L(i%2?12:-12,i%2?2:-2,eo(pi))+Math.sin(lt*.9+i)*1.4,s:L(.8,1,eo(pi)),o:clamp(pi*2)});
+    const pp=P(lt,d+1.1,d+1.7);tf(c.querySelector(".qp"),{s:L(.3,1,back(pp))*(pp>=1?1+.04*Math.sin(lt*3.2+i):1),o:clamp(pp*3)});
+    const qd=c.querySelector(".qd");if(qd)rise(qd,lt,d+1.4,30);
+  });
+}
+function sB3(lt){GRAIN=.5;DUST=.2;quad($("sB3"),lt);steam(480,800,500,.5);steam(1440,880,420,.35);}
+function sB4(lt){GRAIN=0;DUST=.25;quad($("sB4"),lt);steam(560,880,360,.9);}
+const IG_POS=[];
+(function(){
+  const host=$("igCards");let h="";
+  for(let i=0;i<6;i++){
+    const col=i%3,row=Math.floor(i/3);const x=2120+col*(498+52),y=70+row*(982+56);
+    IG_POS.push([x,y]);
+    h+=`<div class="card" id="card${i}" style="left:${x}px;top:${y}px"><div class="hd"><img src="assets/foto/avatar.png">pamonhagodoi<span class="dots">···</span></div><img class="vd" id="vd${i}" src="assets/insta/v${i+1}/0001.jpg"></div>`;
+  }
+  host.innerHTML=h;
+})();
+const igWait=[];
+function sIG(lt){
+  GRAIN=0;DUST=.35;
+  rise($("igPill"),lt,.2,-80);
+  [["igT1",.35],["igT2",.55]].forEach(([id,t0])=>{const p=P(lt,t0,t0+.6);tf($(id),{x:L(-300,0,eo5(p)),o:p})});
+  const p3=P(lt,.9,1.5);$("igT3").style.clipPath=`inset(-30% ${100-p3*100}% -30% 0)`;
+  const ph=P(lt,1.2,1.9);tf($("igHandle"),{y:L(120,0,eo5(ph)),o:ph});
+  $("igHandle").firstElementChild.style.transform=`scale(${1+.04*Math.sin(lt*3)})`;
+  for(let i=0;i<6;i++){
+    const c=$("card"+i),t0=.4+i*.12,p=P(lt,t0,t0+.7);
+    tf(c,{y:L(700,0,eo5(p))+Math.sin(lt*1.1+i)*8,s:L(.7,1,back(p)),r:L(i%2?8:-8,0,eo(p)),o:clamp(p*2)});
+    const f=Math.min(1200,Math.max(1,Math.floor(lt*FPS)+1));
+    const v=$("vd"+i),src=`assets/insta/v${i+1}/${String(f).padStart(4,"0")}.jpg`;
+    if(!v.src.endsWith(src)){v.src=src;igWait.push(v.decode().catch(()=>{}));}
+  }
+  HEARTS=IG_POS.map(([x,y])=>[x+430,y+900]);
+}
+function sOut(lt){
+  DUST=.9;HEARTS=[];
+  $("sIntro").style.display="block";sIntro(6.9);DUST=.9;
+  $("outT1").style.transform=`translateX(-50%) translateY(${L(300,0,back(P(lt,.5,1.1)))}px) scale(${1+.03*Math.sin(lt*3)})`;
+  const pt=P(lt,.4,.9);$("ticker").style.transform=`translateY(${L(150,0,eo(pt))}px)`;
+  const tw=$("tick").scrollWidth/5;$("tick").style.transform=`translateX(${-((lt*420)%tw)}px)`;
+}
+const FN={sIntro,sC1,sB1,sC2,sB2,sC3,sB3,sB4,sIG,sOut};
+
+/* ---------- transição de cortinas ---------- */
+const WIPE=["#f5c22f","#1f4d1a","#7ab32e"];
+function wipe(t){
+  const bars=[...$("wipe").children],H=.38,ST=.07;let best=null;
+  for(const c of CUTS){if(c===7)continue; if(Math.abs(t-c)<H+ST*2+.02){best=c;break;}}
+  bars.forEach((b,i)=>{
+    b.style.left=(i*1280)+"px";
+    if(best===null){b.style.transform="translateY(-110%)";return;}
+    const k=CUTS.indexOf(best);b.style.background=WIPE[(i+k)%3];
+    let y;if(t<best)y=L(-100,0,eio(P(t,best-H-i*ST,best-i*ST)));else y=L(0,100,eio(P(t,best+i*ST,best+H+i*ST)));
+    b.style.transform=`translateY(${y}%)`;
+  });
+}
+// corte intro -> 1ª cena: flash suave em vez de cortina
+async function render(t){
+  t=((t%DUR)+DUR)%DUR;EMIT=[];GRAIN=0;DUST=0;HEARTS=[];igWait.length=0;
+  for(const [id,a,b] of SCENES){$(id).style.display="none"}
+  for(const [id,a,b] of SCENES){const on=t>=a&&t<b;if(on){$(id).style.display="block";FN[id](t-a);}}
+  // intro -> close: dissolve
+  const d=P(t,6.6,7.0),d2=P(t,7.0,7.4);
+  $("sIntro").style.opacity=1;
+  if(t>=6.6&&t<7){$("sIntro").style.opacity=1-d*.0;$("stage").style.filter=`brightness(${1+d*1.2})`;}
+  else if(t>=7&&t<7.4){$("stage").style.filter=`brightness(${1+(1-d2)*1.2})`;}
+  else $("stage").style.filter="none";
+  drawSteam(t);drawParts(t);wipe(t);
+  if(igWait.length)await Promise.all(igWait);
+}
+window.render=render;window.DUR=DUR;window.FPS=FPS;
+
+if(!location.search.includes("render")){
+  const fit=()=>{const s=Math.min(innerWidth/3840,innerHeight/2160);$("stage").style.transform=`scale(${s})`};
+  addEventListener("resize",fit);fit();
+  const t0=performance.now();let busy=false;(async function loop(){if(!busy){busy=true;await render((performance.now()-t0)/1000);busy=false}requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
