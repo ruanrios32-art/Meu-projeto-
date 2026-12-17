@@ -1,35 +1,40 @@
 {
  "nome": "desfile-04",
- "tirar_pausas": true,
+ "tirar_pausas": false,
  "segmentos": [
   [
    "1.mov",
    0.0,
-   3.62
+   2.78
   ],
   [
    "2.mov",
-   2.72,
+   2.7,
    7.5
   ],
   [
    "2.mov",
-   8.95,
+   9.55,
    10.45
   ],
   [
    "2.mov",
-   11.88,
-   13.85
+   10.65,
+   11.35
+  ],
+  [
+   "2.mov",
+   12.1,
+   13.76
   ],
   [
    "2.mov",
    15.55,
-   16.95
+   16.7
   ],
   [
    "2.mov",
-   18.38,
+   18.4,
    20.45
   ]
  ],
@@ -165,5 +170,7 @@
   "sub": "19/12 · Espaço Jardim Secreto",
   "icone": "cal"
  },
- "contraste": true
+ "contraste": true,
+ "sfxVolume": 0.08,
+ "hdr": true
 }
