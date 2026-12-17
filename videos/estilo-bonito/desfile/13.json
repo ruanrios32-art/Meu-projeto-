@@ -1,0 +1,107 @@
+{
+ "nome": "desfile-13",
+ "tirar_pausas": true,
+ "segmentos": [
+  [
+   "1.mov",
+   2.85,
+   5.45
+  ],
+  [
+   "1.mov",
+   6.05,
+   7.4
+  ],
+  [
+   "1.mov",
+   13.9,
+   18.35
+  ]
+ ],
+ "dica": "Eu também vou vestir Lorraine Baby. Então venha me ver desfilar. Looks maravilhosos para meninos.",
+ "acento": "#FFC48C",
+ "blocos": [
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Eu também vou",
+     "leve"
+    ],
+    [
+     "vestir",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Lorraine",
+     "serif",
+     "acento"
+    ],
+    [
+     "BABY",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Então venha me ver",
+     "leve"
+    ],
+    [
+     "DESFILAR",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Ela tem",
+     "leve"
+    ],
+    [
+     "looks",
+     "serif",
+     "acento"
+    ],
+    [
+     "MARAVILHOSOS",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "para",
+     "leve"
+    ],
+    [
+     "meninos!",
+     "serif",
+     "acento"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Lorraine Baby",
+  "sub": "Looks para meninos · Desfile 19/12",
+  "icone": "insta"
+ },
+ "contraste": true
+}

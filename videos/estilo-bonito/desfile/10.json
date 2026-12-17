@@ -1,0 +1,100 @@
+{
+ "nome": "desfile-10",
+ "segmentos": [
+  [
+   "1.mov",
+   0.0,
+   9.85
+  ]
+ ],
+ "dica": "Outro patrocinador é o vereador Adriel, cobertura do evento, mídia.",
+ "acento": "#FFE08A",
+ "blocos": [
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "E outro",
+     "leve"
+    ],
+    [
+     "PATROCINADOR",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "também é o",
+     "leve"
+    ],
+    [
+     "vereador",
+     "serif",
+     "acento"
+    ],
+    [
+     "ADRIEL",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "que vai fazer a",
+     "leve"
+    ],
+    [
+     "cobertura",
+     "serif",
+     "acento"
+    ],
+    [
+     "do evento",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "e fazer a",
+     "leve"
+    ],
+    [
+     "MÍDIA",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "do nosso evento",
+     "leve"
+    ],
+    [
+     "maravilhoso!",
+     "serif",
+     "acento"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Vereador Adriel",
+  "sub": "Patrocínio · Almeida Brasil Fashion",
+  "icone": "camera"
+ },
+ "tirar_pausas": true,
+ "contraste": true
+}

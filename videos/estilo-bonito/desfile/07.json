@@ -1,0 +1,169 @@
+{
+ "nome": "desfile-07",
+ "segmentos": [
+  [
+   "1.mov",
+   1.15,
+   18.6
+  ]
+ ],
+ "dica": "Almeida Brasil Fashion, Lorraine Baby, vestidos de festa para crianças e adolescentes, Instagram, Goiânia.",
+ "acento": "#FFC2D9",
+ "blocos": [
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "E uma das",
+     "leve"
+    ],
+    [
+     "parcerias",
+     "serif",
+     "acento"
+    ],
+    [
+     "MARAVILHOSAS",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "da",
+     "leve"
+    ],
+    [
+     "Almeida Brasil Fashion",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "é a",
+     "leve"
+    ],
+    [
+     "Lorraine",
+     "serif",
+     "acento"
+    ],
+    [
+     "BABY",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "que tem",
+     "leve"
+    ],
+    [
+     "vestidos",
+     "serif",
+     "acento"
+    ],
+    [
+     "DE FESTA",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "para",
+     "leve"
+    ],
+    [
+     "crianças",
+     "serif",
+     "acento"
+    ],
+    [
+     "e adolescentes",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Então não perca",
+     "leve"
+    ],
+    [
+     "TEMPO",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "entre no",
+     "leve"
+    ],
+    [
+     "Instagram",
+     "serif",
+     "acento"
+    ],
+    [
+     "da Lorraine Baby",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "e já faça sua",
+     "leve"
+    ],
+    [
+     "ENCOMENDA",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "ou vai na loja lá em",
+     "leve"
+    ],
+    [
+     "Goiânia",
+     "serif",
+     "acento"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Lorraine Baby",
+  "sub": "Parceira · Almeida Brasil Fashion",
+  "icone": "insta"
+ },
+ "tirar_pausas": true,
+ "contraste": true
+}

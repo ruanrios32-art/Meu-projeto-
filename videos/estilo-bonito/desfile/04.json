@@ -1,0 +1,164 @@
+{
+ "nome": "desfile-04",
+ "tirar_pausas": true,
+ "segmentos": [
+  [
+   "1.mov",
+   0.0,
+   3.62
+  ],
+  [
+   "2.mov",
+   2.72,
+   8.95
+  ],
+  [
+   "2.mov",
+   11.88,
+   13.85
+  ],
+  [
+   "2.mov",
+   15.55,
+   16.95
+  ],
+  [
+   "2.mov",
+   18.38,
+   20.45
+  ]
+ ],
+ "dica": "Oi, meu nome é Nicole, sou estudante do Colégio Militar. Desfile beneficente, dia 19 do 12. Um quilo de alimento não perecível.",
+ "acento": "#F7D98B",
+ "blocos": [
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Oi, meu nome é",
+     "leve"
+    ],
+    [
+     "Nicole",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "estudante do",
+     "leve"
+    ],
+    [
+     "COLÉGIO MILITAR",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Queria te convidar para vim",
+     "leve"
+    ],
+    [
+     "prestigiar",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "os",
+     "leve"
+    ],
+    [
+     "ALUNOS",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "em um",
+     "leve"
+    ],
+    [
+     "Desfile",
+     "serif",
+     "acento"
+    ],
+    [
+     "BENEFICENTE",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "no dia",
+     "leve"
+    ],
+    [
+     "19/12",
+     "fina",
+     "atras",
+     300
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Venha",
+     "leve"
+    ],
+    [
+     "prestigiar a gente!",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "O ingresso é",
+     "leve"
+    ],
+    [
+     "1 KG",
+     "forte",
+     "atras"
+    ],
+    [
+     "de alimento não perecível",
+     "serif",
+     "acento"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Desfile Beneficente",
+  "sub": "19/12 · Espaço Jardim Secreto",
+  "icone": "cal"
+ },
+ "contraste": true
+}

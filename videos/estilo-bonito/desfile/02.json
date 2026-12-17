@@ -1,0 +1,14 @@
+{
+ "nome": "desfile-02",
+ "segmentos": [["2.mov", 3.55, 4.98], ["1.mov", 2.98, 5.3], ["4.mov", 9.32, 16.2]],
+ "dica": "Oi, tudo bem? Eu tô aqui no Jardim Secreto. Vem pro nosso desfile, dia 19, no Jardim Secreto.",
+ "acento": "#FFC48C",
+ "blocos": [
+  {"cam":"medio","linhas":[["Oi,","leve"],["tudo bem?","serif","acento"]]},
+  {"cam":"largo","linhas":[["eu tô aqui no","leve"],["Jardim","serif","acento"],["SECRETO","anton","atras"]]},
+  {"cam":"medio","linhas":[["Vem pro","leve"],["nosso","serif","acento"],["DESFILE","anton","atras"]]},
+  {"cam":"perto","linhas":[["dia","leve"],["19","fina","atras",380]]},
+  {"cam":"medio","linhas":[["no","leve"],["Jardim Secreto","serif","acento"]]}
+ ],
+ "cartao": {"titulo":"Desfile Beneficente","sub":"19/12 · Espaço Jardim Secreto","icone":"cal"}
+}

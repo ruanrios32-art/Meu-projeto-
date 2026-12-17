@@ -1,0 +1,130 @@
+{
+ "nome": "desfile-11",
+ "segmentos": [
+  [
+   "1.mov",
+   0.0,
+   3.5
+  ],
+  [
+   "2.mov",
+   11.38,
+   15.1
+  ],
+  [
+   "2.mov",
+   18.72,
+   20.75
+  ]
+ ],
+ "dica": "Nossa parceira NM Mods, desfile Almeida Brasil Fashion, dia 19, looks maravilhosos.",
+ "acento": "#FFD6A5",
+ "blocos": [
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Eu quero falar um pouco da nossa",
+     "leve"
+    ],
+    [
+     "parceira",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "NM",
+     "leve"
+    ],
+    [
+     "MODS",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "que também vai",
+     "leve"
+    ],
+    [
+     "desfilar",
+     "serif",
+     "acento"
+    ],
+    [
+     "com a gente",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "no dia",
+     "leve"
+    ],
+    [
+     "19",
+     "fina",
+     "atras",
+     380
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "no Desfile",
+     "leve"
+    ],
+    [
+     "Almeida",
+     "serif",
+     "acento"
+    ],
+    [
+     "BRASIL FASHION",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Venha conhecer os",
+     "leve"
+    ],
+    [
+     "looks",
+     "serif",
+     "acento"
+    ],
+    [
+     "MARAVILHOSOS",
+     "anton",
+     "atras"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "NM Mods",
+  "sub": "Parceira · Almeida Brasil Fashion",
+  "icone": "insta"
+ },
+ "tirar_pausas": true,
+ "contraste": true
+}

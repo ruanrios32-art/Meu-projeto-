@@ -1,0 +1,137 @@
+{
+ "nome": "desfile-09",
+ "segmentos": [
+  [
+   "1.mov",
+   1.25,
+   15.4
+  ]
+ ],
+ "dica": "Desfile da Almeida Brasil Fashion, patrocínio, Espaço Jardim Secreto, Cátia da Saúde, mesas e cadeiras.",
+ "acento": "#B9F2C9",
+ "blocos": [
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "E para ser realizado o",
+     "leve"
+    ],
+    [
+     "DESFILE",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "da",
+     "leve"
+    ],
+    [
+     "Almeida Brasil Fashion,",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "nós temos o",
+     "leve"
+    ],
+    [
+     "patrocínio",
+     "serif",
+     "acento"
+    ],
+    [
+     "desse espaço maravilhoso",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "que é o",
+     "leve"
+    ],
+    [
+     "Jardim",
+     "serif",
+     "acento"
+    ],
+    [
+     "SECRETO",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "patrocinado pela",
+     "leve"
+    ],
+    [
+     "Cátia",
+     "serif",
+     "acento"
+    ],
+    [
+     "DA SAÚDE",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "e também as",
+     "leve"
+    ],
+    [
+     "mesas",
+     "serif",
+     "acento"
+    ],
+    [
+     "E CADEIRAS",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "também patrocinado",
+     "leve"
+    ],
+    [
+     "por ela",
+     "serif",
+     "acento"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Obrigada, Cátia da Saúde!",
+  "sub": "Patrocínio · Espaço Jardim Secreto",
+  "icone": "pin"
+ },
+ "tirar_pausas": true,
+ "contraste": true
+}

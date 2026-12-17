@@ -1,0 +1,144 @@
+{
+ "nome": "desfile-05",
+ "tirar_pausas": true,
+ "segmentos": [
+  [
+   "1.mov",
+   1.28,
+   19.7
+  ]
+ ],
+ "dica": "Oi, meu nome é Emily, eu estou aqui no Espaço Jardim Secreto. Almeida Brasil Fashion. Um quilo de alimento não perecível.",
+ "acento": "#B9E3FF",
+ "blocos": [
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Oi, meu nome é",
+     "leve"
+    ],
+    [
+     "Emily",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "eu estou aqui no",
+     "leve"
+    ],
+    [
+     "espaço",
+     "serif",
+     "acento"
+    ],
+    [
+     "JARDIM SECRETO",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Venho convidar você para um",
+     "leve"
+    ],
+    [
+     "evento",
+     "serif",
+     "acento"
+    ],
+    [
+     "BENEFICENTE",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "dia",
+     "leve"
+    ],
+    [
+     "19",
+     "fina",
+     "atras",
+     380
+    ],
+    [
+     "a partir das 4 horas",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "organizado pela",
+     "leve"
+    ],
+    [
+     "Almeida",
+     "serif",
+     "acento"
+    ],
+    [
+     "BRASIL FASHION",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "E o ingresso é",
+     "leve"
+    ],
+    [
+     "1 KG",
+     "forte",
+     "atras"
+    ],
+    [
+     "de alimento não perecível",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Conto com sua",
+     "leve"
+    ],
+    [
+     "PRESENÇA!",
+     "anton",
+     "atras"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Desfile Beneficente",
+  "sub": "19/12 · 16h · Jardim Secreto",
+  "icone": "cal"
+ },
+ "contraste": true
+}

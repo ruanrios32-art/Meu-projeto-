@@ -1,0 +1,129 @@
+{
+ "nome": "desfile-08",
+ "segmentos": [
+  [
+   "1.mov",
+   1.05,
+   11.6
+  ]
+ ],
+ "dica": "Desfile da Almeida Brasil Fashion, Bela Archi, vestidos de gala, vestido de festa, conjuntinhos.",
+ "acento": "#E9C8FF",
+ "blocos": [
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "E outra",
+     "leve"
+    ],
+    [
+     "parceira",
+     "serif",
+     "acento"
+    ],
+    [
+     "também do",
+     "leve"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Desfile da",
+     "leve"
+    ],
+    [
+     "Almeida",
+     "serif",
+     "acento"
+    ],
+    [
+     "BRASIL FASHION",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "é a",
+     "leve"
+    ],
+    [
+     "Bela",
+     "serif",
+     "acento"
+    ],
+    [
+     "ARCHI",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "que trabalha com",
+     "leve"
+    ],
+    [
+     "vestidos",
+     "serif",
+     "acento"
+    ],
+    [
+     "DE GALA",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "vestido",
+     "leve"
+    ],
+    [
+     "de festa",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "e também",
+     "leve"
+    ],
+    [
+     "conjuntinhos",
+     "serif",
+     "acento"
+    ],
+    [
+     "MARAVILHOSOS",
+     "anton",
+     "atras"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Bela Archi",
+  "sub": "Parceira · Almeida Brasil Fashion",
+  "icone": "insta"
+ },
+ "tirar_pausas": true,
+ "contraste": true
+}

@@ -15,7 +15,7 @@ const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const pessoa = new OffscreenCanvas(W, H), pctx = pessoa.getContext('2d');
 let R = null;                         // roteiro
 const FONTES = {
-  leve:  t => `300 ${t}px Mont`,
+  leve:  t => `${R && R.contraste ? 500 : 300} ${t}px Mont`,
   medio: t => `600 ${t}px Mont`,
   forte: t => `900 ${t}px Mont`,
   fina:  t => `200 ${t}px Mont`,
@@ -98,9 +98,10 @@ function desenharTexto(g, it, t, sumir) {
       const s = lerp(1.1, 1, e);
       const cx = x + larg[i] / 2, cy = it.y + (1 - e) * 26 - sumir * 20;
       g.translate(cx, cy); g.scale(s, s);
-      if (!it.semSombra) { g.shadowColor = 'rgba(0,0,0,0.38)'; g.shadowBlur = 22; g.shadowOffsetY = 5; }
+      if (!it.semSombra) { g.shadowColor = `rgba(0,0,0,${R.contraste ? 0.75 : 0.38})`; g.shadowBlur = R.contraste ? 26 : 22; g.shadowOffsetY = 5; }
       g.fillStyle = cor(it);
       g.textAlign = 'center';
+      if (R.contraste && !it.semSombra) { g.fillText(p[0], 0, 0); g.shadowBlur = 8; g.shadowOffsetY = 2; g.shadowColor = 'rgba(0,0,0,0.55)'; }
       g.fillText(p[0], 0, 0);
       g.restore();
     }
@@ -121,6 +122,14 @@ function desenharIcone(g, it, t, sumir) {
     g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, s * 0.28); g.stroke();
     g.beginPath(); g.arc(0, 0, s * 0.22, 0, Math.PI * 2); g.stroke();
     g.beginPath(); g.arc(s * 0.27, -s * 0.27, s * 0.05, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+  } else if (it.icone === 'cal') {
+    g.beginPath(); g.roundRect(-s / 2, -s * 0.38, s, s * 0.82, s * 0.12); g.stroke();
+    g.beginPath(); g.moveTo(-s / 2, -s * 0.12); g.lineTo(s / 2, -s * 0.12); g.stroke();
+    g.beginPath(); g.moveTo(-s * 0.22, -s * 0.5); g.lineTo(-s * 0.22, -s * 0.28); g.moveTo(s * 0.22, -s * 0.5); g.lineTo(s * 0.22, -s * 0.28); g.stroke();
+    g.fillStyle = '#fff'; g.font = `800 ${Math.round(s * 0.34)}px Mont`; g.textAlign = 'center'; g.fillText(it.texto || '19', 0, s * 0.32);
+  } else if (it.icone === 'pin') {
+    g.beginPath(); g.arc(0, -s * 0.12, s * 0.3, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(0, s * 0.5); g.closePath(); g.stroke();
+    g.beginPath(); g.arc(0, -s * 0.12, s * 0.1, 0, Math.PI * 2); g.stroke();
   } else if (it.icone === 'camera') {
     g.beginPath(); g.roundRect(-s / 2, -s * 0.32, s, s * 0.68, s * 0.14); g.stroke();
     g.beginPath(); g.roundRect(-s * 0.16, -s * 0.44, s * 0.32, s * 0.14, s * 0.05); g.fillStyle = '#fff'; g.fill();

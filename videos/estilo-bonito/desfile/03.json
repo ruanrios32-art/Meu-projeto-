@@ -1,0 +1,511 @@
+{
+ "nome": "desfile-03",
+ "tirar_pausas": true,
+ "segmentos": [
+  [
+   "1.mov",
+   2.75,
+   14.4
+  ],
+  [
+   "4.mov",
+   1.55,
+   17.0
+  ],
+  [
+   "4.mov",
+   18.15,
+   24.62
+  ],
+  [
+   "4.mov",
+   28.9,
+   37.6
+  ],
+  [
+   "3.mov",
+   0.0,
+   30.0
+  ],
+  [
+   "3.mov",
+   30.78,
+   34.4
+  ],
+  [
+   "2.mov",
+   9.65,
+   11.0
+  ],
+  [
+   "2.mov",
+   15.6,
+   21.8
+  ]
+ ],
+ "dica": "Espaço Jardim Secreto, Setor São Pedro, Goianira. Cerejinha. Churrasqueira, bancadinha, barzinho, pula-pula.",
+ "acento": "#FF9DB0",
+ "blocos": [
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "fazendo aí,",
+     "leve"
+    ],
+    [
+     "amor?",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Procurando um",
+     "leve"
+    ],
+    [
+     "lugar",
+     "serif",
+     "acento"
+    ],
+    [
+     "pra gente sair",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Que tipo de",
+     "leve"
+    ],
+    [
+     "espaço?",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Alguma coisa pra gente sair da",
+     "leve"
+    ],
+    [
+     "ROTINA",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Já sei,",
+     "leve"
+    ],
+    [
+     "vem comigo!",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Aqui, ó,",
+     "leve"
+    ],
+    [
+     "Espaço",
+     "serif",
+     "acento"
+    ],
+    [
+     "JARDIM SECRETO",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Goianira,",
+     "leve"
+    ],
+    [
+     "Setor São Pedro",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "olha isso,",
+     "leve"
+    ],
+    [
+     "CHURRASQUEIRA",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "bancadinha,",
+     "serif",
+     "acento"
+    ],
+    [
+     "BARZINHO",
+     "forte",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "plataforma,",
+     "leve"
+    ],
+    [
+     "comidinhas,",
+     "serif",
+     "acento"
+    ],
+    [
+     "BEBIDINHAS",
+     "forte",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "você acha que",
+     "leve"
+    ],
+    [
+     "ACABOU?",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Vem cá,",
+     "leve"
+    ],
+    [
+     "olha aqui:",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "pula-pula,",
+     "serif",
+     "acento"
+    ],
+    [
+     "JARDIM",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "acha que",
+     "leve"
+    ],
+    [
+     "ACABOU?",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "vem cá, olha essa",
+     "leve"
+    ],
+    [
+     "parte:",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "BANHEIROS",
+     "anton",
+     "atras"
+    ],
+    [
+     "masculino e feminino",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Tá",
+     "leve"
+    ],
+    [
+     "cansado?",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "vem descansar:",
+     "leve"
+    ],
+    [
+     "quartinho",
+     "serif",
+     "acento"
+    ],
+    [
+     "RESERVADO",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Fazer aquela",
+     "leve"
+    ],
+    [
+     "comidinha",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "final de ano,",
+     "medio"
+    ],
+    [
+     "casamento,",
+     "medio"
+    ],
+    [
+     "aniversário",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Espaço Jardim Secreto",
+     "leve"
+    ],
+    [
+     "todo",
+     "serif",
+     "acento"
+    ],
+    [
+     "PREPARADO",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Duas",
+     "leve"
+    ],
+    [
+     "GELADEIRAS",
+     "anton",
+     "atras"
+    ],
+    [
+     "freezer e fogãozinho",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Vem comigo,",
+     "leve"
+    ],
+    [
+     "cerejinha!",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Bora fazer sua",
+     "leve"
+    ],
+    [
+     "FESTA",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Setor São Pedro,",
+     "leve"
+    ],
+    [
+     "Goianira",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "E você acha que",
+     "leve"
+    ],
+    [
+     "ACABOU?",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Presta",
+     "leve"
+    ],
+    [
+     "atenção!",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Olha a",
+     "leve"
+    ],
+    [
+     "cerejinha!",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "CORAGEM",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Cada mulher merece ser",
+     "leve"
+    ],
+    [
+     "a cereja",
+     "serif",
+     "acento"
+    ],
+    [
+     "DO SEU PRÓPRIO BOLO",
+     "anton",
+     "atras"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Espaço Jardim Secreto",
+  "sub": "Setor São Pedro · Goianira",
+  "icone": "pin"
+ },
+ "contraste": true
+}

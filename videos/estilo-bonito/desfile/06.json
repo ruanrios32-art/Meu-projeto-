@@ -1,0 +1,176 @@
+{
+ "nome": "desfile-06",
+ "tirar_pausas": true,
+ "segmentos": [
+  [
+   "1.mov",
+   0.0,
+   21.7
+  ]
+ ],
+ "dica": "Olá, pessoal. Evento beneficente no Setor São Pedro, no Jardim Secreto, realizado pela Almeida Brasil Fashion, dia 19. Um quilo de alimento não perecível.",
+ "acento": "#C9F2B5",
+ "blocos": [
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Olá,",
+     "leve"
+    ],
+    [
+     "PESSOAL!",
+     "forte",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Quero convidar você,",
+     "leve"
+    ],
+    [
+     "sua família",
+     "serif",
+     "acento"
+    ],
+    [
+     "e seus amigos",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "para um",
+     "leve"
+    ],
+    [
+     "evento",
+     "serif",
+     "acento"
+    ],
+    [
+     "BENEFICENTE",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "aqui no",
+     "leve"
+    ],
+    [
+     "Setor São Pedro,",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "no",
+     "leve"
+    ],
+    [
+     "JARDIM SECRETO",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "realizado pela",
+     "leve"
+    ],
+    [
+     "Almeida",
+     "serif",
+     "acento"
+    ],
+    [
+     "BRASIL FASHION",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "dia",
+     "leve"
+    ],
+    [
+     "19",
+     "fina",
+     "atras",
+     380
+    ],
+    [
+     "a partir das 16 horas",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "a entrada será",
+     "leve"
+    ],
+    [
+     "1 KG",
+     "forte",
+     "atras"
+    ],
+    [
+     "de alimento não perecível",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Conto com sua",
+     "leve"
+    ],
+    [
+     "presença.",
+     "serif",
+     "acento"
+    ],
+    [
+     "VENHA!",
+     "anton",
+     "atras"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Desfile Beneficente",
+  "sub": "19/12 · 16h · Jardim Secreto",
+  "icone": "cal"
+ },
+ "contraste": true
+}

@@ -1,0 +1,211 @@
+{
+ "nome": "desfile-01",
+ "segmentos": [
+  [
+   "1.mov",
+   2.62,
+   12.95
+  ],
+  [
+   "2.mov",
+   2.22,
+   13.9
+  ]
+ ],
+ "dica": "Espaço Jardim Secreto, Setor São Pedro, Almeida Brasil Fashion, desfile beneficente.",
+ "acento": "#B9F2C9",
+ "blocos": [
+  {
+   "cam": "largo",
+   "linhas": [
+    [
+     "Olá,",
+     "leve"
+    ],
+    [
+     "PESSOAL!",
+     "forte",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "hoje estamos aqui no",
+     "leve"
+    ],
+    [
+     "espaço",
+     "serif",
+     "acento"
+    ],
+    [
+     "JARDIM SECRETO",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "zona": "peito",
+   "linhas": [
+    [
+     "no",
+     "leve"
+    ],
+    [
+     "São Pedro",
+     "serif",
+     "vidro",
+     110
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "onde vai acontecer",
+     "leve"
+    ],
+    [
+     "o evento",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "da",
+     "leve"
+    ],
+    [
+     "Almeida",
+     "serif",
+     "acento"
+    ],
+    [
+     "BRASIL FASHION",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "Então",
+     "leve"
+    ],
+    [
+     "vamos conhecer?",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "largo",
+   "zona": "peito",
+   "linhas": [
+    [
+     "A plataforma",
+     "leve"
+    ],
+    [
+     "Almeida Brasil Fashion",
+     "medio"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "está organizando um",
+     "leve"
+    ],
+    [
+     "evento",
+     "serif",
+     "acento"
+    ],
+    [
+     "BENEFICENTE",
+     "anton",
+     "atras"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "a entrada vai ser",
+     "leve"
+    ],
+    [
+     "1 KG",
+     "forte",
+     "atras"
+    ],
+    [
+     "de alimento não perecível",
+     "serif",
+     "acento",
+     100
+    ]
+   ]
+  },
+  {
+   "cam": "perto",
+   "linhas": [
+    [
+     "dia",
+     "leve"
+    ],
+    [
+     "19",
+     "fina",
+     "atras",
+     380
+    ],
+    [
+     "de dezembro",
+     "serif",
+     "acento"
+    ]
+   ]
+  },
+  {
+   "cam": "medio",
+   "linhas": [
+    [
+     "se eu fosse você,",
+     "leve"
+    ],
+    [
+     "eu não perdia",
+     "medio"
+    ],
+    [
+     "TEMPO",
+     "anton",
+     "atras"
+    ]
+   ]
+  }
+ ],
+ "cartao": {
+  "titulo": "Desfile Beneficente",
+  "sub": "19/12 · Espaço Jardim Secreto",
+  "icone": "cal"
+ }
+}
