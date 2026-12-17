@@ -1,5 +1,7 @@
 # Cardápio recebido (em ordem)
 
+**Loja: Pamonharia Godoi** (nome visto no post do bolinho frito; o "godói" do primeiro áudio). Cores do post deles: verde e amarelo.
+
 ## 1. Pamonha — PRODUTO PRINCIPAL (fotos em fotos-recebidas/01-pamonha)
 | Item | Preço |
 |---|---|
@@ -33,3 +35,8 @@
 | Chica doida frango | azeitona, palmito, catupiry, mussarela e frango desfiado | 25,00 |
 | Chica doida frango com bacon | azeitona, palmito, catupiry, mussarela, bacon e frango desfiado | 25,00 |
 | Chica doida carne seca | azeitona, palmito, catupiry, mussarela e carne de sol desfiada | 25,00 |
+
+## 6. Bolinho frito (fotos em fotos-recebidas/06-bolinho-frito)
+| Item | Preço |
+|---|---|
+| Bolinho frito de milho | 6,00 |
