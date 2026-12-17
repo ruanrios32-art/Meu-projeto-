@@ -91,10 +91,14 @@
   }
  ],
  "cartao": {
-  "titulo": "Vereador Adriel",
-  "sub": "Patrocínio · Almeida Brasil Fashion",
-  "icone": "camera"
+  "titulo": "Vereador Adriel Godoi",
+  "sub": "@adrielgodoi_ · Patrocínio",
+  "icone": "camera",
+  "foto": "adriel"
  },
  "tirar_pausas": true,
- "contraste": true
+ "contraste": true,
+ "imagens": {
+  "adriel": "fotos/adriel.png"
+ }
 }
