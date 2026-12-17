@@ -14,3 +14,10 @@
 | Item | Preço |
 |---|---|
 | Massa de milho (para bolinho frito, caldo, angu, pamonha etc.) | 25,00 o kg |
+
+## 3. Cachapa (fotos em fotos-recebidas/03-cachapa)
+| Item | Descrição | Preço |
+|---|---|---|
+| Cachapa simples | presunto, mussarela, bacon, requeijão cremoso e tomate | 20,00 |
+| Cachapa completa frango | filé de peito desfiado, presunto, mussarela, bacon, requeijão cremoso e tomate | 25,00 |
+| Cachapa completa carne de sol | carne de sol desfiada, presunto, mussarela, bacon, requeijão cremoso e tomate | 25,00 |
