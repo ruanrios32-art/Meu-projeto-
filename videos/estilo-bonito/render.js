@@ -45,7 +45,7 @@ const url = p => 'file://' + path.resolve(p);
   const { spawnSync: ss0 } = require('child_process');
   const musWav = a5.replace(/\.mp4$/, '') + '-musica.wav';
   const semente = R.musicaSemente ?? (parseInt((path.basename(a5).match(/\d+/) || ['1'])[0]) || 1);
-  require('child_process').execFileSync('python3', [path.join(__dirname, 'musica.py'), String(R.duracao), musWav, String(semente)], { stdio: 'inherit' });
+  require('child_process').execFileSync('python3', [path.join(__dirname, 'musica.py'), String(R.duracao), musWav, String(semente), R.musicaEstilo || 'suave'], { stdio: 'inherit' });
   const lufs = f => parseFloat(([...(ss0('ffmpeg', ['-v', 'info', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g))].pop() || [0, '-20'])[1]);
   const musGanho = (lufs(a4) - (R.musicaAbaixo ?? 10)) - lufs(musWav);
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fpsOut), '-c:v', 'mjpeg', '-i', '-',
@@ -55,9 +55,15 @@ const url = p => 'file://' + path.resolve(p);
     `[3:a]volume=${musGanho.toFixed(2)}dB,aformat=channel_layouts=mono,atrim=0:${R.duracao}[mus0];` +
     `[mus0][vsc]sidechaincompress=threshold=0.03:ratio=2:attack=40:release=700:makeup=1[mus];` +
     `[voz][sfx][mus]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-12.5:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]` +
-    (previa ? ';[0:v]scale=540:960[v]' : ';[0:v]null[v]'),
-    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', previa ? '26' : '17',
-    '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', a5],
+    (previa ? ';[0:v]scale=540:960[v]' : (R.hdr ? ';[0:v]scale=out_color_matrix=bt2020:out_range=tv,format=yuv420p10le[v]' : ';[0:v]null[v]')),
+    '-map', '[v]', '-map', '[a]',
+    // HDR (HLG, igual ao iPhone): os quadros já vêm com os valores HLG; só codifica e marca como HDR
+    ...(R.hdr ? ['-c:v', 'libx265', '-preset', 'medium', '-crf', previa ? '26' : '18', '-tag:v', 'hvc1',
+      '-x265-params', 'colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited:log-level=error',
+      '-pix_fmt', 'yuv420p10le', '-colorspace', 'bt2020nc', '-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67']
+      : ['-c:v', 'libx264', '-preset', 'medium', '-crf', previa ? '26' : '17',
+      '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']),
+    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', a5],
     { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < total; f += passo) {
     await desenhar(f / fps);

@@ -513,5 +513,6 @@
  "imagens": {
   "jardim": "fotos/jardim.png"
  },
- "ajuste_cor": "eq=contrast=1.10:saturation=1.22:gamma=0.94"
+ "hdr": true,
+ "musicaEstilo": "engracada"
 }
