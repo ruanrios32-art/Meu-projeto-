@@ -21,3 +21,8 @@
 | Cachapa simples | presunto, mussarela, bacon, requeijão cremoso e tomate | 20,00 |
 | Cachapa completa frango | filé de peito desfiado, presunto, mussarela, bacon, requeijão cremoso e tomate | 25,00 |
 | Cachapa completa carne de sol | carne de sol desfiada, presunto, mussarela, bacon, requeijão cremoso e tomate | 25,00 |
+
+## 4. Curau (fotos em fotos-recebidas/04-curau)
+| Item | Preço |
+|---|---|
+| Curau (com canela) | 8,00 |
