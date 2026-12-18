@@ -45,16 +45,21 @@ const url = p => 'file://' + path.resolve(p);
   const { spawnSync: ss0 } = require('child_process');
   const musWav = a5.replace(/\.mp4$/, '') + '-musica.wav';
   const semente = R.musicaSemente ?? (parseInt((path.basename(a5).match(/\d+/) || ['1'])[0]) || 1);
-  require('child_process').execFileSync('python3', [path.join(__dirname, 'musica.py'), String(R.duracao), musWav, String(semente), R.musicaEstilo || 'suave'], { stdio: 'inherit' });
+  // R.semMusica: o áudio de entrada já é uma música (jingle) — não gera trilha e mantém estéreo
+  if (!R.semMusica) require('child_process').execFileSync('python3', [path.join(__dirname, 'musica.py'), String(R.duracao), musWav, String(semente), R.musicaEstilo || 'suave'], { stdio: 'inherit' });
   const lufs = f => parseFloat(([...(ss0('ffmpeg', ['-v', 'info', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g))].pop() || [0, '-20'])[1]);
-  const musGanho = (lufs(a4) - (R.musicaAbaixo ?? 10)) - lufs(musWav);
+  const musGanho = R.semMusica ? 0 : (lufs(a4) - (R.musicaAbaixo ?? 10)) - lufs(musWav);
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fpsOut), '-c:v', 'mjpeg', '-i', '-',
-    '-i', a4, '-i', sfxWav, '-i', musWav, '-filter_complex',
+    '-i', a4, '-i', sfxWav, ...(R.semMusica ? [] : ['-i', musWav]), '-filter_complex',
+    (R.semMusica ?
+    `[1:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:${R.duracao}[voz];` +
+    `[2:a]volume=${sfxVol},aformat=channel_layouts=stereo,atrim=0:${R.duracao}[sfx];` +
+    `[voz][sfx]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-12.5:TP=-1.5:LRA=11[a]` :
     `[1:a]aresample=48000,aformat=channel_layouts=mono,apad,atrim=0:${R.duracao},asplit[voz][vsc];` +
     `[2:a]volume=${sfxVol},atrim=0:${R.duracao}[sfx];` +
     `[3:a]volume=${musGanho.toFixed(2)}dB,aformat=channel_layouts=mono,atrim=0:${R.duracao}[mus0];` +
     `[mus0][vsc]sidechaincompress=threshold=0.03:ratio=2:attack=40:release=700:makeup=1[mus];` +
-    `[voz][sfx][mus]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-12.5:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]` +
+    `[voz][sfx][mus]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-12.5:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]`) +
     (previa ? ';[0:v]scale=540:960[v]' : (R.hdr ? ';[0:v]scale=out_color_matrix=bt2020:out_range=tv,format=yuv420p10le[v]' : ';[0:v]null[v]')),
     '-map', '[v]', '-map', '[a]',
     // HDR (HLG, igual ao iPhone): os quadros já vêm com os valores HLG; só codifica e marca como HDR
