@@ -101,8 +101,8 @@ img.cut{position:absolute;filter:drop-shadow(0 50px 45px rgba(0,0,0,.45))}
   <div class="word" style="left:150px;top:300px">QUENTINHA</div>
   <div class="sub" style="left:180px;top:760px">saindo da panela agora</div>
   <div class="abs pop" style="left:185px;top:1000px;font-weight:600;font-style:italic;font-size:84px;color:var(--folha2)">feita na hora, com milho fresco</div>
-  <div class="badge" id="c1badge" style="left:180px;top:1300px;width:640px;height:640px;background:var(--amarelo);color:var(--verde)"><div class="a" style="font-size:78px">pamonha</div><div class="a" style="font-size:58px;font-weight:700;margin-top:6px">a partir de</div><div class="v" style="font-size:300px"><small>R$</small>14</div></div>
-  <div class="abs anton" id="c1sab" style="left:880px;top:1470px;font-size:132px;line-height:1.02;color:var(--creme)">SAL · DOCE<br><span style="color:var(--amarelo)">À MODA</span> · CARNE SECA<br>FRANGO</div>
+  <div class="badge" id="c1badge" style="left:180px;top:1300px;width:640px;height:640px;background:var(--amarelo);color:var(--verde)"><div class="a" style="font-size:72px">pamonha</div><div class="a" style="font-size:62px;font-weight:700;margin-top:6px">sal ou doce</div><div class="v" style="font-size:300px"><small>R$</small>14</div></div>
+  <div class="abs" id="c1sab" style="left:900px;top:1440px"><div class="anton" style="font-size:210px;color:var(--amarelo)">SAL OU DOCE</div><div class="pop" style="font-weight:700;font-size:84px;color:var(--creme);margin-top:14px">com queijo</div><div class="pop" style="font-weight:600;font-style:italic;font-size:64px;color:var(--folha2);margin-top:22px">veja todos os sabores a seguir ➜</div></div>
 </section>
 
 <!-- ============ 3. BOARD PAMONHAS ============ -->
@@ -183,6 +183,26 @@ img.cut{position:absolute;filter:drop-shadow(0 50px 45px rgba(0,0,0,.45))}
   </div>
 </section>
 
+<!-- ============ BALCÃO ============ -->
+<section class="scene tx txd" id="sBal" style="background:radial-gradient(ellipse at 50% 45%,#3f9a3a 0%,#246b22 45%,#0f2b0c 100%)">
+  <div class="abs" id="balRays" style="left:420px;top:-420px;width:3000px;height:3000px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0deg 7deg,rgba(255,255,255,0) 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 62%);mask:radial-gradient(circle,#000 0%,transparent 62%)"></div>
+  <div class="abs" id="balPanel" style="left:360px;top:470px;width:3120px;height:1260px;border-radius:70px;background:linear-gradient(180deg,#3aa046,#2a8a35);box-shadow:0 50px 100px rgba(0,0,0,.45),inset 0 0 0 22px #fff,inset 0 0 0 34px #2a8a35,inset 0 0 0 40px rgba(255,255,255,.35);overflow:hidden">
+    <div class="abs" id="balShine" style="top:-200px;width:500px;height:1700px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-20deg)"></div>
+    <div class="abs pop" id="balL1" style="left:0;right:0;top:130px;text-align:center;font-weight:800;font-size:220px;line-height:1;color:#fff;white-space:nowrap">Atendimento e Retirada</div>
+    <div class="abs anton" id="balL2" style="left:0;right:0;top:500px;text-align:center;font-size:560px;line-height:1;color:var(--amarelo);text-shadow:0 18px 0 #1d6a26,0 30px 60px rgba(0,0,0,.35);white-space:nowrap">NO BALCÃO</div>
+    <img src="assets/foto/avatar.png" id="balLogo" style="position:absolute;left:90px;bottom:80px;width:210px;height:210px;border-radius:50%;box-shadow:0 0 0 8px #fff">
+  </div>
+  <div class="abs" id="balBell" style="left:1700px;top:120px;width:440px;height:440px;border-radius:50%;background:var(--amarelo);box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 0 14px #fff">
+    <svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><g id="bellG" style="transform-origin:100px 150px">
+      <rect x="88" y="44" width="24" height="14" rx="5" fill="#1f4d1a"/><circle cx="100" cy="40" r="10" fill="#1f4d1a"/>
+      <path d="M40 140 C 40 90, 65 58, 100 58 C 135 58, 160 90, 160 140 Z" fill="#1f4d1a"/>
+      <path d="M62 120 C 64 98, 76 82, 94 76" stroke="#7ab32e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <rect x="26" y="140" width="148" height="18" rx="9" fill="#1f4d1a"/></g>
+      <g id="bellDing" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><path d="M28 60 Q 14 80 22 104"/><path d="M8 48 Q -10 80 4 116"/><path d="M172 60 Q 186 80 178 104"/><path d="M192 48 Q 210 80 196 116"/></g></svg>
+  </div>
+  <div class="abs brush" id="balSub" style="left:0;right:0;top:1800px;text-align:center;font-size:150px;color:var(--creme);text-shadow:0 8px 30px rgba(0,0,0,.4)">Venha até o balcão fazer e retirar seu pedido!</div>
+</section>
+
 <!-- ============ 7. CLOSE BOLINHO ============ -->
 <section class="scene tx txd" id="sC3" style="background:radial-gradient(ellipse at 80% 50%,#2e6a22,#12330f 80%)">
   <div class="close-img" style="left:0;width:1720px"><img src="assets/foto/hd/bolinho-close.jpg" style="object-position:50% 50%"></div>
@@ -241,7 +261,7 @@ img.cut{position:absolute;filter:drop-shadow(0 50px 45px rgba(0,0,0,.45))}
   <div class="col q bgc tx txl" style="left:1280px;width:1280px">
     <div class="abs anton qt" style="left:0;right:0;top:120px;text-align:center;font-size:196px;color:var(--verde)">REFRIGERANTE</div>
     <div class="abs brush qs" style="left:0;right:0;top:390px;text-align:center;font-size:140px;color:#c98a00">geladinho</div>
-    <img class="cut qi" src="assets/cut/refri.webp" style="left:250px;top:600px;width:780px">
+    <div class="qi" id="balde" style="position:absolute;left:140px;top:500px;width:1000px;height:1180px"></div>
     <div class="madeira"></div>
     <div class="abs anton qp" id="pRefri" style="left:0;right:0;top:1680px;text-align:center;font-size:250px;color:var(--amarelo)"></div>
   </div>
@@ -273,7 +293,7 @@ img.cut{position:absolute;filter:drop-shadow(0 50px 45px rgba(0,0,0,.45))}
 
 <!-- ============ 11. ENCERRAMENTO ============ -->
 <section class="scene" id="sOut" style="background:transparent;z-index:2">
-  <div class="abs pill" id="outT1" style="left:50%;top:1800px;background:var(--amarelo);color:var(--verde);font-size:96px">Faça seu pedido no balcão! · @pamonhagodoi</div>
+  <div class="abs pill" id="outT1" style="left:50%;top:1800px;background:var(--amarelo);color:var(--verde);font-size:96px">Atendimento e retirada no balcão! · @pamonhagodoi</div>
   <div id="ticker"><div id="tick"></div></div>
 </section>
 
@@ -304,14 +324,14 @@ const CACHAPA=[
  ["Completa Carne de Sol","carne de sol desfiada + presunto, mussarela, bacon, requeijão e tomate","25,00"],
 ];
 const BEBIDAS={pCafe:"CONSULTE",pRefri:"CONSULTE",pSuco:"CONSULTE"}; // ex.: "R$ 5,00"
-const TICKER="PEÇA NO BALCÃO <b>•</b> ACEITAMOS PIX E CARTÃO <b>•</b> O MELHOR DO MILHO PARA VOCÊ <b>•</b> JESUS TE AMA <b>•</b> ";
+const TICKER="ATENDIMENTO E RETIRADA NO BALCÃO <b>•</b> ACEITAMOS PIX E CARTÃO <b>•</b> O MELHOR DO MILHO PARA VOCÊ <b>•</b> JESUS TE AMA <b>•</b> ";
 /* ===================================================================== */
 
 const FPS=30;
-const SCENES=[["sIntro",0,8],["sC1",8,14],["sB1",14,25],["sC2",25,35],["sB2",35,45],["sB5",45,55],["sC3",55,60],["sB3",60,70],["sB4",70,78],["sIG",78,118],["sOut",118,124]];
-const DUR=124;
+const SCENES=[["sIntro",0,8],["sC1",8,14],["sB1",14,25],["sC2",25,35],["sB2",35,45],["sB5",45,55],["sBal",55,62],["sC3",62,67],["sB3",67,77],["sB4",77,85],["sIG",85,125],["sOut",125,131]];
+const DUR=131;
 // tipo de transição em cada corte
-const TRANS={8:"iris",14:"bars",25:"diag",35:"iris",45:"bars",55:"diag",60:"iris",70:"bars",78:"diag",118:"iris",0:"bars",124:"bars"};
+const TRANS={8:"iris",14:"bars",25:"diag",35:"iris",45:"bars",55:"diag",62:"iris",67:"bars",77:"diag",85:"bars",125:"iris",0:"bars",131:"bars"};
 
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -363,6 +383,32 @@ $("tick").innerHTML=TICKER.repeat(5);
   $("cornMini").innerHTML=h.replace(/<defs>[\s\S]*?<\/defs>/,"").replace(/<g clip-path[\s\S]*?<\/g>/,"").replace(/fill="#[0-9a-f]{6}"/g,'fill="#1f4d1a"').replace(/stroke="#[0-9a-f]{6}"/g,'stroke="#1f4d1a"').replace(/id="[^"]+"/g,"").replace(/class="kern"/g,"");
 })();
 const KERNS=[...document.querySelectorAll("#corn .kern")];
+
+/* ---------- balde de gelo com Coca ---------- */
+const CANS=[],ICEGL=[];
+(function(){
+  const B=$("balde");
+  function ice(n,seed,x0,x1,y0,y1,sz){let h="";for(let i=0;i<n;i++){const k=seed+i*7;const x=L(x0,x1,rnd(k)),y=L(y0,y1,rnd(k+1)),w=sz*(.75+.5*rnd(k+2)),r=(rnd(k+3)-.5)*70;
+    h+=`<g transform="translate(${x.toFixed(0)},${y.toFixed(0)}) rotate(${r.toFixed(0)})"><rect x="${-w/2}" y="${-w/2}" width="${w}" height="${w*.9}" rx="${w*.18}" fill="url(#iceG)" stroke="rgba(255,255,255,.95)" stroke-width="5" filter="url(#iceSh)"/><rect x="${-w*.34}" y="${-w*.36}" width="${w*.36}" height="${w*.14}" rx="${w*.07}" fill="#fff" opacity=".75"/><path d="M${-w*.3} ${w*.25} L${w*.28} ${-w*.05}" stroke="rgba(120,180,220,.5)" stroke-width="4"/></g>`}return h}
+  const defs=`<defs><linearGradient id="iceG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".97"/><stop offset=".5" stop-color="#d9f0fc" stop-opacity=".88"/><stop offset="1" stop-color="#9fd0ef" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#5e6870"/><stop offset=".12" stop-color="#b9c3cb"/><stop offset=".3" stop-color="#f4f8fb"/><stop offset=".45" stop-color="#a7b1ba"/><stop offset=".62" stop-color="#e3e9ee"/><stop offset=".85" stop-color="#8b959e"/><stop offset="1" stop-color="#4e575e"/></linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b545b"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient>
+    <filter id="iceSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2a5a7a" flood-opacity=".35"/></filter></defs>`;
+  // fundo do balde (parede interna) + gelo de trás
+  let back=`<svg viewBox="0 0 1000 1180" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">${defs}<ellipse cx="500" cy="560" rx="470" ry="90" fill="url(#inner)"/>${ice(26,11,90,910,420,560,120)}</svg>`;
+  let cans="";[[200,90,-14],[395,40,2],[590,90,15]].forEach(([x,y,r],i)=>{cans+=`<img class="can" src="assets/cut/lata-coca.webp" style="position:absolute;left:0;top:0;width:210px;transform-origin:105px 500px;filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))">`;});
+  let front=`<svg viewBox="0 0 1000 1180" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">${ice(30,503,60,940,500,620,130)}
+    <path d="M30 560 L110 1120 Q500 1190 890 1120 L970 560 Q500 680 30 560 Z" fill="url(#metal)"/>
+    <path d="M60 760 Q500 860 940 760" stroke="rgba(60,70,78,.55)" stroke-width="14" fill="none"/><path d="M60 780 Q500 880 940 780" stroke="rgba(255,255,255,.55)" stroke-width="6" fill="none"/>
+    <path d="M85 960 Q500 1050 915 960" stroke="rgba(60,70,78,.55)" stroke-width="14" fill="none"/><path d="M85 980 Q500 1070 915 980" stroke="rgba(255,255,255,.55)" stroke-width="6" fill="none"/>
+    <path d="M22 560 Q500 690 978 560" stroke="#dfe6ec" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M22 556 Q500 684 978 556" stroke="#fff" stroke-width="8" fill="none" opacity=".8"/>
+    <path d="M20 600 q -60 30 -40 120" stroke="#8b959e" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M980 600 q 60 30 40 120" stroke="#8b959e" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <g fill="#fff">${[...Array(10)].map((_,i)=>`<circle class="icegl" cx="${L(120,880,rnd(900+i))}" cy="${L(470,640,rnd(950+i))}" r="${10+rnd(990+i)*10}" opacity="0"/>`).join("")}</g>
+    ${[...Array(14)].map((_,i)=>`<ellipse cx="${L(150,850,rnd(300+i))}" cy="${L(650,1100,rnd(340+i))}" rx="${5+rnd(380+i)*5}" ry="${7+rnd(400+i)*7}" fill="rgba(255,255,255,.75)"/>`).join("")}</svg>`;
+  B.innerHTML=back+cans+front;
+  [...B.querySelectorAll(".can")].forEach((el,i)=>{const p=[[200,90,-14],[395,40,2],[590,90,15]][i];CANS.push({el,x:p[0],y:p[1],r:p[2]})});
+  ICEGL.push(...B.querySelectorAll(".icegl"));
+})();
 
 /* ---------- efeitos: vapor, grãos, brilhos, corações ---------- */
 const sc=$("steam").getContext("2d"), pc=$("parts").getContext("2d");
@@ -545,7 +591,25 @@ function quad(sec,lt,t0=0){
   });
 }
 function sB3(lt){GRAIN=.45;DUST=.2;quad($("sB3"),lt);steam(480,700,560,.8);steam(1440,760,500,.5);}
-function sB4(lt){GRAIN=0;DUST=.25;quad($("sB4"),lt);steam(560,860,420,1.1);}
+function sB4(lt){GRAIN=0;DUST=.25;quad($("sB4"),lt);steam(560,860,420,1.1);
+  CANS.forEach((c,i)=>{c.el.style.transform=`translate(${c.x}px,${c.y+Math.sin(lt*2+i*1.7)*10}px) rotate(${c.r+Math.sin(lt*1.4+i)*1.5}deg)`});
+  ICEGL.forEach((g,i)=>{g.style.opacity=Math.max(0,Math.sin(lt*2.4+i*2.1))**6});
+  if(lt>1)steam(1920,1080,700,.35);}
+function sBal(lt){
+  DUST=.6;GRAIN=.25;
+  $("balRays").style.transform=`rotate(${lt*6}deg)`;
+  const pp=P(lt,.15,.8);tf($("balPanel"),{s:L(.6,1,back(pp))*(1+.008*Math.sin(lt*2.5)),o:clamp(pp*2)});
+  const p1=P(lt,.6,1.1);tf($("balL1"),{y:L(-120,0,eo5(p1)),o:p1});
+  const p2=P(lt,1.05,1.45);tf($("balL2"),{s:L(2.2,1,eo5(p2))*(p2>=1?1+.035*Math.sin((lt-1.45)*3.4):1),o:clamp(p2*2)});
+  SHAKE=Math.max(0,1-Math.abs(lt-1.5)/.22)*12;
+  const pb=P(lt,.5,1.1),ring=((lt-1.4)%2.2)/2.2,on=lt>1.4&&ring<.25;
+  tf($("balBell"),{y:L(-700,0,back(pb))+Math.sin(lt*2)*10,o:clamp(pb*3)});
+  $("bellG").style.transform=`rotate(${on?Math.sin(ring*4*Math.PI*6)*14*(1-ring*4):0}deg)`;
+  $("bellDing").style.opacity=on?1-ring*4:0;
+  $("balShine").style.left=L(-700,3600,P((lt-1.6)%3,0,1.2))+"px";
+  const ps=P(lt,1.9,2.6);$("balSub").style.clipPath=`inset(-30% ${100-ps*100}% -30% 0)`;
+  pulse($("balLogo"),lt,1);
+}
 const IG_POS=[];
 (function(){
   const host=$("igCards");let h="";
@@ -579,7 +643,7 @@ function sOut(lt){
   const pt=P(lt,.4,.9);$("ticker").style.transform=`translateY(${L(150,0,eo(pt))}px)`;
   const tw=$("tick").scrollWidth/5;$("tick").style.transform=`translateX(${-((lt*420)%tw)}px)`;
 }
-const FN={sIntro,sC1,sB1,sC2,sB2,sB5,sC3,sB3,sB4,sIG,sOut};
+const FN={sIntro,sC1,sB1,sC2,sB2,sB5,sBal,sC3,sB3,sB4,sIG,sOut};
 
 /* ---------- transições variadas ---------- */
 const TR=$("trans");
@@ -610,7 +674,7 @@ async function render(t){
   for(const [id] of SCENES)$(id).style.display="none";
   for(const [id,a,b] of SCENES){if(t>=a&&t<b){$(id).style.display="block";FN[id](t-a);}}
   const sx=SHAKE?Math.sin(t*97)*SHAKE:0, sy=SHAKE?Math.cos(t*83)*SHAKE:0;
-  $("sIntro").style.translate=`${sx}px ${sy}px`;
+  $("sIntro").style.translate=$("sBal").style.translate=`${sx}px ${sy}px`;
   drawSteam(t);drawParts(t);transition(t);
   if(igWait.length)await Promise.all(igWait);
 }
