@@ -1,20 +1,23 @@
 # Menu Board TV 4K — Pamonha Godoi
 
-Vídeo de cardápio digital para TV: **3840 × 2160 (4K), 30 fps, 1min51s, sem som, em loop.**
+Vídeo de cardápio digital para TV: **3840 × 2160 (4K), 30 fps, 2min04s, sem som, em loop.**
 
-## Roteiro
+## Roteiro (versão 2)
 | Tempo | Cena |
 |---|---|
-| 0–7 s | Intro: círculo amarelo, milho se montando, "Pamonha Godoi" + slogan |
-| 7–13 s | Close: QUENTINHA (pamonha saindo da panela, com vapor) |
-| 13–23 s | Cardápio: Pamonhas (6 sabores) + destaque À Moda |
-| 23–33 s | Closes: GRATINADA (chica doida) e DERRETENDO (cachapa) |
-| 33–43 s | Cardápio: Chica Doida + Cachapa |
-| 43–48 s | Close: CROCANTE (bolinho frito) |
-| 48–58 s | Bolinho · Curau · Milho · Massa |
-| 58–66 s | Bebidas: café, refrigerante, suco |
-| 66–106 s | Os vídeos mais vistos do Instagram (6 vídeos, 3 × 2) |
-| 106–111 s | Encerramento com logo, "Faça seu pedido no balcão!" e letreiro |
+| 0–8 s | Intro: círculo amarelo, raios de luz, milho se montando com brilho, "Godoi" batendo com onda de choque, slogan e "Jesus te ama" |
+| 8–14 s | Close: QUENTINHA (pamonha saindo da panela, vapor) + selo "a partir de R$14" |
+| 14–25 s | Cardápio: Pamonhas (6 sabores, letras grandes) + destaque À Moda |
+| 25–35 s | Closes: GRATINADA (chica doida) e DERRETENDO (cachapa) |
+| 35–45 s | Cardápio: Chica Doida (3 sabores) |
+| 45–55 s | Cardápio: Cachapa (3 opções) |
+| 55–60 s | Close: CROCANTE (bolinho frito) |
+| 60–70 s | Bolinho · Curau · Milho · Massa, preços em faixa de madeira |
+| 70–78 s | Bebidas: café, refrigerante, suco |
+| 78–118 s | Os vídeos mais vistos do Instagram (6 vídeos, 3 × 2) |
+| 118–124 s | Encerramento com logo, "Faça seu pedido no balcão!" e letreiro |
+
+Transições variadas (íris, barras e faixa diagonal). Fundos com textura de palha; fotos ampliadas com IA (Real-ESRGAN) em `assets/foto/hd/`.
 
 ## Editar
 - Preços e itens: topo do `<script>` em `index.html` (`PAMONHAS`, `CHICA`, `CACHAPA`, `BEBIDAS`, `TICKER`).
