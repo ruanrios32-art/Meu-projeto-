@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Chocotins Kids — intro</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../fonts/lilita-one-latin-400-normal.woff2)}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(../fonts/baloo-2-latin-800-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+svg{display:block}
+</style></head><body>
+<svg id="tela" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../personagens/personagens.js"></script>
+<script>
+// Intro animada CHOCOTINS KIDS — ?v=1 vertical 1080x1920, senão 1920x1080. window.frame(t), DURACAO.
+const VERT = /[?&]v=1/.test(location.search);
+const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080;
+const tela = document.getElementById('tela');
+tela.setAttribute('width', W); tela.setAttribute('height', H); tela.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const C = COR;
+const DURACAO = 6.6;
+
+// ---------- utilidades de tempo ----------
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = p => { p = clamp(p); return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+const back = p => { p = clamp(p); const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const quica = p => { p = clamp(p); const n = 7.5625, d = 2.75;
+  if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75;
+  if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const pop = (t, t0, d = .5) => back(prog(t, t0, d));
+const em = (px, py, s, inner, extra = '') => `<g transform="translate(${px},${py}) ${extra} scale(${Math.max(s, 0.0001)}) translate(${-px},${-py})">${inner}</g>`;
+
+// ---------- EVENTOS (o mixar-intro.py usa os mesmos tempos) ----------
+const EV = { iris: 0, sol: .25, nuvens: .5, choc: .7, cacau: .95, cruz: 1.1, folhas: 1.2, placa: 1.35,
+  letras: 1.75, passoLetra: .075, kids: 2.55, passoKids: .09, biblia: 3.05, brilhos: 3.25, slogan: 3.45, pisca: 4.2, fecha: 5.85 };
+
+// ---------- peças da logo (mesmas da logo oficial) ----------
+const nuvem = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})">
+  <path d="M-110,30 C-130,30 -136,-6 -108,-12 C-110,-48 -60,-60 -40,-34 C-26,-74 40,-74 52,-30 C80,-46 120,-26 108,6 C134,10 130,32 110,30 Z" fill="#fff" stroke="${C.linha}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-90,22 C-40,30 40,30 100,22" fill="none" stroke="#BFE7FF" stroke-width="10" stroke-linecap="round"/></g>`;
+const folha = (x, y, r, s, cor = '#3FAE4A') => `<g transform="translate(${x},${y}) rotate(${r}) scale(${Math.max(s, .0001)})">
+  <path d="M0,0 C30,-70 120,-80 170,-40 C130,20 50,40 0,0Z" fill="${cor}" stroke="${C.linha}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M10,-4 C60,-30 110,-40 160,-40" fill="none" stroke="#2C8A36" stroke-width="6" stroke-linecap="round"/>
+  <path d="M30,-30 C60,-60 100,-62 130,-56" fill="none" stroke="#8FE08A" stroke-width="7" stroke-linecap="round" opacity=".8"/></g>`;
+const pata = (x, y, s, r = 0) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" fill="${C.marrom2}" stroke="${C.chocoEsc}" stroke-width="4">
+  <ellipse cx="0" cy="10" rx="22" ry="18"/><ellipse cx="-24" cy="-14" rx="9" ry="11"/><ellipse cx="-8" cy="-26" rx="9" ry="11"/><ellipse cx="9" cy="-26" rx="9" ry="11"/><ellipse cx="25" cy="-14" rx="9" ry="11"/></g>`;
+const veios = (pts, cor) => pts.map(d => `<path d="${d}" fill="none" stroke="${cor}" stroke-width="6" stroke-linecap="round" opacity=".55"/>`).join('');
+const cruz = (r) => `<g transform="translate(1160,250) rotate(${r})">
+  <rect x="-34" y="-150" width="68" height="330" rx="12" fill="${C.capiClaro}" stroke="${C.linha}" stroke-width="8"/>
+  <rect x="-120" y="-80" width="240" height="66" rx="12" fill="${C.capiClaro}" stroke="${C.linha}" stroke-width="8"/>
+  <rect x="-34" y="-80" width="68" height="66" fill="${C.capiClaro}"/>
+  ${veios(['M-14,-130 v60', 'M14,0 v150', 'M-100,-56 h50', 'M50,-36 h50'], C.marrom2)}
+  <path d="M-22,-138 v40 M-108,-68 h40" stroke="#F3C48C" stroke-width="7" stroke-linecap="round"/></g>`;
+const placaGrande = `
+  <path d="M300,560 C300,520 340,500 400,505 C600,490 1000,490 1200,505 C1262,500 1302,520 1300,562 L1290,720 C1288,758 1250,772 1200,768 C1000,780 600,780 400,768 C350,772 312,758 310,720 Z" fill="${C.choco}" stroke="${C.linha}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M320,560 C330,530 360,522 400,524 C600,510 1000,510 1200,524 C1240,522 1272,532 1280,560" fill="none" stroke="${C.marrom2}" stroke-width="12" stroke-linecap="round"/>
+  ${veios(['M340,620 C420,610 470,630 540,618', 'M1060,640 C1120,628 1180,650 1260,636', 'M360,710 C420,700 480,716 520,706', 'M1100,724 C1160,716 1220,728 1260,716'], C.chocoEsc)}
+  <ellipse cx="925" cy="512" rx="30" ry="22" fill="${C.capiEsc}" stroke="${C.linha}" stroke-width="7"/><path d="M913,520 v-8 M925,522 v-8 M937,520 v-8" stroke="${C.linha}" stroke-width="4" stroke-linecap="round"/>`;
+const placaKids = `
+  <path d="M460,742 C460,722 480,712 510,714 C700,704 900,704 1090,714 C1120,712 1140,722 1140,742 L1136,856 C1136,878 1118,890 1090,888 C900,898 700,898 510,888 C482,890 464,878 464,856 Z" fill="${C.capiClaro}" stroke="${C.linha}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M480,744 C490,728 500,726 520,728 C700,718 900,718 1080,728 C1100,726 1112,730 1120,744" fill="none" stroke="#F0C48A" stroke-width="10" stroke-linecap="round"/>
+  ${veios(['M490,800 C520,794 540,806 570,798', 'M1030,850 C1060,842 1090,856 1110,846'], C.marrom2)}
+  ${pata(548, 812, 1.25, -12)}${pata(1052, 812, 1.25, 12)}`;
+const biblia = (raio) => `<g transform="translate(800,972)">
+  <g opacity="${raio}"><path d="M-150,-10 L-170,-36 M150,-10 L170,-36 M-120,-50 L-128,-80 M120,-50 L128,-80" stroke="${C.dourado}" stroke-width="10" stroke-linecap="round"/></g>
+  <path d="M-140,-40 C-90,-62 -30,-56 0,-34 C30,-56 90,-62 140,-40 L140,52 C90,34 30,40 0,58 C-30,40 -90,34 -140,52Z" fill="${C.choco}" stroke="${C.linha}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M-126,-44 C-80,-60 -30,-54 0,-34 L0,46 C-30,28 -80,24 -126,38Z" fill="#FFF8EA" stroke="${C.linha}" stroke-width="6"/>
+  <path d="M126,-44 C80,-60 30,-54 0,-34 L0,46 C30,28 80,24 126,38Z" fill="#FFF8EA" stroke="${C.linha}" stroke-width="6"/>
+  <path d="M-64,-36 v52 M-86,-16 h44" stroke="${C.marrom2}" stroke-width="12" stroke-linecap="round"/>
+  ${[-26, -10, 6].map(y => `<path d="M24,${y} C50,${y - 8} 80,${y - 8} 108,${y - 4}" stroke="#D8C7A8" stroke-width="5" stroke-linecap="round" fill="none"/>`).join('')}
+  <path d="M-6,40 l0,62 l12,-12 l12,12 l0,-62z" fill="#E0483E" stroke="${C.linha}" stroke-width="5" stroke-linejoin="round"/></g>`;
+
+// letras que caem quicando: dy relativo por tspan
+function tspans(txt, t, t0, passo, altura) {
+  let ant = 0, s = '';
+  [...txt].forEach((ch, i) => {
+    const p = prog(t, t0 + i * passo, .5), off = -altura * (1 - quica(p));
+    s += `<tspan dy="${(off - ant).toFixed(2)}" fill-opacity="${p > 0 ? 1 : 0}" stroke-opacity="${p > 0 ? 1 : 0}">${ch}</tspan>`; ant = off;
+  });
+  return s;
+}
+const camadas = (conteudo) => `<g transform="translate(0,12)">${conteudo(C.chocoEsc, C.linha, 44)}</g>${conteudo(C.linha, C.linha, 44)}${conteudo(C.choco, C.choco, 26)}`;
+const chocotinsTxt = (t) => (fill, stroke, sw) => `<text font-family="Lilita One" font-size="205" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" text-anchor="middle"><textPath href="#arco" startOffset="50%" textLength="960" lengthAdjust="spacingAndGlyphs">${tspans('CHOCOTINS', t, EV.letras, EV.passoLetra, 420)}</textPath></text>`;
+const kidsTxt = (t) => (fill, stroke, sw) => `<text x="800" y="868" font-family="Lilita One" font-size="182" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" text-anchor="middle" textLength="400" lengthAdjust="spacingAndGlyphs">${tspans('KIDS', t, EV.kids, EV.passoKids, 220)}</text>`;
+
+const DEFS = `<defs>
+  <radialGradient id="sol" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFE780"/><stop offset=".55" stop-color="#FFC928"/><stop offset="1" stop-color="#FF9A1F"/></radialGradient>
+  <linearGradient id="creme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#F5E5C9"/></linearGradient>
+  <linearGradient id="verdeTxt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FE0B2"/><stop offset="1" stop-color="#03BB85"/></linearGradient>
+  <radialGradient id="fundo" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#FFF6DD"/><stop offset="1" stop-color="#FFD978"/></radialGradient>
+  <path id="arco" d="M290,700 Q800,600 1310,700"/>
+  <filter id="adesivo" x="-10%" y="-10%" width="120%" height="120%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="g1"/><feComponentTransfer in="g1" result="d1"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+    <feFlood flood-color="#FFFFFF"/><feComposite in2="d1" operator="in" result="branco"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="g2"/><feComponentTransfer in="g2" result="d2"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+    <feFlood flood-color="#03BB85"/><feComposite in2="d2" operator="in" result="verde"/>
+    <feGaussianBlur in="d1" stdDeviation="10" result="b"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="b" operator="in"/><feOffset dy="12" result="sombra"/>
+    <feMerge><feMergeNode in="sombra"/><feMergeNode in="branco"/><feMergeNode in="verde"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>`;
+
+// estrelinha de brilho
+const estrela = (x, y, s, r = 0, cor = '#FFFFFF') => `<g transform="translate(${x},${y}) rotate(${r}) scale(${Math.max(s, .0001)})"><path d="M0,-40 C6,-8 8,-6 40,0 C8,6 6,8 0,40 C-6,8 -8,6 -40,0 C-8,-6 -6,-8 0,-40Z" fill="${cor}" stroke="${C.linha}" stroke-width="5" stroke-linejoin="round"/></g>`;
+
+function arteLogo(t) {
+  const sol = pop(t, EV.sol, .6);
+  const nuvE = -700 * (1 - ease(prog(t, EV.nuvens, .7))), nuvD = 700 * (1 - ease(prog(t, EV.nuvens + .1, .7)));
+  const flut = Math.sin(t * 2.2) * 8;
+  const choc = back(prog(t, EV.choc, .6)), chocY = 520 * (1 - choc);
+  const aceno = t > EV.slogan ? Math.sin((t - EV.slogan) * 9) * 14 : 0;
+  const cac = back(prog(t, EV.cacau, .55)), cacY = 420 * (1 - cac);
+  const piscando = t > EV.pisca && t < EV.pisca + .55;
+  const cr = pop(t, EV.cruz, .55), crR = 7 + Math.sin(prog(t, EV.cruz, 1.2) * 18) * 14 * (1 - prog(t, EV.cruz, 1.2));
+  const fo = (i) => back(prog(t, EV.folhas + i * .06, .45));
+  const pl = prog(t, EV.placa, .6), plY = -1100 * (1 - quica(pl)), squash = pl >= 1 ? 1 : 1;
+  const pk = pop(t, EV.kids - .2, .45);
+  const bi = pop(t, EV.biblia, .5), raio = prog(t, EV.biblia + .25, .3);
+  return `
+  <g filter="url(#adesivo)">
+   ${em(800, 470, sol, `<circle cx="800" cy="470" r="345" fill="url(#sol)" stroke="${C.linha}" stroke-width="10"/>
+     <path d="M560,250 C620,190 700,160 780,156" fill="none" stroke="#FFF3B0" stroke-width="18" stroke-linecap="round" opacity=".8"/>`)}
+   <g transform="translate(${nuvE},${flut})">${nuvem(430, 360, 1.15)}</g><g transform="translate(${nuvD},${-flut})">${nuvem(1210, 400, 1.0)}</g>
+   ${em(1160, 420, cr, cruz(crR))}
+   ${folha(420, 560, 200, 1.05 * fo(0))}${folha(400, 640, 160, .9 * fo(1), '#52BF4F')}${folha(1180, 560, -20, 1.05 * fo(2))}${folha(1200, 640, 20, .9 * fo(3), '#52BF4F')}
+   <g transform="translate(490,${-10 + chocY}) scale(1.12)">${choc > 0.001 ? Chocotins({ pose: 'frente', ajuste: { bE: [195 + aceno * .4, 235 + aceno], bD: [-25, -65] }, expr: { boca: t > EV.slogan ? 'risada' : 'aberta', sobr: 'alta', olhar: [0.3, 0], olhos: t > EV.pisca + 1.0 && t < EV.pisca + 1.15 ? 'fechado' : 'aberto' } }) : ''}</g>
+   <g transform="translate(850,${215 + cacY}) scale(1.12)">${cac > 0.001 ? Cacau({ expr: piscando ? 'piscando' : (t > EV.slogan ? 'feliz' : 'animado') }) : ''}</g>
+   <g transform="translate(0,${plY})">${placaGrande}
+     ${camadas(chocotinsTxt(t))}${chocotinsTxt(t)('url(#creme)', 'none', 0)}</g>
+   ${em(800, 800, pk, `${placaKids}${camadas(kidsTxt(t))}${kidsTxt(t)('url(#verdeTxt)', 'none', 0)}`)}
+   ${em(800, 972, bi, biblia(raio))}
+  </g>`;
+}
+
+function fundo(t) {
+  const cx = W / 2, cy = H * .45, R = Math.max(W, H) * 1.2, giro = t * 14;
+  let s = `<rect width="${W}" height="${H}" fill="url(#fundo)"/>`;
+  for (let i = 0; i < 24; i++) {
+    const a0 = (i * 15 + giro) * Math.PI / 180, a1 = ((i + .5) * 15 + giro) * Math.PI / 180;
+    s += `<path d="M${cx},${cy} L${cx + Math.cos(a0) * R},${cy + Math.sin(a0) * R} L${cx + Math.cos(a1) * R},${cy + Math.sin(a1) * R}Z" fill="#FFFFFF" opacity=".33"/>`;
+  }
+  // bolinhas e estrelinhas flutuando
+  for (let i = 0; i < 16; i++) {
+    const x = (i * 337 + 90) % W, y = ((i * 211 + 140) % H) - ((t * 40 * (1 + i % 3)) % 60);
+    const cor = [C.verde, C.dourado, '#FF8FA3', '#7CC7FF'][i % 4], k = pop(t, .3 + (i % 8) * .08, .5);
+    s += i % 2 ? `<circle cx="${x}" cy="${y}" r="${(10 + (i % 3) * 5) * k}" fill="${cor}" opacity=".75"/>` : estrela(x, y, .45 * k, t * 40 + i * 20, cor);
+  }
+  return s;
+}
+
+function brilhos(t) {
+  const pts = [[330, 300], [1300, 260], [260, 820], [1350, 800], [800, 120], [560, 1040], [1060, 1050]];
+  return pts.map(([x, y], i) => {
+    const p = prog(t, EV.brilhos + i * .09, .6), s = Math.sin(p * Math.PI) * (.9 + .3 * (i % 2));
+    const tw = t > EV.brilhos + 1.2 ? (Math.sin(t * 5 + i * 1.7) * .5 + .5) * .7 : 0;
+    return estrela(x, y, Math.max(s, tw), t * 90 + i * 30, i % 2 ? '#FFFFFF' : C.dourado);
+  }).join('');
+}
+
+function slogan(t) {
+  const p = prog(t, EV.slogan, .5), k = back(p);
+  if (p <= 0) return '';
+  const st = (x, y, txt, fs) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Lilita One" font-size="${fs}" fill="#FFF8E7" stroke="${C.linha}" stroke-width="${fs * .2}" paint-order="stroke" stroke-linejoin="round">${txt}</text>`;
+  if (VERT) return em(540, 1480, k, `<rect x="90" y="1370" width="900" height="210" rx="105" fill="${C.verde}" stroke="${C.linha}" stroke-width="10"/>
+    ${st(540, 1460, 'Pequenos corações,', 68)}${st(540, 1545, 'grandes aventuras com Deus!', 62)}`);
+  return em(960, 990, k, `<rect x="420" y="935" width="1080" height="104" rx="52" fill="${C.verde}" stroke="${C.linha}" stroke-width="9"/>
+    ${st(960, 1006, 'Pequenos corações, grandes aventuras com Deus!', 50)}`);
+}
+
+function iris(t) {
+  const cx = W / 2, cy = VERT ? 840 : 462, R = Math.hypot(W, H) * .6;
+  let r = null;
+  if (t < EV.iris + .55) r = R * ease(prog(t, EV.iris, .55));
+  else if (t > EV.fecha) r = R * (1 - ease(prog(t, EV.fecha, .55)));
+  if (r === null) return '';
+  return `<path fill-rule="evenodd" fill="${C.verde}" d="M0,0 H${W} V${H} H0Z M${cx - r},${cy} a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 ${-2 * r},0Z"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.linha}" stroke-width="14"/>` + (t > EV.fecha + .55 ? `<rect width="${W}" height="${H}" fill="${C.verde}"/>` : '');
+}
+
+window.frame = function (t) {
+  // respiração geral da logo depois de montada
+  const resp = t > 3.6 ? 1 + Math.sin((t - 3.6) * 3.2) * .012 : 1;
+  const zoomFim = 1 + ease(prog(t, EV.fecha - .2, .7)) * .25;
+  const esc = (VERT ? .95 : .84) * resp * zoomFim;
+  const lx = W / 2, ly = VERT ? 840 : 462;
+  tela.innerHTML = DEFS + fundo(t) +
+    `<g transform="translate(${lx},${ly}) scale(${esc}) translate(-800,-585)">${arteLogo(t)}${brilhos(t)}</g>` +
+    slogan(t) + iris(t);
+};
+window.DURACAO = DURACAO; window.EV = EV;
+</script></body></html>
