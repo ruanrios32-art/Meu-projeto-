@@ -9,6 +9,7 @@ O jeito dos clipes de música segue `engenharia-reversa-videos/ANALISE-MUSICA-IN
 ## Personagens
 
 ### Chocotins (protagonista)
+- **Nas histórias ele é chamado pelo apelido: CHOCOLATE.** "Chocotins Kids" é o nome do canal/série.
 - Menino de ~7 anos, pele morena quente, cabelo castanho-escuro cacheado e volumoso, olhos castanhos grandes, sobrancelhas marcantes, rosto redondo, cabeça grande.
 - Roupa fixa: boné verde-água **virado pra trás** (#03BB85), blusa verde-água de manga comprida com capuz, jardineira marrom chocolate (#75432C) com 2 botões dourados, capivarinha no peito, cruz dourada no bolso, barra dobrada marrom-claro, tênis creme com detalhes marrons.
 - Alegre, curioso, faz muitas perguntas, ama histórias da Bíblia, canta e dança, bondoso.
