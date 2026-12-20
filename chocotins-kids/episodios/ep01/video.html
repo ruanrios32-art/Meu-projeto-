@@ -7,6 +7,7 @@ html,body{margin:0;background:#000;overflow:hidden}
 svg{display:block}
 </style></head><body>
 <svg id="tela" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>if (/[?&]v=1/.test(location.search)) { const t = document.getElementById('tela'); t.setAttribute('width', 1080); t.setAttribute('height', 1920); t.setAttribute('viewBox', '0 0 1080 1920'); const im = document.createElement('img'); im.src = '../../logo/png/logo-chocotins-kids-transparente.png'; im.id = 'logoTopo'; im.style.cssText = 'position:absolute;left:330px;top:22px;width:420px'; document.body.appendChild(im); }</script>
 <script src="../../personagens/personagens.js"></script>
 <script src="../../personagens/elenco.js"></script>
 <script>
@@ -46,7 +47,6 @@ const TEXTO = {
 
 // shot: { id, pre, falas:[[clip, pausaDepois]], pos, dur, sfx:[[nome, tempoLocal]] }
 const ROTEIRO = [
-  { id: 'vinheta', dur: 3.6, sfx: [['plim', 0.4]] },
   { id: 'quarto1', pre: 1.7, falas: [['chocolate-01', 0.35], ['chocolate-02', 0]], pos: 1.15, sfx: [['trovao', 0.25], ['passos', -1.0]] },
   { id: 'cozinha1', pre: 0.7, falas: [['papai-01', 0.3], ['chocolate-03', 0.35], ['papai-02', 0.25], ['chocolate-04', 0.05], ['cacau-01', 0.35], ['papai-03', 0.2]], pos: 0.2 },
   { id: 'livroAbre', dur: 1.7, sfx: [['whoosh', 0.95]] },
@@ -269,9 +269,13 @@ function quebrar(txt, max = 46) {
   for (const w of ws) { if ((l + ' ' + w).trim().length > max) { linhas.push(l.trim()); l = w; } else l += ' ' + w; }
   if (l.trim()) linhas.push(l.trim()); return linhas;
 }
+const VERT = /[?&]v=1/.test(location.search);
+// foco horizontal (em coords do quadro 1920) de cada cena no formato Reels
+let FOCO_X = 960;
 function legenda() {
   const fl = FALAS.find(f => T >= f.start - 0.05 && T < f.end + 0.15);
   if (!fl) return '';
+  if (VERT) return legendaVert(fl);
   let linhas = quebrar(TEXTO[fl.clip]);
   if (linhas.length > 2) { // mostra 2 linhas por vez
     const metade = Math.ceil(linhas.length / 2), k = (T - fl.start) / (fl.end - fl.start);
@@ -489,6 +493,48 @@ const CENAS = {
 };
 
 const tela = document.getElementById('tela');
+function legendaVert(fl) {
+  let linhas = quebrar(TEXTO[fl.clip], 24);
+  if (linhas.length > 3) { // blocos de ate 3 linhas, proporcionais ao texto
+    const blocos = []; for (let i = 0; i < linhas.length; i += 3) blocos.push(linhas.slice(i, i + 3));
+    const tot = linhas.join('').length, k = (T - fl.start) / (fl.end - fl.start); let acc = 0;
+    linhas = blocos[blocos.length - 1];
+    for (const bl of blocos) { acc += bl.join('').length / tot; if (k < acc) { linhas = bl; break; } }
+  }
+  const y0 = 1740 - (linhas.length - 1) * 42;
+  return linhas.map((l, i) => `<text x="540" y="${y0 + i * 84}" text-anchor="middle" font-family="Lilita One" font-size="74" fill="#FFF8E7" stroke="${COR.linha}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">${l}</text>`).join('');
+}
+const VJ = { y: 330, s: 1.15 }; // cena ocupa y 330..1572 (1242 px), janela de 939 px da largura
+function quadroVert(cena, semLegenda) {
+  const w = 1080 / VJ.s, fx = Math.max(w / 2, Math.min(1920 - w / 2, FOCO_X));
+  const h = 1080 * VJ.s;
+  return `<rect width="1080" height="1920" fill="#2A1A10"/>${raiosV()}
+    <svg x="0" y="${VJ.y}" width="1080" height="${h}" viewBox="${fx - w / 2} 0 ${w} 1080" preserveAspectRatio="none">${cena}</svg>
+    <rect x="0" y="${VJ.y}" width="1080" height="${h}" fill="none" stroke="${COR.verde}" stroke-width="10"/>
+    ${semLegenda ? '' : legenda()}`;
+}
+function raiosV() {
+  let r = ''; const n = 18;
+  for (let i = 0; i < n; i += 2) { const a1 = (i / n) * 6.283 + T * .05, a2 = ((i + 1) / n) * 6.283 + T * .05;
+    r += `<path d="M540,960 L${540 + Math.cos(a1) * 2200},${960 + Math.sin(a1) * 2200} L${540 + Math.cos(a2) * 2200},${960 + Math.sin(a2) * 2200}Z" fill="#3A2416"/>`; }
+  return r;
+}
+function alvoFoco(id, lt) {
+  const f = c => falando(c);
+  switch (id) {
+    case 'cozinha1': return f('papai-01') || f('papai-02') || f('papai-03') ? 640 : f('cacau-01') ? 1100 : f('chocolate-03') || f('chocolate-04') ? 1060 : 820;
+    case 'cozinha2': return f('papai-04') ? 660 : 1000;
+    case 'h_palacio': return lt < 5.6 ? 640 : 1150;
+    case 'revela': { const f8 = falaDe('chocolate-08'); return f('cacau-03') || f('cacau-04') || (f('chocolate-08') && T - f8.start > 1.3) ? 1320 : 680; }
+    case 'final': return 1080;
+    default: return 960;
+  }
+}
+function focoDe(sh, lt) {
+  const T0 = T; let soma = 0, n = 0;
+  for (let k = 0; k <= 12; k++) { const tt = T0 - k * 0.06; if (tt < sh.start) break; T = tt; soma += alvoFoco(sh.id, tt - sh.start); n++; }
+  T = T0; return n ? soma / n : 960;
+}
 window.frame = function (t) {
   T = t;
   SHOT = SHOTS.find(s => t >= s.start && t < s.end) || SHOTS[SHOTS.length - 1];
@@ -496,6 +542,13 @@ window.frame = function (t) {
   let svg = DEFS + CENAS[SHOT.id](lt, SHOT);
   // fade curto de entrada nas trocas de cena da história
   if (SHOT.id.startsWith('h_') || SHOT.id.startsWith('k_')) svg += `<rect width="1920" height="1080" fill="#000" opacity="${clamp(1 - lt / .2) * .5}"/>`;
+  if (VERT && SHOT.id === 'fim') { logoTopo.style.display = 'none'; const k = back(lt / .7);
+    tela.innerHTML = DEFS + `<rect width="1080" height="1920" fill="#FFE9A8"/>${raios('#FFE9A8', '#FFF4D2', lt * 12, 540, 960)}
+      <g transform="translate(540,860) scale(${.31 * k}) translate(-1600,-1130)"><image href="../../logo/png/logo-chocotins-kids-transparente.png" width="3200" height="2260"/></g>
+      <text x="540" y="1380" text-anchor="middle" font-family="Lilita One" font-size="84" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="14" paint-order="stroke" opacity="${clamp((lt - .6) / .4)}">Até o próximo</text>
+      <text x="540" y="1480" text-anchor="middle" font-family="Lilita One" font-size="84" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="14" paint-order="stroke" opacity="${clamp((lt - .6) / .4)}">episódio!</text>
+      <rect width="1080" height="1920" fill="#000" opacity="${clamp((lt - 3.0) / .4)}"/>`; return; }
+  if (VERT) { FOCO_X = focoDe(SHOT, lt); logoTopo.style.display = SHOT.id === 'fim' ? 'none' : ''; tela.innerHTML = quadroVert(svg, SHOT.id === 'fim'); return; }
   if (SHOT.id !== 'vinheta' && SHOT.id !== 'fim') svg += legenda();
   tela.innerHTML = svg;
 };

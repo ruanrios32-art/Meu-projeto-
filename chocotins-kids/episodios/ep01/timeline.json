@@ -1,373 +1,364 @@
 {
- "total": 132.42,
+ "total": 128.82,
  "falas": [
   {
    "clip": "chocolate-01",
    "quem": "chocolate",
-   "start": 5.3,
-   "end": 7.199999999999999,
+   "start": 1.7,
+   "end": 3.5999999999999996,
    "shot": "quarto1"
   },
   {
    "clip": "chocolate-02",
    "quem": "chocolate",
-   "start": 7.55,
-   "end": 9.5,
+   "start": 3.95,
+   "end": 5.9,
    "shot": "quarto1"
   },
   {
    "clip": "papai-01",
    "quem": "papai",
-   "start": 11.35,
-   "end": 14.3,
+   "start": 7.750000000000001,
+   "end": 10.700000000000001,
    "shot": "cozinha1"
   },
   {
    "clip": "chocolate-03",
    "quem": "chocolate",
-   "start": 14.6,
-   "end": 18.6,
+   "start": 11,
+   "end": 15,
    "shot": "cozinha1"
   },
   {
    "clip": "papai-02",
    "quem": "papai",
-   "start": 18.95,
-   "end": 25.15,
+   "start": 15.35,
+   "end": 21.55,
    "shot": "cozinha1"
   },
   {
    "clip": "chocolate-04",
    "quem": "chocolate",
-   "start": 25.4,
-   "end": 26.32,
+   "start": 21.8,
+   "end": 22.720000000000002,
    "shot": "cozinha1"
   },
   {
    "clip": "cacau-01",
    "quem": "cacau",
-   "start": 26.369999999999997,
-   "end": 26.819999999999997,
+   "start": 22.77,
+   "end": 23.22,
    "shot": "cozinha1"
   },
   {
    "clip": "papai-03",
    "quem": "papai",
-   "start": 27.169999999999998,
-   "end": 28.569999999999997,
+   "start": 23.57,
+   "end": 24.97,
    "shot": "cozinha1"
   },
   {
    "clip": "narrador-01",
    "quem": "narrador",
-   "start": 31.069999999999997,
-   "end": 41.06999999999999,
+   "start": 27.47,
+   "end": 37.47,
    "shot": "h_janela"
   },
   {
    "clip": "narrador-02",
    "quem": "narrador",
-   "start": 41.56999999999999,
-   "end": 50.269999999999996,
+   "start": 37.97,
+   "end": 46.67,
    "shot": "h_palacio"
   },
   {
    "clip": "chocolate-05",
    "quem": "chocolate",
-   "start": 50.71999999999999,
-   "end": 52.26999999999999,
+   "start": 47.12,
+   "end": 48.669999999999995,
    "shot": "k_agora"
   },
   {
    "clip": "narrador-03",
    "quem": "narrador",
-   "start": 52.71999999999999,
-   "end": 56.169999999999995,
+   "start": 49.12,
+   "end": 52.57,
    "shot": "h_ora"
   },
   {
    "clip": "daniel-01",
    "quem": "daniel",
-   "start": 56.419999999999995,
-   "end": 58.769999999999996,
+   "start": 52.82,
+   "end": 55.17,
    "shot": "h_ora"
   },
   {
    "clip": "narrador-04",
    "quem": "narrador",
-   "start": 59.37,
-   "end": 61.669999999999995,
+   "start": 55.77,
+   "end": 58.07,
    "shot": "h_cova"
   },
   {
    "clip": "rei-01",
    "quem": "rei",
-   "start": 62.87,
-   "end": 66.17,
+   "start": 59.27,
+   "end": 62.57,
    "shot": "h_rei_triste"
   },
   {
    "clip": "narrador-05",
    "quem": "narrador",
-   "start": 66.77,
-   "end": 74.61999999999999,
+   "start": 63.169999999999995,
+   "end": 71.02,
    "shot": "h_anjo"
   },
   {
    "clip": "cacau-02",
    "quem": "cacau",
-   "start": 75.11999999999999,
-   "end": 75.74,
+   "start": 71.52,
+   "end": 72.14,
    "shot": "k_ri"
   },
   {
    "clip": "narrador-06",
    "quem": "narrador",
-   "start": 76.44,
-   "end": 79.55,
+   "start": 72.84,
+   "end": 75.95,
    "shot": "h_manha"
   },
   {
    "clip": "rei-02",
    "quem": "rei",
-   "start": 79.94999999999999,
-   "end": 82.85,
+   "start": 76.35,
+   "end": 79.25,
    "shot": "h_cova2"
   },
   {
    "clip": "daniel-02",
    "quem": "daniel",
-   "start": 83.14999999999999,
-   "end": 87.67999999999999,
+   "start": 79.55,
+   "end": 84.08,
    "shot": "h_cova2"
   },
   {
    "clip": "rei-03",
    "quem": "rei",
-   "start": 88.07999999999998,
-   "end": 91.88999999999999,
+   "start": 84.47999999999999,
+   "end": 88.28999999999999,
    "shot": "h_rei_feliz"
   },
   {
    "clip": "chocolate-06",
    "quem": "chocolate",
-   "start": 94.08999999999997,
-   "end": 99.75999999999998,
+   "start": 90.48999999999998,
+   "end": 96.15999999999998,
    "shot": "cozinha2"
   },
   {
    "clip": "papai-04",
    "quem": "papai",
-   "start": 99.85999999999997,
-   "end": 102.89999999999998,
+   "start": 96.25999999999998,
+   "end": 99.29999999999998,
    "shot": "cozinha2"
   },
   {
    "clip": "chocolate-07",
    "quem": "chocolate",
-   "start": 103.99999999999997,
-   "end": 108.14999999999998,
+   "start": 100.39999999999998,
+   "end": 104.54999999999998,
    "shot": "quarto2"
   },
   {
    "clip": "chocolate-08",
    "quem": "chocolate",
-   "start": 111.84999999999998,
-   "end": 114.89999999999998,
+   "start": 108.24999999999999,
+   "end": 111.29999999999998,
    "shot": "revela"
   },
   {
    "clip": "cacau-03",
    "quem": "cacau",
-   "start": 115.04999999999998,
-   "end": 115.56999999999998,
+   "start": 111.44999999999999,
+   "end": 111.96999999999998,
    "shot": "revela"
   },
   {
    "clip": "chocolate-09",
    "quem": "chocolate",
-   "start": 115.86999999999998,
-   "end": 118.51999999999998,
+   "start": 112.26999999999998,
+   "end": 114.91999999999999,
    "shot": "revela"
   },
   {
    "clip": "cacau-04",
    "quem": "cacau",
-   "start": 118.76999999999998,
-   "end": 120.97999999999998,
+   "start": 115.16999999999999,
+   "end": 117.37999999999998,
    "shot": "revela"
   },
   {
    "clip": "chocolate-10",
    "quem": "chocolate",
-   "start": 123.07999999999998,
-   "end": 128.51999999999998,
+   "start": 119.47999999999999,
+   "end": 124.91999999999999,
    "shot": "final"
   }
  ],
  "sfx": [
   {
-   "nome": "plim",
-   "t": 0.4
-  },
-  {
    "nome": "trovao",
-   "t": 3.85
+   "t": 0.25
   },
   {
    "nome": "passos",
-   "t": 9.65
+   "t": 6.050000000000001
   },
   {
    "nome": "whoosh",
-   "t": 29.919999999999998
+   "t": 26.32
   },
   {
    "nome": "carimbo",
-   "t": 47.46999999999999
+   "t": 43.87
   },
   {
    "nome": "queda",
-   "t": 59.97
+   "t": 56.370000000000005
   },
   {
    "nome": "rugido",
-   "t": 60.47
+   "t": 56.870000000000005
   },
   {
    "nome": "brilho",
-   "t": 66.77
+   "t": 63.169999999999995
   },
   {
    "nome": "passos",
-   "t": 76.64
+   "t": 73.04
   },
   {
    "nome": "festa",
-   "t": 88.17999999999999
+   "t": 84.58
   },
   {
    "nome": "whoosh",
-   "t": 92.58999999999997
+   "t": 88.98999999999998
   },
   {
    "nome": "trovao",
-   "t": 108.54999999999997
+   "t": 104.94999999999997
   },
   {
    "nome": "clic",
-   "t": 121.37999999999998
+   "t": 117.77999999999999
   },
   {
    "nome": "plim",
-   "t": 129.32
+   "t": 125.71999999999998
   }
  ],
  "shots": [
   {
-   "id": "vinheta",
-   "start": 0,
-   "end": 3.6
-  },
-  {
    "id": "quarto1",
-   "start": 3.6,
-   "end": 10.65
+   "start": 0,
+   "end": 7.050000000000001
   },
   {
    "id": "cozinha1",
-   "start": 10.65,
-   "end": 28.97
+   "start": 7.050000000000001,
+   "end": 25.37
   },
   {
    "id": "livroAbre",
-   "start": 28.97,
-   "end": 30.669999999999998
+   "start": 25.37,
+   "end": 27.07
   },
   {
    "id": "h_janela",
-   "start": 30.669999999999998,
-   "end": 41.46999999999999
+   "start": 27.07,
+   "end": 37.87
   },
   {
    "id": "h_palacio",
-   "start": 41.46999999999999,
-   "end": 50.56999999999999
+   "start": 37.87,
+   "end": 46.97
   },
   {
    "id": "k_agora",
-   "start": 50.56999999999999,
-   "end": 52.51999999999999
+   "start": 46.97,
+   "end": 48.919999999999995
   },
   {
    "id": "h_ora",
-   "start": 52.51999999999999,
-   "end": 59.269999999999996
+   "start": 48.919999999999995,
+   "end": 55.67
   },
   {
    "id": "h_cova",
-   "start": 59.269999999999996,
-   "end": 62.669999999999995
+   "start": 55.67,
+   "end": 59.07
   },
   {
    "id": "h_rei_triste",
-   "start": 62.669999999999995,
-   "end": 66.47
+   "start": 59.07,
+   "end": 62.87
   },
   {
    "id": "h_anjo",
-   "start": 66.47,
-   "end": 75.02
+   "start": 62.87,
+   "end": 71.42
   },
   {
    "id": "k_ri",
-   "start": 75.02,
-   "end": 76.24
+   "start": 71.42,
+   "end": 72.64
   },
   {
    "id": "h_manha",
-   "start": 76.24,
-   "end": 79.85
+   "start": 72.64,
+   "end": 76.25
   },
   {
    "id": "h_cova2",
-   "start": 79.85,
-   "end": 87.97999999999999
+   "start": 76.25,
+   "end": 84.38
   },
   {
    "id": "h_rei_feliz",
-   "start": 87.97999999999999,
-   "end": 92.48999999999998
+   "start": 84.38,
+   "end": 88.88999999999999
   },
   {
    "id": "livroFecha",
-   "start": 92.48999999999998,
-   "end": 93.78999999999998
+   "start": 88.88999999999999,
+   "end": 90.18999999999998
   },
   {
    "id": "cozinha2",
-   "start": 93.78999999999998,
-   "end": 103.49999999999997
+   "start": 90.18999999999998,
+   "end": 99.89999999999998
   },
   {
    "id": "quarto2",
-   "start": 103.49999999999997,
-   "end": 110.44999999999997
+   "start": 99.89999999999998,
+   "end": 106.84999999999998
   },
   {
    "id": "revela",
-   "start": 110.44999999999997,
-   "end": 122.67999999999998
+   "start": 106.84999999999998,
+   "end": 119.07999999999998
   },
   {
    "id": "final",
-   "start": 122.67999999999998,
-   "end": 129.01999999999998
+   "start": 119.07999999999998,
+   "end": 125.41999999999999
   },
   {
    "id": "fim",
-   "start": 129.01999999999998,
-   "end": 132.42
+   "start": 125.41999999999999,
+   "end": 128.82
   }
  ]
 }

@@ -6,11 +6,13 @@ const prev = args.includes('--preview') ? args[args.indexOf('--preview') + 1].sp
 const saida = args.includes('--saida') ? args[args.indexOf('--saida') + 1] : path.join(__dirname, 'video-sem-audio.mp4');
 const pasta = args.includes('--pasta') ? args[args.indexOf('--pasta') + 1] : __dirname;
 const FPS = 24;
+const VERT = args.includes('--vert');
 (async () => {
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  const pg = await b.newPage({ viewport: VERT ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 } });
   pg.on('pageerror', e => console.error('ERRO NA PÁGINA:', e.message));
-  await pg.goto('file://' + path.join(__dirname, 'video.html'));
+  await pg.goto('file://' + path.join(__dirname, 'video.html') + (VERT ? '?v=1' : ''));
+  await pg.waitForLoadState('networkidle');
   const env = JSON.parse(fs.readFileSync(path.join(__dirname, 'env.json')));
   const tl = await pg.evaluate(async (e) => await window.iniciar(e), env);
   fs.writeFileSync(path.join(__dirname, 'timeline.json'), JSON.stringify(tl, null, 1));
