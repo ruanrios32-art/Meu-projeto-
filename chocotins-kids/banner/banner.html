@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Chocotins Kids — banner do YouTube</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../fonts/lilita-one-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}
+svg{display:block}
+</style></head><body>
+<svg id="tela" width="2560" height="1440" viewBox="0 0 2560 1440" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../personagens/personagens.js"></script>
+<script>
+// Banner do canal: 2560x1440. Área segura (aparece em todos os aparelhos): 1546x423 no centro (x 507..2053, y 508..931).
+// ?guias=1 mostra as áreas de corte.
+const C = COR;
+const guias = /guias=1/.test(location.search);
+const W = 2560, H = 1440, cx = 1280, cy = 720;
+
+const nuvem = (x, y, s, o = 1) => `<g transform="translate(${x},${y}) scale(${s})" opacity="${o}">
+  <path d="M-110,30 C-130,30 -136,-6 -108,-12 C-110,-48 -60,-60 -40,-34 C-26,-74 40,-74 52,-30 C80,-46 120,-26 108,6 C134,10 130,32 110,30 Z" fill="#fff" stroke="${C.linha}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-90,22 C-40,30 40,30 100,22" fill="none" stroke="#BFE7FF" stroke-width="10" stroke-linecap="round"/></g>`;
+const estrela = (x, y, s, r, cor) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><path d="M0,-40 C6,-8 8,-6 40,0 C8,6 6,8 0,40 C-6,8 -8,6 -40,0 C-8,-6 -6,-8 0,-40Z" fill="${cor}" stroke="${C.linha}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const coracao = (x, y, s, r) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><path d="M0,30 C-50,-5 -40,-45 -12,-40 C-4,-38 0,-30 0,-24 C0,-30 4,-38 12,-40 C40,-45 50,-5 0,30Z" fill="#FF8FA3" stroke="${C.linha}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const nota = (x, y, s, r) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" fill="${C.dourado}" stroke="${C.linha}" stroke-width="5"><ellipse cx="-14" cy="34" rx="18" ry="13"/><ellipse cx="30" cy="24" rx="18" ry="13"/><path d="M2,32 V-30 L46,-40 V22" fill="none" stroke-width="9" stroke="${C.linha}"/></g>`;
+const folha = (x, y, r, s, cor = '#3FAE4A') => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})">
+  <path d="M0,0 C30,-70 120,-80 170,-40 C130,20 50,40 0,0Z" fill="${cor}" stroke="${C.linha}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M10,-4 C60,-30 110,-40 160,-40" fill="none" stroke="#2C8A36" stroke-width="6" stroke-linecap="round"/></g>`;
+
+// texto em camadas igual ao da logo
+const txt = (x, y, conteudo, fs, frente, len) => {
+  const t = (fill, stroke, sw) => `<text x="${x}" y="${y}" font-family="Lilita One" font-size="${fs}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" text-anchor="middle"${len ? ` textLength="${len}" lengthAdjust="spacingAndGlyphs"` : ''}>${conteudo}</text>`;
+  return `<g transform="translate(0,${fs * .06})">${t(C.chocoEsc, C.linha, fs * .22)}</g>${t(C.linha, C.linha, fs * .22)}${t(C.choco, C.choco, fs * .13)}${t(frente, 'none', 0)}`;
+};
+
+let raios = '';
+for (let i = 0; i < 32; i++) {
+  const a0 = i * Math.PI / 16, a1 = (i + .5) * Math.PI / 16, R = 2400;
+  raios += `<path d="M${cx},${cy} L${cx + Math.cos(a0) * R},${cy + Math.sin(a0) * R} L${cx + Math.cos(a1) * R},${cy + Math.sin(a1) * R}Z" fill="#FFFFFF" opacity=".10"/>`;
+}
+// bolinhas de fundo
+let bolinhas = '';
+for (let i = 0; i < 70; i++) {
+  const x = (i * 373 + 61) % W, y = (i * 241 + 37) % H, r = 6 + (i % 4) * 4;
+  bolinhas += `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFFFFF" opacity="${.12 + (i % 3) * .06}"/>`;
+}
+
+const arte = `
+<defs>
+  <radialGradient id="fundo" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#5FE3BA"/><stop offset=".55" stop-color="#1FC895"/><stop offset="1" stop-color="#03A877"/></radialGradient>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="creme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#F5E5C9"/></linearGradient>
+  <linearGradient id="amarelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE780"/><stop offset="1" stop-color="#FFC928"/></linearGradient>
+  <filter id="adesivo" x="-15%" y="-15%" width="130%" height="130%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="g1"/><feComponentTransfer in="g1" result="d1"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+    <feFlood flood-color="#FFFFFF"/><feComposite in2="d1" operator="in" result="branco"/>
+    <feGaussianBlur in="d1" stdDeviation="10" result="b"/><feFlood flood-color="#00402C" flood-opacity=".28"/><feComposite in2="b" operator="in"/><feOffset dy="12" result="sombra"/>
+    <feMerge><feMergeNode in="sombra"/><feMergeNode in="branco"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="${W}" height="${H}" fill="url(#fundo)"/>
+${raios}${bolinhas}
+<ellipse cx="${cx}" cy="${cy}" rx="900" ry="330" fill="url(#halo)"/>
+
+<!-- decoração fora da área segura (aparece na TV / computador) -->
+${nuvem(250, 420, 1.6, .95)}${nuvem(2330, 450, 1.5, .95)}${nuvem(160, 1080, 1.2, .9)}${nuvem(2420, 1050, 1.3, .9)}
+${nuvem(700, 300, .9, .85)}${nuvem(1900, 280, 1.0, .85)}${nuvem(900, 1180, .85, .85)}${nuvem(1700, 1160, .9, .85)}
+${estrela(420, 760, .9, 12, C.dourado)}${estrela(2160, 720, 1.0, -10, C.dourado)}${estrela(1280, 230, .8, 0, '#FFFFFF')}${estrela(1280, 1230, .7, 20, '#FFFFFF')}
+${estrela(130, 230, .7, 20, '#FFFFFF')}${estrela(2440, 220, .8, -15, '#FFFFFF')}${estrela(380, 1300, .6, 5, C.dourado)}${estrela(2200, 1320, .6, 30, C.dourado)}
+${coracao(560, 1010, 1.1, -14)}${coracao(2000, 1010, 1.0, 14)}${nota(330, 600, 1.0, -10)}${nota(2250, 590, 1.0, 12)}
+${folha(0, 1440, -60, 2.2)}${folha(30, 1440, -20, 1.8, '#52BF4F')}${folha(2560, 1440, 240, 2.2)}${folha(2530, 1440, 200, 1.8, '#52BF4F')}
+${folha(0, 0, 60, 1.9, '#52BF4F')}${folha(2560, 0, 120, 1.9, '#52BF4F')}
+
+<!-- ÁREA SEGURA: personagens + nome -->
+<g filter="url(#adesivo)">
+  <g transform="translate(585,512) scale(.66)">${Chocotins({ pose: 'acenando', expr: { boca: 'risada', sobr: 'alta', olhar: [0.3, 0] } })}</g>
+  <g transform="translate(1750,600) scale(1.0)">${Cacau({ expr: 'piscando' })}</g>
+</g>
+<g filter="url(#adesivo)">
+  ${txt(1290, 700, 'CHOCOTINS', 200, 'url(#creme)', 860)}
+  ${txt(1290, 838, 'KIDS', 150, 'url(#amarelo)', 330)}
+</g>
+${estrela(1520, 790, .55, 15, '#FFFFFF')}${estrela(1050, 790, .5, -15, '#FFFFFF')}
+<g transform="translate(1290,890)">
+  <rect x="-410" y="-34" width="820" height="68" rx="34" fill="${C.choco}" stroke="${C.linha}" stroke-width="7"/>
+  <text x="0" y="13" text-anchor="middle" font-family="Lilita One" font-size="38" fill="#FFF8E7">Pequenos corações, grandes aventuras com Deus!</text>
+</g>
+${guias ? `<rect x="507" y="508" width="1546" height="423" fill="none" stroke="red" stroke-width="6" stroke-dasharray="20 12"/>
+  <rect x="0" y="508" width="2560" height="423" fill="none" stroke="yellow" stroke-width="4" stroke-dasharray="14 10"/>` : ''}
+`;
+document.getElementById('tela').innerHTML = arte;
+document.body.dataset.pronto = '1';
+</script></body></html>
