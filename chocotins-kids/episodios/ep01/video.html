@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Ep01 — Chocolate e o medo do escuro</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../fonts/lilita-one-latin-400-normal.woff2)}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(../../fonts/baloo-2-latin-800-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+svg{display:block}
+</style></head><body>
+<svg id="tela" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../personagens/personagens.js"></script>
+<script src="../../personagens/elenco.js"></script>
+<script>
+// ================= DADOS =================
+let ENV = {};
+const TEXTO = {
+  'chocolate-01': 'Ai, ai, ai... que barulho foi esse?',
+  'chocolate-02': 'Um monstro! Papaaai!',
+  'papai-01': 'Ei, ei, Chocolate! O que foi, filhão?',
+  'chocolate-03': 'Papai! Tem um monstro no meu quarto! Eu tô com muito medo!',
+  'papai-02': 'Medo, é? Sabia que teve um homem que passou a noite inteirinha no meio de leões?',
+  'chocolate-04': 'Leões?!',
+  'cacau-01': 'Iiic!',
+  'papai-03': 'Senta aqui, que eu te conto.',
+  'narrador-01': 'Há muito tempo, num reino bem grande, morava um homem chamado Daniel. Ele orava a Deus três vezes por dia, na janela da sua casa.',
+  'narrador-02': 'Mas uns homens invejosos convenceram o rei a fazer uma lei: quem orasse pra qualquer um que não fosse o rei... ia pra cova dos leões!',
+  'chocolate-05': 'Ih... e agora?',
+  'narrador-03': 'Mas Daniel abriu a janela... e orou mesmo assim.',
+  'daniel-01': 'Senhor, eu confio em Ti.',
+  'narrador-04': 'E Daniel foi jogado na cova dos leões.',
+  'rei-01': 'Daniel... que o teu Deus te salve!',
+  'narrador-05': 'Mas Deus mandou um anjo, que fechou a boca dos leões! E eles ficaram mansinhos, mansinhos... igual gatinhos!',
+  'cacau-02': 'Hihihi!',
+  'narrador-06': 'De manhã bem cedinho, o rei correu até a cova.',
+  'rei-02': 'Daniel! O teu Deus te salvou?',
+  'daniel-02': 'Salvou, ó rei! Ele fechou a boca dos leões!',
+  'rei-03': 'Que todo o meu reino respeite o Deus de Daniel!',
+  'chocolate-06': 'Então... se Deus cuidou do Daniel com leões de verdade...',
+  'papai-04': '...Ele cuida de você em qualquer medo. É só orar.',
+  'chocolate-07': 'Jesus, eu tô com medo. Mas eu sei que o Senhor tá comigo.',
+  'chocolate-08': 'Cacau?! O monstro era você!',
+  'cacau-03': 'Hihihi!',
+  'chocolate-09': 'Boa noite, Cacau. Boa noite, Jesus!',
+  'cacau-04': 'Huáááá...',
+  'chocolate-10': 'E você, turminha? Quando tiver medo, já sabe: ora, que Deus tá contigo! Tchau, tchau!',
+};
+
+// shot: { id, pre, falas:[[clip, pausaDepois]], pos, dur, sfx:[[nome, tempoLocal]] }
+const ROTEIRO = [
+  { id: 'vinheta', dur: 3.6, sfx: [['plim', 0.4]] },
+  { id: 'quarto1', pre: 1.7, falas: [['chocolate-01', 0.35], ['chocolate-02', 0]], pos: 1.15, sfx: [['trovao', 0.25], ['passos', -1.0]] },
+  { id: 'cozinha1', pre: 0.7, falas: [['papai-01', 0.3], ['chocolate-03', 0.35], ['papai-02', 0.25], ['chocolate-04', 0.05], ['cacau-01', 0.35], ['papai-03', 0.2]], pos: 0.2 },
+  { id: 'livroAbre', dur: 1.7, sfx: [['whoosh', 0.95]] },
+  { id: 'h_janela', pre: 0.4, falas: [['narrador-01', 0]], pos: 0.4 },
+  { id: 'h_palacio', pre: 0.1, falas: [['narrador-02', 0]], pos: 0.3, sfx: [['carimbo', 6.0]] },
+  { id: 'k_agora', pre: 0.15, falas: [['chocolate-05', 0]], pos: 0.25 },
+  { id: 'h_ora', pre: 0.2, falas: [['narrador-03', 0.25], ['daniel-01', 0]], pos: 0.5 },
+  { id: 'h_cova', pre: 0.1, falas: [['narrador-04', 0]], pos: 1.0, sfx: [['queda', 0.7], ['rugido', 1.2]] },
+  { id: 'h_rei_triste', pre: 0.2, falas: [['rei-01', 0]], pos: 0.3 },
+  { id: 'h_anjo', pre: 0.3, falas: [['narrador-05', 0]], pos: 0.4, sfx: [['brilho', 0.3]] },
+  { id: 'k_ri', pre: 0.1, falas: [['cacau-02', 0]], pos: 0.5 },
+  { id: 'h_manha', pre: 0.2, falas: [['narrador-06', 0]], pos: 0.3, sfx: [['passos', 0.4]] },
+  { id: 'h_cova2', pre: 0.1, falas: [['rei-02', 0.3], ['daniel-02', 0]], pos: 0.3 },
+  { id: 'h_rei_feliz', pre: 0.1, falas: [['rei-03', 0]], pos: 0.6, sfx: [['festa', 0.2]] },
+  { id: 'livroFecha', dur: 1.3, sfx: [['whoosh', 0.1]] },
+  { id: 'cozinha2', pre: 0.3, falas: [['chocolate-06', 0.1], ['papai-04', 0]], pos: 0.6 },
+  { id: 'quarto2', pre: 0.5, falas: [['chocolate-07', 0]], pos: 2.3, sfx: [['trovao', -1.9]] },
+  { id: 'revela', pre: 1.4, falas: [['chocolate-08', 0.15], ['cacau-03', 0.3], ['chocolate-09', 0.25], ['cacau-04', 0.2]], pos: 1.5, sfx: [['clic', -1.3]] },
+  { id: 'final', pre: 0.4, falas: [['chocolate-10', 0]], pos: 0.5 },
+  { id: 'fim', dur: 3.4, sfx: [['plim', 0.3]] },
+];
+
+let SHOTS = [], FALAS = [], SFX = [], TOTAL = 0;
+function montar() {
+  let t = 0; SHOTS = []; FALAS = []; SFX = [];
+  for (const r of ROTEIRO) {
+    const s = { id: r.id, start: t, falas: [] };
+    if (r.dur) t += r.dur;
+    else {
+      t += r.pre || 0;
+      for (const [c, p] of r.falas) {
+        const d = ENV[c].dur; const fl = { clip: c, quem: c.split('-')[0], start: t, end: t + d, shot: r.id };
+        FALAS.push(fl); s.falas.push(fl); t += d + p;
+      }
+      t += r.pos || 0;
+    }
+    s.end = t; SHOTS.push(s);
+    for (const [n, lt] of r.sfx || []) SFX.push({ nome: n, t: lt >= 0 ? s.start + lt : s.end + lt });
+  }
+  TOTAL = t;
+  window.TIMELINE = { total: TOTAL, falas: FALAS, sfx: SFX, shots: SHOTS.map(s => ({ id: s.id, start: s.start, end: s.end })) };
+}
+
+// ================= UTIL =================
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = (k) => { k = clamp(k); return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
+const back = (k) => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const cam = (s, cx, cy, inner, ox = 0, oy = 0) => `<g transform="translate(${960 + ox},${540 + oy}) scale(${s}) translate(${-cx},${-cy})">${inner}</g>`;
+const g = (x, y, s, inner, r = 0) => `<g transform="translate(${x},${y}) scale(${s})${r ? ` rotate(${r})` : ''}">${inner}</g>`;
+let T = 0, SHOT = null;
+function amp(quem) {
+  for (const fl of FALAS) if (fl.quem === quem && T >= fl.start && T < fl.end) {
+    const e = ENV[fl.clip].env; return e[Math.min(e.length - 1, Math.floor((T - fl.start) * 24))] || 0;
+  }
+  return 0;
+}
+const falando = (clip) => FALAS.find(fl => fl.clip === clip && T >= fl.start && T < fl.end);
+const falaDe = (clip) => FALAS.find(fl => fl.clip === clip);
+const passou = (clip) => { const fl = falaDe(clip); return fl && T >= fl.start; };
+const piscar = (seed = 0) => ((T + seed) % 3.7) < 0.12;
+function bocaChoc(base = 'sorriso') { const a = amp('chocolate'); return a > 0.55 ? 'aberta' : a > 0.18 ? 'o' : base; }
+
+// ================= CENÁRIOS =================
+const DEFS = `<defs>
+  <radialGradient id="luzAnjo"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".95"/><stop offset="1" stop-color="#FFF7C2" stop-opacity="0"/></radialGradient>
+  <radialGradient id="abajur" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD98A" stop-opacity=".75"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+  <linearGradient id="paredeNoite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2450"/><stop offset="1" stop-color="#2E3E78"/></linearGradient>
+  <linearGradient id="ceuNoite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1638"/><stop offset="1" stop-color="#26346B"/></linearGradient>
+  <linearGradient id="ceuDia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CCBFF"/><stop offset="1" stop-color="#FFE9B8"/></linearGradient>
+  <linearGradient id="ceuManha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E7A"/><stop offset=".6" stop-color="#FFD38A"/><stop offset="1" stop-color="#FFF1C9"/></linearGradient>
+  <linearGradient id="pedra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4A33"/><stop offset="1" stop-color="#3B271B"/></linearGradient>
+  <linearGradient id="feixe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6C8" stop-opacity=".05"/></linearGradient>
+  <filter id="silhueta"><feColorMatrix type="matrix" values="0 0 0 0 0.02  0 0 0 0 0.02  0 0 0 0 0.06  0 0 0 0.9 0"/><feGaussianBlur stdDeviation="3"/></filter>
+  <clipPath id="paredeClip"><rect x="0" y="0" width="2700" height="880"/></clipPath>
+</defs>`;
+
+function raios(cor1, cor2, giro, cx = 960, cy = 540) {
+  let s = `<rect width="1920" height="1080" fill="${cor1}"/>`;
+  for (let i = 0; i < 24; i++) {
+    const a0 = (i * 15 + giro) * Math.PI / 180, a1 = ((i + .5) * 15 + giro) * Math.PI / 180;
+    s += `<path d="M${cx},${cy} L${cx + Math.cos(a0) * 2400},${cy + Math.sin(a0) * 2400} L${cx + Math.cos(a1) * 2400},${cy + Math.sin(a1) * 2400}Z" fill="${cor2}"/>`;
+  }
+  return s;
+}
+
+// ---------- QUARTO (mundo 2700 x 1080) ----------
+function grupoCacauPipa(expr = 'normal') {
+  return `${g(2150, 640, 1.05, Acessorios.mochila())}
+    ${g(2125, 395, .82, Cacau({ expr }))}
+    ${g(2160, 250, .8, Acessorios.pipa(), -8)}`;
+}
+function quarto(lt, o) {
+  const flash = o.flash || 0;
+  const chuva = Array.from({ length: 34 }, (_, i) => {
+    const x = 270 + (i * 53) % 370, y = ((i * 97 + T * 900) % 460) + 150; return `<path d="M${x},${y} l-8,26" stroke="#9EC9FF" stroke-width="3" opacity=".6"/>`;
+  }).join('');
+  let s = `<rect x="0" y="0" width="2700" height="1080" fill="url(#paredeNoite)"/>
+   ${Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 137) % 2700}" cy="${60 + (i * 71) % 760}" r="5" fill="#FFE9A8" opacity=".18"/>`).join('')}
+   <g><rect x="240" y="140" width="420" height="440" rx="20" fill="${COR.choco}" stroke="${COR.linha}" stroke-width="8"/>
+    <rect x="266" y="166" width="368" height="388" rx="10" fill="${flash > .3 ? '#EAF4FF' : 'url(#ceuNoite)'}"/>
+    <circle cx="560" cy="250" r="42" fill="#FFF4C8" opacity="${flash > .3 ? 0 : 1}"/><circle cx="578" cy="238" r="40" fill="#22306A" opacity="${flash > .3 ? 0 : 1}"/>
+    ${o.estrela ? `<path d="M380,240 l8,22 22,8 -22,8 -8,22 -8,-22 -22,-8 22,-8z" fill="#FFE27A" opacity="${.5 + .5 * Math.sin(T * 6)}"/>` : ''}
+    ${o.estrela ? '' : chuva}
+    <path d="M450,166 V554 M266,360 H634" stroke="${COR.choco}" stroke-width="14"/>
+    <path d="M200,120 C260,300 250,500 210,640 L300,640 C320,440 300,260 300,120Z" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="6"/>
+    <path d="M700,120 C640,300 650,500 690,640 L600,640 C580,440 600,260 600,120Z" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="6"/>
+    <rect x="180" y="104" width="540" height="24" rx="12" fill="${COR.marrom2}" stroke="${COR.linha}" stroke-width="6"/></g>
+   <g transform="translate(1080,180)"><rect x="-80" y="-60" width="160" height="150" rx="10" fill="${COR.creme}" stroke="${COR.linha}" stroke-width="7"/><path d="M0,-38 v100 M-34,-8 h68" stroke="${COR.marrom2}" stroke-width="16" stroke-linecap="round"/></g>
+   <rect x="0" y="880" width="2700" height="200" fill="#4A2E22"/>
+   ${Array.from({ length: 14 }, (_, i) => `<path d="M${i * 200},880 v200" stroke="#3A2219" stroke-width="5"/>`).join('')}
+   <path d="M0,880 H2700" stroke="${COR.linha}" stroke-width="8"/>`;
+  if (o.luz !== false) s += `<ellipse cx="1800" cy="420" rx="760" ry="520" fill="url(#abajur)"/><ellipse cx="1800" cy="420" rx="520" ry="380" fill="url(#abajur)"/>`;
+  // sombra do "monstro"
+  if (o.sombra) s += `<g clip-path="url(#paredeClip)" opacity="${o.sombra}"><g transform="translate(${-2780 + Math.sin(T * 9) * 6},-480) scale(2.0)" filter="url(#silhueta)">${grupoCacauPipa()}</g></g>`;
+  // cama
+  s += `<path d="M760,880 V520 C760,470 800,450 860,450 H1300 C1360,450 1400,470 1400,520 V880" fill="${COR.choco}" stroke="${COR.linha}" stroke-width="8"/>
+    <path d="M800,500 H1360" stroke="${COR.marrom2}" stroke-width="10" stroke-linecap="round"/>
+    <rect x="720" y="700" width="760" height="160" rx="26" fill="${COR.creme}" stroke="${COR.linha}" stroke-width="8"/>
+    <rect x="740" y="850" width="40" height="40" fill="${COR.chocoEsc}"/><rect x="1420" y="850" width="40" height="40" fill="${COR.chocoEsc}"/>
+    <ellipse cx="930" cy="690" rx="120" ry="44" fill="#fff" stroke="${COR.linha}" stroke-width="7"/>`;
+  s += o.naCama || '';
+  // criado-mudo + abajur
+  s += `<rect x="1460" y="700" width="200" height="180" rx="12" fill="${COR.marrom2}" stroke="${COR.linha}" stroke-width="7"/><circle cx="1560" cy="780" r="9" fill="${COR.dourado}"/>
+    <rect x="1548" y="600" width="24" height="100" fill="${COR.chocoEsc}"/><ellipse cx="1560" cy="700" rx="46" ry="12" fill="${COR.chocoEsc}"/>
+    <path d="M1500,600 L1620,600 L1596,520 L1524,520Z" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="7" stroke-linejoin="round"/>
+    ${o.luz !== false ? `<circle cx="1560" cy="560" r="160" fill="url(#abajur)"/>` : ''}`;
+  s += o.cacau || '';
+  s += o.frente || '';
+  if (o.escuro) s += `<rect x="-100" y="-100" width="2900" height="1300" fill="#05081C" opacity="${o.escuro}"/>`;
+  if (flash) s += `<rect x="-100" y="-100" width="2900" height="1300" fill="#fff" opacity="${flash * .75}"/>`;
+  return s;
+}
+function chocolateNaCama(e, cobertorY) {
+  return `${g(790, 380, .78, Chocotins({ expr: e }))}
+    <path d="M730,${cobertorY} C860,${cobertorY - 20} 1100,${cobertorY + 10} 1470,${cobertorY - 10} L1470,860 L730,860Z" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="8"/>
+    <path d="M760,${cobertorY + 40} H1450" stroke="#fff" stroke-width="14" opacity=".35" stroke-dasharray="40 30"/>`;
+}
+function relampago(lt, t0) { const d = lt - t0; return (d >= 0 && d < .12) || (d > .22 && d < .32) ? 1 : 0; }
+
+// ---------- COZINHA ----------
+function cozinha() {
+  return `<rect width="1920" height="1080" fill="#F7E6C6"/>
+   ${Array.from({ length: 12 }, (_, i) => `<path d="M${i * 170 + 40},0 V600" stroke="#EFD8AE" stroke-width="30"/>`).join('')}
+   <g><rect x="180" y="140" width="400" height="320" rx="16" fill="${COR.choco}" stroke="${COR.linha}" stroke-width="8"/><rect x="204" y="164" width="352" height="272" rx="8" fill="url(#ceuNoite)"/>
+   <circle cx="470" cy="240" r="38" fill="#FFF4C8"/><circle cx="488" cy="228" r="36" fill="#22306A"/><path d="M380,164 V436 M204,300 H556" stroke="${COR.choco}" stroke-width="12"/></g>
+   <rect x="1100" y="110" width="720" height="230" rx="14" fill="${COR.choco}" stroke="${COR.linha}" stroke-width="8"/>
+   <path d="M1340,120 V330 M1580,120 V330" stroke="${COR.linha}" stroke-width="6"/><circle cx="1320" cy="230" r="8" fill="${COR.dourado}"/><circle cx="1600" cy="230" r="8" fill="${COR.dourado}"/>
+   <rect x="0" y="600" width="1920" height="290" fill="#fff"/>
+   ${Array.from({ length: 30 }, (_, i) => Array.from({ length: 5 }, (_, j) => (i + j) % 2 ? `<rect x="${i * 64}" y="${600 + j * 58}" width="64" height="58" fill="#BDEBDC"/>` : '').join('')).join('')}
+   <rect x="1060" y="560" width="800" height="330" rx="10" fill="${COR.choco}" stroke="${COR.linha}" stroke-width="8"/><rect x="1040" y="540" width="840" height="40" rx="10" fill="${COR.creme}" stroke="${COR.linha}" stroke-width="7"/>
+   <path d="M1460,600 V880" stroke="${COR.linha}" stroke-width="6"/>
+   <path d="M960,0 V70" stroke="${COR.linha}" stroke-width="6"/><path d="M900,120 Q960,40 1020,120Z" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="7"/>
+   <circle cx="960" cy="130" r="340" fill="url(#abajur)" opacity=".6"/>
+   <rect x="0" y="880" width="1920" height="200" fill="#E8C99A"/>
+   ${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 120}" y="${880 + (i % 2) * 100}" width="120" height="100" fill="#D9B27C"/>`).join('')}
+   <path d="M0,880 H1920" stroke="${COR.linha}" stroke-width="8"/>`;
+}
+function mesa() {
+  return `<rect x="700" y="740" width="560" height="40" rx="10" fill="${COR.marrom2}" stroke="${COR.linha}" stroke-width="8"/>
+   <rect x="740" y="780" width="30" height="240" fill="${COR.choco}" stroke="${COR.linha}" stroke-width="6"/><rect x="1190" y="780" width="30" height="240" fill="${COR.choco}" stroke="${COR.linha}" stroke-width="6"/>`;
+}
+
+// ---------- HISTÓRIA ----------
+function moldura() {
+  return `<rect width="1920" height="1080" fill="#FFE2A0" opacity=".10"/>
+   <path d="M0,0 H1920 V1080 H0Z M40,40 V1040 H1880 V40Z" fill="#F5E5C9" fill-rule="evenodd"/>
+   <rect x="40" y="40" width="1840" height="1000" rx="8" fill="none" stroke="${COR.choco}" stroke-width="10"/>
+   <rect x="16" y="16" width="1888" height="1048" rx="20" fill="none" stroke="${COR.marrom2}" stroke-width="6"/>
+   ${[[40, 40], [1880, 40], [40, 1040], [1880, 1040]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="22" fill="${COR.dourado}" stroke="${COR.choco}" stroke-width="6"/>`).join('')}`;
+}
+function cidade(ceu = 'url(#ceuDia)') {
+  return `<rect width="1920" height="1080" fill="${ceu}"/>
+   <circle cx="1600" cy="220" r="90" fill="#FFE27A" opacity=".9"/>
+   ${[[80, 520, 220, 300], [300, 460, 180, 360], [520, 540, 260, 280], [1380, 500, 200, 320], [1600, 450, 240, 370]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#E8C795" stroke="#B88E5A" stroke-width="5"/><rect x="${x + w / 2 - 20}" y="${y + 60}" width="40" height="60" rx="20" fill="#B88E5A"/>`).join('')}
+   <path d="M330,460 Q390,360 450,460Z" fill="#F2B94C" stroke="#B88E5A" stroke-width="5"/><path d="M1630,450 Q1720,330 1810,450Z" fill="#F2B94C" stroke="#B88E5A" stroke-width="5"/>
+   ${[[760, 640], [1240, 660]].map(([x, y]) => `<path d="M${x},${y + 260} V${y}" stroke="#7A5232" stroke-width="18"/><path d="M${x},${y} q-80,-10 -110,40 M${x},${y} q80,-10 110,40 M${x},${y} q-40,-60 -100,-50 M${x},${y} q40,-60 100,-50" stroke="#3FAE4A" stroke-width="22" fill="none" stroke-linecap="round"/>`).join('')}
+   <rect x="0" y="880" width="1920" height="200" fill="#E3C185"/>`;
+}
+function casaJanela(abertura, dentro) {
+  // parede da casa com janela em arco no centro (x 660–1260, y 260–780)
+  const a = clamp(abertura);
+  return `<path d="M380,1080 V180 H1540 V1080Z" fill="#EFD3A0" stroke="#B88E5A" stroke-width="8"/>
+   ${Array.from({ length: 8 }, (_, i) => `<path d="M380,${260 + i * 100} H1540" stroke="#E0BF86" stroke-width="5"/>`).join('')}
+   <path d="M660,780 V420 C660,250 1260,250 1260,420 V780Z" fill="#5B3A22" stroke="${COR.linha}" stroke-width="8"/>
+   <clipPath id="janClip"><path d="M670,770 V420 C670,262 1250,262 1250,420 V770Z"/></clipPath>
+   <g clip-path="url(#janClip)"><rect x="660" y="250" width="600" height="540" fill="#7A5232"/><circle cx="960" cy="520" r="300" fill="url(#abajur)"/>${dentro}</g>
+   <path d="M660,780 V420 C660,250 1260,250 1260,420 V780" fill="none" stroke="${COR.linha}" stroke-width="10"/>
+   <g transform="translate(660,0) scale(${1 - a * 0.85},1)"><path d="M0,780 V420 C0,320 150,268 300,262 V780Z" fill="#3F8FC9" stroke="${COR.linha}" stroke-width="8"/><path d="M40,460 H260 M40,600 H260" stroke="#2D6E9E" stroke-width="10"/></g>
+   <g transform="translate(1260,0) scale(${1 - a * 0.85},1)"><path d="M0,780 V420 C0,320 -150,268 -300,262 V780Z" fill="#3F8FC9" stroke="${COR.linha}" stroke-width="8"/><path d="M-40,460 H-260 M-40,600 H-260" stroke="#2D6E9E" stroke-width="10"/></g>
+   <rect x="620" y="770" width="680" height="40" rx="10" fill="#D9B27C" stroke="${COR.linha}" stroke-width="8"/>
+   ${[[560, 820], [1360, 820]].map(([x, y]) => `<rect x="${x - 50}" y="${y}" width="100" height="70" rx="10" fill="#C66A3D" stroke="${COR.linha}" stroke-width="6"/><circle cx="${x}" cy="${y - 20}" r="44" fill="#3FAE4A" stroke="${COR.linha}" stroke-width="6"/><circle cx="${x - 20}" cy="${y - 34}" r="8" fill="#FF7AA8"/><circle cx="${x + 18}" cy="${y - 14}" r="8" fill="#FFC928"/>`).join('')}`;
+}
+function palacio(noite) {
+  return `<rect width="1920" height="1080" fill="${noite ? '#2A1E4A' : '#5B3A8C'}"/>
+   ${[220, 620, 1300, 1700].map(x => `<rect x="${x - 50}" y="80" width="100" height="820" fill="${noite ? '#8A7240' : '#E9B949'}" stroke="${COR.linha}" stroke-width="7"/><rect x="${x - 70}" y="70" width="140" height="40" fill="${noite ? '#A08850' : '#FFD35C'}" stroke="${COR.linha}" stroke-width="6"/>`).join('')}
+   <path d="M0,0 H1920 V90 Q1440,170 960,90 Q480,170 0,90Z" fill="#B3263A" stroke="${COR.linha}" stroke-width="7"/>
+   ${noite ? `<path d="M860,140 h200 v280 h-200z" fill="#16204A" stroke="${COR.linha}" stroke-width="7"/><circle cx="990" cy="220" r="40" fill="#FFF4C8"/><circle cx="1006" cy="208" r="38" fill="#16204A"/>` : ''}
+   <rect x="0" y="900" width="1920" height="180" fill="${noite ? '#3A2A20' : '#C9965A'}"/>
+   <path d="M760,1080 L860,900 H1060 L1160,1080Z" fill="#B3263A" stroke="${COR.linha}" stroke-width="6"/>`;
+}
+function trono() {
+  return `<path d="M800,920 V430 C800,330 1120,330 1120,430 V920Z" fill="#F2C14E" stroke="${COR.linha}" stroke-width="9"/>
+   <path d="M850,900 V460 C850,400 1070,400 1070,460 V900Z" fill="#B3263A" stroke="${COR.linha}" stroke-width="7"/>
+   <circle cx="960" cy="360" r="26" fill="#E0483E" stroke="${COR.linha}" stroke-width="6"/>`;
+}
+function cova(ceu, extraTopo = '') {
+  return `<rect width="1920" height="1080" fill="url(#pedra)"/>
+   ${Array.from({ length: 26 }, (_, i) => `<ellipse cx="${(i * 233) % 1920}" cy="${300 + (i * 131) % 640}" rx="${60 + (i % 3) * 20}" ry="${34 + (i % 2) * 10}" fill="#5A3C29" stroke="#2E1E14" stroke-width="5" opacity=".8"/>`).join('')}
+   <path d="M0,0 H1920 V200 C1500,250 1300,190 1100,230 L820,230 C600,200 400,250 0,200Z" fill="${ceu}"/>
+   <path d="M0,200 C400,250 600,200 820,230 L1100,230 C1300,190 1500,250 1920,200 V260 C1500,300 1300,250 1100,290 L820,290 C600,260 400,300 0,260Z" fill="#C9965A" stroke="${COR.linha}" stroke-width="7"/>
+   ${extraTopo}
+   <rect x="0" y="940" width="1920" height="140" fill="#2E1E14"/>
+   <path d="M0,940 C400,920 800,960 1200,930 C1500,910 1700,950 1920,930" fill="none" stroke="#1E130C" stroke-width="10"/>`;
+}
+
+// ---------- LEGENDA ----------
+function quebrar(txt, max = 46) {
+  const ws = txt.split(' '); const linhas = []; let l = '';
+  for (const w of ws) { if ((l + ' ' + w).trim().length > max) { linhas.push(l.trim()); l = w; } else l += ' ' + w; }
+  if (l.trim()) linhas.push(l.trim()); return linhas;
+}
+function legenda() {
+  const fl = FALAS.find(f => T >= f.start - 0.05 && T < f.end + 0.15);
+  if (!fl) return '';
+  let linhas = quebrar(TEXTO[fl.clip]);
+  if (linhas.length > 2) { // mostra 2 linhas por vez
+    const metade = Math.ceil(linhas.length / 2), k = (T - fl.start) / (fl.end - fl.start);
+    linhas = k < metade / linhas.length ? linhas.slice(0, metade) : linhas.slice(metade);
+  }
+  const y0 = 1010 - (linhas.length - 1) * 62;
+  return linhas.map((l, i) => `<text x="960" y="${y0 + i * 62}" text-anchor="middle" font-family="Lilita One" font-size="56" fill="#FFF8E7" stroke="${COR.linha}" stroke-width="12" paint-order="stroke" stroke-linejoin="round">${l}</text>`).join('');
+}
+
+// ================= CENAS =================
+const CENAS = {
+  vinheta(lt) {
+    const k = back(lt / .8);
+    return raios('#FFE9A8', '#FFF4D2', lt * 12) +
+      `<g transform="translate(960,560) scale(${.62 * k}) rotate(${(1 - clamp(lt / .8)) * -12}) translate(-1600,-1130)"><image href="../../logo/png/logo-chocotins-kids-transparente.png" width="3200" height="2260"/></g>` +
+      `<rect width="1920" height="1080" fill="#000" opacity="${clamp((lt - 3.2) / .4)}"/>`;
+  },
+  quarto1(lt, sh) {
+    const f2 = falaDe('chocolate-02'), fimGrito = f2.end - sh.start;
+    const sombra = clamp((lt - .9) / .5);
+    const medo = lt > 1.0;
+    const pula = clamp((lt - fimGrito) / .9);
+    let naCama = '', frente = '';
+    const e = { olhos: medo ? 'arregalado' : 'meio', sobr: medo ? 'preocupada' : 'normal', suor: medo, boca: bocaChoc(medo ? 'medo' : 'sorriso'), olhar: medo ? [1, -.3] : [0, 0] };
+    if (pula <= 0) naCama = chocolateNaCama(e, lerp(760, 700, clamp((lt - 1) / .4)));
+    else {
+      naCama = `<path d="M730,760 C860,740 1100,770 1470,750 L1470,860 L730,860Z" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="8"/>`;
+      const x = lerp(860, -500, ease(pula)), y = 380 - Math.sin(pula * Math.PI) * 160;
+      frente = g(x, y, .95, Chocotins({ pose: 'correndo', ajuste: { bE: [210, 180], bD: [150, 200] }, expr: { olhos: 'arregalado', sobr: 'preocupada', boca: 'aberta', suor: true, olhar: [-1, 0] } }));
+    }
+    const flash = relampago(lt, .25);
+    const zoom = lerp(1.0, 1.12, ease(lt / 3.5));
+    const tremor = flash ? (Math.random() - .5) * 14 : 0;
+    return cam(zoom, 1100 + Math.sin(lt) * 10, 540, quarto(lt, { flash, sombra, naCama, frente }), tremor, tremor);
+  },
+  cozinha1(lt, sh) {
+    const chega = clamp(lt / .7);
+    const xc = lerp(2200, 1180, ease(chega));
+    const fala = (c) => falando(c);
+    const leoes = passou('chocolate-04');
+    const ePapai = { tipo: 'papai', pose: passou('papai-03') ? 'livro' : 'copo', boca: amp('papai') * 1.1, olhos: piscar(1) ? 'fechado' : 'aberto', olhar: [1, 0], sobr: fala('papai-02') ? 'alto' : 'normal' };
+    const eChoc = leoes ? { olhos: 'arregalado', sobr: 'alta', boca: bocaChoc('o'), olhar: [-1, 0] }
+      : { olhos: piscar(.3) ? 'fechado' : 'aberto', sobr: 'preocupada', boca: bocaChoc('triste'), olhar: [-1, 0], suor: lt < 6 };
+    const pulo = fala('cacau-01') ? Math.sin((T - falaDe('cacau-01').start) / .45 * Math.PI) * 120 : 0;
+    const cacauX = lerp(2400, 1520, ease(clamp((lt - .3) / .8)));
+    const exprC = passou('cacau-01') && !passou('papai-03') ? 'assustado' : 'normal';
+    let alvo = 960, esc = 1.0;
+    for (const [c, x] of [['papai-01', 700], ['chocolate-03', 1200], ['papai-02', 700], ['chocolate-04', 1300], ['cacau-01', 1350], ['papai-03', 760]]) if (fala(c)) { alvo = x; esc = 1.12; }
+    SHOT._cam = SHOT._cam || { x: 960, s: 1 };
+    SHOT._cam.x = lerp(SHOT._cam.x, alvo, .06); SHOT._cam.s = lerp(SHOT._cam.s, esc, .06);
+    const cena = cozinha() + g(380, 160, 1.2, Adulto(ePapai)) +
+      g(xc - 200, 400, .98, Chocotins({ pose: chega < 1 ? 'correndo' : (leoes ? 'bracosAbertos' : 'frente'), expr: eChoc })) +
+      g(cacauX - 150, 760 - pulo, .75, Cacau({ expr: exprC }));
+    const hw = 960 / SHOT._cam.s, cx = clamp((SHOT._cam.x - hw) / (1920 - 2 * hw || 1)) * (1920 - 2 * hw) + hw;
+    return cam(SHOT._cam.s, cx, Math.min(560, 1080 - 540 / SHOT._cam.s), cena);
+  },
+  livroAbre(lt) {
+    const pop = back(lt / .45), abre = ease((lt - .45) / .5), zoom = Math.pow(lerp(1, 7, ease((lt - .95) / .7)), 1);
+    const capa = 1 - abre * 2;
+    const livro = `<g transform="translate(960,540) scale(${pop * zoom})">
+      <rect x="-300" y="-210" width="600" height="420" rx="16" fill="#FFF8EA" stroke="${COR.linha}" stroke-width="8"/><path d="M0,-210 V210" stroke="#D9C7A6" stroke-width="6"/>
+      ${[-140, -90, -40, 40, 90, 140].map(y => `<path d="M-260,${y} H-40 M40,${y} H260" stroke="#E6D8BC" stroke-width="8" stroke-linecap="round"/>`).join('')}
+      <g transform="scale(${capa},1) translate(150,0)" opacity="${capa > -0.98 ? 1 : 0}"><rect x="-150" y="-210" width="300" height="420" rx="14" fill="${capa > 0 ? COR.choco : '#E9D3AA'}" stroke="${COR.linha}" stroke-width="8"/>
+      ${capa > 0 ? `<text x="0" y="20" text-anchor="middle" font-family="Lilita One" font-size="64" fill="${COR.dourado}" stroke="${COR.linha}" stroke-width="3">DANIEL</text><path d="M-40,-120 l40,-40 40,40" fill="none" stroke="${COR.dourado}" stroke-width="10"/>` : ''}</g></g>`;
+    return `<rect width="1920" height="1080" fill="#3B2516"/>${raios('#3B2516', '#4A2E1C', lt * 20)}${livro}<rect width="1920" height="1080" fill="#FFF8EA" opacity="${clamp((lt - 1.3) / .4)}"/>`;
+  },
+  livroFecha(lt) {
+    const k = clamp(lt / 1.3), zoom = lerp(7, 1, ease(k / .5)), fecha = ease((k - .5) / .35), capa = -1 + fecha * 2;
+    const livro = `<g transform="translate(960,540) scale(${zoom})">
+      <rect x="-300" y="-210" width="600" height="420" rx="16" fill="#FFF8EA" stroke="${COR.linha}" stroke-width="8"/>
+      <g transform="scale(${capa},1) translate(150,0)"><rect x="-150" y="-210" width="300" height="420" rx="14" fill="${capa > 0 ? COR.choco : '#E9D3AA'}" stroke="${COR.linha}" stroke-width="8"/>
+      ${capa > 0 ? `<text x="0" y="20" text-anchor="middle" font-family="Lilita One" font-size="64" fill="${COR.dourado}">DANIEL</text>` : ''}</g></g>`;
+    return `${raios('#3B2516', '#4A2E1C', lt * 20)}${livro}<rect width="1920" height="1080" fill="#FFF8EA" opacity="${1 - clamp(k / .25)}"/><rect width="1920" height="1080" fill="#000" opacity="${clamp((k - .85) / .15) * .6}"/>`;
+  },
+  h_janela(lt, sh) {
+    const d = sh.end - sh.start, k = ease((lt - d * .45) / (d * .4));
+    const daniel = g(780, 330, .9, Adulto({ tipo: 'daniel', pose: 'orar', olhos: 'fechado' }));
+    const cena = cidade() + casaJanela(1, daniel);
+    return cam(lerp(1.0, 1.45, k), lerp(960, 960, k), lerp(540, 560, k), cena) + moldura();
+  },
+  h_palacio(lt, sh) {
+    const lei = clamp((lt - 4.2) / .8);
+    const rei = g(760, 250, 1.0, Adulto({ tipo: 'rei', pose: lei > 0 ? 'apontar' : 'baixo', olhar: [-1, 0], sobr: 'normal', olhos: piscar(.5) ? 'fechado' : 'aberto' }));
+    const inv1 = g(120, 300, .92, Adulto({ tipo: 'invejoso', pose: 'cochicho', sobr: 'bravo', olhar: [1, 0], giro: Math.sin(lt * 3) * 3 }));
+    const inv2 = g(380, 320, .9, Adulto({ tipo: 'invejoso2', pose: 'apontar', sobr: 'bravo', olhar: [1, 0] }));
+    const rolo = lei > 0 ? `<g transform="translate(1440,470)">
+      <rect x="-200" y="${-260 * lei}" width="400" height="${520 * lei}" fill="#FFF3D6" stroke="${COR.linha}" stroke-width="7"/>
+      <rect x="-220" y="${-280 * lei}" width="440" height="36" rx="18" fill="${COR.marrom2}" stroke="${COR.linha}" stroke-width="6"/><rect x="-220" y="${244 * lei}" width="440" height="36" rx="18" fill="${COR.marrom2}" stroke="${COR.linha}" stroke-width="6"/>
+      ${lei > .9 ? `<text x="0" y="-150" text-anchor="middle" font-family="Lilita One" font-size="62" fill="${COR.choco}">LEI DO REI</text>
+      <text x="0" y="-70" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="40" fill="${COR.linha}">Só pode orar</text><text x="0" y="-22" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="40" fill="${COR.linha}">ao rei!</text>
+      <g transform="translate(-60,90) scale(.42)">${Leao({ expr: 'ruge' })}</g>` : ''}
+      ${lt > 6.0 ? `<g transform="translate(120,190) rotate(-14) scale(${back((lt - 6) / .3)})"><circle r="62" fill="none" stroke="#D0303A" stroke-width="10"/><text y="14" text-anchor="middle" font-family="Lilita One" font-size="38" fill="#D0303A">REI</text></g>` : ''}</g>` : '';
+    const cena = palacio(false) + trono() + rei + inv1 + inv2 + rolo;
+    return cam(lerp(1.08, 1.0, ease(lt / 3)), 960, 540, cena) + moldura();
+  },
+  k_agora(lt) {
+    const cena = cozinha() + g(560, 200, 1.6, Chocotins({ pose: 'pensando', expr: { olhos: 'aberto', sobr: 'preocupada', boca: bocaChoc('triste'), olhar: [-.5, -1] } })) +
+      g(1180, 690, .95, Cacau({ expr: 'assustado' }));
+    return cam(1.05, 960, 520, cena);
+  },
+  h_ora(lt, sh) {
+    const fd = falaDe('daniel-01'), close = T >= fd.start - .2;
+    const abre = ease(lt / 1.2);
+    const daniel = g(780, 330, .9, Adulto({ tipo: 'daniel', pose: 'orar', olhos: 'fechado', boca: amp('daniel') }));
+    const raiosLuz = close ? `<g opacity=".5">${Array.from({ length: 10 }, (_, i) => `<path d="M960,360 L${960 + Math.cos(i * .63 + lt * .4) * 900},${360 + Math.sin(i * .63 + lt * .4) * 900} L${960 + Math.cos(i * .63 + .18 + lt * .4) * 900},${360 + Math.sin(i * .63 + .18 + lt * .4) * 900}Z" fill="#FFF2B0"/>`).join('')}</g>` : '';
+    const cena = cidade() + casaJanela(abre, raiosLuz + daniel);
+    return (close ? cam(2.2, 960, 470, cena) : cam(1.35, 960, 560, cena)) + moldura();
+  },
+  h_cova(lt) {
+    const cai = ease(lt / .75), y = lerp(-700, 250, cai);
+    const ruge = lt > 1.1;
+    const tremer = ruge ? Math.sin(lt * 50) * 4 : 0;
+    const leoes = g(120 + tremer, 680, 1.05, Leao({ expr: ruge ? 'ruge' : 'sorri' })) + g(1440 - tremer, 690, 1.1, Leao({ expr: ruge ? 'ruge' : 'sorri' })) + g(1180, 600, .8, Leao({ expr: ruge ? 'ruge' : 'sorri' }));
+    const daniel = g(760, y, .95, Adulto({ tipo: 'daniel', pose: 'orar', olhos: lt > 1 ? 'fechado' : 'arregalado' }));
+    const poeira = lt > .7 && lt < 1.4 ? Array.from({ length: 8 }, (_, i) => `<circle cx="${960 + (i - 4) * 50 * (1 + (lt - .7) * 2)}" cy="${930 - (lt - .7) * 80}" r="${30 * (1.4 - lt)}" fill="#C9965A" opacity=".6"/>`).join('') : '';
+    const cena = cova('#16204A', `<circle cx="1600" cy="90" r="50" fill="#FFF4C8"/>`) + leoes + daniel + poeira;
+    return cam(1.0, 960, 540, cena) + moldura();
+  },
+  h_rei_triste(lt) {
+    const cena = palacio(true) + g(760, 260, 1.05, Adulto({ tipo: 'rei', pose: 'preocupado', sobr: 'triste', olhos: 'aberto', olhar: [0, -1], boca: amp('rei'), sorriso: false }));
+    return cam(lerp(1.0, 1.15, ease(lt / 3)), 960, 500, cena) + moldura();
+  },
+  h_anjo(lt) {
+    const luz = clamp(lt / 1.2), anjoK = back((lt - .6) / .8);
+    const fase = lt < 2.4 ? 'ruge' : lt < 4.6 ? 'sorri' : 'dorme';
+    const deita = ease((lt - 4.6) / 1.2);
+    const feixe = `<path d="M900,0 L1300,0 L1600,940 L500,940Z" fill="url(#feixe)" opacity="${luz * .8}"/>`;
+    const leoes = g(120, 680, 1.05, Leao({ expr: fase })) + g(1440, 690, 1.1, Leao({ expr: fase })) +
+      g(lerp(1180, 1010, deita), lerp(600, 690, deita), .8, Leao({ expr: fase === 'dorme' ? 'dorme' : fase }));
+    const coracoes = fase !== 'ruge' ? Array.from({ length: 5 }, (_, i) => `<path transform="translate(${300 + i * 330},${600 - ((lt * 120 + i * 90) % 400)}) scale(1.4)" d="M0,8 C-14,-6 -8,-18 0,-10 C8,-18 14,-6 0,8Z" fill="#FF7AA8" opacity=".85"/>`).join('') : '';
+    const brilhos = Array.from({ length: 12 }, (_, i) => `<path transform="translate(${500 + (i * 151) % 900},${120 + (i * 97) % 600}) scale(${.6 + .4 * Math.sin(lt * 5 + i)})" d="M0,-14 l4,10 10,4 -10,4 -4,10 -4,-10 -10,-4 10,-4z" fill="#FFF6C8" opacity="${luz}"/>`).join('');
+    const daniel = g(760, 250, .95, Adulto({ tipo: 'daniel', pose: lt > 4.6 ? 'abertos' : 'orar', olhos: lt > 2.4 ? 'feliz' : 'fechado' }));
+    const anjo = lt > .6 ? g(1120, lerp(-300, -60, clamp((lt - .6) / .8)), .7 * anjoK, Anjo({ braco: 1 })) : '';
+    const cena = cova('#16204A') + feixe + daniel + leoes + anjo + brilhos + coracoes;
+    return cam(1.0, 960, 540, cena) + moldura();
+  },
+  k_ri(lt) {
+    const cena = cozinha() + g(420, 230, 1.45, Chocotins({ expr: { olhos: 'feliz', boca: 'aberta', sobr: 'alta' } })) +
+      g(980, 470, 1.6, Cacau({ expr: 'rindo' }));
+    return cam(1.0, 960, 540, cena);
+  },
+  h_manha(lt) {
+    const x = lerp(-300, 1500, lt / 3.4), pulo = Math.abs(Math.sin(lt * 9)) * 30;
+    const cena = cidade('url(#ceuManha)') + `<circle cx="960" cy="760" r="160" fill="#FFE27A" opacity=".9"/>` +
+      g(x, 300 - pulo, .85, Adulto({ tipo: 'rei', pose: 'correndo', boca: .3, olhos: 'aberto', olhar: [1, 0] }));
+    return cam(1.0, 960, 540, cena) + moldura();
+  },
+  h_cova2(lt) {
+    const fr = falaDe('rei-02'), fd = falaDe('daniel-02');
+    const embaixo = T >= fd.start - .3;
+    const rei = `<clipPath id="borda"><rect x="0" y="-400" width="1920" height="640"/></clipPath><g clip-path="url(#borda)">${g(780, 0, .55, Adulto({ tipo: 'rei', pose: 'abertos', boca: amp('rei'), olhar: [0, 1], sobr: 'alto' }))}</g>
+      <path d="M0,200 C400,250 600,200 820,230 L1100,230 C1300,190 1500,250 1920,200 V260 C1500,300 1300,250 1100,290 L820,290 C600,260 400,300 0,260Z" fill="#C9965A" stroke="${COR.linha}" stroke-width="7"/>`;
+    const leoes = g(120, 680, 1.05, Leao({ expr: 'sorri' })) + g(1440, 690, 1.1, Leao({ expr: 'sorri' })) + g(1010, 690, .8, Leao({ expr: 'dorme' }));
+    const daniel = g(760, 250, .95, Adulto({ tipo: 'daniel', pose: 'abertos', boca: amp('daniel'), olhos: 'aberto', olhar: [0, -1] }));
+    const cena = cova('url(#ceuManha)') + daniel + leoes + rei;
+    SHOT._c = SHOT._c || { y: 300, s: 1.45 };
+    SHOT._c.y = lerp(SHOT._c.y, embaixo ? 600 : 300, .08); SHOT._c.s = lerp(SHOT._c.s, embaixo ? 1.1 : 1.45, .08);
+    return cam(SHOT._c.s, 960, SHOT._c.y, cena) + moldura();
+  },
+  h_rei_feliz(lt) {
+    const confete = Array.from({ length: 40 }, (_, i) => `<rect x="${(i * 211) % 1920}" y="${((i * 137) + lt * 300) % 1080}" width="16" height="26" rx="3" fill="${[COR.verde, COR.dourado, '#FF7AA8', '#7CCBFF'][i % 4]}" transform="rotate(${i * 40 + lt * 200} ${(i * 211) % 1920} ${((i * 137) + lt * 300) % 1080})"/>`).join('');
+    const cena = raios('#FFD35C', '#FFE9A8', lt * 15) + g(760, 260, 1.05, Adulto({ tipo: 'rei', pose: 'alto', boca: amp('rei'), sobr: 'alto', olhos: amp('rei') > .1 ? 'aberto' : 'feliz' })) + confete;
+    return cam(lerp(1.0, 1.08, lt / 4), 960, 540, cena) + moldura();
+  },
+  cozinha2(lt) {
+    const ePapai = { tipo: 'papai', pose: falando('papai-04') ? 'abertos' : 'livro', boca: amp('papai') * 1.1, olhos: piscar(1) ? 'fechado' : 'aberto', olhar: [1, 0] };
+    const entende = passou('papai-04');
+    const eChoc = { olhos: entende ? 'aberto' : 'aberto', olhar: entende ? [-1, 0] : [-.6, -1], sobr: entende ? 'alta' : 'pensativa', boca: bocaChoc(entende ? 'aberta' : 'lado'), brilho: entende && !falando('papai-04') };
+    const cena = cozinha() + g(380, 160, 1.2, Adulto(ePapai)) + g(980, 400, .98, Chocotins({ pose: entende ? 'frente' : 'pensando', expr: eChoc })) + g(1370, 760, .75, Cacau({ expr: 'curioso' }));
+    return cam(lerp(1.0, 1.1, ease(lt / 8)), 900, 560, cena) + `<rect width="1920" height="1080" fill="#000" opacity="${clamp((lt - (SHOT.end - SHOT.start) + .4) / .4)}"/>`;
+  },
+  quarto2(lt, sh) {
+    const fl = falaDe('chocolate-07'), fimOra = fl.end - sh.start;
+    const pos = lt - fimOra;
+    const flash = relampago(lt, fimOra + .4);
+    const sombra = clamp((pos - .6) / .5);
+    const viu = pos > 1.1;
+    const e = viu ? { olhos: 'arregalado', sobr: 'alta', olhar: [1, -.4], boca: 'o' } : { olhos: 'fechado', boca: bocaChoc('sorriso') };
+    const frente = g(1030, 430, .88, Chocotins({ pose: viu ? 'frente' : 'orando', expr: e }));
+    return cam(1.08, 1150, 560, quarto(lt, { flash, sombra, frente, naCama: `<path d="M730,760 C860,740 1100,770 1470,750 L1470,860 L730,860Z" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="8"/>` }));
+  },
+  revela(lt, sh) {
+    const pan = ease(lt / 1.2);
+    const camX = lerp(1150, 1700, pan);
+    const f8 = falaDe('chocolate-08');
+    const rindo = T >= f8.start;
+    const desliga = falaDe('cacau-04').end + .3 - sh.start;
+    const escuro = lt > desliga ? .62 : 0;
+    const eChoc = falando('chocolate-08') ? { olhos: 'feliz', sobr: 'alta', boca: bocaChoc('risada') }
+      : falando('chocolate-09') || T > falaDe('chocolate-09').start ? { olhos: lt > desliga ? 'fechado' : 'aberto', olhar: [1, 0], boca: bocaChoc('sorriso') }
+      : rindo ? { olhos: 'feliz', boca: 'risada' } : { olhos: 'arregalado', sobr: 'alta', olhar: [1, -.4], boca: 'o' };
+    let exprC = 'normal';
+    if (falando('cacau-03')) exprC = 'rindo'; else if (passou('cacau-03')) exprC = 'feliz';
+    if (falando('cacau-04') || lt > desliga) exprC = 'dormindo';
+    const frente = g(1030, 430, .88, Chocotins({ pose: falando('chocolate-08') ? 'apontando' : 'frente', expr: eChoc }));
+    const sombra = lt < desliga ? 1 : 0;
+    const cena = quarto(lt, { sombra, frente, cacau: grupoCacauPipa(exprC), luz: lt < desliga, escuro, estrela: lt > desliga, naCama: `<path d="M730,760 C860,740 1100,770 1470,750 L1470,860 L730,860Z" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="8"/>` });
+    return cam(lerp(1.08, 1.0, pan), camX, 540, cena) + `<rect width="1920" height="1080" fill="#000" opacity="${clamp((lt - (sh.end - sh.start) + .5) / .5)}"/>`;
+  },
+  final(lt) {
+    const tag = back((lt - .4) / .5);
+    const cena = raios('#BDF0DE', '#E2FAF1', lt * 10) +
+      g(620, 240, 1.25, Chocotins({ pose: 'acenando', expr: { olhos: piscar(.2) ? 'fechado' : 'aberto', sobr: 'alta', boca: bocaChoc('aberta') } })) +
+      g(1180, 610, 1.15, Cacau({ expr: 'feliz' })) +
+      `<g transform="translate(1500,170) scale(${tag})"><rect x="-200" y="-56" width="400" height="112" rx="56" fill="${COR.choco}" stroke="${COR.linha}" stroke-width="8"/><text y="22" text-anchor="middle" font-family="Lilita One" font-size="64" fill="${COR.dourado}">Daniel 6</text></g>`;
+    return cena;
+  },
+  fim(lt) {
+    const k = back(lt / .7);
+    return raios('#FFE9A8', '#FFF4D2', lt * 12) +
+      `<g transform="translate(960,500) scale(${.5 * k}) translate(-1600,-1130)"><image href="../../logo/png/logo-chocotins-kids-transparente.png" width="3200" height="2260"/></g>
+       <text x="960" y="1010" text-anchor="middle" font-family="Lilita One" font-size="58" fill="${COR.verde}" stroke="${COR.linha}" stroke-width="10" paint-order="stroke" opacity="${clamp((lt - .6) / .4)}">Até o próximo episódio!</text>
+       <rect width="1920" height="1080" fill="#000" opacity="${clamp((lt - 3.0) / .4)}"/>`;
+  },
+};
+
+const tela = document.getElementById('tela');
+window.frame = function (t) {
+  T = t;
+  SHOT = SHOTS.find(s => t >= s.start && t < s.end) || SHOTS[SHOTS.length - 1];
+  const lt = t - SHOT.start;
+  let svg = DEFS + CENAS[SHOT.id](lt, SHOT);
+  // fade curto de entrada nas trocas de cena da história
+  if (SHOT.id.startsWith('h_') || SHOT.id.startsWith('k_')) svg += `<rect width="1920" height="1080" fill="#000" opacity="${clamp(1 - lt / .2) * .5}"/>`;
+  if (SHOT.id !== 'vinheta' && SHOT.id !== 'fim') svg += legenda();
+  tela.innerHTML = svg;
+};
+window.iniciar = async function (env) {
+  ENV = env;
+  montar();
+  await document.fonts.load('56px "Lilita One"'); await document.fonts.load('800 40px "Baloo 2"');
+  return window.TIMELINE;
+};
+</script></body></html>
