@@ -259,6 +259,7 @@ function Cacau(opts = {}) {
     surpreso:  { olhos: 'arregalado', boca: 'o', exclama: true, olhar: [0, -0.5] },
     fome:      { olhos: 'normal', boca: 'lingua', baba: true, olhar: [1, 0.5], comida: true },
     animado:   { olhos: 'brilho', boca: 'aberta', bracos: true, pulo: true },
+    piscando:  { olhos: 'normal', olhos2: 'feliz', boca: 'aberta' },
   }[ex];
   const dy = C.pulo ? -18 : 0;
   const bocaY = 176;
@@ -304,7 +305,7 @@ function Cacau(opts = {}) {
       <path d="M98,164 C96,136 120,130 150,130 C180,130 204,136 202,164 C200,190 180,198 150,198 C120,198 100,190 98,164Z" fill="${COR.capiFocinho}" stroke="${COR.linha}" stroke-width="${L - 1}"/>
       <ellipse cx="136" cy="150" rx="6" ry="4" fill="${COR.linha}"/><ellipse cx="164" cy="150" rx="6" ry="4" fill="${COR.linha}"/>
       <ellipse cx="96" cy="150" rx="13" ry="8" fill="${COR.bochecha}" opacity=".5"/><ellipse cx="204" cy="150" rx="13" ry="8" fill="${COR.bochecha}" opacity=".5"/>
-      ${olhoCapi(112, 118, C.olhos, olhar)}${olhoCapi(188, 118, C.olhos, olhar)}
+      ${olhoCapi(112, 118, C.olhos, olhar)}${olhoCapi(188, 118, C.olhos2 || C.olhos, olhar)}
       ${boca}${baba}${lagr}
     </g>
     <path d="M86,196 C120,212 180,212 214,196 L206,214 C180,226 120,226 94,214Z" fill="${COR.verdeEsc}" stroke="${COR.linha}" stroke-width="${L}" stroke-linejoin="round"/>

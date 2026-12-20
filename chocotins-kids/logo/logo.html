@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Chocotins Kids — logo</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../fonts/lilita-one-latin-400-normal.woff2)}
+html,body{margin:0;background:transparent}
+#palco{position:relative;overflow:hidden}
+#palco svg{display:block}
+</style></head><body>
+<div id="palco"></div>
+<script src="../personagens/personagens.js"></script>
+<script>
+// ?v=logo (transparente 1600x1000) | perfil (quadrado 1080) | branco (logo em fundo branco)
+const v = new URLSearchParams(location.search).get('v') || 'logo';
+const C = COR;
+
+const nuvem = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})">
+  <path d="M-110,30 C-130,30 -136,-6 -108,-12 C-110,-48 -60,-60 -40,-34 C-26,-74 40,-74 52,-30 C80,-46 120,-26 108,6 C134,10 130,32 110,30 Z" fill="#fff" stroke="${C.linha}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-90,22 C-40,30 40,30 100,22" fill="none" stroke="#BFE7FF" stroke-width="10" stroke-linecap="round"/></g>`;
+
+const folha = (x, y, r, s, cor = '#3FAE4A') => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})">
+  <path d="M0,0 C30,-70 120,-80 170,-40 C130,20 50,40 0,0Z" fill="${cor}" stroke="${C.linha}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M10,-4 C60,-30 110,-40 160,-40" fill="none" stroke="#2C8A36" stroke-width="6" stroke-linecap="round"/>
+  <path d="M30,-30 C60,-60 100,-62 130,-56" fill="none" stroke="#8FE08A" stroke-width="7" stroke-linecap="round" opacity=".8"/></g>`;
+
+const pata = (x, y, s, r = 0) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" fill="${C.marrom2}" stroke="${C.chocoEsc}" stroke-width="4">
+  <ellipse cx="0" cy="10" rx="22" ry="18"/><ellipse cx="-24" cy="-14" rx="9" ry="11"/><ellipse cx="-8" cy="-26" rx="9" ry="11"/><ellipse cx="9" cy="-26" rx="9" ry="11"/><ellipse cx="25" cy="-14" rx="9" ry="11"/></g>`;
+
+const veios = (pts, cor) => pts.map(d => `<path d="${d}" fill="none" stroke="${cor}" stroke-width="6" stroke-linecap="round" opacity=".55"/>`).join('');
+
+const cruz = `<g transform="translate(1160,250) rotate(7)">
+  <rect x="-34" y="-150" width="68" height="330" rx="12" fill="${C.capiClaro}" stroke="${C.linha}" stroke-width="8"/>
+  <rect x="-120" y="-80" width="240" height="66" rx="12" fill="${C.capiClaro}" stroke="${C.linha}" stroke-width="8"/>
+  <rect x="-34" y="-80" width="68" height="66" fill="${C.capiClaro}"/>
+  ${veios(['M-14,-130 v60', 'M14,0 v150', 'M-100,-56 h50', 'M50,-36 h50'], C.marrom2)}
+  <path d="M-22,-138 v40 M-108,-68 h40" stroke="#F3C48C" stroke-width="7" stroke-linecap="round"/></g>`;
+
+// placa de madeira principal + placa do KIDS
+const placa = `
+  <path d="M300,560 C300,520 340,500 400,505 C600,490 1000,490 1200,505 C1262,500 1302,520 1300,562 L1290,720 C1288,758 1250,772 1200,768 C1000,780 600,780 400,768 C350,772 312,758 310,720 Z" fill="${C.choco}" stroke="${C.linha}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M320,560 C330,530 360,522 400,524 C600,510 1000,510 1200,524 C1240,522 1272,532 1280,560" fill="none" stroke="${C.marrom2}" stroke-width="12" stroke-linecap="round"/>
+  ${veios(['M340,620 C420,610 470,630 540,618', 'M1060,640 C1120,628 1180,650 1260,636', 'M360,710 C420,700 480,716 520,706', 'M1100,724 C1160,716 1220,728 1260,716'], C.chocoEsc)}
+  <path d="M460,742 C460,722 480,712 510,714 C700,704 900,704 1090,714 C1120,712 1140,722 1140,742 L1136,856 C1136,878 1118,890 1090,888 C900,898 700,898 510,888 C482,890 464,878 464,856 Z" fill="${C.capiClaro}" stroke="${C.linha}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M480,744 C490,728 500,726 520,728 C700,718 900,718 1080,728 C1100,726 1112,730 1120,744" fill="none" stroke="#F0C48A" stroke-width="10" stroke-linecap="round"/>
+  ${veios(['M490,800 C520,794 540,806 570,798', 'M1030,850 C1060,842 1090,856 1110,846'], C.marrom2)}
+  ${pata(548, 812, 1.25, -12)}${pata(1052, 812, 1.25, 12)}`;
+
+const biblia = `<g transform="translate(800,972)">
+  <path d="M-150,-10 L-170,-36 M150,-10 L170,-36 M-120,-50 L-128,-80 M120,-50 L128,-80" stroke="${C.dourado}" stroke-width="10" stroke-linecap="round"/>
+  <path d="M-140,-40 C-90,-62 -30,-56 0,-34 C30,-56 90,-62 140,-40 L140,52 C90,34 30,40 0,58 C-30,40 -90,34 -140,52Z" fill="${C.choco}" stroke="${C.linha}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M-126,-44 C-80,-60 -30,-54 0,-34 L0,46 C-30,28 -80,24 -126,38Z" fill="#FFF8EA" stroke="${C.linha}" stroke-width="6"/>
+  <path d="M126,-44 C80,-60 30,-54 0,-34 L0,46 C30,28 80,24 126,38Z" fill="#FFF8EA" stroke="${C.linha}" stroke-width="6"/>
+  <path d="M-64,-36 v52 M-86,-16 h44" stroke="${C.marrom2}" stroke-width="12" stroke-linecap="round"/>
+  ${[-26, -10, 6].map(y => `<path d="M24,${y} C50,${y - 8} 80,${y - 8} 108,${y - 4}" stroke="#D8C7A8" stroke-width="5" stroke-linecap="round" fill="none"/>`).join('')}
+  <path d="M-6,40 l0,62 l12,-12 l12,12 l0,-62z" fill="#E0483E" stroke="${C.linha}" stroke-width="5" stroke-linejoin="round"/></g>`;
+
+// texto com contorno grosso + "3D" (camadas)
+const textoCamadas = (conteudo, frente, borda, sombra) => `
+  <g transform="translate(0,12)">${conteudo(sombra, C.linha, 44)}</g>
+  ${conteudo(C.linha, C.linha, 44)}
+  ${conteudo(borda, borda, 26)}
+  ${conteudo(frente, 'none', 0)}`;
+
+const chocotins = (fill, stroke, sw) => `<text font-family="Lilita One" font-size="205" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" text-anchor="middle"><textPath href="#arco" startOffset="50%" textLength="960" lengthAdjust="spacingAndGlyphs">CHOCOTINS</textPath></text>`;
+const kids = (fill, stroke, sw) => `<text x="800" y="868" font-family="Lilita One" font-size="182" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" text-anchor="middle" textLength="400" lengthAdjust="spacingAndGlyphs">KIDS</text>`;
+
+const brilhoTexto = `<g opacity=".9"><path d="M392,600 q10,-40 50,-58" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="460" cy="534" r="7" fill="#fff"/></g>`;
+
+const arte = `
+ <defs>
+  <radialGradient id="sol" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFE780"/><stop offset=".55" stop-color="#FFC928"/><stop offset="1" stop-color="#FF9A1F"/></radialGradient>
+  <linearGradient id="creme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#F5E5C9"/></linearGradient>
+  <linearGradient id="verdeTxt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FE0B2"/><stop offset="1" stop-color="#03BB85"/></linearGradient>
+  <path id="arco" d="M290,700 Q800,600 1310,700"/>
+  <filter id="adesivo" x="-10%" y="-10%" width="120%" height="120%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="g1"/><feComponentTransfer in="g1" result="d1"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+    <feFlood flood-color="#FFFFFF"/><feComposite in2="d1" operator="in" result="branco"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="g2"/><feComponentTransfer in="g2" result="d2"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+    <feFlood flood-color="#03BB85"/><feComposite in2="d2" operator="in" result="verde"/>
+    <feGaussianBlur in="d1" stdDeviation="10" result="b"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="b" operator="in"/><feOffset dy="12" result="sombra"/>
+    <feMerge><feMergeNode in="sombra"/><feMergeNode in="branco"/><feMergeNode in="verde"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+ </defs>
+ <g filter="url(#adesivo)">
+  <circle cx="800" cy="470" r="345" fill="url(#sol)" stroke="${C.linha}" stroke-width="10"/>
+  <path d="M560,250 C620,190 700,160 780,156" fill="none" stroke="#FFF3B0" stroke-width="18" stroke-linecap="round" opacity=".8"/>
+  ${nuvem(430, 360, 1.15)}${nuvem(1210, 400, 1.0)}
+  ${cruz}
+  ${folha(420, 560, 200, 1.05)}${folha(400, 640, 160, .9, '#52BF4F')}${folha(1180, 560, -20, 1.05)}${folha(1200, 640, 20, .9, '#52BF4F')}
+  <g transform="translate(490,-10) scale(1.12)">${Chocotins({ pose: 'frente', ajuste: { bE: [195, 235], bD: [-25, -65] }, expr: { boca: 'aberta', sobr: 'alta', olhar: [0.3, 0] } })}</g>
+  <g transform="translate(850,215) scale(1.12)">${Cacau({ expr: 'piscando' })}</g>
+  ${placa}
+  <ellipse cx="925" cy="512" rx="30" ry="22" fill="${C.capiEsc}" stroke="${C.linha}" stroke-width="7"/><path d="M913,520 v-8 M925,522 v-8 M937,520 v-8" stroke="${C.linha}" stroke-width="4" stroke-linecap="round"/>
+  ${textoCamadas(chocotins, 'url(#creme)', C.choco, C.chocoEsc)}
+  
+  ${textoCamadas(kids, 'url(#verdeTxt)', C.choco, C.chocoEsc)}
+  ${biblia}
+ </g>`;
+
+const palco = document.getElementById('palco');
+if (v === 'perfil') {
+  palco.style.cssText = 'width:1080px;height:1080px';
+  palco.innerHTML = `<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+   <defs><radialGradient id="fundoP" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#FFF6DD"/><stop offset="1" stop-color="#FFE3A1"/></radialGradient></defs>
+   <rect width="1080" height="1080" fill="url(#fundoP)"/>
+   ${Array.from({ length: 24 }, (_, i) => `<path d="M540,540 L${540 + Math.cos(i * Math.PI / 12) * 900},${540 + Math.sin(i * Math.PI / 12) * 900} L${540 + Math.cos((i + .5) * Math.PI / 12) * 900},${540 + Math.sin((i + .5) * Math.PI / 12) * 900}Z" fill="#FFFFFF" opacity=".35"/>`).join('')}
+   <g transform="translate(540,540) scale(.84) translate(-800,-585)">${arte}</g></svg>`;
+} else {
+  palco.style.cssText = 'width:1600px;height:1130px' + (v === 'branco' ? ';background:#fff' : '');
+  palco.innerHTML = `<svg width="1600" height="1130" viewBox="0 0 1600 1130" xmlns="http://www.w3.org/2000/svg">${arte}</svg>`;
+}
+document.body.dataset.pronto = '1';
+</script></body></html>
