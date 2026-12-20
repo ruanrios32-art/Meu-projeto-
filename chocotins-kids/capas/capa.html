@@ -77,6 +77,32 @@ const CAPAS = {
   `,
 };
 
-document.getElementById('tela').innerHTML = DEFS + (CAPAS[ep] || CAPAS['1'])();
+// ---------- versões verticais (Shorts / Reels), 1080x1920 ----------
+const CAPAS_V = {
+  '1': () => `
+    <image href="fundos/ep01-quarto.jpg" x="-2144" y="0" width="3413" height="1920"/>
+    <rect width="1080" height="1920" fill="#0B1030" opacity=".2"/>
+    <rect width="1080" height="1920" fill="url(#vinheta)"/>
+    <g filter="url(#sombraMonstro)" opacity=".92">
+      <g transform="translate(330,560) scale(2.4)">${Cacau({ expr: 'normal' })}</g>
+      <g transform="translate(560,250) rotate(-8) scale(1.7)">${Acessorios.pipa()}</g>
+    </g>
+    ${texto3D(830, 760, '?', 330, '#FF5A5A', { borda: '#B0202A', lado: '#6E1018', rot: 10 })}
+    ${seta('M330,1230 C380,1050 520,960 650,930')}${pontaSeta(656, 928, -20)}
+    <g filter="url(#adesivo)">
+      <g transform="translate(640,1330) scale(1.05) rotate(-8,160,140)">${Leao({ expr: 'ruge' })}</g>
+    </g>
+    <g filter="url(#adesivo)">
+      <g transform="translate(-40,1080) scale(1.75)">${Chocotins({ pose: 'frente', ajuste: { bE: [205, 245], bD: [-35, -75] }, expr: { olhos: 'arregalado', sobr: 'preocupada', boca: 'medo', suor: true, olhar: [1, -0.6] } })}</g>
+    </g>
+    ${estrela(960, 560, .8, 15, C.dourado)}${estrela(120, 600, .6, -10, '#FFFFFF')}
+    ${texto3D(540, 250, 'CHOCOTINS', 210, 'url(#creme)', { len: 960, rot: -3 })}
+    ${texto3D(540, 440, 'KIDS', 190, 'url(#verdeTxt)', { len: 440, rot: -3 })}
+    ${texto3D(800, 1830, 'EP 1', 270, 'url(#ouro)', { borda: '#B86A00', lado: '#7A4100', rot: -5, len: 500 })}
+  `,
+};
+const VERT = /[?&]v=1/.test(location.search);
+if (VERT) { const t = document.getElementById('tela'); t.setAttribute('width', 1080); t.setAttribute('height', 1920); t.setAttribute('viewBox', '0 0 1080 1920'); }
+document.getElementById('tela').innerHTML = DEFS + (VERT ? (CAPAS_V[ep] || CAPAS_V['1']) : (CAPAS[ep] || CAPAS['1']))();
 document.body.dataset.pronto = '1';
 </script></body></html>
