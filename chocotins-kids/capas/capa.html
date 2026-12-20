@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Chocotins Kids — capa</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../fonts/lilita-one-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}
+svg{display:block}
+</style></head><body>
+<svg id="tela" width="1280" height="720" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../personagens/personagens.js"></script>
+<script src="../personagens/elenco.js"></script>
+<script>
+// Capa de episódio (1280x720). ?ep=1  — cada episódio tem sua receita em CAPAS.
+const C = COR;
+const ep = new URLSearchParams(location.search).get('ep') || '1';
+
+// texto grossão com "3D" (camadas deslocadas) — estilo das letras da logo
+function texto3D(x, y, conteudo, fs, frente, opts = {}) {
+  const prof = opts.prof ?? Math.round(fs * .08), rot = opts.rot || 0, len = opts.len;
+  const t = (fill, stroke, sw, dx = 0, dy = 0) => `<text x="${x + dx}" y="${y + dy}" font-family="Lilita One" font-size="${fs}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" text-anchor="${opts.anchor || 'middle'}"${len ? ` textLength="${len}" lengthAdjust="spacingAndGlyphs"` : ''}>${conteudo}</text>`;
+  let s = '';
+  // contorno branco de adesivo por fora
+  s += t('#FFFFFF', '#FFFFFF', fs * .36, 0, prof * .6);
+  for (let i = prof; i > 0; i -= 2) s += t(opts.lado || C.chocoEsc, opts.lado || C.chocoEsc, fs * .2, 0, i);
+  s += t(C.linha, C.linha, fs * .2);
+  s += t(opts.borda || C.choco, opts.borda || C.choco, fs * .11);
+  s += t(frente, 'none', 0);
+  // brilho
+  s += `<text x="${x}" y="${y}" font-family="Lilita One" font-size="${fs}" fill="#FFFFFF" opacity=".35" text-anchor="${opts.anchor || 'middle'}" clip-path="url(#metadeCima)"${len ? ` textLength="${len}" lengthAdjust="spacingAndGlyphs"` : ''}>${conteudo}</text>`;
+  return `<g transform="rotate(${rot},${x},${y})">${s}</g>`;
+}
+
+const estrela = (x, y, s, r, cor) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><path d="M0,-40 C6,-8 8,-6 40,0 C8,6 6,8 0,40 C-6,8 -8,6 -40,0 C-8,-6 -6,-8 0,-40Z" fill="${cor}" stroke="${C.linha}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const seta = (d, cor = C.dourado) => `
+  <path d="${d}" fill="none" stroke="${C.linha}" stroke-width="22" stroke-linecap="round" stroke-dasharray="1 38"/>
+  <path d="${d}" fill="none" stroke="${C.linha}" stroke-width="16" stroke-dasharray="30 22" stroke-linecap="round"/>
+  <path d="${d}" fill="none" stroke="${cor}" stroke-width="9" stroke-dasharray="30 22" stroke-linecap="round"/>`;
+const pontaSeta = (x, y, ang) => `<g transform="translate(${x},${y}) rotate(${ang})"><path d="M0,0 L-46,-30 L-36,0 L-46,30Z" fill="${C.dourado}" stroke="${C.linha}" stroke-width="8" stroke-linejoin="round"/></g>`;
+
+const DEFS = `<defs>
+  <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF08A"/><stop offset=".5" stop-color="#FFC928"/><stop offset="1" stop-color="#F29A0E"/></linearGradient>
+  <linearGradient id="creme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F5E5C9"/></linearGradient>
+  <linearGradient id="verdeTxt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FF0C6"/><stop offset="1" stop-color="#03BB85"/></linearGradient>
+  <linearGradient id="vinheta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+  <clipPath id="metadeCima"><rect x="0" y="0" width="1920" height="0"/></clipPath>
+  <filter id="adesivo" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="g1"/><feComponentTransfer in="g1" result="d1"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+    <feFlood flood-color="#FFFFFF"/><feComposite in2="d1" operator="in" result="branco"/>
+    <feGaussianBlur in="d1" stdDeviation="12" result="b"/><feFlood flood-color="#000" flood-opacity=".45"/><feComposite in2="b" operator="in"/><feOffset dy="14" result="sombra"/>
+    <feMerge><feMergeNode in="sombra"/><feMergeNode in="branco"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="sombraMonstro" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#070A1E"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="desfoque"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>`;
+
+const CAPAS = {
+  '1': () => `
+    <image href="fundos/ep01-quarto.jpg" x="-600" y="-150" width="2496" height="1404"/><rect width="1920" height="1080" fill="#0B1030" opacity=".18"/>
+    <rect width="1920" height="1080" fill="url(#vinheta)"/>
+    <!-- sombra do "monstro" (capivara + pipa) bem marcada na parede -->
+    <g filter="url(#sombraMonstro)" opacity=".92">
+      <g transform="translate(1270,340) scale(2.05)">${Cacau({ expr: 'normal' })}</g>
+      <g transform="translate(1450,150) rotate(-8) scale(1.25)">${Acessorios.pipa()}</g>
+    </g>
+    <!-- brilho atrás da sombra do monstro -->
+    <circle cx="1450" cy="560" r="330" fill="#FFD98A" opacity=".18"/>
+    ${texto3D(1180, 500, '?', 250, '#FF5A5A', { borda: '#B0202A', lado: '#6E1018', rot: 10 })}
+    ${seta('M700,470 C820,360 960,360 1060,420')}${pontaSeta(1066, 424, 30)}
+    <g filter="url(#adesivo)">
+      <g transform="translate(700,640) scale(1.15) rotate(-8,160,140)">${Leao({ expr: 'ruge' })}</g>
+    </g>
+    <g filter="url(#adesivo)">
+      <g transform="translate(150,230) scale(1.42)">${Chocotins({ pose: 'frente', ajuste: { bE: [205, 245], bD: [-35, -75] }, expr: { olhos: 'arregalado', sobr: 'preocupada', boca: 'medo', suor: true, olhar: [1, 0] } })}</g>
+    </g>
+    ${estrela(1720, 300, .8, 15, C.dourado)}${estrela(820, 330, .55, -10, '#FFFFFF')}
+    ${texto3D(960, 190, 'CHOCOTINS KIDS', 196, 'url(#creme)', { len: 1760, rot: -2 })}
+    ${texto3D(1600, 1010, 'EP 1', 300, 'url(#ouro)', { borda: '#B86A00', lado: '#7A4100', rot: -4, len: 560 })}
+  `,
+};
+
+document.getElementById('tela').innerHTML = DEFS + (CAPAS[ep] || CAPAS['1'])();
+document.body.dataset.pronto = '1';
+</script></body></html>
