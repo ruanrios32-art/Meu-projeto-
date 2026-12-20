@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Chocotins Kids — fichas</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(../fonts/lilita-one-latin-400-normal.woff2)}
+@font-face{font-family:'Baloo 2';font-weight:700;src:url(../fonts/baloo-2-latin-700-normal.woff2)}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(../fonts/baloo-2-latin-800-normal.woff2)}
+html,body{margin:0;background:#FBF3E4}
+#folha{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:'Baloo 2';
+  background:radial-gradient(circle at 20% 10%,#FFF8EC 0,#F5E5C9 70%)}
+h1{position:absolute;left:60px;top:26px;margin:0;font:400 64px 'Lilita One';color:#75432C;
+  -webkit-text-stroke:0;text-shadow:0 5px 0 #03BB85}
+h1 small{font:800 30px 'Baloo 2';color:#03BB85;margin-left:18px;text-shadow:none}
+.marca{position:absolute;right:56px;top:34px;font:400 40px 'Lilita One';color:#75432C}
+.marca b{color:#03BB85;font-weight:400}
+.grade{position:absolute;left:50px;right:50px;top:130px;bottom:40px;display:grid;gap:22px}
+.cel{background:#FFFDF8;border-radius:28px;box-shadow:0 6px 0 #E8D3AE;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center}
+.cel svg{width:100%;height:100%}
+.rot{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:2;white-space:nowrap;padding:2px 22px;border-radius:30px;background:#75432C;font:800 26px 'Baloo 2';color:#fff;box-shadow:0 4px 0 #03BB85}
+.rot i{font-style:normal;color:#03BB85}
+.pal{display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 26px 'Baloo 2';color:#3A2216}
+.pal div.c{width:150px;height:150px;border-radius:50%;border:6px solid #3A2216;margin-bottom:14px}
+</style></head><body>
+<div id="folha"></div>
+<script src="../personagens/personagens.js"></script>
+<script>
+const q = new URLSearchParams(location.search), ficha = q.get('ficha') || 'expressoes';
+const folha = document.getElementById('folha');
+const svg = (vb, inner) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const nota = (x, y, s=1) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M0,0 v-46 l30,-8 v44" fill="none" stroke="#3A2216" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,0 v-46 l30,-8 v44" fill="none" stroke="#03BB85" stroke-width="4"/><ellipse cx="-8" cy="2" rx="12" ry="9" fill="#03BB85" stroke="#3A2216" stroke-width="4"/><ellipse cx="22" cy="-8" rx="12" ry="9" fill="#03BB85" stroke="#3A2216" stroke-width="4"/></g>`;
+const brilhos = (x, y) => `<path d="M${x},${y} l6,16 16,6 -16,6 -6,16 -6,-16 -16,-6 16,-6z" fill="#FFC928" stroke="#3A2216" stroke-width="3"/>`;
+const cel = (conteudo, rotulo) => `<div class="cel">${conteudo}<div class="rot">${rotulo}</div></div>`;
+const titulo = (t, s) => `<h1>${t}<small>${s}</small></h1><div class="marca">CHOCOTINS <b>KIDS</b></div>`;
+
+const EXPR = [
+  ['Feliz', { boca: 'aberta' }],
+  ['Surpreso', { olhos: 'arregalado', sobr: 'alta', boca: 'o' }],
+  ['Curioso', { olhar: [1, -0.6], sobr: 'pensativa', boca: 'lado', giro: 7 }],
+  ['Pensativo', { olhar: [-1, -1], sobr: 'pensativa', boca: 'lado' }],
+  ['Triste', { olhos: 'triste', olhar: [0, 1], sobr: 'preocupada', boca: 'triste', lagrima: true }],
+  ['Assustado', { olhos: 'arregalado', sobr: 'preocupada', boca: 'medo', suor: true }],
+  ['Rindo', { olhos: 'feliz', sobr: 'alta', boca: 'risada' }],
+  ['Cantando', { olhos: 'feliz', sobr: 'alta', boca: 'cantando' }, s => nota(330, 120) + nota(40, 170, .8)],
+  ['Orando', { olhos: 'fechado', boca: 'sorriso' }],
+  ['Empolgado', { brilho: true, sobr: 'alta', boca: 'risada' }, s => brilhos(70, 90) + brilhos(320, 70)],
+];
+
+if (ficha === 'expressoes') {
+  folha.innerHTML = titulo('Chocotins', 'ficha oficial de expressões') + `<div class="grade" style="grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr">` +
+    EXPR.map(([n, e, x]) => cel(svg('50 50 300 390', Chocotins({ expr: e }) + (x ? x() : '')), n)).join('') + '</div>';
+}
+
+if (ficha === 'cacau') {
+  const L = ['Feliz:feliz', 'Dormindo:dormindo', 'Assustado:assustado', 'Curioso:curioso', 'Rindo:rindo', 'Surpreso:surpreso', 'Com fome:fome', 'Animado:animado'];
+  folha.innerHTML = titulo('Cacau', 'a capivara do Chocotins — expressões') + `<div class="grade" style="grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr">` +
+    L.map(s => { const [n, k] = s.split(':'); return cel(svg('-10 0 320 360', Cacau({ expr: k })), n); }).join('') + '</div>';
+}
+
+if (ficha === 'poses') {
+  const P = [['Em pé', 'frente', {}], ['Caminhando', 'caminhando', {}], ['Correndo', 'correndo', { boca: 'aberta', olhar: [1, 0] }],
+    ['Pulando', 'pulando', { boca: 'risada', olhos: 'feliz', sobr: 'alta' }], ['Dançando', 'dancando', { olhos: 'feliz', boca: 'aberta' }],
+    ['Sentado', 'sentado', { boca: 'sorriso', olhar: [0.6, 0] }], ['Acenando', 'acenando', { boca: 'aberta' }],
+    ['Apontando', 'apontando', { olhar: [1, 0], sobr: 'alta', boca: 'aberta' }], ['Abraçando a Cacau', 'abracando', { olhos: 'feliz', boca: 'aberta' }],
+    ['Cantando', 'cantando', { olhos: 'feliz', boca: 'cantando', sobr: 'alta' }], ['Orando', 'orando', { olhos: 'fechado', boca: 'sorriso' }],
+    ['Pensando', 'pensando', { olhar: [-1, -1], sobr: 'pensativa', boca: 'lado' }]];
+  folha.innerHTML = titulo('Chocotins', 'ficha oficial de poses') + `<div class="grade" style="grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr">` +
+    P.map(([n, p, e]) => {
+      const colo = p === 'abracando' ? `<g transform="translate(95,320) scale(.7)">${Cacau({ expr: 'feliz' })}</g>` : '';
+      const extra = p === 'cantando' ? nota(60, 200) + nota(330, 150, .8) : '';
+      return cel(svg('-10 -30 420 720', Chocotins({ pose: p, expr: e, noColo: colo }) + extra), n);
+    }).join('') + '</div>';
+}
+
+if (ficha === 'acessorios') {
+  const A = [['Mochila', 'mochila'], ['Bíblia infantil', 'biblia'], ['Livrinhos bíblicos', 'livrinhos'], ['Tambor', 'tambor'],
+    ['Pandeiro', 'pandeiro'], ['Violãozinho', 'violao'], ['Microfone', 'microfone'], ['Bola', 'bola'], ['Pipa', 'pipa']];
+  const cores = [['#03BB85', 'Verde-água'], ['#75432C', 'Chocolate'], ['#A56B38', 'Marrom 2'], ['#F5E5C9', 'Creme'], ['#FFC928', 'Dourado']];
+  folha.innerHTML = titulo('Universo Chocotins', 'acessórios e paleta oficial') + `<div class="grade" style="grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr 0.8fr">` +
+    A.map(([n, k]) => cel(svg('-40 -50 280 340', Acessorios[k]()), n)).join('') +
+    cel(svg('-20 0 340 340', Cacau({ expr: 'animado' })), 'Cacau') +
+    cores.map(([c, n]) => `<div class="cel pal"><div class="c" style="background:${c}"></div>${n}<span style="font-size:20px;opacity:.7">${c}</span></div>`).join('') + '</div>';
+}
+
+if (ficha === 'apresentacao') {
+  folha.innerHTML = `<div style="position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 60%,#FFE9A8 0 10deg,#FFF4D2 10deg 20deg)"></div>
+   <div style="position:absolute;left:0;right:0;top:40px;text-align:center;font:400 130px 'Lilita One';color:#75432C;text-shadow:0 8px 0 #fff,0 14px 0 #3A2216">CHOCOTINS <span style="color:#FFC928">KIDS</span></div>
+   <div style="position:absolute;left:0;right:0;bottom:40px;text-align:center;font:800 46px 'Baloo 2';color:#03BB85;text-shadow:0 3px 0 #3A2216">Pequenos corações, grandes aventuras com Deus!</div>
+   <div style="position:absolute;left:520px;top:200px;width:560px;height:840px">${svg('-20 0 440 660', Chocotins({ pose: 'bracosAbertos', expr: { boca: 'aberta', sobr: 'alta' } }))}</div>
+   <div style="position:absolute;left:1010px;top:600px;width:380px;height:400px">${svg('-10 0 320 330', Cacau({ expr: 'feliz' }))}</div>`;
+}
+document.body.dataset.pronto = '1';
+</script></body></html>
