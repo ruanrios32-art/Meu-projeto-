@@ -43,6 +43,15 @@ Logo: oval amarela com letras vermelhas de borda branca. O primeiro **O é costu
 2. **Clipe** com a letra na tela, palavra por palavra (amarelo quem canta, rosa a resposta da turma, novelo pulando em cima).
 3. **Fecha com a intro completa** de 15 s, emendada no mesmo azul.
 
+## Estilo dos clipes (pedido do dono depois do 1º clipe)
+- **Chapado**, na linha da Galinha Pintadinha: cor lisa, sem brilho no cabelo, fundo em degradê simples nas cenas de criança e cenário só em algumas.
+- **Principais: Débora, Helena e Ryan.** Poucos personagens por cena (de 1 a 4), grandes, muitas vezes da cintura para cima. O resto da turma aparece na intro do final.
+- **Logo pequena no canto de cima, à esquerda**, o clipe inteiro.
+- **Letra** amarela, maiúscula, com sombra dura; o novelo vermelho pula de sílaba em sílaba.
+- **Curto**: perto de 1:20 de música, mais a intro completa.
+
+A versão curta é `clipe2.js` (1:36 com a intro); a tabela `MAPA` diz quais trechos da música tocam. A longa, `clipe.js`, sai com `CLIPE=1`.
+
 ## Clipe 1: "Quem vem pra arca?" (2:40)
 `clipe.js` tem as cenas, `bichos.js` o Noé, a arca, os bichos e os cenários, `clipe-tempos.js` o tempo medido de cada palavra e batida e `render-clipe.cjs` gera os quadros. Personagens novos: Noé, leão, sapo, gato, cachorro, elefante, ovelha e pombinha. Se a música mudar, é só medir os tempos de novo.
 A música desta versão veio de gravação de tela do Suno grátis: serve para teste, não para o canal.

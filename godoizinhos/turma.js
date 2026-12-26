@@ -1,5 +1,5 @@
 // Godoizinhos, 3ª versão: traço macio, contorno da cor de cada parte, olhinhos pretos. Pés em (0,0).
-let RISCO=false;const AZUL='#24439B'; // RISCO = desenho só em linha branca (começo da intro)
+let RISCO=false,CHAPADO=false;const AZUL='#24439B'; // RISCO = desenho só em linha branca (começo da intro)
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 const mix=(a,b,k)=>{const x=hex(a),y=hex(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 const esc=(c,k=.2)=>mix(c,'#4A0E3A',k),cla=(c,k=.3)=>mix(c,'#FFFFFF',k);
@@ -40,7 +40,7 @@ function cabeloTras(c,sw,v){const h=c.cab,H=esc(h,.12),g=(s,x=0,y=-60)=>`<g tran
  case'ondas':return `<g transform="translate(0,${c.curto?-8:0}) scale(1,${c.curto?.72:1})">`+g(P_('M-100 -40 C-140 -10 -104 24 -126 48 C-150 74 -108 92 -128 118 C-140 156 -84 166 -62 144 H62 C84 166 140 156 128 118 C108 92 150 74 126 48 C104 24 140 -10 100 -40Z',H)+(RISCO?'':`<path d="M-112 30 C-126 62 -92 82 -106 122 M112 30 C126 62 92 82 106 122" fill="none" ${st(H,4)}/>`)+mechas(c,['M-122 52 C-136 76 -106 92 -118 124','M-96 60 C-104 84 -82 100 -88 134','M122 52 C136 76 106 92 118 124','M96 60 C104 84 82 100 88 134'],8))+'</g>';
  case'trancas':return[-1,1].map(k=>g(P_(`M${k*138-10} 128 L${k*140-14} 162 H${k*142+14} L${k*140+10} 128Z`,h,5)+[3,2,1,0].map(i=>`<ellipse cx="${k*(108+i*9)}" cy="${26+i*30}" rx="${25-i*2}" ry="21" fill="${F(h)}" ${st(h,5)}/>`+mechas(c,[`M${k*(108+i*9)-11} ${22+i*30} q10 12 20 0`],7)).join('')+`<circle cx="${k*139}" cy="134" r="12" fill="${F('#45CFC4')}" ${st('#45CFC4',5)}/>`,k*100,10)).join('');
  }return''}
-function cabeloFrente(c){const h=c.cab,p=(d)=>P_(d,h),br=d=>RISCO?'':`<path d="${d}" fill="none" stroke="${cla(h,.28)}" stroke-width="10" stroke-linecap="round" opacity=".8"/>`;
+function cabeloFrente(c){const h=c.cab,p=(d)=>P_(d,h),br=d=>RISCO||CHAPADO?'':`<path d="${d}" fill="none" stroke="${cla(h,.28)}" stroke-width="10" stroke-linecap="round" opacity=".8"/>`;
  // calota larga: costeleta pontuda dos dois lados, franja muda de um para outro
  const cap='M-86 40 L-110 -16 C-126 -96 -74 -132 -14 -124 C70 -142 128 -96 110 -16 L86 40 L76 -16 ';
  switch(c.tipo){
