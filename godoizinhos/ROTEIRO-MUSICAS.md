@@ -29,7 +29,7 @@ Jogo dos bichos: falou o bicho, a criança imita. Base: Gênesis 6 a 9.
 | 1:36 | Historinha 2 (8) | Quarenta dias de chuvarada / E a bicharada lá, bem guardada / Voltou a pombinha com um raminho / Secou a terra, abre o caminho! | a pomba chega com o ramo |
 | 1:51 | Jogo rápido (8) | Gato! Cachorro! Gato! Leão! / Sapo! Sapo! Cachorro! Leão! / Gato! Leão! Sapo! Cachorro! / Leão! Sapo! Gato! **TODO MUNDO!** | dois bichos por compasso; no fim, tudo junto |
 | 2:07 | Refrão (8) | igual ao primeiro | a turma toda |
-| 2:22 | Final (2) | Quem vem pra arca? **EU VOU!** | pose e risada |
+| 2:22 | Final (2) | Quem vem pra arca? **EU VOU! GODOIZINHOS!** | a logo e a turma, confete |
 
 ### Para colar no campo de letra (Lyrics)
 ```
@@ -98,8 +98,10 @@ Foi Deus quem chamou! (Chamou! Chamou!)
 Choveu, choveu, e Deus cuidou!
 O arco-íris Ele pintou!
 
-[End]
+[Outro: music stops, everybody shouts]
 Quem vem pra arca? (EU VOU!)
+GODOIZINHOS!
+[End]
 ```
 
 ### Para colar no campo de estilo (Style)
@@ -185,5 +187,11 @@ Caiu? (CAIU!)
 ```
 Brazilian Portuguese children's dance song, 120 BPM, playful marching groove, four on the floor kick, big stomps and claps, funny bouncy bass, trumpet calls, cartoon sound effects, simple catchy melody, cheerful young lead voice with kids group shouting answers, clear diction, major key
 ```
+
+## Montagem do clipe (pedido do dono)
+- A intro curta emenda na música: a Débora dá o último ponto, a turma pula e o primeiro grito "Godoizinhos!" da própria música toca junto com a logo.
+- Letra na tela igual à cantada, palavra por palavra: amarela para quem canta, rosa para a resposta da turma, com o novelo pulando em cima.
+- No final, "GODOIZINHOS!" com a logo, a turma e confete.
+- `legenda.js` tem a legenda e a montagem da amostra (carregada por cima do `intro.html`).
 
 Os tempos das tabelas são o alvo. O aplicativo pode mudar um pouco: o clipe é montado em cima do áudio final.
