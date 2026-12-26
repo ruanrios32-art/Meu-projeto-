@@ -72,7 +72,9 @@ def main():
     json.dump(pal, open(os.path.join(trab, 'palavras.json'), 'w'), ensure_ascii=False)
     del m
 
-    # 3) recorte da pessoa (máscara + alfa)
+    # 3) recorte da pessoa (máscara + alfa); "sem_recorte": pula (as máscaras são feitas à parte)
+    if P.get('sem_recorte'):
+        print('sem recorte', flush=True); return
     from PIL import Image, ImageFilter
     from rembg import new_session, remove
     ses = new_session('u2net_human_seg')
