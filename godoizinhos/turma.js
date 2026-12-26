@@ -1,97 +1,116 @@
-// Godoizinhos: os 10 personagens, desenhados por código. Pés em (0,0); para cima é negativo.
-const LN='#2A1640';
+// Godoizinhos, 3ª versão: traço macio, contorno da cor de cada parte, olhinhos pretos. Pés em (0,0).
+let RISCO=false;const AZUL='#24439B'; // RISCO = desenho só em linha branca (começo da intro)
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 const mix=(a,b,k)=>{const x=hex(a),y=hex(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
-const esc=(c,k=.2)=>mix(c,'#3A1050',k),cla=(c,k=.3)=>mix(c,'#FFFFFF',k);
-const O=(w=6)=>`stroke="${LN}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const esc=(c,k=.2)=>mix(c,'#4A0E3A',k),cla=(c,k=.3)=>mix(c,'#FFFFFF',k);
+const lum=c=>{const[r,g,b]=hex(c);return(r*.3+g*.59+b*.11)/255};
+const CT=c=>RISCO?'#FFF':lum(c)>.93?'#9DB0CF':lum(c)<.2?mix(c,'#8A6BB5',.45):esc(c,.42); // cor do contorno
+const F=c=>RISCO?AZUL:c,SW=w=>RISCO?Math.min(w,5):w;
+const st=(c,w=6)=>`stroke="${CT(c)}" stroke-width="${SW(w)}" stroke-linejoin="round" stroke-linecap="round"`;
+const P_=(d,c,w=6,x='')=>`<path d="${d}" fill="${F(c)}" ${st(c,w)} ${x}/>`;
 const TURMA=[
- {id:'ryan',nome:'Ryan',pele:'#F2B98C',cab:'#5A3220',olho:'#7A4A22',roupa:'#FF4D4D',baixo:'#2F6BE0',tenis:'#FFD02E',tipo:'espetado',det:'listra',esc:.88,fundo:'#FFC71F',sardas:1},
- {id:'rayane',nome:'Rayane',pele:'#8A5230',cab:'#2E1A1E',olho:'#4A2A16',roupa:'#FFC91F',baixo:'#FFC91F',tenis:'#FF5DA2',tipo:'black',det:'flor',menina:1,saia:1,esc:1,fundo:'#FF6FB0'},
- {id:'fernanda',nome:'Fernanda',pele:'#FBCFAE',cab:'#D4502A',olho:'#2E8B57',roupa:'#FFFFFF',baixo:'#2FAE66',tenis:'#FF8A2B',tipo:'rabo',det:'macacao',menina:1,esc:1.04,fundo:'#38C878',sardas:1},
- {id:'alessandra',nome:'Alessandra',pele:'#EDB48C',cab:'#241A34',olho:'#3D2B1F',roupa:'#A56BF0',baixo:'#5B3BB5',tenis:'#FFFFFF',tipo:'franja',det:'estrela',menina:1,oculos:'#FF4D7D',esc:1.06,fundo:'#A56BF0'},
- {id:'helena',nome:'Helena',pele:'#FFDCC2',cab:'#FFCB45',olho:'#2D8FD6',roupa:'#FF7FB6',baixo:'#FF7FB6',tenis:'#A56BF0',tipo:'ondas',det:'coracao',menina:1,saia:1,esc:.85,fundo:'#4FC3FF'},
- {id:'debora',nome:'Débora',pele:'#F8CBA6',cab:'#7B4524',olho:'#5B8C3A',roupa:'#1FC7BE',baixo:'#1FC7BE',tenis:'#FF4D4D',tipo:'liso',det:'laco',menina:1,saia:1,esc:.86,fundo:'#FF8A3C'},
- {id:'mayara',nome:'Mayara',pele:'#B9774A',cab:'#3A2018',olho:'#4A2A16',roupa:'#FF8A2B',baixo:'#3D5AFE',tenis:'#38C878',tipo:'trancas',det:'listra',menina:1,esc:.98,fundo:'#1FC7BE'},
- {id:'ailton',nome:'Ailton',pele:'#6E3F26',cab:'#1E1418',olho:'#3A2012',roupa:'#4CD137',baixo:'#26324F',tenis:'#FFFFFF',tipo:'alto',det:'numero',esc:1.1,fundo:'#FFD02E'},
- {id:'adriel',nome:'Adriel',pele:'#D9976A',cab:'#4A2A1A',olho:'#5A3A1C',roupa:'#2D8FE8',baixo:'#6B4A3A',tenis:'#FF4D4D',tipo:'cachos',det:'moletom',esc:.96,fundo:'#FF5A5A'},
- {id:'ruan',nome:'Ruan',pele:'#E3A578',cab:'#1C1626',olho:'#3D2B1F',roupa:'#FFFFFF',baixo:'#454B66',tenis:'#1FC7BE',tipo:'topete',det:'jaqueta',jaq:'#FF5A2B',fone:'#1FC7BE',esc:1.08,fundo:'#5A6BFF'}];
+ {id:'ryan',nome:'Ryan',pele:'#FFCB9A',cab:'#8A5230',roupa:'#FF5B4D',baixo:'#3B6FC4',tenis:'#FFC928',tipo:'espetado',det:'raio'},
+ {id:'rayane',nome:'Rayane',pele:'#B87850',cab:'#5B3346',roupa:'#FFD23F',baixo:'#FFD23F',tenis:'#FF7DB0',tipo:'black',det:'flor',menina:1,saia:1,g:1},
+ {id:'fernanda',nome:'Fernanda',pele:'#FFD5B0',cab:'#F0693A',roupa:'#FFF6DC',baixo:'#3FB97A',tenis:'#FFFFFF',tipo:'rabo',det:'jardineira',menina:1,g:1,sardas:1},
+ {id:'alessandra',nome:'Alessandra',pele:'#F7BE90',cab:'#3A2A55',roupa:'#B98BF2',baixo:'#5A4BB0',tenis:'#FF7DB0',tipo:'channel',det:'gola',menina:1,oculos:'#FF5C8A',g:1},
+ {id:'helena',nome:'Helena',pele:'#FFDDBE',cab:'#FFD257',roupa:'#FF8FC0',baixo:'#FF8FC0',tenis:'#A77BE8',tipo:'ondas',det:'coracao',menina:1,saia:1},
+ {id:'debora',nome:'Débora',pele:'#FFD0A6',cab:'#84502F',roupa:'#45CFC4',baixo:'#45CFC4',tenis:'#FF5B4D',tipo:'liso',det:'bolso',menina:1,saia:1},
+ {id:'mayara',nome:'Mayara',pele:'#D59B6C',cab:'#6B3A2E',roupa:'#FF9A4D',baixo:'#4C7BD9',tenis:'#FFFFFF',tipo:'trancas',det:'listra',menina:1,g:1},
+ {id:'ailton',nome:'Ailton',pele:'#9C6240',cab:'#3B2833',roupa:'#7ED957',baixo:'#3D4F86',tenis:'#FFFFFF',tipo:'curto',det:'gola',barba:1,g:1.08},
+ {id:'adriel',nome:'Adriel',pele:'#EDB283',cab:'#6E4128',roupa:'#4FA8F5',baixo:'#8A6A4C',tenis:'#FF5B4D',tipo:'cachos',det:'moletom',g:.98},
+ {id:'ruan',nome:'Ruan',pele:'#F5BE92',cab:'#2C2340',roupa:'#FFFFFF',baixo:'#46588F',tenis:'#45CFC4',tipo:'topete',det:'jaqueta',jaq:'#F2603C',g:1.04}];
+const T_=Object.fromEntries(TURMA.map(c=>[c.id,c]));
 const rd=a=>a*Math.PI/180,ang=(x,y,a,l)=>[x+Math.sin(rd(a))*l,y+Math.cos(rd(a))*l];
-// membro com 2 partes; ângulos a partir de "para baixo", positivo = direita
-function membro(x,y,a1,a2,l1,l2,cor,w=24,manga,mcor){const j=ang(x,y,a1,l1),e=ang(...j,a2,l2),d=`M${x} ${y} L${j} L${e}`,m=manga?ang(x,y,a1,l1*manga):0;
- let s=`<path d="${d}" fill="none" ${O(w+12)}/><path d="${d}" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
- if(m)s+=`<path d="M${x} ${y} L${m}" stroke="${LN}" stroke-width="${w+22}" stroke-linecap="butt"/><path d="M${x} ${y} L${ang(x,y,a1,l1*manga-6)}" stroke="${mcor}" stroke-width="${w+10}"/>`;
- return{s,e,j}}
-function mao(e,a,cor,aberta){let s='';const g=aberta?[-48,-16,16,48]:[];const f=g.map(k=>ang(...e,a+k,25));
- s+=f.map(q=>`<path d="M${e} L${q}" ${O(22)}/>`).join('')+`<circle cx="${e[0]}" cy="${e[1]}" r="${aberta?17:19}" fill="${cor}" ${O(6)}/>`+f.map(q=>`<path d="M${e} L${q}" stroke="${cor}" stroke-width="11" stroke-linecap="round"/>`).join('');return s}
-const sapato=(e,a,cor)=>`<g transform="translate(${e}) rotate(${a})"><path d="M-19 -16 Q-22 16 -18 18 H40 Q46 -2 20 -6 L14 -18Z" fill="${cor}" ${O()}/><path d="M-20 13 H43" stroke="#FFF" stroke-width="9"/><path d="M-20 19 H43" ${O(5)}/><path d="M12 -8 L22 -2" ${O(4)}/></g>`;
-function cabeloTras(c,sw){const h=c.cab,g=(s,x=0,y=-60)=>`<g transform="rotate(${sw} ${x} ${y})">${s}</g>`,p=d=>`<path d="${d}" fill="${esc(h,.18)}" ${O()}/>`;
+const cachos=(b,c,w=6)=>{const s=b.map(v=>`<circle cx="${v[0]}" cy="${v[1]}" r="${v[2]}"/>`).join('');return`<g fill="${F(c)}" stroke="${CT(c)}" stroke-width="${RISCO?7:w*2}">${s}</g><g fill="${F(c)}">${s}</g>`};
+const tubo=(d,c,w)=>`<path d="${d}" fill="none" stroke="${CT(c)}" stroke-width="${w+(RISCO?9:11)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${F(c)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function mao(e,a,pele,tipo,lado){ // tipo: aberta | fechada
+ if(tipo=='fechada')return`<g transform="translate(${e}) rotate(${-a})">`+P_('M-15 -4 C-18 14 -10 24 2 23 C16 23 19 8 15 -5Z',pele,5)+(RISCO?'':`<path d="M-3 22 q-1 -8 -1 -11 M6 21 q1 -7 0 -10" fill="none" ${st(pele,3.5)}/>`)+'</g>';
+ const f=[[-26,25],[-4,30],[18,26]].map(([k,l])=>ang(0,6,k,l)),t=ang(0,2,lado*-72,24),L=[...f,t].map(q=>`M0 6 L${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('');
+ return`<g transform="translate(${e}) rotate(${-a})"><path d="${L}" stroke="${CT(pele)}" stroke-width="${RISCO?16:20}" stroke-linecap="round"/><ellipse cy="6" rx="15" ry="14" fill="${F(pele)}" ${st(pele,RISCO?6:9)}/><path d="${L}" stroke="${F(pele)}" stroke-width="${RISCO?10:11}" stroke-linecap="round"/><ellipse cy="6" rx="14" ry="13" fill="${F(pele)}"/></g>`}
+const sapato=(e,a,c,v)=>`<g transform="translate(${e}) rotate(${a}) scale(${v<0?-1:1},1)">${P_('M-17 -13 C-24 8 -20 15 -12 15 H34 C46 14 42 -4 24 -6 C16 -8 14 -12 13 -15Z',c,5)}<path d="M-17 9 H38" fill="none" ${st(c,4)}/></g>`;
+function cabeloTras(c,sw,v){const h=c.cab,H=esc(h,.12),g=(s,x=0,y=-60)=>`<g transform="translate(${-v*10},0) rotate(${sw} ${x} ${y})">${s}</g>`;
  switch(c.tipo){
- case'black':{let b='';for(let i=0;i<13;i++){const a=(135+i*22.5);b+=`<circle cx="${Math.cos(rd(a))*96}" cy="${-34+Math.sin(rd(a))*92}" r="42"/>`}return g(`<g fill="${h}" ${O(12)}>${b}</g><g fill="${h}">${b}<circle cy="-34" r="100"/></g>`,0,0)}
- case'rabo':return g(p('M50 -84 C110 -150 190 -110 176 -20 C172 30 150 60 128 78 C136 30 110 -10 62 -44Z')+`<circle cx="66" cy="-70" r="17" fill="#FFC91F" ${O()}/>`,60,-70);
- case'franja':return g(p('M-98 -20 C-108 50 -106 120 -98 150 H98 C106 120 108 50 98 -20Z'));
- case'liso':return g(p('M-94 -30 C-108 40 -110 100 -112 138 Q-60 156 -30 138 H30 Q60 156 112 138 C110 100 108 40 94 -30Z'));
- case'ondas':return g(p('M-92 -40 C-130 -20 -96 20 -118 44 C-140 72 -102 86 -122 114 C-134 146 -76 160 -56 134 H56 C76 160 134 146 122 114 C102 86 140 72 118 44 C96 20 130 -20 92 -40Z'));
- case'trancas':return[-1,1].map(k=>g([0,1,2,3].map(i=>`<ellipse cx="${k*(104+i*7)}" cy="${20+i*31}" rx="${23-i*2}" ry="20" fill="${h}" ${O()}/>`).join('')+`<circle cx="${k*132}" cy="140" r="13" fill="#FFC91F" ${O()}/><path d="M${k*132-9} 150 Q${k*134} 184 ${k*136+9} 150Z" fill="${h}" ${O()}/>`,k*96,0)).join('');
+ case'black':{const b=[];for(let i=0;i<15;i++){const a=rd(140+i*260/14);b.push([Math.cos(a)*112,-38+Math.sin(a)*98,40])}b.push([0,-40,105]);return g(cachos(b,h),0,0)}
+ case'rabo':return g(P_('M60 -104 C120 -170 206 -120 188 -30 C182 18 162 44 138 58 C146 20 128 -14 70 -58Z',H)+(RISCO?'':`<path d="M112 -112 C158 -96 160 -40 150 4" fill="none" ${st(H,4)}/>`)+`<circle cx="72" cy="-84" r="17" fill="${F('#FFD23F')}" ${st('#FFD23F',5)}/>`,66,-80);
+ case'channel':return g(P_('M-104 -30 C-122 30 -122 60 -108 88 C-60 100 60 100 108 88 C122 60 122 30 104 -30Z',H));
+ case'liso':return g(P_('M-102 -30 C-116 50 -118 100 -114 152 Q-86 164 -60 154 H60 Q86 164 114 152 C118 100 116 50 102 -30Z',H)+(RISCO?'':`<path d="M-92 60 V140 M92 60 V140" ${st(H,4)}/>`));
+ case'ondas':return g(P_('M-100 -40 C-140 -10 -104 24 -126 48 C-150 74 -108 92 -128 118 C-140 156 -84 166 -62 144 H62 C84 166 140 156 128 118 C108 92 150 74 126 48 C104 24 140 -10 100 -40Z',H)+(RISCO?'':`<path d="M-112 30 C-126 62 -92 82 -106 122 M112 30 C126 62 92 82 106 122" fill="none" ${st(H,4)}/>`));
+ case'trancas':return[-1,1].map(k=>g(P_(`M${k*138-10} 128 L${k*140-14} 162 H${k*142+14} L${k*140+10} 128Z`,h,5)+[3,2,1,0].map(i=>`<ellipse cx="${k*(108+i*9)}" cy="${26+i*30}" rx="${25-i*2}" ry="21" fill="${F(h)}" ${st(h,5)}/>`).join('')+`<circle cx="${k*139}" cy="134" r="12" fill="${F('#45CFC4')}" ${st('#45CFC4',5)}/>`,k*100,10)).join('');
  }return''}
-function cabeloFrente(c){const h=c.cab,p=(d,x='')=>`<path d="${d}" fill="${h}" ${O()} ${x}/>`,br=d=>`<path d="${d}" fill="none" stroke="${cla(h,.38)}" stroke-width="8" stroke-linecap="round"/>`,topo='M-95 6 C-104 -62 -70 -104 0 -105 C70 -104 104 -62 95 6 ';
+function cabeloFrente(c){const h=c.cab,p=(d)=>P_(d,h),br=d=>RISCO?'':`<path d="${d}" fill="none" stroke="${cla(h,.28)}" stroke-width="10" stroke-linecap="round" opacity=".8"/>`;
+ // calota larga: costeleta pontuda dos dois lados, franja muda de um para outro
+ const cap='M-86 40 L-110 -16 C-126 -96 -74 -132 -14 -124 C70 -142 128 -96 110 -16 L86 40 L76 -16 ';
  switch(c.tipo){
- case'espetado':return p('M-93 4 C-100 -34 -94 -58 -82 -72 L-100 -106 L-56 -100 L-52 -140 L-12 -108 L16 -146 L36 -106 L82 -122 L76 -78 C96 -56 98 -28 93 4 L80 -8 Q80 -34 62 -44 L42 -26 L22 -50 L-2 -28 L-22 -50 L-48 -26 L-60 -44 Q-80 -34 -80 -8Z')+br('M-62 -76 Q-40 -92 -14 -92');
- case'black':return p('M-91 0 C-94 -60 -60 -98 0 -98 C60 -98 94 -60 91 0 Q70 -58 0 -60 Q-70 -58 -91 0Z','stroke-opacity="0"')+`<path d="M-88 -34 Q0 -104 88 -34 L86 -58 Q0 -130 -86 -58Z" fill="#FF5DA2" ${O()}/><circle cx="58" cy="-82" r="12" fill="#FFF" ${O(4)}/>`;
- case'rabo':return p(topo+'Q84 -30 66 -50 Q10 -20 -50 -58 Q-80 -40 -95 6Z')+br('M-60 -72 Q-30 -92 6 -92');
- case'franja':return p(topo+'L82 10 Q84 -10 78 -22 Q0 -34 -78 -22 Q-84 -10 -82 10Z')+br('M-64 -66 Q0 -92 64 -66');
- case'liso':return p(topo+'Q90 40 98 70 L78 74 Q86 -20 0 -74 Q-86 -20 -78 74 L-98 70 Q-90 40 -95 6Z')+br('M30 -84 Q64 -70 74 -40')+`<g transform="translate(-62,-78) rotate(-24)"><path d="M0 0 L-30 -18 V18Z M0 0 L30 -18 V18Z" fill="#FF4D4D" ${O()}/><circle r="9" fill="#FF4D4D" ${O(5)}/></g>`;
- case'ondas':return p(topo+'C84 26 116 40 96 68 C70 56 88 22 74 0 C78 -34 34 -36 14 -70 C-6 -34 -70 -40 -74 0 C-88 22 -70 56 -96 68 C-116 40 -84 26 -95 6Z')+br('M34 -82 Q62 -72 76 -46')+br('M-70 -52 Q-56 -76 -30 -84');
- case'trancas':return p(topo+'Q84 -40 0 -76 Q-84 -40 -95 6Z')+br('M-66 -60 Q-46 -82 -20 -88')+`<path d="M0 -104 V-78" ${O(4)}/>`;
- case'alto':return p('M-90 -2 C-96 -40 -92 -70 -88 -100 Q-92 -156 -40 -152 Q0 -164 40 -152 Q92 -156 88 -100 C92 -70 96 -40 90 -2 L80 -8 Q80 -44 66 -52 Q0 -62 -66 -52 Q-80 -44 -80 -8Z')+br('M-62 -122 Q-40 -136 -10 -134');
- case'cachos':{const b=[[-84,-34,28],[84,-34,28],[-74,-76,32],[74,-76,32],[-38,-106,34],[38,-106,34],[0,-116,34],[-46,-56,24],[46,-56,24],[0,-64,27]].map(v=>`<circle cx="${v[0]}" cy="${v[1]}" r="${v[2]}"/>`).join('');return`<g fill="${h}" ${O(12)}>${b}</g><g fill="${h}">${b}<ellipse cy="-84" rx="66" ry="28"/></g>`+br('M-60 -92 q8 -14 22 -10')+br('M-8 -128 q14 -8 24 4')+br('M52 -84 q14 -8 22 6')}
- case'topete':return p('M-91 2 C-98 -40 -88 -70 -74 -82 C-78 -128 -20 -150 40 -138 C88 -130 112 -98 92 -74 C98 -50 96 -20 91 2 L80 -6 Q82 -34 68 -48 Q10 -34 -56 -58 Q-78 -40 -80 -6Z')+br('M-46 -100 Q-6 -126 44 -114')+br('M-30 -78 Q10 -92 50 -84');
+ case'espetado':return p('M-86 38 L-110 -14 C-124 -74 -96 -108 -66 -118 L-74 -146 L-38 -128 L-22 -162 L2 -130 L30 -156 L38 -124 C100 -122 124 -72 110 -14 L86 38 L76 -14 L52 -26 L34 -8 L14 -30 L-8 -8 L-30 -28 L-50 -10 L-76 -14Z')+br('M-72 -90 Q-46 -108 -14 -108');
+ case'black':{const b=[];for(let i=0;i<9;i++)b.push([-84+i*21,-62-Math.sin(i/8*Math.PI)*22,20]);return cachos(b,h,5).replace(/stroke="[^"]+"/,`stroke="${F(h)}"`)+P_('M-104 -58 C-70 -122 70 -122 104 -58 L98 -36 C64 -96 -64 -96 -98 -36Z','#FF7DB0',5)+`<g transform="translate(66,-90)">${[0,72,144,216,288].map(a=>`<circle cx="${Math.cos(rd(a))*13}" cy="${Math.sin(rd(a))*13}" r="10" fill="${F('#FFF6DC')}" ${st('#FFFFFF',4)}/>`).join('')}<circle r="8" fill="${F('#FFC928')}"/></g>`}
+ case'rabo':return p(cap+'Q62 -34 58 -52 Q0 4 -76 -14Z')+br('M-74 -84 Q-46 -108 -10 -104');
+ case'channel':return p('M-84 70 C-114 40 -116 0 -110 -16 C-126 -96 -74 -132 0 -128 C74 -132 126 -96 110 -16 C116 0 114 40 84 70 L78 -18 L40 -14 L36 -28 L30 -14 L-22 -14 L-28 -28 L-34 -14 L-78 -18Z')+br('M-74 -84 Q-46 -108 -6 -106');
+ case'liso':return p('M-84 78 C-112 40 -116 0 -110 -16 C-126 -96 -74 -130 0 -126 C74 -130 126 -96 110 -16 C116 0 112 40 84 78 L78 -10 Q66 -54 26 -72 Q-6 -20 -78 -8Z')+br('M-74 -80 Q-46 -106 -10 -104')+(`<g transform="translate(74,-104) rotate(22)">${P_('M0 0 C-14 -26 -40 -28 -42 -4 C-42 22 -16 22 0 0 C14 -26 40 -28 42 -4 C42 22 16 22 0 0Z','#FF5B4D',5)}<circle r="10" fill="${F('#FF5B4D')}" ${st('#FF5B4D',5)}/></g>`);
+ case'ondas':return p('M-82 62 C-116 50 -92 22 -110 -16 C-126 -96 -74 -130 -10 -124 C74 -134 126 -96 110 -16 C92 22 116 50 82 62 C68 40 86 14 74 -12 C74 -44 40 -34 34 -66 C14 -20 -34 -44 -46 -14 C-60 -26 -70 -18 -76 -10 C-88 20 -66 40 -82 62Z')+br('M-74 -82 Q-46 -108 -8 -104');
+ case'trancas':return p('M-88 34 L-110 -10 C-124 -90 -72 -126 0 -122 C72 -126 124 -90 110 -10 L88 34 Q82 -34 0 -80 Q-82 -34 -88 34Z')+(RISCO?'':`<path d="M0 -120 V-82" ${st(h,4)}/>`)+br('M-74 -72 Q-52 -98 -22 -104');
+ case'curto':return p('M-90 20 L-98 -20 C-106 -78 -92 -124 -58 -126 Q0 -140 58 -126 C92 -124 106 -78 98 -20 L90 20 L80 -30 Q70 -46 56 -44 Q0 -56 -56 -44 Q-70 -46 -80 -30Z')+br('M-66 -96 Q-40 -110 -6 -110');
+ case'cachos':return cachos([[-90,-22,26],[90,-22,26],[-92,-62,30],[92,-62,30],[-64,-98,33],[64,-98,33],[-24,-116,33],[24,-118,33],[-54,-42,24],[-16,-50,25],[24,-44,26],[60,-46,22],[0,-80,46]],h)+(RISCO?'':[[-60,-84],[-10,-104],[44,-88],[14,-60],[-40,-50]].map(q=>`<path d="M${q[0]} ${q[1]} q8 -14 22 -4" fill="none" ${st(h,4)}/>`).join(''));
+ case'topete':return p('M-86 36 L-106 -14 C-114 -62 -98 -88 -86 -94 C-92 -140 -20 -164 48 -146 C96 -140 130 -110 104 -84 C114 -60 112 -34 106 -14 L86 36 L78 -22 Q72 -44 54 -48 Q0 -34 -54 -56 Q-74 -44 -78 -22Z')+br('M-58 -106 Q-20 -138 36 -126');
  }}
 const estrelaD=(r,n=5,k=.45)=>{let d='';for(let i=0;i<n*2;i++){const a=rd(i*180/n-90),q=i%2?r*k:r;d+=(i?'L':'M')+(Math.cos(a)*q).toFixed(1)+' '+(Math.sin(a)*q).toFixed(1)}return d+'Z'};
-// p: be/bd/pe/pd = [ângulo1, ângulo2] dos braços e pernas; vira (-1..1) lado do rosto; olha [x,y]; boca: sorriso|aberta|o|sapeca; sobr; pisca; sway; inclina; giraCab
-function Boneco(c,p={}){
- const be=p.be||[-22,-8],bd=p.bd||[22,8],pe=p.pe||[-6,-3],pd=p.pd||[6,3],v=p.vira||0,ol=p.olha||[v*.6,0],P=c.pele,mang=c.det=='jaqueta'||c.det=='moletom'?1:.62,mc=c.jaq||c.roupa,ya=c.jaq?c.jaq:c.det=='moletom'?c.roupa:P;let s='';
- const cid='c'+c.id+(p.uid||'');
- const perna=(x,a,k)=>{const m=membro(x,-122,a[0],a[1],50,52,c.saia?P:P,24,c.saia?0:.8,c.baixo);return`${sapato([m.e[0],m.e[1]-1],(p.pes?-a[1]*.7:0),c.tenis)}`&&m.s+sapato([m.e[0],m.e[1]-1],p.pes?-a[1]*.8:0,c.tenis)};
- const braco=(x,a)=>{const m=membro(x,-196,a[0],a[1],54*(p.estica||1),54*(p.estica||1),ya,21,mang==1?0:mang,mc);return m.s+mao(m.e,a[1],P,p.maos!==0)};
- s+=`<g transform="rotate(${p.inclina||0} 0 -122)">`;
- const cab=`translate(${v*8},${-292+(p.cabY||0)}) rotate(${p.giraCab||0} 0 70)`;
- s+=`<g transform="${cab}">${cabeloTras(c,p.sway||0)}</g></g>`;
- s+=perna(-19,pe)+perna(19,pd)+`<g transform="rotate(${p.inclina||0} 0 -122)">`;
- const cimaE=Math.abs(be[0])>100,cimaD=Math.abs(bd[0])>100;if(!cimaE)s+=braco(-38,be);
- s+=`<path d="M-13 -222 V-196 H13 V-222Z" fill="${esc(P,.22)}" ${O()}/>`;
- const tor=c.saia?'M-36 -206 Q0 -196 36 -206 Q46 -170 40 -152 L70 -100 Q36 -84 0 -92 Q-36 -84 -70 -100 L-40 -152 Q-46 -170 -36 -206Z':'M-38 -206 Q0 -196 38 -206 Q48 -160 40 -112 Q0 -102 -40 -112 Q-48 -160 -38 -206Z';
- s+=`<clipPath id="${cid}"><path d="${tor}"/></clipPath><path d="${tor}" fill="${c.roupa}"/><g clip-path="url(#${cid})">`;
- const D={listra:()=>[-186,-160,-134].map(y=>`<path d="M-60 ${y} Q0 ${y+10} 60 ${y}" stroke="#FFF" stroke-width="11" fill="none"/>`).join(''),
-  flor:()=>[[-20,-172],[22,-150],[-34,-120],[8,-110],[46,-112]].map(q=>`<g transform="translate(${q})">${[0,72,144,216,288].map(a=>`<circle cx="${Math.cos(rd(a))*7}" cy="${Math.sin(rd(a))*7}" r="6" fill="#FFF"/>`).join('')}<circle r="4.5" fill="#FF5DA2"/></g>`).join(''),
-  macacao:()=>`<path d="M-50 -100 V-138 H-26 V-172 H26 V-138 H50 V-100Z" fill="${c.baixo}" ${O(5)}/><path d="M-22 -170 L-32 -212 M22 -170 L32 -212" stroke="${c.baixo}" stroke-width="12"/><circle cx="-20" cy="-163" r="5" fill="#FFC91F"/><circle cx="20" cy="-163" r="5" fill="#FFC91F"/><path d="M-14 -150 H14 V-136 Q0 -126 -14 -136Z" fill="${esc(c.baixo)}"/>`,
-  estrela:()=>`<path transform="translate(0,-156)" d="${estrelaD(25)}" fill="#FFD84A"/>`,
-  coracao:()=>`<path transform="translate(0,-166) scale(1.2)" d="M0 14 C-26 -4 -14 -20 0 -8 C14 -20 26 -4 0 14Z" fill="#FFF"/><path d="M-80 -104 Q0 -84 80 -104" stroke="#FFF" stroke-width="9" fill="none"/>`,
-  laco:()=>`<path d="M-50 -152 H50" stroke="#FFF" stroke-width="12"/><path d="M-20 -206 Q0 -184 20 -206" stroke="#FFF" stroke-width="10" fill="none"/>`,
-  numero:()=>`<text y="-138" text-anchor="middle" font-family="T" font-size="46" fill="#FFF">7</text>`,
-  moletom:()=>`<path d="M-28 -140 H28 L36 -112 H-36Z" fill="${esc(c.roupa)}"/><path d="M-10 -198 V-172 M10 -198 V-176" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>`,
-  jaqueta:()=>`<path d="M-60 -214 H-14 L-20 -100 H-60Z M60 -214 H14 L20 -100 H60Z" fill="${c.jaq}" ${O(5)}/>`}[c.det];
- s+=D()+`<path d="M34 -210 Q28 -150 32 -90 H80 V-210Z" fill="${LN}" opacity=".1"/></g><path d="${tor}" fill="none" ${O()}/>`;
- if(!cimaD)s+=braco(38,bd);
- return s+`<g transform="${cab}">${Cabeca(c,p)}</g>${cimaE?braco(-38,be):''}${cimaD?braco(38,bd):''}</g>`}
-function Cabeca(c,p={}){const P=c.pele,v=p.vira||0,ol=p.olha||[v*.6,0],f=v*20,id='h'+c.id+(p.uid||'');let s='';
- s+=[-1,1].map(k=>`<ellipse cx="${k*90-v*10}" cy="14" rx="17" ry="21" fill="${P}" ${O()}/><path d="M${k*91-v*10} 6 q${k*7} 8 0 16" fill="none" stroke="${esc(P,.4)}" stroke-width="4" stroke-linecap="round"/>`).join('');
- const F='M-88 -8 C-90 -96 90 -96 88 -8 C92 44 52 84 0 86 C-52 84 -92 44 -88 -8Z';
- s+=`<path d="${F}" fill="${P}" ${O()}/><clipPath id="${id}"><path d="${F}"/></clipPath><g clip-path="url(#${id})"><path d="M-100 20 C-80 90 80 90 100 20 V110 H-100Z" fill="${esc(P,.22)}" opacity=".55" transform="translate(0,26)"/><path d="M-100 -52 Q0 -22 100 -52 V-100 H-100Z" fill="${esc(P,.3)}" opacity=".5"/></g>`;
- for(const k of[-1,1]){const x=k*35+f,y=4,w=1-Math.max(0,k*v)*.14;
-  s+=`<ellipse clip-path="url(#${id})" cx="${k*60+f*.7}" cy="42" rx="15" ry="10" fill="#FF4D6D" opacity=".38"/>`;
-  if(p.pisca===true||p.pisca===k)s+=`<path d="M${x-22} ${y+8} Q${x} ${y-20} ${x+22} ${y+8}" fill="none" ${O(8)}/>`;
-  else{const ix=x+ol[0]*10*w,iy=y+3+ol[1]*13;s+=`<ellipse cx="${x}" cy="${y}" rx="${26*w}" ry="33" fill="#FFF" ${O(5)}/><circle cx="${ix}" cy="${iy}" r="${p.susto?11:17}" fill="${c.olho}"/><circle cx="${ix}" cy="${iy}" r="${p.susto?6:10.5}" fill="#160B22"/><circle cx="${ix+6}" cy="${iy-7}" r="${p.susto?3:6}" fill="#FFF"/><circle cx="${ix-6}" cy="${iy+7}" r="2.6" fill="#FFF" opacity=".8"/><path d="M${x-26*w} ${y-10} Q${x} ${y-46} ${x+26*w} ${y-10}" fill="none" ${O(8)}/>`}
-  if(c.menina)s+=`<path d="M${x+k*24*w} ${y-12} l${k*13} -9 M${x+k*20*w} ${y-22} l${k*10} -12" ${O(5)}/>`;
-  const b=p.sobr=='sapeca'?[k<0?6:-10,k<0?8:-6]:p.susto?[-12,-k*0]:p.sobr=='brava'?[4,12]:[-2,-12];
-  s+=`<path d="M${x-k*18} ${-46+b[0]+b[1]} Q${x+k*4} ${-58+b[0]} ${x+k*24} ${-46+b[0]}" fill="none" stroke="${mix(c.cab,LN,.45)}" stroke-width="9" stroke-linecap="round"/>`;
-  if(c.oculos)s+=`<rect x="${x-34}" y="${y-36}" width="68" height="74" rx="30" fill="#FFF" fill-opacity=".12" stroke="${LN}" stroke-width="14"/><rect x="${x-34}" y="${y-36}" width="68" height="74" rx="30" fill="none" stroke="${c.oculos}" stroke-width="7"/>`}
- s+=`<path d="M${f*1.25-8} 33 Q${f*1.25+v*6} 44 ${f*1.25+9} 33" fill="none" stroke="${esc(P,.5)}" stroke-width="6" stroke-linecap="round"/>`;
- if(c.sardas)s+=[-1,1].map(k=>[[0,0],[10,5],[-8,7]].map(q=>`<circle cx="${k*50+f+q[0]}" cy="${32+q[1]}" r="2.8" fill="${esc(P,.45)}"/>`).join('')).join('');
- const bx=f*1.1,B=p.boca||'aberta',D={aberta:`M-31 50 Q0 60 31 50 Q30 82 0 83 Q-30 82 -31 50Z`,o:`M0 50 C16 50 17 82 0 82 C-17 82 -16 50 0 50Z`}[B];
- if(D)s+=`<g transform="translate(${bx},-2)"><clipPath id="b${id}"><path d="${D}"/></clipPath><path d="${D}" fill="#7A1230"/><g clip-path="url(#b${id})">${B=='aberta'?`<rect x="-34" y="46" width="68" height="16" fill="#FFF"/>`:''}<ellipse cx="2" cy="84" rx="19" ry="13" fill="#FF6B86"/></g><path d="${D}" fill="none" ${O(5)}/></g>`;
- else s+=`<path transform="translate(${bx},0)" d="${B=='sapeca'?'M-20 58 Q8 72 26 48':'M-26 52 Q0 74 26 52'}" fill="none" ${O(7)}/>`;
- s+=cabeloFrente(c);
- if(c.fone)s+=`<path d="M-98 6 C-112 -168 112 -168 98 6" fill="none" ${O(20)}/><path d="M-98 6 C-112 -168 112 -168 98 6" fill="none" stroke="${c.fone}" stroke-width="10"/>`+[-1,1].map(k=>`<rect x="${k*100-17}" y="-14" width="34" height="56" rx="16" fill="${c.fone}" ${O()}/>`).join('');
+/* p: be/bd (braços) e pe/pd (pernas) = [ângulo1, ângulo2] a partir de "para baixo", + = direita; vira -1..1;
+   boca: aberta|sorriso|o|grito|sapeca|dentes; olho: normal|susto|tonto|riso|bravo; pisca; sway; inclina; giraCab; mE/mD: 'aberta'|'fechada'; esticaB */
+function medidas(c){return c.g?{q:-140,o:-248,hs:.84,a:52,l:62,lb:24,ob:40,base:46}:{q:-74,o:-152,hs:1,a:36,l:31,lb:22,ob:29,base:42}}
+function Boneco(c,p={}){const m=medidas(c),be=p.be||[-24,-8],bd=p.bd||[24,8],pe=p.pe||[-5,-2],pd=p.pd||[5,2],v=p.vira||0,eb=p.esticaB||1,g=c.g||1,mc=c.jaq||c.roupa,longa=c.det=='moletom'||c.det=='jaqueta';let s=`<g transform="scale(${g})">`;
+ const hx=v*7,hy=m.o-(c.g?60:70)+(p.cabY||0),cab=`translate(${hx},${hy}) rotate(${p.giraCab||0} 0 70) scale(${m.hs})`,tr=`rotate(${p.inclina||0} 0 ${m.q})`;
+ const perna=(x,a)=>{const j=ang(x,m.q-4,a[0],m.l),e=ang(...j,a[1],m.l+3),k=.42,meio=[j[0]+(e[0]-j[0])*k,j[1]+(e[1]-j[1])*k];let r='';
+  const d=`M${x} ${m.q-4} L${j} L${ang(...j,a[1],m.l-7)}`,calca=c.g&&!c.saia;
+  r+=tubo(d,calca?c.baixo:c.pele,m.lb-(calca?0:2));
+  if(!calca){r+=tubo(`M${ang(...j,a[1],c.g?36:16)} L${ang(...j,a[1],m.l-8)}`,'#FFFFFF',m.lb-2);if(!c.saia){const f=ang(x,m.q-4,a[0],m.l*.8);r+=`<path d="M${x} ${m.q-4} L${f}" stroke="${CT(c.baixo)}" stroke-width="${m.lb+22}"/><path d="M${x} ${m.q-4} L${ang(x,m.q-4,a[0],m.l*.8-(RISCO?4:5))}" stroke="${F(c.baixo)}" stroke-width="${m.lb+(RISCO?15:12)}"/>`}}
+  return r+sapato([e[0],e[1]-4],p.pes?-a[1]*.75:0,c.tenis,p.pes?(v<0?-1:1):(x<0&&!v?-1:v<0?-1:1))};
+ const braco=(x,a,tp,L)=>{const y=m.o+16,j=ang(x,y,a[0],m.a*eb),e=ang(...j,a[1],m.a*eb),d=`M${x} ${y} C${j} ${j} ${e}`;
+  let r=tubo(d,longa?mc:c.pele,longa?m.lb+2:m.lb-3)+mao(e,a[1],c.pele,tp||'aberta',L);
+  if(!longa){const l=c.g?44:36,w0=c.g?17:14,w1=c.g?25:23;r+=`<g transform="translate(${x},${y}) rotate(${-a[0]})">${P_(`M${-w0} -6 L${-w1} ${l} Q0 ${l+7} ${w1} ${l} L${w0} -6 Q0 -20 ${-w0} -6Z`,mc,5)}</g>`}
+  return r};
+ const cE=Math.abs(be[0])>95,cD=Math.abs(bd[0])>95,bE=()=>braco(-m.ob+4,be,p.mE,-1),bD=()=>braco(m.ob-4,bd,p.mD,1),longe=v>.4?'D':v<-.4?'E':'';
+ s+=`<g transform="${tr}"><g transform="${cab}">${cabeloTras(c,p.sway||0,v)}</g>`+(!cE&&longe=='E'?bE():'')+(!cD&&longe=='D'?bD():'')+'</g>';
+ s+=v<0?perna(-13,pe)+perna(13,pd):perna(13,pd)+perna(-13,pe);
+ s+=`<g transform="${tr}">`+tubo(`M0 ${m.o-12} V${m.o+8}`,c.pele,20);
+ // short/quadril
+ if(!c.saia)s+=P_(`M${-m.base+7} ${m.q-22} L${-m.base+5} ${m.q+(c.g?8:4)} Q0 ${m.q+16} ${m.base-5} ${m.q+(c.g?8:4)} L${m.base-7} ${m.q-22}Z`,c.baixo,5);
+ const o=m.o,b=m.q-(c.g?4:2),B=m.base,X=m.ob;
+ const tor=c.saia?`M${-X} ${o+8} Q0 ${o-8} ${X} ${o+8} L${X+1} ${o+(b-o)*.55} L${B+24} ${b+(c.g?52:24)} Q0 ${b+(c.g?70:40)} ${-B-24} ${b+(c.g?52:24)} L${-X-1} ${o+(b-o)*.55}Z`:`M${-X} ${o+8} Q0 ${o-8} ${X} ${o+8} L${B-3} ${b} Q0 ${b+12} ${-B+3} ${b}Z`;
+ const id='t'+c.id+(p.uid||'');s+=P_(tor,c.roupa,6);
+ if(!RISCO){s+=`<clipPath id="${id}"><path d="${tor}"/></clipPath><g clip-path="url(#${id})">`;const my=o+(b-o)*.55;
+ s+={raio:()=>`<path transform="translate(0,${my})" d="M6 -26 L-18 6 H-2 L-8 28 L18 -6 H2Z" fill="#FFD23F"/>`,
+  flor:()=>[[-28,o+40],[22,o+26],[-6,o+88],[36,o+104],[-44,o+126],[2,o+142],[52,o+148]].map(q=>`<g transform="translate(${q})">${[0,72,144,216,288].map(a=>`<circle cx="${Math.cos(rd(a))*7}" cy="${Math.sin(rd(a))*7}" r="6" fill="#FFF"/>`).join('')}<circle r="4" fill="#FF7DB0"/></g>`).join(''),
+  jardineira:()=>P_(`M-60 ${b+14} V${my+14} H-28 V${o+34} H28 V${my+14} H60 V${b+14}Z`,c.baixo,5)+`<path d="M-24 ${o+36} L-32 ${o-4} M24 ${o+36} L32 ${o-4}" stroke="${c.baixo}" stroke-width="13"/><circle cx="-22" cy="${o+44}" r="5" fill="#FFD23F"/><circle cx="22" cy="${o+44}" r="5" fill="#FFD23F"/>`,
+  gola:()=>`<path d="M-24 ${o-4} Q0 ${o+26} 24 ${o-4}" fill="none" ${st(c.roupa,5)}/><path d="M-20 ${o-4} Q0 ${o+16} 20 ${o-4}" fill="none" stroke="${cla(c.roupa,.5)}" stroke-width="8"/>`,
+  coracao:()=>`<path transform="translate(0,${my-10}) scale(1.35)" d="M0 14 C-26 -4 -14 -20 0 -8 C14 -20 26 -4 0 14Z" fill="#FFF"/><path d="M-80 ${b+20} Q0 ${b+36} 80 ${b+20}" stroke="#FFF" stroke-width="8" fill="none"/>`,
+  bolso:()=>`<path d="M-26 ${o-2} Q0 ${o+30} 26 ${o-2}Z" fill="#FFF"/><path d="M-60 ${my+4} Q0 ${my+14} 60 ${my+4}" stroke="#FF5B4D" stroke-width="11" fill="none"/>`,
+  listra:()=>[26,54,82].map(y=>`<path d="M-60 ${o+y} Q0 ${o+y+10} 60 ${o+y}" stroke="#FFF1D6" stroke-width="13" fill="none"/>`).join(''),
+  moletom:()=>`<path d="M-26 ${b-6} L-20 ${my+10} H20 L26 ${b-6}Z" fill="${esc(c.roupa,.14)}" ${st(c.roupa,4)}/><path d="M-11 ${o} V${o+34} M11 ${o} V${o+28}" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>`,
+  jaqueta:()=>P_(`M-70 ${o-14} H-10 L-19 ${b+16} H-70Z`,c.jaq,5)+P_(`M70 ${o-14} H10 L19 ${b+16} H70Z`,c.jaq,5)}[c.det]()+`</g><path d="${tor}" fill="none" ${st(c.jaq||c.roupa,6)}/>`}
+ if(!cE&&longe!='E')s+=bE();if(!cD&&longe!='D')s+=bD();
+ s+=`<g transform="${cab}">${Cabeca(c,p)}</g>`+(cE?bE():'')+(cD?bD():'');
+ return s+'</g></g>'}
+function Cabeca(c,p={}){const P=c.pele,v=p.vira||0,f=v*21,O=p.olho||'normal';let s='';
+ const orelha=(k,x)=>`<g transform="translate(${x},24)">${`<ellipse rx="23" ry="31" fill="${F(P)}" ${st(P,6)}/>`}${RISCO?'':`<path d="M${k*5} -14 q${k*11} 14 ${-k*2} 26" fill="none" ${st(P,4)}/>`}</g>`;
+ const cobre=['channel','liso','ondas','black'].includes(c.tipo);if(v<.45&&(cobre||v>-.45))s+=orelha(1,98);if(v>-.45&&(cobre||v<.45))s+=orelha(-1,-98);
+ s+=P_('M-92 -20 C-104 44 -64 82 0 83 C64 82 104 44 92 -20 C90 -92 -90 -92 -92 -20Z',P);
+ if(c.barba&&!RISCO)s+=`<path d="M-93 14 C-92 60 -56 84 0 85 C56 84 92 60 93 14 C82 30 74 36 58 34 C40 26 -40 26 -58 34 C-74 36 -82 30 -93 14Z" fill="${c.cab}" opacity=".92"/>`;
+ for(const k of[-1,1]){const x=k*37+f,y=12;
+  if(!RISCO)s+=`<ellipse cx="${k*(c.barba?62:63)+f*.8}" cy="${c.barba?32:42}" rx="17" ry="11" fill="#FF6A6A" opacity="${c.barba?.25:.42}"/>`;
+  const R1=RISCO?'#FFF':'#160E16';
+  if(p.pisca===true||p.pisca===k||O=='riso')s+=`<path d="M${x-14} ${y+5} Q${x} ${y-14} ${x+14} ${y+5}" fill="none" stroke="${R1}" stroke-width="${SW(7)}" stroke-linecap="round"/>`;
+  else if(O=='susto')s+=`<ellipse cx="${x}" cy="${y-4}" rx="21" ry="28" fill="${RISCO?AZUL:'#FFF'}" stroke="${R1}" stroke-width="4"/><circle cx="${x+v*6}" cy="${y}" r="6" fill="${R1}"/>`;
+  else if(O=='tonto')s+=`<path d="M${x-13} ${y-13} L${x+13} ${y+13} M${x+13} ${y-13} L${x-13} ${y+13}" stroke="${R1}" stroke-width="7" stroke-linecap="round"/>`;
+  else s+=`<ellipse cx="${x}" cy="${y}" rx="12" ry="14.5" fill="${R1}"/><circle cx="${x+4+v*2}" cy="${y-6}" r="4.4" fill="${RISCO?AZUL:'#FFF'}"/>`+(c.menina?`<path d="M${x+k*7} ${y-10} q${k*8} -2 ${k*15} -8" fill="none" stroke="${R1}" stroke-width="5" stroke-linecap="round"/>`:'');
+  const br=O=='bravo'?[-17,-5]:O=='susto'?[-46,-42]:p.boca=='sapeca'?(k<0?[-14,-9]:[-24,-22]):[-20,-15],bc=RISCO?'#FFF':mix(c.cab,'#160E16',.35);
+  s+=`<path d="M${x-k*12} ${y+br[0]+(O=='bravo'?8:0)} Q${x+k*2} ${y+br[0]-(O=='bravo'?1:7)} ${x+k*14} ${y+br[1]-(O=='bravo'?8:0)}" fill="none" stroke="${bc}" stroke-width="${SW(O=='bravo'?8:5.5)}" stroke-linecap="round"/>`;
+  if(c.oculos)s+=`<circle cx="${x}" cy="${y}" r="29" fill="${RISCO?'none':'#FFF'}" fill-opacity=".28" ${st(c.oculos,4)}/><circle cx="${x}" cy="${y}" r="27" fill="none" stroke="${F(c.oculos)}" stroke-width="6"/>`+(k>0?`<path d="M${f-9} ${y-2} q9 -8 18 0" fill="none" stroke="${RISCO?'#FFF':c.oculos}" stroke-width="${SW(7)}"/>`:'')}
+ if(c.sardas&&!RISCO)s+=[-1,1].map(k=>[[0,0],[10,5],[-8,6]].map(q=>`<circle cx="${k*55+f+q[0]}" cy="${33+q[1]}" r="2.6" fill="#D4743E"/>`).join('')).join('');
+ s+=`<path d="M${f*1.15-5} 29 q5 5 10 0" fill="none" ${st(P,4.5)}/>`;
+ const b=p.boca||'aberta',L=RISCO?'#FFF':'#8E2C5A',M={aberta:'M-25 41 Q0 46 25 39 C26 60 14 70 1 70 C-13 70 -25 60 -25 41Z',grito:'M-34 38 Q0 30 34 36 C38 66 20 78 1 78 C-20 78 -36 66 -34 38Z',o:'M0 42 C13 42 14 66 0 66 C-14 66 -13 42 0 42Z',dentes:'M-28 42 Q0 50 28 42 Q30 62 0 64 Q-30 62 -28 42Z'}[b],id='m'+c.id+(p.uid||'')+(RISCO?'r':'');
+ if(M)s+=`<g transform="translate(${f*1.1},0)"><path d="${M}" fill="${RISCO?AZUL:b=='dentes'?'#FFF':'#96305F'}" stroke="${L}" stroke-width="4" stroke-linejoin="round"/>`+(RISCO?'':b=='dentes'?`<path d="M-14 45 V62 M0 47 V64 M14 45 V62 M-28 53 H28" stroke="#C9B8C6" stroke-width="3"/>`:`<clipPath id="${id}"><path d="${M}"/></clipPath><ellipse clip-path="url(#${id})" cx="2" cy="${b=='grito'?76:69}" rx="17" ry="13" fill="#FF6D9E"/>`)+'</g>';
+ else s+=`<path transform="translate(${f*1.1},0)" d="${b=='sapeca'?'M-20 50 Q8 64 26 40':'M-20 46 Q0 62 20 46'}" fill="none" stroke="${RISCO?'#FFF':esc(P,.6)}" stroke-width="${SW(6)}" stroke-linecap="round"/>`;
+ s+=`<g transform="translate(${v*7},0)">${cabeloFrente(c)}</g>`;
+ if(Math.abs(v)>=.45&&!cobre){const k=v>0?-1:1;s+=orelha(k,k*68)}
  return s}
-const corre=(f,k=1)=>{const a=Math.sin(f),b=Math.cos(f);return{pe:[a*52*k,a*52*k-12-Math.max(0,b)*80],pd:[-a*52*k,-a*52*k-12-Math.max(0,-b)*80],be:[-a*58,-a*58+82],bd:[a*58,a*58+82],pes:1,inclina:9,vira:1,maos:0}};
-const SEGURA={be:[-125,-200],bd:[125,200],estica:2.1,maos:1}; // braços de borracha segurando algo na cabeça
+const corre=(f,d=1)=>{const a=Math.sin(f),b=Math.cos(f);return{pe:[d*a*58,d*(a*58-14-Math.max(0,b)*82)],pd:[-d*a*58,d*(-a*58-14-Math.max(0,-b)*82)],be:[-d*a*62,d*(-a*62+80)],bd:[d*a*62,d*(a*62+80)],mE:'fechada',mD:'fechada',pes:1,inclina:d*10,vira:d,cabY:Math.abs(b)*-7}};
+const PEGA=d=>d>0?{be:[80,95],bd:[92,84],mE:'aberta',mD:'aberta'}:{be:[-92,-84],bd:[-80,-95],mE:'aberta',mD:'aberta'};

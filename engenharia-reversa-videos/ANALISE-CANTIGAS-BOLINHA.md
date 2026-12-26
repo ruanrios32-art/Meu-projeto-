@@ -99,7 +99,7 @@ fim   CÍRCULO FECHANDO (2 s)   fecha no rosto ou no objeto principal
 ## 6. Nosso estilo ("mais bonito" para os infantis)
 
 - Turma nossa: os Godoizinhos (`godoizinhos/BIBLIA-DA-SERIE.md`).
-- No lugar da bolinha, a **bola vermelha** (o "O" da logo) pulando na sílaba.
+- No lugar da bolinha, o **novelo vermelho** da turma pulando na sílaba.
 - Letra branca que ganha a **cor de quem canta**, com contorno roxo-escuro grosso.
 - Fonte: Titan One, a mesma da logo (a nº 3 de `prova-de-fontes-infantil.png`, imagem feita antes da troca de turma).
 - Logo de 2 s no começo e pequeno no canto.
@@ -121,7 +121,7 @@ Lista de sons + desenho que se monta + pausa surpresa. ~1:50, ~105 BPM, 16:9.
 | 1:14 | **PAUSA** · "Shhh… escutou?" · *plic… ploc…* | escurece, só olhinhos dentro da arca, primeira gota |
 | 1:22 | *Choveu, choveu, e Deus cuidou! O arco-íris Ele pintou!* (2x) | arca nas ondas, o sol abre, o arco-íris colore a tela |
 | 1:38 | *Lá vem, lá vem! Quem vem pra arca de Noé?* | todos dançando em duas poses alternadas |
-| 1:46 | (sem canto) | era o desenho de giz do começo; círculo fecha no Ryan com a bola |
+| 1:46 | (sem canto) | era o desenho de giz do começo; círculo fecha no Ryan com o novelo |
 | 1:50 | "Gostou? Então imita o jacaré!" | tela final com espaço para o próximo vídeo |
 
 **Produção**
@@ -129,5 +129,5 @@ Lista de sons + desenho que se monta + pausa surpresa. ~1:50, ~105 BPM, 16:9.
 - [ ] aprovar ou mudar a letra
 - [ ] música e voz nossas (cantadas ou geradas com licença comercial)
 - [ ] desenhar elefante, macaco, jacaré e Noé no padrão da turma
-- [ ] marcar o tempo de cada sílaba no áudio pronto, para a bola
+- [ ] marcar o tempo de cada sílaba no áudio pronto, para o novelo
 - [ ] animar, mixar e fazer a capa
