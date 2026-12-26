@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Godoizinhos - grito</title><style>
+@font-face{font-family:T;src:url(fonts/titan-one-latin-400-normal.woff2)}@font-face{font-family:F;src:url(fonts/fredoka-latin-700-normal.woff2)}body{margin:0}svg{display:block}</style>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><script src="turma.js"></script><script>
+// Vinheta "Godoizinhos!" (7 s): 0-2 rostinhos trocando | 2-2,8 pausa | 2,8 todos gritam | 4,4 logo
+const S=document.getElementById('s'),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),K=(t,a,b)=>cl((t-a)/(b-a)),sv=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
+const mola=(x,f=2.2,d=6)=>x<=0?0:1-Math.exp(-d*x)*Math.cos(x*f*6.283),R=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+const bon=(n,x,y,e,p={},ex=1,ey=1)=>`<g transform="translate(${x},${y}) rotate(${p.gira||0} 0 ${-140*e}) scale(${e*ex},${e*ey})">${Boneco(T_[n],p)}</g>`;
+const sombra=(x,y,r,o=.2)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.16}" fill="#2B2A20" opacity="${o}"/>`;
+const VM='#F0402F',novelo=(r,rot=0)=>`<g transform="rotate(${rot})"><circle r="${r}" fill="${F(VM)}" ${st(VM,5)}/><path d="M${-r*.8} ${-r*.3} Q0 ${-r*.9} ${r*.8} ${-r*.2} M${-r*.92} ${r*.12} Q0 ${-r*.45} ${r*.92} ${r*.22} M${-r*.72} ${r*.52} Q0 0 ${r*.7} ${r*.6} M${-r*.2} ${-r*.92} Q${r*.7} 0 ${r*.1} ${r*.9}" fill="none" ${st(VM,4)}/></g>`;
+const fio=(d,w=7)=>RISCO?`<path d="${d}" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>`:`<path d="${d}" fill="none" stroke="${CT(VM)}" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${VM}" stroke-width="${w}" stroke-linecap="round"/>`;
+const po=(x,y,t,n=6,s=1,seed=1,cor='#FFF')=>{if(t<0||t>.6)return'';let o='';const k=t/.6;for(let i=0;i<n;i++){const a=R(seed+i)*3.14,d=(60+R(seed+i*3)*90)*Math.sqrt(k)*s;o+=`<circle cx="${x+Math.cos(a)*d*1.5}" cy="${y-Math.sin(a)*d*.6}" r="${(16+R(i+seed)*22)*s*(1-k)}" fill="${cor}" opacity=".85"/>`}return o};
+/* LOGO: oval amarela, letras vermelhas em 2 linhas */
+const LG=[['G',-318,-22,-9,200],['O',-168,-44,5,186],['D',-14,-34,-4,200],['O',146,-46,7,186],['I',266,-28,-5,200],['Z',-300,152,6,176],['I',-198,140,-7,176],['N',-86,152,4,176],['H',68,146,-5,176],['O',214,150,7,170],['S',340,138,-6,176]];
+const letra=(q,modo)=>{const[ch,x,y,r,f]=q,b=`text-anchor="middle" font-family="T" font-size="${f}" stroke-linejoin="round"`;return modo=='risco'?`<text ${b} fill="${AZUL}" stroke="#FFF" stroke-width="6">${ch}</text>`:modo==0?`<text ${b} x="7" y="13" fill="#0B2C7A" stroke="#0B2C7A" stroke-width="30" opacity=".5">${ch}</text>`:modo==1?`<text ${b} fill="#FFF" stroke="#FFF" stroke-width="27">${ch}</text>`:`<text ${b} fill="url(#verm)" stroke="#B3121F" stroke-width="4">${ch}</text>`};
+const OV='M352 190 C270 250 130 268 0 266 C-230 264 -424 210 -430 60 C-440 -110 -210 -226 20 -222 C260 -218 446 -110 440 40 C438 96 410 150 352 190Z';
+const letras=(f=()=>'')=>[0,1,2].map(m=>LG.map((q,i)=>`<g transform="translate(${q[1]},${q[2]}) ${f(i)} rotate(${q[3]})">${letra(q,m)}</g>`).join('')).join('');
+const logo=(x,y,e,f)=>`<g transform="translate(${x},${y}) scale(${e})"><path d="${OV}" transform="translate(12,20)" fill="#0A2F86" opacity=".45"/><path d="${OV}" fill="url(#oval)" stroke="#F08A12" stroke-width="7"/><path d="M-372 10 C-350 -110 -190 -176 -40 -186" fill="none" stroke="#FFF" stroke-width="16" stroke-linecap="round" opacity=".7"/>${letras(f)}</g>`;
+const faixa=(x,y,k)=>k<=0?'':`<g transform="translate(${x},${y}) scale(${k}) rotate(-2)"><path d="M-268 -34 Q0 -56 268 -34 L252 34 Q0 14 -252 34Z" fill="#2B62D9" stroke="#FFF" stroke-width="8" stroke-linejoin="round"/><text text-anchor="middle" y="9" font-family="F" font-size="45" fill="#FFF">músicas da Bíblia</text></g>`;
+
+const DUR=7,TG=2.8,TL=4.4,ORD=['ryan','rayane','ailton','helena','adriel','alessandra','debora','fernanda','ruan','mayara'];
+const B=.4;function turmaD(u,fim){ // pose final em volta da logo
+ const bt=Math.sin(u/B*Math.PI),b2=k=>Math.abs(Math.sin(u/B*Math.PI*.5+k))*(fim?9:0);let a='',f='';
+ [['fernanda',560,372,-15,.88],['ailton',752,306,-6,.86],['mayara',960,296,0,.88],['adriel',1168,312,6,.9],['alessandra',1366,372,15,.88]].forEach(([n,x,y,r,e],i)=>a+=`<g transform="translate(${x},${y-b2(i)}) rotate(${r})">${bon(n,0,150,e,{uid:'d',be:i%2?[-30,-12]:[-118,-150],bd:i%2?[118,150]:[30,12],boca:'aberta',pisca:u>2.35+i*.05&&u<2.47+i*.05,giraCab:bt*3,sway:bt*4})}</g>`);
+ // Rayane e Ruan abraçam as laterais; crianças embaixo
+ f+=sombra(290,1010,100)+bon('ruan',290,1006-b2(1),1.12,{uid:'d',vira:.35,bd:[104,122],be:[-34,-14],boca:'aberta',giraCab:4+bt*2});
+ f+=sombra(1630,1010,100)+bon('rayane',1630,1006-b2(2),1.1,{uid:'d',vira:-.35,be:[-104,-122],bd:[34,14],boca:'aberta',giraCab:-4+bt*2});
+ f+=sombra(610,1040,80)+bon('helena',610,1036-b2(3)*1.8,1.04,{uid:'d',be:[-112,-145],bd:[112,145],giraCab:-bt*4,sway:bt*6})+sombra(1310,1040,80)+bon('debora',1310,1036-b2(4)*1.8,1.04,{uid:'d',be:[-112,-145],bd:[112,145],giraCab:bt*4,sway:-bt*5});
+ return[a,f]}
+// boca do grito, silaba por silaba (tempo a partir do inicio do grito)
+const boca=u=>u<.01?'aberta':u<.15?'o':u<.19?'aberta':u<.42?'grito':u<.84?'dentes':u<1.36?'oo':u<1.52?'dentes':'aberta';
+const escCab=(n,e)=>{const c=T_[n];return c.g?e/(.84*c.g):e},altCab=(n,e)=>{const c=T_[n],m=medidas(c);return -(m.o-(c.g?60:70))*(c.g||1)*escCab(n,e)};
+const cabecaEm=(n,x,y,e,p,ex=1,ey=1)=>bon(n,x,y+altCab(n,e),escCab(n,e),p,ex,ey);
+const nuv=(x,y,s,o=.95)=>`<g transform="translate(${x},${y}) scale(${s})" fill="#FFF" opacity="${o}"><circle r="46"/><circle cx="52" cy="10" r="36"/><circle cx="-52" cy="12" r="34"/><rect x="-86" y="6" width="174" height="40" rx="20"/></g>`;
+// fundo nosso: ceu, arco-iris, morros e a arquinha
+function fundo(t,z=0){const a=mola(t-.5,1.1,4),b=mola(t-.8,1.1,4);let o='<rect x="-60" y="-60" width="2040" height="1200" fill="url(#ceu)"/>';
+ o+=`<g transform="translate(960,1130)" fill="none" stroke-width="44" opacity=".85">${['#FF7B6E','#FFB65C','#FFE27A','#8ADF9C','#7CC4FF','#B79BF5'].map((c,i)=>{const r=940-i*43,L=3.1416*r;return`<path d="M${-r} 0 A${r} ${r} 0 0 1 ${r} 0" stroke="${c}" stroke-dasharray="${L*sv(K(t,.1+i*.05,1.5+i*.05))} ${L*2}"/>`}).join('')}</g>`;
+ o+=[[210,170,1.25,14],[620,90,.8,9],[1330,110,.95,-10],[1730,220,1.2,-14]].map(q=>nuv(q[0]+Math.sin(t*.9+q[0])*q[3],q[1],q[2])).join('');
+ o+=`<g transform="translate(0,${(1-a)*330})"><path d="M-40 1300 V960 Q300 800 700 960 T1420 950 T1960 900 V1300 H-40Z" fill="#9BE07F"/><path d="M-40 1300 V1010 Q420 910 980 1010 T1960 985 V1300 H-40Z" fill="#6FCB62"/>${[120,330,1500,1840,700,1250].map((x,i)=>`<g transform="translate(${x},${1040-(i%3)*8}) scale(${.9+i%2*.25})">${[0,72,144,216,288].map(q=>`<circle cx="${Math.cos(rd(q))*13}" cy="${Math.sin(rd(q))*13}" r="10" fill="${['#FFF','#FFB3D1','#FFE27A'][i%3]}"/>`).join('')}<circle r="8" fill="#FFB02E"/></g>`).join('')}</g>`;
+ o+=`<g transform="translate(${1690+(1-b)*400},${895+Math.sin(t*3)*5}) rotate(${Math.sin(t*3)*2.5}) scale(.95)"><path d="M-70 -78 H70 V-10 H-70Z" fill="#FFE0A3" stroke="#A8662F" stroke-width="6"/><path d="M-92 -74 L0 -128 L92 -74Z" fill="#FF7B6E" stroke="#B2433A" stroke-width="6" stroke-linejoin="round"/><rect x="-46" y="-58" width="32" height="32" rx="6" fill="#7CC4FF" stroke="#A8662F" stroke-width="5"/><rect x="14" y="-58" width="32" height="32" rx="6" fill="#7CC4FF" stroke="#A8662F" stroke-width="5"/><path d="M-150 -18 H150 Q132 62 74 66 H-74 Q-132 62 -150 -18Z" fill="#D98B45" stroke="#8C4F22" stroke-width="7" stroke-linejoin="round"/><path d="M-136 12 H136 M-116 38 H116" stroke="#8C4F22" stroke-width="4" opacity=".6"/></g>`;
+ return o}
+const raios=(x,y,t,op)=>op<=0?'':`<g transform="translate(${x},${y}) rotate(${t*30})" opacity="${op}">${Array.from({length:14},(_,i)=>`<path transform="rotate(${i*360/14})" d="M0 0 L-230 -2300 H230Z" fill="#FFF"/>`).join('')}</g>`;
+// lugares da turma no grito: atras e na frente
+const LUG=[['fernanda',350,400,1.02],['ailton',650,290,1.0],['mayara',960,235,1.0],['adriel',1270,290,1.0],['alessandra',1570,400,1.02],['ruan',300,700,1.28],['rayane',1620,700,1.28],['helena',640,680,1.4],['debora',1285,680,1.4],['ryan',960,650,1.6]];
+function grupo(t){const u=t-TG,sai=K(t,TL-.12,TL+.3);let o='';
+ LUG.forEach(([n,x,y,e],i)=>{const c=n=='ryan',k=c?1:mola(u-.01-(i%5)*.022,1.9,8);if(!c&&u<.0)return;
+  const b=Math.abs(Math.sin(u*Math.PI/.4+(i%2)*.5)),pu=(c?26:20)*b,X=lerp(960,x,k),Y=lerp(620,y,k),fx=(x-960)*2.2*sai*sai+(c?0:0),fy=(c?900:(y-520)*2+(y>600?500:-500))*sai*sai;
+  const bo=boca(u),tr=bo=='oo'?Math.sin(t*70+i)*2.5:0,lado=x<900?-1:x>1000?1:0,es=1+.06*Math.exp(-u*5)*Math.cos(u*26);
+  const p={uid:'g',boca:bo,olho:bo=='oo'?'riso':'normal',giraCab:Math.sin(u*7.85+i*1.3)*7+tr*.6,sway:Math.sin(u*7.85+i)*9,be:lado>0?[-34,-20]:[-128-b*14,-160],bd:lado<0?[34,20]:[128+b*14,160]};
+  if(c)p.be=[-126-b*14,-158],p.bd=[126+b*14,158];
+  o+=cabecaEm(n,X+fx+tr,Y+fy-pu,lerp(.5,e,cl(k,0,1.15)),p,es,2-es)});
+ return o}
+const conf=(u)=>{if(u<0)return'';let o='';for(let i=0;i<70;i++){const a=R(i)*6.283,v=700+R(i*3)*1100,q=1-Math.exp(-u*2.6),x=960+Math.cos(a)*v*q*1.05,y=470+Math.sin(a)*v*q*.62+u*u*(70+R(i+5)*60);o+=`<g transform="translate(${x},${y}) rotate(${R(i*7)*360+u*(R(i)-.5)*700})">${i%3?`<rect x="-13" y="-8" width="26" height="16" rx="4" fill="${['#FF5B4D','#FFD23F','#45CFC4','#A77BE8','#FF7DB0','#7ED957'][i%6]}"/>`:`<path d="${estrelaD(20)}" fill="#FFF6B8" stroke="#F2B21E" stroke-width="3"/>`}</g>`}return o};
+window.quadro=t=>{let o=`<defs><linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#6FCBFF"/><stop offset="1" stop-color="#D8F4FF"/></linearGradient><radialGradient id="azul" r=".72"><stop stop-color="#5BE3F7"/><stop offset=".45" stop-color="#1DA4E6"/><stop offset="1" stop-color="#16339B"/></radialGradient><radialGradient id="oval" cx=".42" cy=".3" r=".85"><stop stop-color="#FFF6A0"/><stop offset=".55" stop-color="#FFDD3A"/><stop offset="1" stop-color="#FFB31F"/></radialGradient><linearGradient id="verm" x2="0" y2="1"><stop stop-color="#FF5A4A"/><stop offset="1" stop-color="#D9182B"/></linearGradient><filter id="mac" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="40"/></filter><filter id="mac2"><feGaussianBlur stdDeviation="4"/></filter><filter id="tinta" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter><mask id="vin"><rect width="1920" height="1080" fill="#000"/><path d="M130 160 C420 40 1500 30 1790 150 C1900 330 1890 820 1800 960 C1500 1070 420 1070 120 970 C30 780 30 330 130 160Z" fill="#FFF" filter="url(#mac)"/></mask></defs>`;
+ const tr=t>=TG&&t<TG+1.45?Math.exp(-(t-TG)*4)*14:0,z=t<TG?1:1+.05*K(t,TG,TG+1.4);
+ o+=`<g transform="translate(${960+Math.sin(t*90)*tr},${540+Math.cos(t*77)*tr}) scale(${z}) translate(-960,-540)">`+fundo(t);
+ if(t<TG-.0001){ // rostinhos
+  const i=Math.min(20,Math.floor(t/.1+1e-6));
+  if(i<20){const n=ORD[i%10],u=t-i*.1,q=1+.13*Math.exp(-u*30);o+=cabecaEm(n,960,520,2.0,{uid:'s',boca:'aberta',giraCab:i%2?6:-6,be:[-120,-150],bd:[120,150]},q,2-q)}
+  else{const u=t-2,m=mola(u,2,8),ar=sv(K(t,2.36,2.72)),so=K(t,2.72,2.8);o+=cabecaEm('ryan',960,lerp(520,650,ar)-so*20,lerp(2.0,1.6,ar),{uid:'s',boca:u<.36?'sapeca':'o',pisca:u>.12&&u<.3?1:0,giraCab:lerp(-9,0,m)+Math.sin(u*9)*3,be:[lerp(-30,-60,ar),lerp(-10,-150,ar)],bd:[lerp(30,60,ar),lerp(10,150,ar)]},1+.09*ar,1-.10*ar)}}
+ else{o+=raios(960,560,t,.34*(1-K(t,TL,TL+.4)));if(t<TL+.3)o+=grupo(t)}
+ o+='</g>';
+ if(t>=TL-.02){const u=t-TL,[a,f]=turmaD(Math.max(0,u-.35),true),e=mola(u-.1,1.9,8),sb=mola(u-.18,1.5,7);
+  o+=raios(960,470,t,.3*K(u,0,.3))+`<g transform="translate(0,${(1-sb)*620})">${a}</g>`+logo(960,452,.96*lerp(.15,1,mola(u,2,7)),i=>`translate(0,${-Math.max(0,Math.sin((u/.8-i*.06)*6.283))*8*K(u,.5,.8)})`)+faixa(960,664,mola(u-.4,1.8,7))+`<g transform="translate(0,${(1-e)*760})">${f}${sombra(960,1048,80)}${bon('ryan',960,1050-Math.abs(Math.sin(u/.4*Math.PI*.5))*14,.94,{uid:'f',boca:'aberta',be:[-118,-150],bd:[118,150+Math.sin(u*16)*10],pisca:u>1.7&&u<1.95?1:0,giraCab:Math.sin(u*4)*4})}</g>`+conf(u);
+  const fl=1-K(u,.03,.34);if(fl>0)o+=`<rect width="1920" height="1080" fill="#FFF" opacity="${fl}"/>`}
+ S.innerHTML=o};
+Promise.all([document.fonts.load('90px T'),document.fonts.load('90px F')]).then(()=>{{const cv=document.createElement('canvas').getContext('2d');for(const[a,b,cx]of[[0,5,-22],[5,11,12]]){const g=LG.slice(a,b),w=g.map(q=>{cv.font=q[4]+'px T';return cv.measureText(q[0]).width+14}),t=w.reduce((x,y)=>x+y);let x=cx-t/2;g.forEach((q,i)=>{q[1]=x+w[i]/2;x+=w[i]})}}quadro(5);document.title='pronto'});
+</script></html>
