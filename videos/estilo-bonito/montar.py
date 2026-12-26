@@ -230,7 +230,7 @@ def main():
     R['duracao'] = round(dur, 2)
     if P.get('contraste'):
         R['contraste'] = True
-    for k in ('hdr', 'sfxVolume', 'musicaEstilo', 'musicaAbaixo', 'musicaSemente'):   # opções que passam direto
+    for k in ('hdr', 'sfxVolume', 'musicaEstilo', 'musicaAbaixo', 'musicaSemente', 'semMusica'):   # opções que passam direto
         if k in P: R[k] = P[k]
     if P.get('imagens'):
         R['imagens'] = P['imagens']
