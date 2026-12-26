@@ -13,23 +13,23 @@ A letra e a melodia abaixo são nossas. Das referências vem só a receita.
 
 ---
 
-## Música 1: "Quem vem pra arca?" (125 BPM, cerca de 2:20)
+## Música 1: "Quem vem pra arca?" (125 BPM, cerca de 2:26)
 Jogo dos bichos: falou o bicho, a criança imita. Base: Gênesis 6 a 9.
 
 | Tempo | Parte | Letra | Gesto / cena |
 |---|---|---|---|
 | 0:00 | Abertura (4 compassos) | *(trovão, bumbo, metais)* **Godoizinhos!** | Ryan bate o martelo na arca, no ritmo |
 | 0:08 | Historinha (8) | Seu Noé fez um barco gigante / Cabe até tromba de elefante / Deus avisou que a chuva vem / Corre, bichinho, vem também! | bichos em fila, de dois em dois |
-| 0:23 | Regra (8) | Falou LEÃO, é pra urrar! / Falou SAPO, é pra pular! / Falou COBRA, é rebolar! / Presta atenção que eu vou misturar! | cada um mostra um gesto |
-| 0:38 | Jogo (8) | Leão! *(UAAR!)* Sapo! *(PÓIM!)* Cobra! *(TSSS!)* Sapo! *(PÓIM!)* / Leão! *(UAAR!)* Leão! *(UAAR!)* Cobra! *(TSSS!)* Sapo! *(PÓIM!)* | um bicho por compasso; Ryan erra um |
-| 0:54 | Respiro (4) | Dois passinhos, entrou no barco / Olha pro céu… cadê o arco? | dois passos, mão na testa |
-| 1:01 | Refrão (8) | Quem vem pra arca? **Eu vou! Eu vou!** / Foi Deus quem chamou! **Chamou! Chamou!** / Choveu, choveu, e Deus cuidou! / O arco-íris Ele pintou! | braços para cima; arco com os braços |
-| 1:17 | Grito da turma (4) | Go-doi-zinhos! **(Ei! Ei!)** / Go-doi-zinhos! **(Ei! Ei!)** / Bate palma, pula assim! / **GODOIZINHOS!** | a turma toda pulando, a logo pulsa na batida |
-| 1:24 | Pausa (2) | *(sussurrando)* Shhh… escutou? *Plic… ploc…* | tudo escuro, só os olhinhos |
-| 1:28 | Historinha 2 (8) | Quarenta dias de chuvarada / E a bicharada lá, bem guardada / Voltou a pombinha com um raminho / Secou a terra, abre o caminho! | a pomba chega com o ramo |
-| 1:44 | Jogo rápido (8) | Leão! Sapo! Cobra! Leão! / Sapo! Sapo! Cobra! Leão! / Cobra! Leão! Sapo! Leão! / Leão! Sapo! Cobra! **TODO MUNDO!** | dois bichos por compasso; no fim, tudo junto |
-| 1:59 | Refrão (8) | igual ao primeiro | a turma toda |
-| 2:14 | Final (2) | Quem vem pra arca? **EU VOU!** | pose e risada |
+| 0:23 | Regra (12) | Falou LEÃO, é pra urrar! / Falou SAPO, é pra pular! / Falou GATO, é pra miar! / CACHORRO faz au-au sem parar! / Abre o ouvido, vai começar! / Presta atenção que eu vou misturar! | cada um mostra um gesto |
+| 0:46 | Jogo (8) | Leão! *(UAAR!)* Gato! *(MIAU!)* Cachorro! *(AU AU!)* Sapo! *(PÓIM!)* / Gato! *(MIAU!)* Gato! *(MIAU!)* Cachorro! *(AU AU!)* Leão! *(UAAR!)* | um bicho por compasso; Ryan erra um |
+| 1:01 | Respiro (4) | Dois passinhos, entrou no barco / Olha pro céu… cadê o arco? | dois passos, mão na testa |
+| 1:09 | Refrão (8) | Quem vem pra arca? **Eu vou! Eu vou!** / Foi Deus quem chamou! **Chamou! Chamou!** / Choveu, choveu, e Deus cuidou! / O arco-íris Ele pintou! | braços para cima; arco com os braços |
+| 1:24 | Grito da turma (4) | Go-doi-zinhos! **(Ei! Ei!)** / Go-doi-zinhos! **(Ei! Ei!)** / Bate palma, pula assim! / **GODOIZINHOS!** | a turma toda pulando, a logo pulsa na batida |
+| 1:32 | Pausa (2) | *(sussurrando)* Shhh… escutou? *Plic… ploc…* | tudo escuro, só os olhinhos |
+| 1:36 | Historinha 2 (8) | Quarenta dias de chuvarada / E a bicharada lá, bem guardada / Voltou a pombinha com um raminho / Secou a terra, abre o caminho! | a pomba chega com o ramo |
+| 1:51 | Jogo rápido (8) | Gato! Cachorro! Gato! Leão! / Sapo! Sapo! Cachorro! Leão! / Gato! Leão! Sapo! Cachorro! / Leão! Sapo! Gato! **TODO MUNDO!** | dois bichos por compasso; no fim, tudo junto |
+| 2:07 | Refrão (8) | igual ao primeiro | a turma toda |
+| 2:22 | Final (2) | Quem vem pra arca? **EU VOU!** | pose e risada |
 
 ### Para colar no campo de letra (Lyrics)
 ```
@@ -45,18 +45,20 @@ Corre, bichinho, vem também!
 [Pre-Chorus]
 Falou LEÃO, é pra urrar!
 Falou SAPO, é pra pular!
-Falou COBRA, é rebolar!
+Falou GATO, é pra miar!
+CACHORRO faz au-au sem parar!
+Abre o ouvido, vai começar!
 Presta atenção que eu vou misturar!
 
 [Call and Response]
 Leão! (Uaaar!)
+Gato! (Miau!)
+Cachorro! (Au au!)
 Sapo! (Póim!)
-Cobra! (Tsss!)
-Sapo! (Póim!)
+Gato! (Miau!)
+Gato! (Miau!)
+Cachorro! (Au au!)
 Leão! (Uaaar!)
-Leão! (Uaaar!)
-Cobra! (Tsss!)
-Sapo! (Póim!)
 
 [Bridge]
 Dois passinhos, entrou no barco
@@ -85,10 +87,10 @@ Voltou a pombinha com um raminho
 Secou a terra, abre o caminho!
 
 [Call and Response: faster]
-Leão! Sapo! Cobra! Leão!
-Sapo! Sapo! Cobra! Leão!
-Cobra! Leão! Sapo! Leão!
-Leão! Sapo! Cobra! TODO MUNDO!
+Gato! Cachorro! Gato! Leão!
+Sapo! Sapo! Cachorro! Leão!
+Gato! Leão! Sapo! Cachorro!
+Leão! Sapo! Gato! TODO MUNDO!
 
 [Chorus]
 Quem vem pra arca? (Eu vou! Eu vou!)
