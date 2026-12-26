@@ -25,7 +25,7 @@ def main(out):
   with ProcessPoolExecutor(4) as ex: V=list(ex.map(crianca,J))
   n=int(SR*3.7); x=np.zeros((n,2))
   def put(o,t,p,g): i=int(t*SR); e=min(n,i+len(o)); x[i:e]+=np.outer(o[:e-i],[np.sqrt(1-p),np.sqrt(p)])*g
-  for k,f in enumerate(fs): put(crianca((f,0,1,1,900+k)) if k else base(f),.06,.5 if len(fs)==1 else r.uniform(.3,.7),1.25/len(fs)**.5)
+  for k,f in enumerate(fs): put(crianca((f,0,1,1,900+k)) if k else base(f),.06,.5 if len(fs)==1 else r.uniform(.3,.7),.95 if k==0 else .75/len(fs)**.5)
   for o in V: put(o,.06+min(.06,abs(r.normal()*.022)),r.uniform(.03,.97),.19*r.uniform(.6,1.15))
   m=int(.6*SR); ir=r.normal(size=(m,2))*np.exp(-6.9*np.arange(m)/SR/.5)[:,None]; ir=sosfilt(butter(2,[300,5000],'band',fs=SR,output='sos'),ir,axis=0); ir/=np.sqrt((ir**2).sum(0))
   x=x+.10*np.stack([np.r_[np.zeros(300),fftconvolve(x[:,c],ir[:,c])][:n] for c in(0,1)],1)
