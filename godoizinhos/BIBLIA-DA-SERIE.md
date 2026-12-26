@@ -38,6 +38,15 @@ Logo: oval amarela com letras vermelhas de borda branca. O primeiro **O é costu
 
 **Intro curta (4,5 s):** só a parte da costura e a turma, para abrir cada clipe. A completa fica para a estreia ou o trailer do canal.
 
+## Montagem de cada clipe (pedido do dono)
+1. **Abre rápido** (uns 3 s): a Débora dá o último ponto, a turma pula com o grito "Godoizinhos!" da própria música e um novelo gigante passa e já entra na história.
+2. **Clipe** com a letra na tela, palavra por palavra (amarelo quem canta, rosa a resposta da turma, novelo pulando em cima).
+3. **Fecha com a intro completa** de 15 s, emendada no mesmo azul.
+
+## Clipe 1: "Quem vem pra arca?" (2:40)
+`clipe.js` tem as cenas, `bichos.js` o Noé, a arca, os bichos e os cenários, `clipe-tempos.js` o tempo medido de cada palavra e batida e `render-clipe.cjs` gera os quadros. Personagens novos: Noé, leão, sapo, gato, cachorro, elefante, ovelha e pombinha. Se a música mudar, é só medir os tempos de novo.
+A música desta versão veio de gravação de tela do Suno grátis: serve para teste, não para o canal.
+
 Das referências vem só a estrutura e o jeito de desenhar. Personagens, piadas, logo e música são nossos.
 
 **Arquivos:** `turma.js` (personagens e poses), `intro.html` (cenas), `trilha.py` (música e efeitos), `render.cjs` (gera os quadros). Fontes: Titan One e Fredoka (gratuitas).

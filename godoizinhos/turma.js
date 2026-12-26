@@ -19,8 +19,9 @@ const TURMA=[
  {id:'ailton',nome:'Ailton',pele:'#FFD3AE',cab:'#2B2433',roupa:'#4CC25A',baixo:'#3D4F86',tenis:'#FFFFFF',tipo:'curto',det:'sete',barba:.92,g:1.08},
  {id:'adriel',nome:'Adriel',pele:'#FFD0A8',cab:'#2F2836',roupa:'#4FA8F5',baixo:'#8A6A4C',tenis:'#FF5B4D',tipo:'cachinhos',det:'moletom',barba:.8,g:1},
  {id:'ruan',nome:'Ruan',pele:'#CF9468',cab:'#3F2A2A',roupa:'#FFFFFF',baixo:'#46588F',tenis:'#45CFC4',tipo:'cachos',det:'jaqueta',jaq:'#F2603C',oculos:'#33405E',g:1.04}];
+const T_EXTRA=[{id:'noe',nome:'Noé',pele:'#F2BE94',cab:'#EFEAF6',roupa:'#7C8FE0',baixo:'#7C8FE0',tenis:'#A06C3C',tipo:'cachinhos',det:'tunica',barbao:1,saia:1,g:1.16}];
 const mechas=(c,ds,w=9)=>c.mecha&&!RISCO?ds.map(d=>`<path d="${d}" fill="none" stroke="${c.mecha}" stroke-width="${w}" stroke-linecap="round"/>`).join(''):'';
-const T_=Object.fromEntries(TURMA.map(c=>[c.id,c]));
+const T_=Object.fromEntries([...TURMA,...T_EXTRA].map(c=>[c.id,c]));
 const rd=a=>a*Math.PI/180,ang=(x,y,a,l)=>[x+Math.sin(rd(a))*l,y+Math.cos(rd(a))*l];
 const cachos=(b,c,w=6)=>{const s=b.map(v=>`<circle cx="${v[0]}" cy="${v[1]}" r="${v[2]}"/>`).join('');return`<g fill="${F(c)}" stroke="${CT(c)}" stroke-width="${RISCO?7:w*2}">${s}</g><g fill="${F(c)}">${s}</g>`};
 const tubo=(d,c,w)=>`<path d="${d}" fill="none" stroke="${CT(c)}" stroke-width="${w+(RISCO?9:11)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${F(c)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -59,7 +60,7 @@ const estrelaD=(r,n=5,k=.45)=>{let d='';for(let i=0;i<n*2;i++){const a=rd(i*180/
 /* p: be/bd (braços) e pe/pd (pernas) = [ângulo1, ângulo2] a partir de "para baixo", + = direita; vira -1..1;
    boca: aberta|sorriso|o|grito|sapeca|dentes; olho: normal|susto|tonto|riso|bravo; pisca; sway; inclina; giraCab; mE/mD: 'aberta'|'fechada'; esticaB */
 function medidas(c){return c.g?{q:-140,o:-248,hs:.84,a:52,l:62,lb:24,ob:40,base:46}:{q:-74,o:-152,hs:1,a:36,l:31,lb:22,ob:29,base:42}}
-function Boneco(c,p={}){const m=medidas(c),be=p.be||[-24,-8],bd=p.bd||[24,8],pe=p.pe||[-5,-2],pd=p.pd||[5,2],v=p.vira||0,eb=p.esticaB||1,g=c.g||1,mc=c.jaq||c.roupa,longa=c.det=='moletom'||c.det=='jaqueta';let s=`<g transform="scale(${g})">`;
+function Boneco(c,p={}){const m=medidas(c),be=p.be||[-24,-8],bd=p.bd||[24,8],pe=p.pe||[-5,-2],pd=p.pd||[5,2],v=p.vira||0,eb=p.esticaB||1,g=c.g||1,mc=c.jaq||c.roupa,longa=c.barbao||c.det=='moletom'||c.det=='jaqueta';let s=`<g transform="scale(${g})">`;
  const hx=v*7,hy=m.o-(c.g?60:70)+(p.cabY||0),cab=`translate(${hx},${hy}) rotate(${p.giraCab||0} 0 70) scale(${m.hs})`,tr=`rotate(${p.inclina||0} 0 ${m.q})`;
  const perna=(x,a)=>{const j=ang(x,m.q-4,a[0],m.l),e=ang(...j,a[1],m.l+3),k=.42,meio=[j[0]+(e[0]-j[0])*k,j[1]+(e[1]-j[1])*k];let r='';
   const d=`M${x} ${m.q-4} L${j} L${ang(...j,a[1],m.l-7)}`,calca=c.g&&!c.saia;
@@ -81,6 +82,7 @@ function Boneco(c,p={}){const m=medidas(c),be=p.be||[-24,-8],bd=p.bd||[24,8],pe=
  const id='t'+c.id+(p.uid||'');s+=P_(tor,c.roupa,6);
  if(!RISCO){s+=`<clipPath id="${id}"><path d="${tor}"/></clipPath><g clip-path="url(#${id})">`;const my=o+(b-o)*.55;
  s+={raio:()=>`<path transform="translate(0,${my})" d="M6 -26 L-18 6 H-2 L-8 28 L18 -6 H2Z" fill="#FFD23F"/>`,
+  tunica:()=>P_(`M-16 ${o-10} L-40 ${b+80} H40 L16 ${o-10}Z`,'#F4E3B8',5)+`<path d="M-80 ${my+16} Q0 ${my+30} 80 ${my+16}" stroke="#C98A3A" stroke-width="17" fill="none"/>`,
   flor:()=>[[-28,o+40],[22,o+26],[-6,o+88],[36,o+104],[-44,o+126],[2,o+142],[52,o+148]].map(q=>`<g transform="translate(${q})">${[0,72,144,216,288].map(a=>`<circle cx="${Math.cos(rd(a))*7}" cy="${Math.sin(rd(a))*7}" r="6" fill="#FFF"/>`).join('')}<circle r="4" fill="#FF7DB0"/></g>`).join(''),
   jardineira:()=>P_(`M-60 ${b+14} V${my+14} H-28 V${o+34} H28 V${my+14} H60 V${b+14}Z`,c.baixo,5)+`<path d="M-24 ${o+36} L-32 ${o-4} M24 ${o+36} L32 ${o-4}" stroke="${c.baixo}" stroke-width="13"/><circle cx="-22" cy="${o+44}" r="5" fill="#FFD23F"/><circle cx="22" cy="${o+44}" r="5" fill="#FFD23F"/>`,
   gola:()=>`<path d="M-24 ${o-4} Q0 ${o+26} 24 ${o-4}" fill="none" ${st(c.roupa,5)}/><path d="M-20 ${o-4} Q0 ${o+16} 20 ${o-4}" fill="none" stroke="${cla(c.roupa,.5)}" stroke-width="8"/>`,
@@ -98,6 +100,7 @@ function Cabeca(c,p={}){const P=c.pele,v=p.vira||0,f=v*21,O=p.olho||'normal';let
  const cobre=['channel','liso','ondas','black'].includes(c.tipo);if(v<.45&&(cobre||v>-.45))s+=orelha(1,98);if(v>-.45&&(cobre||v<.45))s+=orelha(-1,-98);
  s+=P_('M-92 -20 C-104 44 -64 82 0 83 C64 82 104 44 92 -20 C90 -92 -90 -92 -92 -20Z',P);
  if(c.barba&&!RISCO)s+=`<path d="M-93 14 C-92 60 -56 84 0 85 C56 84 92 60 93 14 C82 30 74 36 58 34 C40 26 -40 26 -58 34 C-74 36 -82 30 -93 14Z" fill="${c.cab}" opacity="${c.barba}"/>`;
+ if(c.barbao)s+=P_('M-97 0 C-112 60 -86 116 -50 132 Q-34 158 -4 166 Q30 160 48 134 C86 116 112 60 97 0 C86 28 70 30 46 28 Q0 18 -46 28 C-70 30 -86 28 -97 0Z',c.cab,6)+`<path d="M-52 78 Q-46 108 -28 122 M52 78 Q46 108 28 122 M0 96 V136" fill="none" ${st(c.cab,4)}/>`;
  for(const k of[-1,1]){const x=k*37+f,y=12;
   if(!RISCO)s+=`<ellipse cx="${k*(c.barba?62:63)+f*.8}" cy="${c.barba?32:42}" rx="17" ry="11" fill="#FF6A6A" opacity="${c.barba?.25:.42}"/>`;
   const R1=RISCO?'#FFF':'#160E16';
@@ -114,7 +117,15 @@ function Cabeca(c,p={}){const P=c.pele,v=p.vira||0,f=v*21,O=p.olho||'normal';let
  if(M)s+=`<g transform="translate(${f*1.1},0)"><path d="${M}" fill="${RISCO?AZUL:b=='dentes'?'#FFF':'#96305F'}" stroke="${L}" stroke-width="4" stroke-linejoin="round"/>`+(RISCO?'':b=='dentes'?`<path d="M-14 45 V62 M0 47 V64 M14 45 V62 M-28 53 H28" stroke="#C9B8C6" stroke-width="3"/>`:`<clipPath id="${id}"><path d="${M}"/></clipPath><ellipse clip-path="url(#${id})" cx="2" cy="${b=='grito'?76:69}" rx="17" ry="13" fill="#FF6D9E"/>`)+'</g>';
  else s+=`<path transform="translate(${f*1.1},0)" d="${b=='sapeca'?'M-20 50 Q8 64 26 40':'M-20 46 Q0 62 20 46'}" fill="none" stroke="${RISCO?'#FFF':esc(P,.6)}" stroke-width="${SW(6)}" stroke-linecap="round"/>`;
  s+=`<g transform="translate(${v*7},0)">${cabeloFrente(c)}</g>`;
+ if(p.fant)s+=`<g transform="translate(${v*7},0)">${FANT[p.fant]}</g>`;
  if(Math.abs(v)>=.45&&!cobre){const k=v>0?-1:1;s+=orelha(k,k*68)}
  return s}
 const corre=(f,d=1)=>{const a=Math.sin(f),b=Math.cos(f);return{pe:[d*a*58,d*(a*58-14-Math.max(0,b)*82)],pd:[-d*a*58,d*(-a*58-14-Math.max(0,-b)*82)],be:[-d*a*62,d*(-a*62+80)],bd:[d*a*62,d*(a*62+80)],mE:'fechada',mD:'fechada',pes:1,inclina:d*10,vira:d,cabY:Math.abs(b)*-7}};
 const PEGA=d=>d>0?{be:[80,95],bd:[92,84],mE:'aberta',mD:'aberta'}:{be:[-92,-84],bd:[-80,-95],mE:'aberta',mD:'aberta'};
+
+// tiaras de bicho para as crianças imitarem
+const FANT={
+ leao:`<path d="M-104 -52 Q0 -168 104 -52" fill="none" stroke="#8F4312" stroke-width="20" stroke-linecap="round"/>`+cachos([[-108,-50,24],[-92,-88,26],[-62,-118,27],[-22,-134,27],[22,-134,27],[62,-118,27],[92,-88,26],[108,-50,24]],'#E0812F',5)+[-1,1].map(k=>`<circle cx="${k*78}" cy="-132" r="22" fill="#FFC65A" ${st('#FFC65A',5)}/><circle cx="${k*78}" cy="-130" r="10" fill="#E0812F"/>`).join(''),
+ gato:`<path d="M-104 -52 Q0 -160 104 -52" fill="none" stroke="#6F63A8" stroke-width="12" stroke-linecap="round"/>`+[-1,1].map(k=>P_(`M${k*96} -66 L${k*92} -168 L${k*26} -118Z`,'#B9AEE6',5)+`<path d="M${k*84} -88 L${k*82} -140 L${k*48} -114Z" fill="#FFB3CF"/>`).join(''),
+ cachorro:`<path d="M-104 -52 Q0 -160 104 -52" fill="none" stroke="#6B3A1E" stroke-width="12" stroke-linecap="round"/>`+[-1,1].map(k=>P_(`M${k*50} -122 C${k*110} -160 ${k*156} -90 ${k*140} -10 C${k*132} 22 ${k*100} 10 ${k*98} -30 C${k*96} -70 ${k*80} -90 ${k*50} -122Z`,'#9A5C34',5)).join(''),
+ sapo:`<path d="M-104 -52 Q0 -160 104 -52" fill="none" stroke="#2F7F3A" stroke-width="12" stroke-linecap="round"/>`+[-1,1].map(k=>`<circle cx="${k*54}" cy="-138" r="34" fill="#74D163" ${st('#74D163',5)}/><circle cx="${k*54}" cy="-140" r="21" fill="#FFF"/><circle cx="${k*54}" cy="-138" r="10" fill="#160E16"/>`).join('')};
