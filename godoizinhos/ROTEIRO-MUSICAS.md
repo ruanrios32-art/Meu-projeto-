@@ -1,0 +1,180 @@
+# Godoizinhos: roteiro das músicas
+
+## O que as 3 referências têm (medido no áudio)
+| Vídeo | Velocidade | Como funciona |
+|---|---|---|
+| Dança da panela (1:46 de música) | 120 BPM | começa com o som da panela; chamada 2x; ensina o gesto (mão na cabeça, outra na frente); uns 22 s só dançando com "tic-tic-tic"; aos 54 s repete tudo igual |
+| Celular do vovô (trecho de 42 s) | 175 BPM (sentido como 87) | toque de celular abre; historinha engraçada em frases curtas; "todo mundo quer dançar"; dança |
+| Morto-vivo (2:56) | 125 BPM | metais e tambores por uns 16 s; explica a regra; jogo de comando; palminha e risadinha; jogo de novo; repete tudo |
+
+**A receita:** bumbo em todo tempo, um som engraçado que vira a marca da música, frase curta de 2 compassos, uma regra ou gesto simples e um espaço sem letra para a criança dançar. Depois repete tudo.
+
+A letra e a melodia abaixo são nossas. Das referências vem só a receita.
+
+---
+
+## Música 1: "Quem vem pra arca?" (125 BPM, cerca de 2:10)
+Jogo dos bichos: falou o bicho, a criança imita. Base: Gênesis 6 a 9.
+
+| Tempo | Parte | Letra | Gesto / cena |
+|---|---|---|---|
+| 0:00 | Abertura (4 compassos) | *(trovão, bumbo, metais)* **Godoizinhos!** | Ryan bate o martelo na arca, no ritmo |
+| 0:08 | Historinha (8) | Seu Noé fez um barco gigante / Cabe até tromba de elefante / Deus avisou que a chuva vem / Corre, bichinho, vem também! | bichos em fila, de dois em dois |
+| 0:23 | Regra (8) | Falou LEÃO, é pra urrar! / Falou SAPO, é pra pular! / Falou COBRA, é rebolar! / Presta atenção que eu vou misturar! | cada um mostra um gesto |
+| 0:38 | Jogo (8) | Leão! *(UAAR!)* Sapo! *(PÓIM!)* Cobra! *(TSSS!)* Sapo! *(PÓIM!)* / Leão! *(UAAR!)* Leão! *(UAAR!)* Cobra! *(TSSS!)* Sapo! *(PÓIM!)* | um bicho por compasso; Ryan erra um |
+| 0:54 | Respiro (4) | Dois passinhos, entrou no barco / Olha pro céu… cadê o arco? | dois passos, mão na testa |
+| 1:01 | Refrão (8) | Quem vem pra arca? **Eu vou! Eu vou!** / Foi Deus quem chamou! **Chamou! Chamou!** / Choveu, choveu, e Deus cuidou! / O arco-íris Ele pintou! | braços para cima; arco com os braços |
+| 1:17 | Pausa (2) | *(sussurrando)* Shhh… escutou? *Plic… ploc…* | tudo escuro, só os olhinhos |
+| 1:21 | Historinha 2 (8) | Quarenta dias de chuvarada / E a bicharada lá, bem guardada / Voltou a pombinha com um raminho / Secou a terra, abre o caminho! | a pomba chega com o ramo |
+| 1:36 | Jogo rápido (8) | Leão! Sapo! Cobra! Leão! / Sapo! Sapo! Cobra! Leão! / Cobra! Leão! Sapo! Leão! / Leão! Sapo! Cobra! **TODO MUNDO!** | dois bichos por compasso; no fim, tudo junto |
+| 1:51 | Refrão (8) | igual ao primeiro | a turma toda |
+| 2:07 | Final (2) | Quem vem pra arca? **EU VOU!** | pose e risada |
+
+### Para colar no campo de letra (Lyrics)
+```
+[Intro: thunder, brass riff, four on the floor kick]
+Godoizinhos!
+
+[Verse 1]
+Seu Noé fez um barco gigante
+Cabe até tromba de elefante
+Deus avisou que a chuva vem
+Corre, bichinho, vem também!
+
+[Pre-Chorus]
+Falou LEÃO, é pra urrar!
+Falou SAPO, é pra pular!
+Falou COBRA, é rebolar!
+Presta atenção que eu vou misturar!
+
+[Call and Response]
+Leão! (Uaaar!)
+Sapo! (Póim!)
+Cobra! (Tsss!)
+Sapo! (Póim!)
+Leão! (Uaaar!)
+Leão! (Uaaar!)
+Cobra! (Tsss!)
+Sapo! (Póim!)
+
+[Bridge]
+Dois passinhos, entrou no barco
+Olha pro céu, cadê o arco?
+
+[Chorus]
+Quem vem pra arca? (Eu vou! Eu vou!)
+Foi Deus quem chamou! (Chamou! Chamou!)
+Choveu, choveu, e Deus cuidou!
+O arco-íris Ele pintou!
+
+[Break: whisper, music stops]
+Shhh... escutou?
+Plic... ploc...
+
+[Verse 2]
+Quarenta dias de chuvarada
+E a bicharada lá, bem guardada
+Voltou a pombinha com um raminho
+Secou a terra, abre o caminho!
+
+[Call and Response: faster]
+Leão! Sapo! Cobra! Leão!
+Sapo! Sapo! Cobra! Leão!
+Cobra! Leão! Sapo! Leão!
+Leão! Sapo! Cobra! TODO MUNDO!
+
+[Chorus]
+Quem vem pra arca? (Eu vou! Eu vou!)
+Foi Deus quem chamou! (Chamou! Chamou!)
+Choveu, choveu, e Deus cuidou!
+O arco-íris Ele pintou!
+
+[End]
+Quem vem pra arca? (EU VOU!)
+```
+
+### Para colar no campo de estilo (Style)
+```
+Brazilian Portuguese children's dance song, 125 BPM, very energetic and playful, four on the floor kick, claps, latin drums, bright trumpet and sax riff, funny cartoon sound effects, simple catchy melody, cheerful young lead voice with kids group answering, clear diction, major key
+```
+
+---
+
+## Música 2: "A muralha caiu!" (120 BPM, cerca de 2:28)
+Dança de marchar, ficar quietinho, gritar e cair. Base: Josué 6.
+
+| Tempo | Parte | Letra | Gesto / cena |
+|---|---|---|---|
+| 0:00 | Abertura (4 compassos) | *(passos: TUM, TUM; corneta: PÓÓÓ!)* | só os pés marchando |
+| 0:08 | Chamada (8) | O povo de Deus vai marchar! / A muralha vai balançar! *(2x)* | marcha no lugar |
+| 0:24 | Gesto (8) | Bate o pé bem forte no chão / Agora bate palma com a mão / Toca a corneta: pó-pó-ró-pó! / Dá uma voltinha num pé só! | um gesto por frase |
+| 0:40 | Contagem (8) | Uma! Duas! Três! Quatro! / Cinco! Seis! Sete voltas! / *(silêncio)* Shhh… | gira a cada número; congela no silêncio |
+| 0:56 | Grito (2) | Um, dois, três e… **AAAAAH!** | grita com os braços para cima |
+| 1:00 | Refrão (8) | Caiu, caiu, a muralha caiu! **(BUM!)** / Foi Deus quem fez, todo mundo viu! *(2x)* | todo mundo cai sentado e levanta |
+| 1:16 | Repete tudo, da chamada ao refrão (34) | igual, com a turma inteira | Ruan cai antes da hora |
+| 2:24 | Final (2) | Caiu? **CAIU!** | poeira e risada |
+
+### Para colar no campo de letra (Lyrics)
+```
+[Intro: marching stomps, trumpet call]
+
+[Verse]
+O povo de Deus vai marchar!
+A muralha vai balançar!
+O povo de Deus vai marchar!
+A muralha vai balançar!
+
+[Pre-Chorus]
+Bate o pé bem forte no chão
+Agora bate palma com a mão
+Toca a corneta: pó-pó-ró-pó!
+Dá uma voltinha num pé só!
+
+[Build: counting]
+Uma! Duas! Três! Quatro!
+Cinco! Seis! Sete voltas!
+[Music stops]
+Shhh...
+Um, dois, três e... AAAAAH!
+
+[Chorus]
+Caiu, caiu, a muralha caiu! (Bum!)
+Foi Deus quem fez, todo mundo viu!
+Caiu, caiu, a muralha caiu! (Bum!)
+Foi Deus quem fez, todo mundo viu!
+
+[Verse]
+O povo de Deus vai marchar!
+A muralha vai balançar!
+O povo de Deus vai marchar!
+A muralha vai balançar!
+
+[Pre-Chorus]
+Bate o pé bem forte no chão
+Agora bate palma com a mão
+Toca a corneta: pó-pó-ró-pó!
+Dá uma voltinha num pé só!
+
+[Build: counting]
+Uma! Duas! Três! Quatro!
+Cinco! Seis! Sete voltas!
+[Music stops]
+Shhh...
+Um, dois, três e... AAAAAH!
+
+[Chorus]
+Caiu, caiu, a muralha caiu! (Bum!)
+Foi Deus quem fez, todo mundo viu!
+Caiu, caiu, a muralha caiu! (Bum!)
+Foi Deus quem fez, todo mundo viu!
+
+[End]
+Caiu? (CAIU!)
+```
+
+### Para colar no campo de estilo (Style)
+```
+Brazilian Portuguese children's dance song, 120 BPM, playful marching groove, four on the floor kick, big stomps and claps, funny bouncy bass, trumpet calls, cartoon sound effects, simple catchy melody, cheerful young lead voice with kids group shouting answers, clear diction, major key
+```
+
+Os tempos das tabelas são o alvo. O aplicativo pode mudar um pouco: o clipe é montado em cima do áudio final.

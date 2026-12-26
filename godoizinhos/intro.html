@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Godoizinhos - intro</title><style>
 @font-face{font-family:T;src:url(fonts/titan-one-latin-400-normal.woff2)}@font-face{font-family:F;src:url(fonts/fredoka-latin-700-normal.woff2)}body{margin:0}svg{display:block}</style>
 <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><script src="turma.js"></script><script>
-// 160 BPM, 1 tempo = 0,375 s. A: riscos no azul (0-3,75) | B: sala verde, o tapete (3,75-6,75) | C: corredor das portas (6,75-10,125) | D: logo (10,125-15)
+// 160 BPM, 1 tempo = 0,375 s. A: Ryan acha a linha, o nome cai, Helena pega o O (0-4,875) | B: tapete (4,875-7,5) | C: portas (7,5-10,875) | D: Débora costura o O (10,875-15,4)
 const S=document.getElementById('s'),B=.375,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),K=(t,a,b)=>cl((t-a)/(b-a)),sv=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
 const mola=(x,f=2.2,d=6)=>x<=0?0:1-Math.exp(-d*x)*Math.cos(x*f*6.283),R=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
-const tA=0,tB=3.75,tC=6.75,tD=10.125,DUR=15;
+const tA=0,tB=4.875,tC=7.5,tD=10.875,DUR=15.4;
 const bon=(n,x,y,e,p={},ex=1,ey=1)=>`<g transform="translate(${x},${y}) rotate(${p.gira||0} 0 ${-140*e}) scale(${e*ex},${e*ey})">${Boneco(T_[n],p)}</g>`;
 const sombra=(x,y,r,o=.2)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.16}" fill="#2B2A20" opacity="${o}"/>`;
 const VM='#F0402F',novelo=(r,rot=0)=>`<g transform="rotate(${rot})"><circle r="${r}" fill="${F(VM)}" ${st(VM,5)}/><path d="M${-r*.8} ${-r*.3} Q0 ${-r*.9} ${r*.8} ${-r*.2} M${-r*.92} ${r*.12} Q0 ${-r*.45} ${r*.92} ${r*.22} M${-r*.72} ${r*.52} Q0 0 ${r*.7} ${r*.6} M${-r*.2} ${-r*.92} Q${r*.7} 0 ${r*.1} ${r*.9}" fill="none" ${st(VM,4)}/></g>`;
-const fio=(d,w=7)=>RISCO?`<path d="${d}" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>`:`<path d="${d}" fill="none" stroke="${CT(VM)}" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${VM}" stroke-width="${w}" stroke-linecap="round"/>`;
+let VMA=0;const fio=(d,w=7)=>VMA?`<path d="${d}" fill="none" stroke="#143A8F" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6FA0FF" stroke-width="${w}" stroke-linecap="round"/>`:RISCO?`<path d="${d}" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>`:`<path d="${d}" fill="none" stroke="${CT(VM)}" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${VM}" stroke-width="${w}" stroke-linecap="round"/>`;
 const po=(x,y,t,n=6,s=1,seed=1,cor='#FFF')=>{if(t<0||t>.6)return'';let o='';const k=t/.6;for(let i=0;i<n;i++){const a=R(seed+i)*3.14,d=(60+R(seed+i*3)*90)*Math.sqrt(k)*s;o+=`<circle cx="${x+Math.cos(a)*d*1.5}" cy="${y-Math.sin(a)*d*.6}" r="${(16+R(i+seed)*22)*s*(1-k)}" fill="${cor}" opacity=".85"/>`}return o};
 const riscosVel=(x,y,d,n=4)=>{let o='';for(let i=0;i<n;i++)o+=`<path d="M${x} ${y-i*52} h${-d*(130+R(i+x*.01)*90)}" stroke="#FFF" stroke-width="7" stroke-linecap="round" opacity=".7"/>`;return o};
 /* LOGO: oval amarela, letras vermelhas em 2 linhas */
@@ -18,30 +18,39 @@ const OV='M352 190 C270 250 130 268 0 266 C-230 264 -424 210 -430 60 C-440 -110 
 const letras=(f=()=>'')=>[0,1,2].map(m=>LG.map((q,i)=>`<g transform="translate(${q[1]},${q[2]}) ${f(i)} rotate(${q[3]})">${letra(q,m)}</g>`).join('')).join('');
 const logo=(x,y,e,f)=>`<g transform="translate(${x},${y}) scale(${e})"><path d="${OV}" transform="translate(12,20)" fill="#0A2F86" opacity=".45"/><path d="${OV}" fill="url(#oval)" stroke="#F08A12" stroke-width="7"/><path d="M-372 10 C-350 -110 -190 -176 -40 -186" fill="none" stroke="#FFF" stroke-width="16" stroke-linecap="round" opacity=".7"/>${letras(f)}</g>`;
 const faixa=(x,y,k)=>k<=0?'':`<g transform="translate(${x},${y}) scale(${k}) rotate(-2)"><path d="M-268 -34 Q0 -56 268 -34 L252 34 Q0 14 -252 34Z" fill="#2B62D9" stroke="#FFF" stroke-width="8" stroke-linejoin="round"/><text text-anchor="middle" y="9" font-family="F" font-size="45" fill="#FFF">músicas da Bíblia</text></g>`;
+const oSolto=(x,y,e,rot=0)=>`<g transform="translate(${x},${y}) scale(${e}) rotate(${rot}) translate(0,66)">${RISCO?letra(LG[1],'risco'):[1,2].map(m=>letra(LG[1],m)).join('')}</g>`;
+const anda=(f,k=1)=>{const a=Math.sin(f),b=Math.cos(f);return{pe:[a*30*k,a*30*k-Math.max(0,b)*34*k],pd:[-a*30*k,-a*30*k-Math.max(0,-b)*34*k],be:[-a*34,-a*34+14],bd:[a*34,a*34+14],pes:1,vira:.8,cabY:-Math.abs(b)*6,inclina:2}};
 /* A: tudo em linha branca. Ryan puxa a linha da logo e ela se desmancha */
 let OVL=0,OVE=null;
-function cenaA(t){RISCO=true;let o=`<rect width="1920" height="1080" fill="${AZUL}"/>`;const cx=900,cy=440,e=1.02;
- const des=K(t,0,.55),puxa=sv(K(t,1.55,2.55)),cai=2.1;
- // Ryan
- let x,y=930,p={},ex=1;const E=1.12;
- if(t<.95){x=cx+520;y=lerp(1500,930,mola(t-.42,1.7,8));p={boca:'sapeca',vira:0,inclina:14,bd:[120,150],giraCab:6}}
- else if(t<1.5){x=cx+520;p={boca:t<1.2?'sapeca':'aberta',vira:t<1.2?0:-.8,bd:[40,20],be:[-88,-80],mE:'fechada',inclina:t<1.2?6:-5}}
- else if(t<1.62){x=cx+520;p={vira:.8,be:[-85,-85],mE:'fechada',bd:[50,80],inclina:-12,boca:'dentes'}}
- else{const u=t-1.62;x=cx+520+(u<1?Math.sin(u*3.14*.5)*230:230+Math.pow(u-1,2)*3000);p={...corre(t*(24+u*8)),be:[-95,-88],mE:'fechada',boca:u>.8?'aberta':'dentes',inclina:18}}
- // contorno da oval: vai sumindo enquanto a linha é puxada
- const falta=1-puxa,ponta=OVE.getPointAtLength(OVL*Math.min(.999,puxa));
- const vis=t<.55?.12+.88*sv(des):falta;if(vis>.003)o+=`<g transform="translate(${cx},${cy}) scale(${e})"><path d="${OV}" fill="none" stroke="#FFF" stroke-width="6" stroke-dasharray="${t<.55?`${OVL*vis} ${OVL*2}`:`0 ${OVL*puxa} ${OVL*vis} ${OVL*2}`}"/></g>`;
- // letras: aparecem rabiscadas e despencam
- LG.forEach((q,i)=>{const nasc=-.04+i*.04;if(t<nasc||(t>2.72&&[3].includes(i)))return;const u=t-cai-i*.035;let dx=0,dy=0,r=0,s=mola(t-nasc,2,9);if(u>0){const chao=1010-cy-q[2]*e-(R(i+3)*90),tq=Math.sqrt(chao/2600),b=u<tq?2600*u*u:chao-Math.abs(Math.sin((u-tq)*11))*70*Math.exp(-(u-tq)*7);dy=b;r=(R(i)-.5)*150*Math.min(1,u/tq);dx=(R(i+9)-.5)*110*Math.min(1,u/tq)}
-  o+=`<g transform="translate(${cx+q[1]*e+dx},${cy+q[2]*e+dy}) rotate(${q[3]+r}) scale(${s*e})">${letra(q,'risco')}</g>`});
- // Ruan sai debaixo das letras, bravo
- if(t>2.72){const k=mola(t-2.72,1.8,7);o+=`<g>${bon('ruan',cx-40,lerp(1560,1230,k),1.25,{olho:'bravo',boca:'dentes',vira:t>3?.8:0,be:[-120,-150],bd:[120,150],mE:'fechada',mD:'fechada',cabY:Math.sin(t*50)*3})}<g transform="translate(${cx-34},${lerp(1560,1230,k)-585}) rotate(-16) scale(.8)">${letra(LG[3],'risco')}</g></g>`;
-  [5,6,9,10].map(i=>LG[i]).forEach((q,i)=>{o+=`<g transform="translate(${cx+[-390,-215,150,330][i]},${1060+(i%2)*20}) rotate(${(R(i+20)-.5)*70})">${letra(q,'risco')}</g>`})}
- // a linha até a mão do Ryan
- if(t>1.0&&t<3.7){const hx=x-(t<1.5?66:62)*E,hy=y-(t<1.5?128:128)*E,s=t<1.62?0:1;let a=vis>.003?[cx+ponta.x*e,cy+ponta.y*e]:[hx-240,y-20+Math.sin(t*20)*20];
-  o+=fio(`M${a} Q${(a[0]+hx)/2} ${Math.max(a[1],hy)+(s?30:90)} ${hx} ${hy}`)}
- o+=bon('ryan',x,y,E,p,ex);
- if(t>1.62)for(let i=0;i<3;i++){const g=(t*4+i*.33)%1;o+=`<path d="M${x-60-g*90} ${y-8-i*10} q-14 -16 -28 0" fill="none" stroke="#FFF" stroke-width="4" opacity="${1-g}"/>`}
+function cenaA(t){RISCO=true;let o=`<rect width="1920" height="1080" fill="${AZUL}"/>`;const cx=800,cy=372,e=.94,gy=960,E=1;
+ // três puxões: anda e puxa, anda e puxa, anda e puxa
+ const P0=1.72,PD=.44,np=cl((t-P0)/PD,0,3),n=Math.min(2,Math.floor(np)),fr=np>=3?1:np-n,puxa=np>=3?1:(n+sv(K(fr,.12,.85)))/3,cai=3.08;
+ const des=K(t,0,.5),vis=t<.5?.15+.85*sv(des):1-puxa,ch=[1330,gy-8];
+ let x,y=gy,p;
+ if(t<1.2){x=lerp(330,1262,t/1.2);p={...anda(t*17),boca:Math.sin(t*9)>0?'o':'sorriso',giraCab:Math.sin(t*8.5)*4}}
+ else if(t<1.5){x=1262;p={vira:.7,giraCab:16,inclina:8,boca:'o',olho:t<1.3?'susto':'normal',bd:[40,60]}}
+ else if(t<P0){x=1262;p={vira:.7,giraCab:20,inclina:26,boca:'sapeca',bd:[40,20],mD:'fechada'}}
+ else if(t<cai+.22){x=1262+puxa*470;const f=Math.sin(fr*3.14);p={...anda(np*9,1.1),vira:.8,inclina:8+f*20,be:[-88,-95],bd:[-70,-88],mE:'fechada',mD:'fechada',boca:f>.4?'dentes':'aberta',olho:f>.4?'riso':'normal',cabY:0}}
+ else if(t<4.42){x=1732;p={vira:-.8,olho:'susto',boca:t<3.6?'o':'grito',be:[-60,-150],bd:[60,150],inclina:-6,cabY:Math.sin(t*40)*2}}
+ else{const u=t-4.42;x=1732+u*u*3400;p={...corre(t*28),...PEGA(1),boca:'grito'}}
+ if(vis>.003)o+=`<g transform="translate(${cx},${cy}) scale(${e})"><path d="${OV}" fill="none" stroke="#FFF" stroke-width="6" stroke-dasharray="${t<.5?`${OVL*vis} ${OVL*2}`:`0 ${OVL*puxa} ${OVL*vis} ${OVL*2}`}"/></g>`;
+ // ponta da linha caída no chão
+ const pt=OVE.getPointAtLength(OVL*Math.min(.999,puxa)),A=[cx+pt.x*e,cy+pt.y*e],mao=[x-72,gy-122];
+ if(t<P0&&t>.15){const q=K(t,1.5,P0),fx=lerp(ch[0],mao[0],q),fy=lerp(ch[1],mao[1],q);o+=fio(`M${A} C${A[0]+90} ${A[1]+60} ${A[0]-40} ${gy-150*q} ${lerp(1190,1200,q)} ${gy-6-70*q} S${fx-40} ${gy-46} ${fx} ${fy}`)}
+ else if(t>=P0&&vis>.003)o+=fio(`M${A} Q${(A[0]+mao[0])/2} ${Math.max(A[1],mao[1])+60*(1-Math.sin(fr*3.14))} ${mao}`);
+ else if(t>=P0&&t<cai+.22)o+=fio(`M${mao[0]-330} ${gy-20} Q${mao[0]-150} ${gy+20} ${mao}`);
+ if(t>1.2&&t<1.62){const k=mola(t-1.2,2,9);o+=`<text x="1262" y="${gy-395}" transform="translate(1262,${gy-395}) scale(${k}) translate(-1262,${-(gy-395)})" text-anchor="middle" font-family="T" font-size="110" fill="${AZUL}" stroke="#FFF" stroke-width="6">!</text>`}
+ // letras: nascem, tremem a cada puxão e caem todas de uma vez
+ const hx=t<3.98?lerp(-260,560,sv(K(t,3.42,3.95))):560+Math.pow(t-3.98,1.5)*2500,pegou=t>3.98;
+ LG.forEach((q,i)=>{const nasc=-.04+i*.035;if(t<nasc||(i==1&&pegou))return;const u=t-cai-R(i+2)*.07;let dx=0,dy=0,rr=0;const s=mola(t-nasc,2,9),tr=t>P0&&u<0?Math.sin(t*46+i*2)*(1+puxa*7)*Math.sin(fr*3.14):0;
+  const X=cx+q[1]*e,Y=cy+q[2]*e,alvo=i==1?gy-6:gy+30-R(i+3)*70,fx=i==1?640:X+(R(i+9)-.5)*90;
+  if(u>0){const h=alvo-Y,tq=Math.sqrt(h/4200);dy=u<tq?4200*u*u:h-Math.abs(Math.sin((u-tq)*13))*80*Math.exp(-(u-tq)*7);dx=(fx-X)*Math.min(1,u/tq);rr=(i==1?-14-q[3]:(R(i)-.5)*150)*Math.min(1,u/tq)}
+  o+=`<g transform="translate(${X+dx},${Y+dy+tr}) rotate(${q[3]+rr+tr*.4}) scale(${s*e})">${letra(q,'risco')}</g>`});
+ if(t>cai+.33&&t<cai+.9)for(let i=0;i<9;i++){const k=(t-cai-.33)/.57,a=3.4+i*.35;o+=`<path d="M${800+Math.cos(a)*(430+k*170)} ${gy+Math.sin(a)*(90+k*70)} l${Math.cos(a)*46} ${Math.sin(a)*30}" stroke="#FFF" stroke-width="6" stroke-linecap="round" opacity="${1-k}"/>`}
+ o+=bon('ryan',x,y,E,p);
+ if(t>P0&&t<cai)for(let i=0;i<3;i++){const g=(t*4+i*.33)%1;o+=`<path d="M${x-50-g*80} ${y-8-i*10} q-14 -16 -28 0" fill="none" stroke="#FFF" stroke-width="5" opacity="${1-g}"/>`}
+ // Helena vem, pega o O e foge
+ if(t>3.42){const H=pegou?{...corre(t*28),boca:'aberta',olho:'riso',sway:-14,bd:[60,95],be:[40,85]}:t>3.9?{vira:.7,inclina:20,bd:[60,80],be:[40,80],boca:'aberta'}:{...corre(t*26),boca:'sapeca',sway:-14};o+=bon('helena',hx,gy+14,1.02,H)+(pegou?oSolto(hx+92,gy-86,.72,Math.sin(t*20)*10):'')}
  RISCO=false;return o}
 /* cenários em aquarela, borda macia */
 const sala=(papel,par,chao,rod,x0=0)=>`<rect width="1920" height="1080" fill="${papel}"/><g mask="url(#vin)"><rect width="1920" height="800" fill="${par}"/><rect y="800" width="1920" height="280" fill="${chao}"/><rect y="768" width="1920" height="36" fill="${rod}"/><path d="M0 806 H1920" stroke="${esc(chao,.25)}" stroke-width="5" opacity=".5"/><ellipse cx="700" cy="250" rx="620" ry="260" fill="#FFF" opacity=".16" filter="url(#mac)"/><ellipse cx="1300" cy="980" rx="700" ry="90" fill="#FFF" opacity=".14" filter="url(#mac)"/></g>`;
@@ -50,15 +59,16 @@ function cenaB(t){ // t 0..3
  // janela, quadro e poltrona, pintados em tom sobre tom
  o+=`<g transform="translate(420,370)"><rect x="-150" y="-170" width="300" height="320" rx="16" fill="#E9F3D8" stroke="${cor}" stroke-width="9"/><path d="M0 -170 V150 M-150 -10 H150" stroke="${cor}" stroke-width="9"/><path d="M-190 -196 C-90 -170 -120 60 -196 150Z M190 -196 C90 -170 120 60 196 150Z" fill="#E8B9A0" stroke="#B9826A" stroke-width="7"/></g>`;
  o+=`<g transform="translate(1530,800)"><path d="M-160 0 V-150 C-160 -200 -110 -200 -104 -160 C-120 -330 120 -330 104 -160 C110 -200 160 -200 160 -150 V0Z" fill="#8DBFB2" stroke="#55897E" stroke-width="8" stroke-linejoin="round"/><path d="M-104 -160 V-90 H104 V-160" fill="none" stroke="#55897E" stroke-width="7"/></g><g transform="translate(980,330) rotate(-4)"><rect x="-90" y="-66" width="180" height="132" fill="#FFF7DA" stroke="${cor}" stroke-width="9"/><path d="M-70 46 Q-30 -30 10 30 Q40 -10 72 46Z" fill="#9CC98A"/><circle cx="34" cy="-26" r="15" fill="#FFD23F"/></g>`;
- // tapete
- const ch=965,xr=t<.62?lerp(-150,640,K(t,0,.62)):t<1.3?lerp(720,1080,sv(K(t,.7,1.3))):t<1.75?lerp(1080,1420,sv(K(t,1.42,1.72))):1480,sob=t>.62&&t<1.72;
- const h=sob?Math.min(K(t,.62,.74),1-K(t,1.62,1.72))*150:0,X=xr+90,ond=Math.sin(t*26)*8;
+ // tapete, com um volume para cada criança
+ const ch=965,Xk=(t,d)=>{t-=d;return t<.62?lerp(-150,640,K(t,0,.62)):t<1.3?lerp(720,1130,sv(K(t,.7,1.3))):lerp(1130,1440,sv(K(t,1.36,1.64)))},DR=.14,sob=(t,d)=>t-d>.62&&t-d<1.66;
+ const vol=[0,DR].map(d=>({x:Xk(t,d)+90-(d?0:0),h:sob(t,d)?Math.min(K(t-d,.62,.74),1-K(t-d,1.58,1.66))*140:0}));
  // Ruan e Ailton correm e se jogam
  const fr=(n,x,y,e,p,ex=1,ey=1)=>sombra(x,ch+14,80*e)+bon(n,x,y,e,p,ex,ey);
- const tap=`<path d="M520 ${ch+44} L590 ${ch-22} H${X-175} C${X-100} ${ch-22} ${X-105} ${ch-22-h+ond} ${X} ${ch-22-h+ond} C${X+105} ${ch-22-h+ond} ${X+100} ${ch-22} ${X+175} ${ch-22} H1450 L1520 ${ch+44}Z" fill="#E0705E" stroke="#94392F" stroke-width="7" stroke-linejoin="round"/><path d="M560 ${ch+24} H1480" stroke="#FFD98A" stroke-width="9" stroke-dasharray="34 20"/>${Array.from({length:13},(_,i)=>`<path d="M${526+i*82} ${ch+46} v20" stroke="#FFD98A" stroke-width="8" stroke-linecap="round"/>`).join('')}`;
- if(!sob&&t<.75){const m=K(t,.5,.66);o+=tap+fio(`M-20 ${ch-10} Q${xr*.5} ${ch+30} ${xr-40} ${ch-90}`)+sombra(xr,ch+6,60)+bon('ryan',xr,ch+m*70,1.05,m>0?{...corre(t*30),inclina:18+m*50,boca:'sapeca'}:{...corre(t*30),bd:[70,120],mD:'aberta',boca:'aberta'},1,1-m*.4)+`<g transform="translate(${xr+88},${ch-112+Math.sin(t*30)*6})">${m<.6?novelo(38,t*400):''}</g>`}
- else o+=tap;
- if(sob)o+=fio(`M-20 ${ch-10} Q300 ${ch+36} ${600} ${ch-4}`)+po(X-130,ch-10,(t*5%1)*.5,3,.6,Math.floor(t*5));
+ let topo='';for(let xx=590;xx<=1450;xx+=20){const h=vol.reduce((a,v,i)=>Math.max(a,v.h*Math.exp(-Math.pow((xx-v.x+(i?70:-20))/72,2))),0);topo+=`L${xx} ${(ch-22-h+(h>9?Math.sin(t*26+xx*.03)*7:0)).toFixed(0)} `}
+ const tap=`<path d="M520 ${ch+44} ${topo} L1520 ${ch+44}Z" fill="#E0705E" stroke="#94392F" stroke-width="7" stroke-linejoin="round"/><path d="M560 ${ch+24} H1480" stroke="#FFD98A" stroke-width="9" stroke-dasharray="34 20"/>${Array.from({length:13},(_,i)=>`<path d="M${526+i*82} ${ch+46} v20" stroke="#FFD98A" stroke-width="8" stroke-linecap="round"/>`).join('')}`;
+ o+=tap;if(t>.7&&t<1.7)o+=fio(`M-20 ${ch-10} Q300 ${ch+36} 600 ${ch-4}`);
+ [['ryan',DR],['helena',0]].forEach(([n,d])=>{const u=t-d;if(u<0||u>.76)return;const xr=Xk(t,d)-(n=='ryan'?60:0),m=K(u,.5,.66);if(n=='ryan'&&m==0)o+=fio(`M-20 ${ch-10} Q${xr*.5} ${ch+40} ${xr-30} ${ch-90}`);
+  if(m<1)o+=sombra(xr,ch+6,60)+bon(n,xr,ch+m*70,1.05,{...corre(t*30+d*9),...(n=='ryan'?PEGA(1):{bd:[60,95],be:[40,85]}),inclina:12+m*50,boca:n=='ryan'?'grito':'aberta',olho:n=='ryan'?'normal':'riso',sway:-12},1,1-m*.4)+(n=='helena'?oSolto(xr+92,ch-90+m*80,.72,Math.sin(t*20)*9):'')});
  // Ruan mergulha no volume (1.35) e escorrega; Ailton cai por cima (1.75)
  if(t>.55){const u=t-1.0;let x,y=ch-4,p;if(t<1.05)x=lerp(-220,700,K(t,.55,1.05)),p={...corre(t*26),...PEGA(1),olho:'bravo',boca:'dentes'};
   else if(t<1.45){const k=K(t,1.05,1.45);x=lerp(700,1000,k);y=ch-4-Math.sin(k*3.14)*230;p={...PEGA(1),pe:[-40,-70],pd:[-30,-60],pes:1,gira:k*72,inclina:8,vira:.8,olho:'bravo',boca:'grito'}}
@@ -66,9 +76,10 @@ function cenaB(t){ // t 0..3
   const ru=fr('ruan',x-(t>1.45?30:0),y,1.02,p,1,t>1.75?1-.2*Math.exp(-(t-1.75)*9)*Math.cos((t-1.75)*28):1);
   let ai='';if(t>.95){let ax,ay=ch-4,q;if(t<1.4)ax=lerp(-260,560,K(t,.95,1.4)),q={...corre(t*25+2),...PEGA(1),olho:'normal',boca:'aberta'};else{const k=K(t,1.4,1.75);ax=lerp(560,960,k);ay=ch-4-Math.sin(k*3.14)*200-k*2;q=t<1.75?{...PEGA(1),pe:[-40,-70],pd:[-30,-60],pes:1,gira:k*78,vira:.8,olho:'susto',boca:'grito'}:{be:[-60,-90],bd:[165,150],pe:[-20,-70-Math.sin(t*16)*20],pd:[12,-60+Math.sin(t*16)*20],pes:1,gira:80,vira:.8,olho:'tonto',boca:'o'}}ai=bon('ailton',ax,ay,1,q)}
   o+=ru+ai+po(930,ch,t-1.45,8,1.3,4,'#F4EFCF')+po(940,ch-60,t-1.75,10,1.5,8,'#F4EFCF')}
- // Ryan sai do outro lado e ri
- if(t>1.68){const k=mola(t-1.68,1.9,8),fuga=Math.max(0,t-2.5),x=1610+fuga*fuga*5200;o+=fio(`M1500 ${ch+4} q60 30 ${x-1560} ${-80}`)+sombra(x,ch+6,60)+bon('ryan',x,lerp(ch+150,ch,cl(k)),1.12,fuga?{...corre(t*30),boca:'aberta'}:{olho:'riso',boca:'grito',vira:-.5,bd:[80,150],be:[-70,-85],mE:'aberta',inclina:Math.sin(t*22)*4,cabY:Math.sin(t*44)*4})+`<g transform="translate(${x+100},${ch-105})">${novelo(38,t*200)}</g>`;
-  if(!fuga&&t>1.9)o+=[0,1].map(i=>`<text x="${1440-i*56}" y="${600-i*66-Math.sin(t*20+i)*8}" font-family="T" font-size="${78-i*14}" fill="#FFF" stroke="#C5583F" stroke-width="12" paint-order="stroke" stroke-linejoin="round" transform="rotate(-10 1440 600)">HA!</text>`).join('')}
+ // os dois saem do outro lado: ela ri, ele tenta pegar
+ [['helena',1.66,1735,2.42],['ryan',1.82,1490,2.5]].forEach(([n,d,x0,f0])=>{if(t<d)return;const k=mola(t-d,1.9,8),fg=Math.max(0,t-f0),x=x0+fg*fg*4600,He=n=='helena';
+  o+=sombra(x,ch+6,60)+bon(n,x,lerp(ch+150,ch,cl(k)),1.12,fg?{...corre(t*30),...(He?{bd:[60,95],be:[40,85]}:PEGA(1)),boca:He?'aberta':'grito',sway:-12}:He?{olho:'riso',boca:'grito',vira:-.5,bd:[60,95],be:[-70,-85],inclina:Math.sin(t*22)*4,cabY:Math.sin(t*44)*4}:{...PEGA(1),olho:'bravo',boca:'dentes',vira:.8,inclina:10+Math.sin(t*26)*5,pes:0})+(He?oSolto(x+96,ch-88,.76,Math.sin(t*18)*8):'');
+  if(He&&!fg&&t>1.9)o+=[0,1].map(i=>`<text x="${1640-i*62}" y="${545-i*62-Math.sin(t*20+i)*8}" font-family="T" font-size="${78-i*14}" fill="#FFF" stroke="#C5583F" stroke-width="12" paint-order="stroke" stroke-linejoin="round" transform="rotate(-10 1640 545)">HA!</text>`).join('')});
  // estrelinhas tontas
  if(t>1.85)for(let i=0;i<4;i++){const a=t*6+i*1.57;o+=`<path transform="translate(${1235+Math.cos(a)*95},${ch-290+Math.sin(a)*22})" d="${estrelaD(17)}" fill="#FFD23F" stroke="#C98A12" stroke-width="4"/>`}
  return o}
@@ -78,12 +89,12 @@ function cenaC(t){let o=sala('#EFE3EE','#C9BBDD','#A493C4','#E6DCF0');const ch=9
  o+=PX.map((x,i)=>`<path d="M${x-125} 806 V${806-PH+110} Q${x} ${806-PH-20} ${x+125} ${806-PH+110} V806Z" fill="#54407A" stroke="${esc(PC[i],.3)}" stroke-width="20" stroke-linejoin="round"/><path d="M${x-125} 806 V${806-PH+110} Q${x} ${806-PH-20} ${x+125} ${806-PH+110} V806" fill="none" stroke="${PC[i]}" stroke-width="12"/>`).join('');
  // corredores: [quem, porta sai, porta entra, t0, t1, extra, escala]
  const V='vira',pg={olho:'bravo',boca:'dentes'},md={olho:'susto',boca:'grito'},al={boca:'aberta'};
- const C=[['ryan',0,2,0,.62,al,1],['ruan',0,2,.16,.78,pg,.93],['fernanda',0,2,.3,.92,pg,.93],
-  ['helena',3,1,.55,1.12,al,1],['debora',3,1,.67,1.24,al,1],['rayane',3,1,.82,1.4,pg,.93],['adriel',3,1,.96,1.54,pg,.93],
-  ['mayara',1,3,1.32,1.85,md,.93],['alessandra',1,3,1.44,1.97,md,.93],['ailton',1,3,1.56,2.08,md,.9],['ryan',1,3,1.72,2.2,{olho:'bravo',boca:'aberta'},1]];
+ const C=[['helena',0,2,0,.6,al,1],['ryan',0,2,.15,.75,al,1],['ruan',0,2,.33,.93,pg,.93],
+  ['debora',3,1,.55,1.12,al,1],['fernanda',3,1,.72,1.29,pg,.93],['rayane',3,1,.84,1.42,pg,.93],['adriel',3,1,.98,1.56,pg,.93],
+  ['mayara',1,3,1.32,1.85,md,.9],['alessandra',1,3,1.44,1.97,md,.93],['ailton',1,3,1.56,2.08,md,.9],['debora',1,3,1.72,2.2,{olho:'riso',boca:'aberta'},1]];
  const ativos=C.map(([n,a,b,t0,t1,x,e],i)=>{if(t<t0||t>t1)return'';const d=b>a?1:-1,k=K(t,t0,t1),xx=lerp(PX[a]-d*210,PX[b]+d*210,k),y=lerp(830,ch,Math.sin(k*3.14)**.5),l=Math.min(PX[a],PX[b])-118,w=Math.abs(PX[b]-PX[a])+236;
-  const seg=n=='ryan'?`<g transform="translate(${xx+d*84},${y-105})">${novelo(36,t*500)}</g>`:'';
-  return`<clipPath id="c${i}"><rect x="${l}" y="0" width="${w}" height="1080"/></clipPath><g clip-path="url(#c${i})">${sombra(xx,y+4,70)}${riscosVel(xx-d*110,y-60,d,3)}${bon(n,xx,y,e,{...corre(t*27+i,d),...(x==pg?PEGA(d):{}),...x,uid:'c'+i,sway:-d*14})}${seg}</g>`}).join('');
+  const seg=n=='debora'?`<g transform="translate(${xx+d*84},${y-105})">${novelo(36,t*500)}</g>`:n=='helena'?oSolto(xx+d*92,y-92,.7,Math.sin(t*20)*9):'';
+  return`<clipPath id="c${i}"><rect x="${l}" y="0" width="${w}" height="1080"/></clipPath><g clip-path="url(#c${i})">${sombra(xx,y+4,70)}${riscosVel(xx-d*110,y-60,d,3)}${bon(n,xx,y,e,{...corre(t*27+i,d),...(x==pg||n=='ryan'?PEGA(d):n=='helena'?{bd:[60,95],be:[40,85]}:{}),...x,uid:'c'+i,sway:-d*14})}${seg}</g>`}).join('');
  if(t<2.2)o+=ativos;
  // fio atravessado, cada vez mais enrolado
  const nf=Math.floor(K(t,.3,2.1)*5);for(let i=0;i<nf;i++){const a=PX[[0,3,1,3,0][i]],b=PX[[2,1,3,0,2][i]],y=735+i*34;if(t<2.3)o+=fio(`M${a} ${y} Q${(a+b)/2} ${y+70+Math.sin(t*14+i)*14} ${b} ${y+12}`,6)}
@@ -97,47 +108,71 @@ function cenaC(t){let o=sala('#EFE3EE','#C9BBDD','#A493C4','#E6DCF0');const ch=9
   m+=`<path d="M-392 120 C-400 62 -220 96 0 98 C220 96 400 62 392 120 C410 236 220 292 0 292 C-220 292 -410 236 -392 120Z" fill="${VM}" stroke="${CT(VM)}" stroke-width="7"/>`;
   for(let i=0;i<9;i++)m+=`<path d="M${-388+i*4} ${128+i*11} Q${(i%2?90:-90)} ${96+i*28} ${388-i*4} ${124+i*11}" fill="none" stroke="${i%2?CT(VM):cla(VM,.35)}" stroke-width="5" stroke-linecap="round"/>`;
   m+=`<path d="M-230 98 Q-160 200 -260 262 M140 98 Q260 190 140 288 M-40 100 Q40 200 -50 290" fill="none" stroke="${CT(VM)}" stroke-width="5"/>`+fio("M0 150 C-150 40 -190 190 0 156 C190 190 150 40 0 150 M-6 156 Q-70 220 -50 262 M6 156 Q80 210 64 268",13)+`<circle cy="153" r="21" fill="${VM}" stroke="${CT(VM)}" stroke-width="6"/></g>`;o+=m;
-  // os três pequenos comemoram na frente
-  [['helena',330,.0],['ryan',1590,.12],['debora',1370+400,.2]].forEach(([n,x,dl],i)=>{const k=mola(u-.28-dl,1.8,7),pulo=Math.abs(Math.sin((u-.4)*8.4+i*.6))*34*K(u,.5,.6);if(u>.28+dl){const X=i==0?290:i==1?1515:1745;o+=sombra(X,1002,70)+bon(n,X,lerp(1420,1000,k)-pulo,1.12,{uid:'k',olho:i==1&&u>.75?'normal':'riso',pisca:i==1&&u>.9?1:0,boca:'aberta',be:[-112,-145],bd:[112,145],vira:0,giraCab:Math.sin(u*8.4+i)*5,sway:Math.sin(u*10)*6})}})}
+  // Débora ri com o novelo; Ryan enfim pega o O da Helena
+  const quem=u<.72?0:1;[['debora',290,.0],['helena',1755,.1],['ryan',1500,.18]].forEach(([n,X,dl],i)=>{const k=mola(u-.24-dl,1.8,7),bt=Math.abs(Math.sin((u-.4)*8.4+i*.6))*30*K(u,.8,.9);if(u<.24+dl)return;const Y=lerp(1420,1000,k)-(i?quem?bt:0:bt);
+   const P=i==0?{olho:'riso',be:[-112,-145],bd:[60,95],giraCab:Math.sin(u*8.4)*5}:i==1?(quem?{olho:'susto',boca:'o',vira:-.7,be:[-100,-120],bd:[60,120]}:{vira:-.6,be:[-60,-95],bd:[-40,-85],boca:'dentes'}):(quem?{be:[-118,-196],bd:[118,196],esticaB:2.05,boca:'grito',olho:u>.95?'riso':'normal'}:{vira:.7,be:[80,95],bd:[60,95],boca:'dentes',olho:'bravo'});
+   o+=sombra(X,1002,70)+bon(n,X,Y,1.12,{uid:'k',boca:'aberta',sway:Math.sin(u*10)*6,...P});
+   if(i==0)o+=`<g transform="translate(${X+96},${Y-104})">${novelo(42,u*200)}</g>`;
+   if(i==2){const pu=Math.sin(u*34)*14;o+=quem?oSolto(X,Y-452*mola(u-.68,1.8,8)-lerp(100,0,mola(u-.68,1.8,8)),.95,Math.sin(u*9)*8):oSolto(1628+pu,905,.8,pu)}})}
  return o}
 /* D: Ryan corre em volta da logo, levanta a poeira; a poeira abre e está pronto */
 const fundoD=`<rect width="1920" height="1080" fill="url(#azul)"/>`;
 const nuvem=(k)=>{if(k<=0)return'';let a='',b='';const N=110;for(let i=0;i<N;i++){const n=i/N,ap=n*.78;if(k<ap)continue;const g=mola((k-ap)*2.6,.7,5)*(1+(k-ap)*.5),x=(R(i*3.1)*1.16-.08)*1920,base=1010-n*1080*(.8+R(i)*.3),x2=lerp(960+(x-960)*.55,x,Math.min(1,.35+n)),r=(80+R(i*7)*110)*(.8+n*.75)*g;b+=`<circle fill="#CDD3E2" cx="${x2+12}" cy="${base+26}" r="${r}"/>`;b+=`<circle fill="${i%3?'#E3E7F1':'#F3F5FA'}" cx="${x2-r*.1}" cy="${base-r*.12}" r="${r*.88}"/>`}
  return`<g filter="url(#mac2)">${b}</g>`};
-function turmaD(u,fim){ // pose final em volta da logo
- const bt=Math.sin(u/B*Math.PI),b2=k=>Math.abs(Math.sin(u/B*Math.PI*.5+k))*(fim?9:0);let a='',f='';
- [['fernanda',560,372,-15,.88],['ailton',752,306,-6,.86],['mayara',960,296,0,.88],['adriel',1168,312,6,.9],['alessandra',1366,372,15,.88]].forEach(([n,x,y,r,e],i)=>a+=`<g transform="translate(${x},${y-b2(i)}) rotate(${r})">${bon(n,0,150,e,{uid:'d',be:i%2?[-30,-12]:[-118,-150],bd:i%2?[118,150]:[30,12],boca:'aberta',pisca:u>2.35+i*.05&&u<2.47+i*.05,giraCab:bt*3,sway:bt*4})}</g>`);
- // Rayane e Ruan abraçam as laterais; crianças embaixo
- f+=sombra(290,1010,100)+bon('ruan',290,1006-b2(1),1.12,{uid:'d',vira:.35,bd:[104,122],be:[-34,-14],boca:'aberta',giraCab:4+bt*2});
- f+=sombra(1630,1010,100)+bon('rayane',1630,1006-b2(2),1.1,{uid:'d',vira:-.35,be:[-104,-122],bd:[34,14],boca:'aberta',giraCab:-4+bt*2});
- f+=sombra(610,1040,80)+bon('helena',610,1036-b2(3)*1.8,1.04,{uid:'d',be:[-112,-145],bd:[112,145],giraCab:-bt*4,sway:bt*6})+sombra(1310,1040,80)+bon('debora',1310,1036-b2(4)*1.8,1.04,{uid:'d',be:[-112,-145],bd:[112,145],giraCab:bt*4,sway:-bt*5});
- return[a,f]}
-function cenaD(t){let o=fundoD;const cx=960,cy=500,troca=1.72;
- if(t<troca){const z=1+.25*Math.exp(-t*9)*Math.cos(t*26);
-  const w=t*7.2+.4,ry=x=>0;const px=cx+Math.cos(w)*-560,fz=-Math.sin(w),atras=fz>0,d=Math.sin(w)>0?1:-1,y=940-(atras?120:0)*Math.abs(Math.sin(w)),e=1.05-(atras?.16:0);
-  const ry_=sombra(px,y+4,60)+bon('ryan',px,y,e,{...corre(t*32,d),boca:'aberta',olho:'riso'})+`<g transform="translate(${px+d*88},${y-110})">${novelo(36,t*500)}</g>`;
-  const ag=Math.sin(t*15);
-  // os grandes, em cima da logo, tentando agarrar
-  const cima=bon('ruan',cx-250,560,1.05,{vira:d*.7,olho:'bravo',boca:'dentes',be:[-60,-40],bd:[60,40],cabY:0,inclina:d*8})+bon('ailton',cx+30,540,1,{vira:d*.7,olho:'susto',boca:'grito',be:[-120,-150],bd:[120,150],inclina:-6+ag*3})+bon('rayane',cx+290,570,1,{vira:d*.7,olho:'bravo',boca:'dentes',inclina:ag*4});
-  o+=(atras?ry_:'')+cima+logo(cx,cy,z);
-  // Adriel dá o bote e erra
-  if(t>.35){const k=(t-.35)%.7/.7;o+=bon('adriel',cx-330+Math.floor((t-.35)/.7)*560,lerp(1330,1190,Math.sin(k*3.14)),1.1,{...PEGA(k<.5?1:-1),vira:k<.5?.8:-.8,olho:'bravo',boca:'grito',uid:'b'})}
-  o+=(atras?'':ry_)+nuvem(K(t,.3,1.62)*1.1)}
- else{const u=t-troca,[a,f]=turmaD(u,true),dis=1-K(u,.05,.55);o+=a+logo(cx,452,.96,i=>`translate(0,${-Math.max(0,Math.sin((u/B*.5-i*.06)*6.283))*7*K(u,.6,.8)})`)+f;
-  // Ryan entra por último, sentado no novelo
-  const k=u-.62;if(k>0){const des=k<.42,y=lerp(200,1050,Math.pow(K(k,0,.42),2)),am=des?0:Math.exp(-(k-.42)*8)*Math.cos((k-.42)*26)*.2,kb=k-.55,by=kb<.4?lerp(-100,976,Math.pow(K(kb,0,.4),2)):976-Math.abs(Math.sin((kb-.4)*9))*90*Math.exp(-(kb-.4)*5);
-  o+=sombra(960,1048,80)+bon('ryan',960,y,.94,{uid:'f',pe:des?[-30,-60]:[-8,-3],pd:des?[30,60]:kb>.7?[62,8]:[8,3],pes:des?1:0,be:des?[-120,-150]:[-34,-14],bd:[118,150+Math.sin(u*16)*12],boca:k>1.5?'sapeca':'aberta',pisca:k>1.5&&k<2.2?1:0,giraCab:Math.sin(u*4.2)*4},1+am,1-am);if(kb>0)o+=sombra(1066,1046,60)+`<g transform="translate(1066,${by})">${novelo(62,kb*200*(kb<1?1:1/kb))}</g>`}
-  o+=faixa(cx,664,mola(u-.55,1.8,7));if(dis>0){const abre=1+u*.9;o+=`<g opacity="${sv(dis)}" transform="translate(960,540) scale(${abre}) translate(-960,-540)">${nuvem(1.4)}</g>`}}
+function turmaD(u){ // pose final em volta da logo; cada um aparece numa batida
+ const bt=Math.sin(u/B*Math.PI),b2=k=>Math.abs(Math.sin(u/B*Math.PI*.5+k))*9*K(u,.6,.8);let a='',f='';
+ [['fernanda',545,392,-15,1],['ailton',752,318,-6,.84],['mayara',960,306,0,.84],['adriel',1168,322,6,.88],['alessandra',1380,392,15,1]].forEach(([n,x,y,r,e],i)=>{const k=mola(u-Math.abs(i-2)*.07,1.7,7);if(u>Math.abs(i-2)*.07)a+=`<g transform="translate(${x},${lerp(y+330,y,k)-b2(i)}) rotate(${r})">${bon(n,0,150,e,{uid:'d',be:i%2?[-30,-12]:[-118,-150],bd:i%2?[118,150]:[30,12],boca:'aberta',pisca:u>1.75+i*.05&&u<1.87+i*.05,giraCab:bt*3,sway:bt*4})}</g>`});
+ [['ruan',270,-1,1.08],['rayane',1650,1,1.1]].forEach(([n,x,l,e],i)=>{const k=mola(u-.16,1.5,6);if(u>.16)f+=sombra(x,1010,100)+bon(n,lerp(x+l*520,x,k),1006-b2(1+i),e,{uid:'d',vira:-l*.35,be:l<0?[-34,-14]:[-104,-122],bd:l<0?[104,122]:[34,14],boca:'aberta',giraCab:-l*(4+bt*2)})});return[a,f]}
+const PT='M-22 84 C-68 70 -80 18 -70 -28 C-60 -72 -28 -90 6 -88 C54 -84 78 -40 72 14 C66 62 30 96 -22 84Z';
+// remendo branco do O com costura tracejada; k = quanto já foi costurado
+const remendo=(x,y,r)=>`<path d="${PT}" transform="translate(${x},${y}) rotate(${r}) scale(1.12)" fill="#FFF" stroke="#0B2C7A" stroke-opacity=".28" stroke-width="5"/>`;
+const pontos=(x,y,k,r=0)=>{let o='';const N=18;for(let i=0;i<Math.floor(N*k+.01);i++){const a=2.2+(i+.5)/N*6.283,c=Math.cos(a),d=Math.sin(a);o+=`<path d="M${(c*75+d*8).toFixed(1)} ${(d*88-c*8).toFixed(1)} L${(c*75-d*8).toFixed(1)} ${(d*88+c*8).toFixed(1)}" stroke="#2B62D9" stroke-width="8" stroke-linecap="round"/>`}return`<g transform="translate(${x},${y}) rotate(${r})">${o}</g>`};
+const agulha=(x,y,r,e=1)=>`<g transform="translate(${x},${y}) rotate(${r}) scale(${e})"><path d="M-74 -9 Q-86 0 -74 9 L64 3 Q74 0 64 -3Z" fill="#DDE5F2" stroke="#6C7FA6" stroke-width="5" stroke-linejoin="round"/><ellipse cx="-62" rx="9" ry="3" fill="#6C7FA6"/></g>`;
+function cenaD(t){let o=fundoD;const cx=960,cy=466,fim=1.5,u=t-fim,[a,f]=turmaD(u);
+ const q=LG[1],r0=q[3],th=rd(r0),O0=[cx+q[1]+Math.sin(th)*66,cy+q[2]-Math.cos(th)*66],pu=u>0?Math.exp(-u*7)*Math.cos(u*26)*.07:0,z=1+pu;
+ const onda=i=>`translate(0,${-Math.max(0,Math.sin((u/B*.5-i*.06)*6.283))*7*K(u,.7,.9)})`;
+ if(u>0)o+=a;
+ o+=`<g transform="translate(${cx},${cy}) scale(${z}) translate(${-cx},${-cy})">`+logo(cx,cy,1,i=>i==1?'scale(0)':u>0?onda(i):'');
+ // o buraco e o O
+ const cheg=.74,kv=K(t,.42,cheg),torto=t<fim?16+Math.sin(t*30)*3*(1-K(t,cheg,1)):16*(1-mola(u,2.4,8));
+ if(t<cheg)o+=`<ellipse cx="${O0[0]}" cy="${O0[1]}" rx="64" ry="74" fill="#F2A91C" opacity=".55" stroke="#C97A08" stroke-width="6" stroke-dasharray="16 13"/>`;
+ const cost=K(t,.84,fim-.06);
+ if(t>=cheg){const am=t<fim?1+.16*Math.exp(-(t-cheg)*12)*Math.cos((t-cheg)*34):1;o+=`<g ${u>0?`transform="${onda(1)}"`:''}>`+remendo(O0[0],O0[1],r0+torto)+oSolto(O0[0],O0[1],am*.88,r0+torto)+pontos(O0[0],O0[1],cost,r0+torto)+'</g>'}
+ o+='</g>';
+ // Débora costura
+ const dk=mola(t-.5,1.7,7),dx=585,dy=1040,Mo=[dx+70,dy-262];let ag='';
+ if(t>.5){const puxou=u>0,al=2.2+cost*6.283,on=Math.sin(cost*16*3.14);let nx=O0[0]+Math.cos(al)*(84+on*34),ny=O0[1]+Math.sin(al)*(92+on*34);
+  if(t<.84){const k=sv(K(t,.6,.84));nx=lerp(Mo[0],nx,k);ny=lerp(Mo[1],ny,k)}
+  if(puxou){const k=mola(u,1.6,7);nx=lerp(nx,Mo[0]+40,k);ny=lerp(ny,Mo[1]-46,k)}
+  if(!puxou&&t>.6){VMA=1;ag+=fio(`M${Mo} Q${(Mo[0]+nx)/2-40} ${(Mo[1]+ny)/2+50} ${nx} ${ny}`,6);VMA=0}
+  ag+=agulha(nx,ny,puxou?-50:al*57.3+90+on*24,.95)}
+ o+=u>0?f:'';
+ const pulo=k=>u>.7?Math.abs(Math.sin(u/B*Math.PI*.5+k))*14:0;
+ if(t>.5)o+=sombra(dx,1044,80)+bon('debora',dx,lerp(1460,dy,dk)-pulo(1),1.06,{uid:'d',vira:u<0?.4:0,boca:u<0?'sapeca':'aberta',bd:u<0?[118+Math.sin(t*34)*12,158+Math.sin(t*34)*18]:[118,155],mD:'fechada',be:[-30,-14],giraCab:u<0?5:Math.sin(u*8)*4,sway:Math.sin(t*9)*4});
+ if(ag)o+=u>0?`<g transform="translate(0,${-pulo(1)})">${ag}</g>`:ag;
+ // Ryan chega e joga o O
+ const rx=lerp(-160,930,K(t,0,.34));let rp;
+ if(t<.34)rp={...corre(t*30),be:[-118,-196],bd:[118,196],esticaB:2.05,mE:'aberta',mD:'aberta',boca:'grito'};
+ else if(t<.44)rp={be:[-118,-190],bd:[118,190],esticaB:1.9,boca:'dentes'};
+ else if(u<0)rp={vira:-.5,be:[-112,-150],bd:[60,150],boca:'o',giraCab:-8};
+ else rp={be:[-112,-145],bd:[118,150+Math.sin(u*16)*12],boca:u>1.5?'sapeca':'aberta',pisca:u>1.5&&u<2.2?1:0,giraCab:Math.sin(u*4.2)*4};
+ o+=sombra(rx,1052,80)+bon('ryan',rx,1048-pulo(0),1,{uid:'f',...rp},1,t>.34&&t<.44?.88:1);
+ if(t<cheg){const bx=rx,by=1048-408;o+=t<.42?oSolto(bx,by,.95,Math.sin(t*20)*8):oSolto(lerp(930,O0[0],kv),lerp(by,O0[1],kv)-Math.sin(kv*3.14)*210,1+Math.sin(kv*3.14)*.25,kv*376)}
+ // Helena entra pulando no final
+ if(u>.12){const k=mola(u-.12,1.7,7);o+=sombra(1325,1044,80)+bon('helena',1325,lerp(1460,1040,k)-pulo(2),1.06,{uid:'d',be:[-112,-145],bd:[112,145],giraCab:Math.sin(u*8)*4,sway:Math.sin(u*9)*5})}
+ // brilho e poeira na hora do último ponto
+ if(u>0&&u<.5){const k=u/.5;for(let i=0;i<14;i++){const an=i/14*6.283,d=150+k*250;o+=`<path transform="translate(${O0[0]+Math.cos(an)*d},${O0[1]+Math.sin(an)*d*.8}) rotate(${k*120})" d="${estrelaD((i%2?26:17)*(1-k),i%2?5:4,.42)}" fill="${i%2?'#FFF':'#FFE24A'}"/>`}
+  o+=po(330,1050,u,8,1.6,3)+po(1590,1050,u,8,1.6,7)+po(960,1060,u,8,1.5,11)}
  return o}
 /* passagem de A para B: a cor escorre como tinta, a partir de um pingo */
 const mancha=(k,sd=0)=>{let d='';const n=22;for(let i=0;i<n;i++){const a=i/n*6.283,r=k*(900+R(i+sd)*620)+k*Math.sin(i*2.3+k*4)*90;d+=(i?'L':'M')+(960+Math.cos(a)*r*1.15).toFixed(0)+' '+(620+Math.sin(a)*r*.85).toFixed(0)}return d+'Z'};
 const iris=(k,x,y)=>`<path fill-rule="evenodd" d="M0 0H1920V1080H0Z M${x-k} ${y} a${k} ${k} 0 1 0 ${2*k} 0 a${k} ${k} 0 1 0 ${-2*k} 0Z" fill="#1B1430"/>`;
 window.quadro=t=>{let o=`<defs><radialGradient id="azul" r=".72"><stop stop-color="#5BE3F7"/><stop offset=".45" stop-color="#1DA4E6"/><stop offset="1" stop-color="#16339B"/></radialGradient><radialGradient id="oval" cx=".42" cy=".3" r=".85"><stop stop-color="#FFF6A0"/><stop offset=".55" stop-color="#FFDD3A"/><stop offset="1" stop-color="#FFB31F"/></radialGradient><linearGradient id="verm" x2="0" y2="1"><stop stop-color="#FF5A4A"/><stop offset="1" stop-color="#D9182B"/></linearGradient><filter id="mac" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="40"/></filter><filter id="mac2"><feGaussianBlur stdDeviation="4"/></filter><filter id="tinta" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter><mask id="vin"><rect width="1920" height="1080" fill="#000"/><path d="M130 160 C420 40 1500 30 1790 150 C1900 330 1890 820 1800 960 C1500 1070 420 1070 120 970 C30 780 30 330 130 160Z" fill="#FFF" filter="url(#mac)"/></mask></defs>`;
- if(t<tB+.4){if(t<tB)o+=cenaA(t);if(t>tB-.45){const k=Math.pow(K(t,tB-.45,tB+.12),1.5)*1.5;if(t<tB)o+=`<mask id="mk"><path d="${mancha(k)}" fill="#FFF" filter="url(#tinta)"/></mask><g mask="url(#mk)">${cenaB(0)}</g>`;else o+=(k<1.45?cenaA(tB-.001):'')+`<mask id="mk"><path d="${mancha(k)}" fill="#FFF" filter="url(#tinta)"/></mask><g ${k<1.49?'mask="url(#mk)"':''}>${cenaB(t-tB)}</g>`}}
- else if(t<tC)o+=cenaB(t-tB);else if(t<tD)o+=cenaC(t-tC);else o+=cenaD(t-tD);
+ if(t<tB+.4){if(t<tB)o+=cenaA(t);if(t>tB-.45){const k=Math.pow(K(t,tB-.45,tB+.12),1.5)*1.5;if(t<tB)o+=`<mask id="mk"><path d="${mancha(k)}" fill="#FFF" filter="url(#tinta)"/></mask><g mask="url(#mk)">${cenaB(0)}</g>`;else o+=(k<1.45?cenaA(tB-.001):'')+`<mask id="mk"><path d="${mancha(k)}" fill="#FFF" filter="url(#tinta)"/></mask><g ${k<1.49?'mask="url(#mk)"':''}>${cenaB((t-tB)*1.143)}</g>`}}
+ else if(t<tC)o+=cenaB((t-tB)*1.143);else if(t<tD)o+=cenaC(t-tC);else o+=cenaD(t-tD);
  // passagens: chicote B>C e círculo C>D
  const w=(t-tC)/.14;if(w>-1&&w<1)o+=`<g transform="translate(${-w*2300},0)">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="-300" y="${i*135}" width="2520" height="138" rx="60" fill="${['#C9BBDD','#E6DCF0','#C9D6A6','#EFE3EE'][i%4]}"/>`).join('')}</g>`;
- const c=Math.abs(t-tD);if(c<.22)o+=iris(Math.pow(c/.22,1.3)*1150,t<tD?1500:960,t<tD?860:500);
+ const c=Math.abs(t-tD);if(c<.22)o+=iris(Math.pow(c/.22,1.3)*1150,t<tD?1500:795,t<tD?700:470);
  S.innerHTML=o};
 Promise.all([document.fonts.load('90px T'),document.fonts.load('90px F')]).then(()=>{{const cv=document.createElement('canvas').getContext('2d');for(const[a,b,cx]of[[0,5,-22],[5,11,12]]){const g=LG.slice(a,b),w=g.map(q=>{cv.font=q[4]+'px T';return cv.measureText(q[0]).width+14}),t=w.reduce((x,y)=>x+y);let x=cx-t/2;g.forEach((q,i)=>{q[1]=x+w[i]/2;x+=w[i]})}}OVE=document.createElementNS('http://www.w3.org/2000/svg','path');OVE.setAttribute('d',OV);OVL=OVE.getTotalLength();quadro(14);document.title='pronto'});
 </script></html>
