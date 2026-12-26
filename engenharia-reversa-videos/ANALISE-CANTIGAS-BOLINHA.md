@@ -98,10 +98,10 @@ fim   CÍRCULO FECHANDO (2 s)   fecha no rosto ou no objeto principal
 
 ## 6. Nosso estilo ("mais bonito" para os infantis)
 
-- Turma nossa: Chocolate e Cacau, da série Chocotins Kids.
-- No lugar da bolinha, a **patinha dourada da Cacau** pulando na sílaba.
-- Letra creme que fica **dourada** quando é cantada, com contorno chocolate grosso.
-- Fonte: escolher em `prova-de-fontes-infantil.png` (Lilita One, Fredoka, Titan One ou Grandstander, todas gratuitas). Sugestão: Lilita One, que já é a da logo.
+- Turma nossa: os Godoizinhos (`godoizinhos/BIBLIA-DA-SERIE.md`).
+- No lugar da bolinha, uma **notinha musical** pulando na sílaba, na cor de quem canta.
+- Letra branca que ganha a **cor de quem canta**, com contorno roxo-escuro grosso.
+- Fonte: Titan One, a mesma da logo (a nº 3 de `prova-de-fontes-infantil.png`, imagem feita antes da troca de turma).
 - Logo de 2 s no começo e pequeno no canto.
 
 ## 7. Proposta de vídeo original: "Quem vem pra arca?"
@@ -111,23 +111,23 @@ Lista de sons + desenho que se monta + pausa surpresa. ~1:50, ~105 BPM, 16:9.
 
 | Tempo | Letra ou fala | Cena |
 |---|---|---|
-| 0:00 | (logo) | logo Chocotins Kids, 2 s |
-| 0:02 | (sem canto) | Chocolate desenha uma arca pontilhada com giz; a Cacau pisa na tinta e deixa patinhas |
+| 0:00 | (logo) | logo Godoizinhos, 2 s |
+| 0:02 | (sem canto) | Miguel desenha uma arca pontilhada com giz; o Simão tropeça e senta em cima |
 | 0:10 | *Lá vem, lá vem! Quem vem pra arca de Noé?* | a arca ganha a primeira tábua |
-| 0:18 | *Tum, tum, tum! O elefante bate o pé!* | elefante entra; depois Chocolate imita com o braço de tromba |
-| 0:33 | *Uh, uh, uh! O macaco vem de ré!* | macaco entra de costas; Chocolate anda para trás e tropeça na Cacau |
-| 0:48 | *Croc, croc, croc! Olha a boca do jacaré!* | jacaré; Chocolate abre e fecha os braços como boca |
-| 1:03 | *Ploc, ploc, ploc! A Cacau chegou a pé!* | Cacau de galochas, toda importante |
+| 0:18 | *Tum, tum, tum! O elefante bate o pé!* | elefante entra; depois Dodô imita com o braço de tromba |
+| 0:33 | *Uh, uh, uh! O macaco vem de ré!* | macaco entra de costas; Rebeca anda para trás e tromba no Simão |
+| 0:48 | *Croc, croc, croc! Olha a boca do jacaré!* | jacaré; Fafá abre e fecha os braços como boca |
+| 1:03 | *Mé, mé, mé! A Lalá chegou a pé!* | Lalá de galochas; Solzinho repete "pé!" |
 | 1:14 | **PAUSA** · "Shhh… escutou?" · *plic… ploc…* | escurece, só olhinhos dentro da arca, primeira gota |
 | 1:22 | *Choveu, choveu, e Deus cuidou! O arco-íris Ele pintou!* (2x) | arca nas ondas, o sol abre, o arco-íris colore a tela |
 | 1:38 | *Lá vem, lá vem! Quem vem pra arca de Noé?* | todos dançando em duas poses alternadas |
-| 1:46 | (sem canto) | era o desenho de giz do começo; círculo fecha na patinha da Cacau |
+| 1:46 | (sem canto) | era o desenho de giz do começo; círculo fecha no Simão, que só agora chegou |
 | 1:50 | "Gostou? Então imita o jacaré!" | tela final com espaço para o próximo vídeo |
 
 **Produção**
-- [ ] escolher a fonte
+- [ ] aprovar a turma
 - [ ] aprovar ou mudar a letra
 - [ ] música e voz nossas (cantadas ou geradas com licença comercial)
 - [ ] desenhar elefante, macaco, jacaré e Noé no padrão da turma
-- [ ] marcar o tempo de cada sílaba no áudio pronto, para a patinha
+- [ ] marcar o tempo de cada sílaba no áudio pronto, para a notinha
 - [ ] animar, mixar e fazer a capa
