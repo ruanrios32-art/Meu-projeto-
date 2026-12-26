@@ -13,7 +13,7 @@ A letra e a melodia abaixo são nossas. Das referências vem só a receita.
 
 ---
 
-## Música 1: "Quem vem pra arca?" (125 BPM, cerca de 2:10)
+## Música 1: "Quem vem pra arca?" (125 BPM, cerca de 2:20)
 Jogo dos bichos: falou o bicho, a criança imita. Base: Gênesis 6 a 9.
 
 | Tempo | Parte | Letra | Gesto / cena |
@@ -24,11 +24,12 @@ Jogo dos bichos: falou o bicho, a criança imita. Base: Gênesis 6 a 9.
 | 0:38 | Jogo (8) | Leão! *(UAAR!)* Sapo! *(PÓIM!)* Cobra! *(TSSS!)* Sapo! *(PÓIM!)* / Leão! *(UAAR!)* Leão! *(UAAR!)* Cobra! *(TSSS!)* Sapo! *(PÓIM!)* | um bicho por compasso; Ryan erra um |
 | 0:54 | Respiro (4) | Dois passinhos, entrou no barco / Olha pro céu… cadê o arco? | dois passos, mão na testa |
 | 1:01 | Refrão (8) | Quem vem pra arca? **Eu vou! Eu vou!** / Foi Deus quem chamou! **Chamou! Chamou!** / Choveu, choveu, e Deus cuidou! / O arco-íris Ele pintou! | braços para cima; arco com os braços |
-| 1:17 | Pausa (2) | *(sussurrando)* Shhh… escutou? *Plic… ploc…* | tudo escuro, só os olhinhos |
-| 1:21 | Historinha 2 (8) | Quarenta dias de chuvarada / E a bicharada lá, bem guardada / Voltou a pombinha com um raminho / Secou a terra, abre o caminho! | a pomba chega com o ramo |
-| 1:36 | Jogo rápido (8) | Leão! Sapo! Cobra! Leão! / Sapo! Sapo! Cobra! Leão! / Cobra! Leão! Sapo! Leão! / Leão! Sapo! Cobra! **TODO MUNDO!** | dois bichos por compasso; no fim, tudo junto |
-| 1:51 | Refrão (8) | igual ao primeiro | a turma toda |
-| 2:07 | Final (2) | Quem vem pra arca? **EU VOU!** | pose e risada |
+| 1:17 | Grito da turma (4) | Go-doi-zinhos! **(Ei! Ei!)** / Go-doi-zinhos! **(Ei! Ei!)** / Bate palma, pula assim! / **GODOIZINHOS!** | a turma toda pulando, a logo pulsa na batida |
+| 1:24 | Pausa (2) | *(sussurrando)* Shhh… escutou? *Plic… ploc…* | tudo escuro, só os olhinhos |
+| 1:28 | Historinha 2 (8) | Quarenta dias de chuvarada / E a bicharada lá, bem guardada / Voltou a pombinha com um raminho / Secou a terra, abre o caminho! | a pomba chega com o ramo |
+| 1:44 | Jogo rápido (8) | Leão! Sapo! Cobra! Leão! / Sapo! Sapo! Cobra! Leão! / Cobra! Leão! Sapo! Leão! / Leão! Sapo! Cobra! **TODO MUNDO!** | dois bichos por compasso; no fim, tudo junto |
+| 1:59 | Refrão (8) | igual ao primeiro | a turma toda |
+| 2:14 | Final (2) | Quem vem pra arca? **EU VOU!** | pose e risada |
 
 ### Para colar no campo de letra (Lyrics)
 ```
@@ -66,6 +67,12 @@ Quem vem pra arca? (Eu vou! Eu vou!)
 Foi Deus quem chamou! (Chamou! Chamou!)
 Choveu, choveu, e Deus cuidou!
 O arco-íris Ele pintou!
+
+[Hype Chant: kids group shouting, claps, brass, highest energy]
+Go-doi-zinhos! (Ei! Ei!)
+Go-doi-zinhos! (Ei! Ei!)
+Bate palma, pula assim!
+GODOIZINHOS!
 
 [Break: whisper, music stops]
 Shhh... escutou?
