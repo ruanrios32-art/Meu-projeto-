@@ -52,6 +52,14 @@ Logo: oval amarela com letras vermelhas de borda branca. O primeiro **O é costu
 
 A versão curta é `clipe2.js` (1:36 com a intro); a tabela `MAPA` diz quais trechos da música tocam. A longa, `clipe.js`, sai com `CLIPE=1`.
 
+## Molde das capas (YouTube e em pé)
+Sempre igual, para o canal ser reconhecido de longe (`molde()` em `artes.js`):
+- moldura de **pano amarelo costurada**, com a linha vermelha do novelo em volta;
+- **logo no alto, à esquerda**; título branco em duas linhas embaixo, à esquerda, com contorno vermelho e sombra azul;
+- **uma cena só**, grande, à direita, com contorno branco de figurinha e saindo um pouco da moldura;
+- fundo simples em degradê: muda a cor a cada música, o resto não muda;
+- nada importante no canto de baixo à direita, onde o YouTube põe o tempo do vídeo.
+
 ## Clipe 1: "Quem vem pra arca?" (2:40)
 `clipe.js` tem as cenas, `bichos.js` o Noé, a arca, os bichos e os cenários, `clipe-tempos.js` o tempo medido de cada palavra e batida e `render-clipe.cjs` gera os quadros. Personagens novos: Noé, leão, sapo, gato, cachorro, elefante, ovelha e pombinha. Se a música mudar, é só medir os tempos de novo.
 A música desta versão veio de gravação de tela do Suno grátis: serve para teste, não para o canal.
