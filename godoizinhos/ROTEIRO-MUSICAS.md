@@ -188,6 +188,54 @@ Caiu? (CAIU!)
 Brazilian Portuguese children's dance song, 120 BPM, playful marching groove, four on the floor kick, big stomps and claps, funny bouncy bass, trumpet calls, cartoon sound effects, simple catchy melody, cheerful young lead voice with kids group shouting answers, clear diction, major key
 ```
 
+## Música 3: "Passinho do Davi" (2 Samuel 6:14)
+Feita no Google Flow Music, plano grátis: conferir os direitos antes de monetizar.
+```
+Chegou, chegou!
+Godoizinhos!
+Olha o passinho!
+Ei! Ei!
+O rei Davi ficou tão feliz
+Dançou na rua, todo mundo viu
+Largou a coroa, tirou o pé do chão
+Dançou pra Deus de todo o coração!
+Quer aprender?
+Eu quero!
+Então vem cá!
+Já vou!
+É com o pezinho, vai começar!
+Pisa, pisa, pro lado!
+Ei!
+Pisa, pisa, pro outro!
+Ei!
+Roda, roda, dá um pulinho!
+Esse é o passinho do Davi!
+Mão pra cima!
+Glória!
+Mão no peito!
+Aleluia!
+Dança pra Deus do seu jeito!
+Esse é o passinho do Davi!
+Só o pezinho!
+Tum, tum, tá!
+Só a mãozinha!
+Tum, tum, tá!
+Agora tudo!
+Vai! Vai! Vai!
+Pisa, pisa, pro lado!
+Ei!
+Pisa, pisa, pro outro!
+Ei!
+Roda, roda, dá um pulinho!
+Esse é o passinho do Davi!
+Quem dança pra Deus?
+Eu! Eu!
+Quem dança pra Deus?
+Eu! Eu!
+Godoizinhos!
+Glória!
+```
+
 ## Montagem do clipe (pedido do dono)
 - A intro curta emenda na música: a Débora dá o último ponto, a turma pula e o primeiro grito "Godoizinhos!" da própria música toca junto com a logo.
 - Letra na tela igual à cantada, palavra por palavra: amarela para quem canta, rosa para a resposta da turma, com o novelo pulando em cima.

@@ -1,7 +1,7 @@
 // Bichos, arca e cenários do clipe "Quem vem pra arca?". Mesmo traço da turma. Pés em (0,0).
 const BC={leao:{c:'#FFC65A',b:'#FFEBBE',m:'#E0812F'},gato:{c:'#B9AEE6',b:'#EFEAFF',m:'#8478C4'},cachorro:{c:'#DDA06A',b:'#FFF0DC',m:'#9A5C34'},sapo:{c:'#74D163',b:'#D8F7B8',m:'#4FAE45'},elefante:{c:'#9DB9E6',b:'#D5E4FA',m:'#F6B9D2'},ovelha:{c:'#FFE3CC',b:'#FFFFFF',m:'#F4F1FA'}};
 const HP='M-92 -20 C-104 44 -64 82 0 83 C64 82 104 44 92 -20 C90 -92 -90 -92 -92 -20Z';
-function Bicho(k,p={}){const q=BC[k],c=q.c,be=p.be||[-28,-10],bd=p.bd||[28,10],bo=p.boca||0,sw=p.sway||0;let s='';
+function Bicho(k,p={}){const q=p.cor?{c:mix(p.cor,'#FFFFFF',.62),b:mix(p.cor,'#FFFFFF',.8),m:p.cor}:BC[k],c=q.c,be=p.be||[-28,-10],bd=p.bd||[28,10],bo=p.boca||0,sw=p.sway||0;let s='';
  const cauda={leao:()=>tubo(`M44 -50 C100 -40 ${120+sw} -90 ${104+sw*2} -140`,c,12)+cachos([[104+sw*2,-150,20],[96+sw*2,-138,15]],q.m,5),gato:()=>tubo(`M44 -44 C110 -20 ${130+sw} -110 ${96+sw*3} -160`,c,18),cachorro:()=>tubo(`M44 -56 C80 -60 ${98+sw*2} -90 ${92+sw*4} -124`,c,17),elefante:()=>tubo(`M50 -60 Q92 -50 ${92+sw*2} -20`,c,9),ovelha:()=>cachos([[60,-70,18]],q.m,5),sapo:()=>''}[k]();
  s+=cauda;
  for(const l of[-1,1]){const a=(l<0?p.pe:p.pd)||[l*5,0],j=ang(l*25,-52,a[0],22),e=ang(...j,a[1],20);s+=tubo(`M${l*25} -52 L${j} L${e}`,c,30)+(k=='sapo'?P_(`M${e[0]-30} ${e[1]+10} q2 -22 30 -22 q28 0 30 22 q-8 8 -15 0 q-8 8 -15 0 q-8 8 -15 0 q-8 8 -15 0Z`,c,5):`<ellipse cx="${e[0]+l*5}" cy="${e[1]}" rx="27" ry="16" fill="${c}" ${st(c,6)}/>`)}
@@ -27,6 +27,7 @@ function Bicho(k,p={}){const q=BC[k],c=q.c,be=p.be||[-28,-10],bd=p.bd||[28,10],b
   s+=`<ellipse cx="${l*66}" cy="36" rx="16" ry="10" fill="#FF6A6A" opacity=".45"/>`;
   s+=p.olho=='riso'?`<path d="M${l*ex-14} ${ey+5} Q${l*ex} ${ey-14} ${l*ex+14} ${ey+5}" fill="none" stroke="#160E16" stroke-width="7" stroke-linecap="round"/>`:p.olho=='dorme'?`<path d="M${l*ex-14} ${ey-2} Q${l*ex} ${ey+13} ${l*ex+14} ${ey-2}" fill="none" stroke="#160E16" stroke-width="7" stroke-linecap="round"/>`:`<ellipse cx="${l*ex}" cy="${ey}" rx="${k=='sapo'?11:12}" ry="14" fill="#160E16"/><circle cx="${l*ex+4}" cy="${ey-6}" r="4.4" fill="#FFF"/>`;
   if(p.olho=='bravo')s+=`<path d="M${l*ex+l*16} ${ey-32} L${l*ex-l*12} ${ey-22}" stroke="#7A3310" stroke-width="8" stroke-linecap="round"/>`}
+ if(p.estrela)s+=`<path d="M-96 -6 L96 -6" stroke="${p.estrela}" stroke-width="9"/>`+[-1,1].map(l=>`<path transform="translate(${l*40},4)" d="${estrelaD(43,5,.62)}" fill="#2B1E4A" stroke="${p.estrela}" stroke-width="10" stroke-linejoin="round"/><path d="M${l*40-14} -4 l12 -10" stroke="#FFF" stroke-width="6" stroke-linecap="round" opacity=".85"/>`).join('');
  if(k=='elefante'){const T=p.tromba??-10,L=p.trL||1,j1=ang(0,34,T*.4,44*L),j2=ang(...j1,T,44*L),j3=ang(...j2,T*1.7,36*L);s+=(bo>.05?`<path d="M-30 58 Q0 ${64+bo*30} 30 58Z" fill="#96305F" ${st(c,4)}/>`:'')+tubo(`M0 22 Q${j1} ${j2} T${j3}`,c,36)+[.3,.6].map(z=>`<path d="M${lerp(j1[0],j2[0],z)-13} ${lerp(j1[1],j2[1],z)} q13 7 26 0" fill="none" ${st(c,4)}/>`).join('');Bicho.tr=j3}
  else{const w=k=='sapo'?50:27,h=bo*(k=='leao'?48:k=='sapo'?34:36),y=k=='sapo'?28:44;
   if(k!='sapo')s+=`<path d="M-13 20 Q0 13 13 20 Q9 33 0 34 Q-9 33 -13 20Z" fill="${k=='gato'?'#FF8FB4':'#5A2F22'}"/>`;
