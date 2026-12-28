@@ -1,0 +1,5 @@
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080}});
+const f=n=>fs.readFileSync(__dirname+'/'+n+'.svg','utf8');
+for(const c of['creme','turquesa'])for(const t of['perfil','nome','simbolo']){await p.setContent('<style>body{margin:0}svg{width:1080px;height:1080px;display:block}</style>'+f(t+'-'+c));await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${__dirname}/${t}-${c}.png`,omitBackground:t=='simbolo'})}
+const im=(n,s,r)=>`<img style="width:${s}px;height:${s}px;border-radius:${r}" src="data:image/png;base64,${fs.readFileSync(__dirname+'/'+n+'.png').toString('base64')}">`;
+await p.setContent('<style>body{margin:0;background:#fff}div{display:flex;gap:30px;align-items:center;justify-content:center;height:540px}</style>'+['creme','turquesa'].map(c=>`<div>${im('perfil-'+c,430,'50%')}${im('nome-'+c,430,'24px')}${im('perfil-'+c,80,'50%')}</div>`).join(''));await p.waitForTimeout(300);await p.screenshot({path:__dirname+'/previa-final.png'});await b.close()})()
