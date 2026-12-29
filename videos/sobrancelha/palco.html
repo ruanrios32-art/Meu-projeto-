@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: ISerif; src: url(../estilo-bonito/fontes/InstrumentSerif-Regular.ttf); }
+@font-face { font-family: ISerifI; src: url(../estilo-bonito/fontes/InstrumentSerif-Italic.ttf); }
+@font-face { font-family: Mont; src: url(../estilo-bonito/fontes/Montserrat.ttf); font-weight: 100 900; }
+html, body { margin: 0; background: #000; }
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Estilo "sobrancelha / antes e depois": tons creme e ameixa, serifa elegante, zoom suave,
+// transição com desfoque, flash branco, comparação com divisória e cartão final.
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const AMEIXA = '#5b2333', CREME = '#fbf3ea', TINTA = '#3e2028';
+let R = null;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = x => { x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOut = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+const cache = new Map();
+function img(src) {
+  if (cache.has(src)) return cache.get(src);
+  const p = new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
+  cache.set(src, p);
+  if (cache.size > 80) cache.delete(cache.keys().next().value);
+  return p;
+}
+function quadro(seq, ts) {             // imagem do clipe no tempo ts (s)
+  const S = R.seqs[seq];
+  const n = clamp(Math.round(ts * 30) + 1, 1, S.n);
+  return img(S.url + '/' + String(n).padStart(4, '0') + '.jpg');
+}
+window.iniciar = async r => { R = r; await document.fonts.load('100px ISerif'); await document.fonts.load('italic 100px ISerifI'); await document.fonts.load('600 40px Mont'); };
+
+// transformação de um plano: foco (0..1 da imagem) vai para o centro, com zoom e giro
+function matriz(im, foco, zoom, rot, desloc) {
+  const s = Math.max(W / im.width, H / im.height) * zoom;
+  const r = rot * Math.PI / 180;
+  return { s, r, fx: foco[0] * im.width, fy: foco[1] * im.height, dx: (desloc || [0, 0])[0], dy: (desloc || [0, 0])[1] };
+}
+function aplicar(g, M) {
+  g.translate(W / 2 + M.dx, H / 2 + M.dy); g.rotate(M.r); g.scale(M.s, M.s); g.translate(-M.fx, -M.fy);
+}
+function ponto(M, x, y) {        // ponto da imagem (px) -> tela
+  let px = (x - M.fx) * M.s, py = (y - M.fy) * M.s;
+  const c = Math.cos(M.r), s = Math.sin(M.r);
+  return [W / 2 + M.dx + px * c - py * s, H / 2 + M.dy + px * s + py * c];
+}
+function desenharPlano(g, im, M, blur) {
+  g.save();
+  // fundo: a mesma imagem bem desfocada, para nunca sobrar canto preto quando gira
+  g.filter = 'blur(40px)'; g.translate(W / 2, H / 2); const s2 = Math.max(W / im.width, H / im.height) * 1.6;
+  g.drawImage(im, -im.width * s2 / 2, -im.height * s2 / 2, im.width * s2, im.height * s2);
+  g.restore();
+  g.save(); if (blur > 0.3) g.filter = `blur(${blur.toFixed(1)}px)`;
+  aplicar(g, M); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0);
+  g.restore();
+}
+
+async function cenaVideo(c, t) {
+  const u = (t - c.de) / (c.ate - c.de);
+  const ts = c.src + (t - c.de) * (c.vel || 1);
+  const im = await quadro(c.seq, ts);
+  let z = lerp(c.zoom[0], c.zoom[1], ease(u)), blur = 0;
+  const rot = lerp((c.rot || [0, 0])[0], (c.rot || [0, 0])[1], ease(u));
+  const foco = [lerp(c.foco[0][0], c.foco[1][0], ease(u)), lerp(c.foco[0][1], c.foco[1][1], ease(u))];
+  const tin = (t - c.de) / 0.28, tout = (c.ate - t) / 0.28;
+  if (c.entra === 'desfoque' && tin < 1) { blur += (1 - easeOut(tin)) * 28; z *= 1 + (1 - easeOut(tin)) * 0.12; }
+  if (c.sai === 'desfoque' && tout < 1) { blur += (1 - easeOut(tout)) * 28; z *= 1 + (1 - easeOut(tout)) * 0.12; }
+  const M = matriz(im, foco, z, rot);
+  desenharPlano(ctx, im, M, blur);
+  return M;
+}
+
+function pilula(g, txt, x, y, fundo, cor, tam, alfa) {
+  g.save(); g.globalAlpha = alfa;
+  g.font = `600 ${tam}px Mont`; g.letterSpacing = (tam * 0.22).toFixed(1) + 'px';
+  const w = g.measureText(txt).width + tam * 1.9, h = tam * 2.1;
+  g.shadowColor = 'rgba(60,20,30,0.25)'; g.shadowBlur = 18; g.shadowOffsetY = 4;
+  g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); g.fillStyle = fundo; g.fill();
+  g.shadowColor = 'transparent';
+  g.fillStyle = cor; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(txt, x + tam * 0.11, y + 1);
+  g.restore();
+}
+function textoSerif(g, txt, x, y, tam, cor, italico, alfa, brilho) {
+  g.save(); g.globalAlpha = alfa;
+  g.font = (italico ? `italic ${tam}px ISerifI` : `${tam}px ISerif`);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  if (brilho) { g.shadowColor = 'rgba(255,245,235,0.85)'; g.shadowBlur = 26; }
+  g.fillStyle = cor; g.fillText(txt, x, y);
+  g.restore();
+}
+function brilhos(g, lista, t) {
+  for (const b of lista) {
+    const f = (t - b.em) / 1.1;
+    if (f < 0 || f > 1) continue;
+    const a = Math.sin(f * Math.PI), s = b.tam * (0.6 + 0.4 * a);
+    g.save(); g.translate(b.x, b.y); g.rotate(f * 0.8); g.globalAlpha = a;
+    g.shadowColor = 'rgba(255,255,255,0.9)'; g.shadowBlur = 14; g.fillStyle = '#fff';
+    g.beginPath();
+    for (let k = 0; k < 8; k++) { const r = k % 2 ? s * 0.18 : s; const ang = k * Math.PI / 4; g.lineTo(Math.cos(ang) * r, Math.sin(ang) * r); }
+    g.closePath(); g.fill(); g.restore();
+  }
+}
+// entra (sobe e aparece) e sai (some) um elemento
+function vida(t, de, ate, d) { d = d || 0.45; return Math.min(easeOut((t - de) / d), 1 - easeOut((t - (ate - 0.3)) / 0.3)); }
+
+async function cenaComparar(c, t) {
+  const ia = await quadro(c.a.seq, c.a.t), ib = await quadro(c.b.seq, c.b.t);
+  const u = (t - c.de) / (c.ate - c.de);
+  const z = lerp(c.zoom[0], c.zoom[1], u);
+  const Ma = matriz(ia, c.a.foco, z, c.a.rot || 0);
+  const ea = c.a.olhos.map(p => ponto(Ma, p[0] * ia.width, p[1] * ia.height));
+  const eb = c.b.olhos.map(p => [p[0] * ib.width, p[1] * ib.height]);
+  // semelhança que leva os olhos do depois para os olhos do antes
+  const va = [ea[1][0] - ea[0][0], ea[1][1] - ea[0][1]], vb = [eb[1][0] - eb[0][0], eb[1][1] - eb[0][1]];
+  const s = Math.hypot(...va) / Math.hypot(...vb), r = Math.atan2(va[1], va[0]) - Math.atan2(vb[1], vb[0]);
+  desenharPlano(ctx, ia, Ma, 0);
+  // divisória: entra da direita, passeia e para no meio
+  const k = c.passeio; let sx;
+  const tt = t - c.de;
+  if (tt < k[0][0]) sx = k[0][1]; else {
+    sx = k[k.length - 1][1];
+    for (let i = 0; i < k.length - 1; i++) if (tt >= k[i][0] && tt < k[i + 1][0]) { sx = lerp(k[i][1], k[i + 1][1], ease((tt - k[i][0]) / (k[i + 1][0] - k[i][0]))); break; }
+  }
+  sx *= W;
+  ctx.save(); ctx.beginPath(); ctx.rect(sx, 0, W - sx, H); ctx.clip();
+  ctx.save(); ctx.filter = 'blur(40px)'; ctx.drawImage(ib, -200, -200, W + 400, H + 400); ctx.restore();
+  ctx.save(); ctx.translate(ea[0][0], ea[0][1]); ctx.rotate(r); ctx.scale(s, s); ctx.translate(-eb[0][0], -eb[0][1]);
+  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(ib, 0, 0); ctx.restore();
+  ctx.restore();
+  const a = vida(t, c.de, c.ate + 0.3, 0.35);
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 10;
+  ctx.fillRect(sx - 2, 0, 4, H);
+  ctx.beginPath(); ctx.arc(sx, c.alca || 1250, 34, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.strokeStyle = AMEIXA; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const y = c.alca || 1250;
+  ctx.beginPath(); ctx.moveTo(sx - 6, y - 10); ctx.lineTo(sx - 16, y); ctx.lineTo(sx - 6, y + 10);
+  ctx.moveTo(sx + 6, y - 10); ctx.lineTo(sx + 16, y); ctx.lineTo(sx + 6, y + 10); ctx.stroke();
+  ctx.restore();
+  pilula(ctx, 'ANTES', Math.min(sx - 120, 180), 1560, CREME, AMEIXA, 26, a * clamp((sx - 60) / 120, 0, 1));
+  pilula(ctx, 'DEPOIS', Math.max(sx + 130, W - 180), 1560, AMEIXA, CREME, 26, a * clamp((W - sx - 60) / 120, 0, 1));
+}
+
+async function recorte(g, seq, ts, foco, zoom, rot, x, y, w, h, raio) {
+  const im = await quadro(seq, ts);
+  g.save(); g.beginPath(); g.roundRect(x, y, w, h, raio); g.clip();
+  const s = Math.max(w / im.width, h / im.height) * zoom;
+  g.translate(x + w / 2, y + h / 2); g.rotate(rot * Math.PI / 180); g.scale(s, s);
+  g.translate(-foco[0] * im.width, -foco[1] * im.height); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0);
+  g.restore();
+}
+async function cenaCartao(c, t) {
+  const e = easeOut((t - c.de) / 0.5);
+  ctx.save(); ctx.globalAlpha = e; ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H); ctx.restore();
+  const tt = t - c.de;
+  textoSerif(ctx, c.titulo, W / 2, 300 + (1 - easeOut(tt / 0.7)) * 30, 96, TINTA, false, easeOut(tt / 0.7));
+  const caixas = [[c.antes, 'ANTES', CREME, AMEIXA, 0.25, 400], [c.depois, 'DEPOIS', AMEIXA, CREME, 0.55, 1010]];
+  for (const [r, rot, fundo, cor, em, y0] of caixas) {
+    const a = easeOut((tt - em) / 0.6); if (a <= 0) continue;
+    const x = 90, w = 900, h = 560, y = y0 + (1 - a) * 50, dz = 1 + 0.04 * clamp((tt - em) / 4, 0, 1);
+    ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(90,35,50,0.18)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 34); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = a; await recorte(ctx, r.seq, r.t, r.foco, r.zoom * dz, r.rot, x, y, w, h, 34); ctx.restore();
+    pilula(ctx, rot, x + 110, y + h - 50, fundo, cor, 24, a);
+  }
+  const a3 = easeOut((tt - 1.0) / 0.6);
+  ctx.save(); ctx.globalAlpha = a3 * 0.8; ctx.font = '500 30px Mont'; ctx.fillStyle = TINTA; ctx.textAlign = 'center';
+  ctx.fillText(c.nota, W / 2, 1640); ctx.restore();
+  const a4 = easeOut((tt - 1.3) / 0.6);
+  const pul = 1 + 0.025 * Math.sin(Math.max(0, tt - 1.9) * 4);
+  ctx.save(); ctx.translate(W / 2, 1745); ctx.scale(pul, pul); pilula(ctx, c.botao, 0, 0, AMEIXA, CREME, 30, a4); ctx.restore();
+  brilhos(ctx, c.brilhos || [], t);
+}
+
+window.desenhar = async t => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  for (const c of R.cenas) {
+    if (t < c.de || t >= c.ate) continue;
+    if (c.tipo === 'video') await cenaVideo(c, t);
+    else if (c.tipo === 'comparar') await cenaComparar(c, t);
+    else if (c.tipo === 'cartao') await cenaCartao(c, t);
+  }
+  for (const o of R.textos || []) {
+    if (t < o.de || t >= o.ate) continue;
+    const a = vida(t, o.de, o.ate, o.d || 0.5), sub = (1 - easeOut((t - o.de) / 0.6)) * 24;
+    if (o.tipo === 'pilula') pilula(ctx, o.t, W / 2, o.y + sub, o.fundo === 'ameixa' ? AMEIXA : CREME, o.fundo === 'ameixa' ? CREME : AMEIXA, o.tam || 28, a);
+    else if (o.tipo === 'nota') { ctx.save(); ctx.globalAlpha = a; ctx.font = '500 26px Mont'; const w = ctx.measureText(o.t).width + 44;
+      ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, o.y - 26 + sub, w, 46, 23); ctx.fillStyle = 'rgba(251,243,234,0.88)'; ctx.fill();
+      ctx.fillStyle = TINTA; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.t, W / 2, o.y - 2 + sub); ctx.restore(); }
+    else textoSerif(ctx, o.t, W / 2, o.y + sub, o.tam, o.cor || TINTA, o.italico, a, true);
+  }
+  brilhos(ctx, R.brilhos || [], t);
+  for (const f of R.flashes || []) {          // flash branco
+    const d = Math.abs(t - f) / 0.22; if (d < 1) { ctx.save(); ctx.globalAlpha = Math.pow(1 - d, 1.5) * 0.95; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  }
+};
+</script></body></html>
