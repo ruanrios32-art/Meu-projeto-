@@ -20,6 +20,7 @@ const TURMA=[
  {id:'adriel',nome:'Adriel',pele:'#FFD0A8',cab:'#2F2836',roupa:'#4FA8F5',baixo:'#8A6A4C',tenis:'#FF5B4D',tipo:'cachinhos',det:'moletom',barba:.8,g:1},
  {id:'ruan',nome:'Ruan',pele:'#CF9468',cab:'#3F2A2A',roupa:'#FFFFFF',baixo:'#46588F',tenis:'#45CFC4',tipo:'cachos',det:'jaqueta',jaq:'#F2603C',oculos:'#33405E',g:1.04}];
 const T_EXTRA=[{id:'noe',nome:'Noé',pele:'#F2BE94',cab:'#EFEAF6',roupa:'#7C8FE0',baixo:'#7C8FE0',tenis:'#A06C3C',tipo:'cachinhos',det:'tunica',barbao:1,saia:1,g:1.16},
+ {id:'pedro',nome:'Pedro',pele:'#E9B083',cab:'#4A3022',roupa:'#2FA7A0',baixo:'#2FA7A0',tenis:'#A8703A',tipo:'curto',det:'tunica',barba:.95,saia:1,g:1.12},
  {id:'davi',nome:'Davi',pele:'#E9B083',cab:'#7B3F20',roupa:'#8E5BD6',baixo:'#8E5BD6',tenis:'#A8703A',tipo:'cachinhos',det:'tunica',barba:.95,saia:1,g:1.1}];
 const mechas=(c,ds,w=9)=>c.mecha&&!RISCO?ds.map(d=>`<path d="${d}" fill="none" stroke="${c.mecha}" stroke-width="${w}" stroke-linecap="round"/>`).join(''):'';
 const T_=Object.fromEntries([...TURMA,...T_EXTRA].map(c=>[c.id,c]));
@@ -117,6 +118,7 @@ function Cabeca(c,p={}){const P=c.pele,v=p.vira||0,f=v*21,O=p.olho||'normal';let
  const b=p.boca||'aberta',L=RISCO?'#FFF':'#8E2C5A',M={aberta:'M-25 41 Q0 46 25 39 C26 60 14 70 1 70 C-13 70 -25 60 -25 41Z',grito:'M-34 38 Q0 30 34 36 C38 66 20 78 1 78 C-20 78 -36 66 -34 38Z',o:'M0 42 C13 42 14 66 0 66 C-14 66 -13 42 0 42Z',dentes:'M-28 42 Q0 50 28 42 Q30 62 0 64 Q-30 62 -28 42Z'}[b],id='m'+c.id+(p.uid||'')+(RISCO?'r':'');
  if(M)s+=`<g transform="translate(${f*1.1},0)"><path d="${M}" fill="${RISCO?AZUL:b=='dentes'?'#FFF':'#96305F'}" stroke="${L}" stroke-width="4" stroke-linejoin="round"/>`+(RISCO?'':b=='dentes'?`<path d="M-14 45 V62 M0 47 V64 M14 45 V62 M-28 53 H28" stroke="#C9B8C6" stroke-width="3"/>`:`<clipPath id="${id}"><path d="${M}"/></clipPath><ellipse clip-path="url(#${id})" cx="2" cy="${b=='grito'?76:69}" rx="17" ry="13" fill="#FF6D9E"/>`)+'</g>';
  else s+=`<path transform="translate(${f*1.1},0)" d="${b=='sapeca'?'M-20 50 Q8 64 26 40':'M-20 46 Q0 62 20 46'}" fill="none" stroke="${RISCO?'#FFF':esc(P,.6)}" stroke-width="${SW(6)}" stroke-linecap="round"/>`;
+ if(p.lingua)s+=`<g transform="translate(${f*1.1},58)">${p.lingua}</g>`;
  s+=`<g transform="translate(${v*7},0)">${cabeloFrente(c)}</g>`;
  if(p.fant)s+=`<g transform="translate(${v*7},0)">${FANT[p.fant]}</g>`;
  if(Math.abs(v)>=.45&&!cobre){const k=v>0?-1:1;s+=orelha(k,k*68)}
@@ -130,4 +132,5 @@ const FANT={
  gato:`<path d="M-104 -52 Q0 -160 104 -52" fill="none" stroke="#6F63A8" stroke-width="12" stroke-linecap="round"/>`+[-1,1].map(k=>P_(`M${k*96} -66 L${k*92} -168 L${k*26} -118Z`,'#B9AEE6',5)+`<path d="M${k*84} -88 L${k*82} -140 L${k*48} -114Z" fill="#FFB3CF"/>`).join(''),
  cachorro:`<path d="M-104 -52 Q0 -160 104 -52" fill="none" stroke="#6B3A1E" stroke-width="12" stroke-linecap="round"/>`+[-1,1].map(k=>P_(`M${k*50} -122 C${k*110} -160 ${k*156} -90 ${k*140} -10 C${k*132} 22 ${k*100} 10 ${k*98} -30 C${k*96} -70 ${k*80} -90 ${k*50} -122Z`,'#9A5C34',5)).join(''),
  sapo:`<path d="M-104 -52 Q0 -160 104 -52" fill="none" stroke="#2F7F3A" stroke-width="12" stroke-linecap="round"/>`+[-1,1].map(k=>`<circle cx="${k*54}" cy="-138" r="34" fill="#74D163" ${st('#74D163',5)}/><circle cx="${k*54}" cy="-140" r="21" fill="#FFF"/><circle cx="${k*54}" cy="-138" r="10" fill="#160E16"/>`).join(''),
+ tigre:`<path d="M-104 -52 Q0 -160 104 -52" fill="none" stroke="#6B3A1E" stroke-width="12" stroke-linecap="round"/>`+[-1,1].map(k=>`<circle cx="${k*74}" cy="-128" r="32" fill="#FF9E3D" ${st('#FF9E3D',5)}/><circle cx="${k*74}" cy="-126" r="16" fill="#FFF3DC"/><path d="M${k*30} -128 V-108 M${k*50} -116 V-98" stroke="#6B3A1E" stroke-width="8" stroke-linecap="round"/>`).join(''),
  coroa:P_('M-84 -92 L-100 -176 L-52 -138 L0 -196 L52 -138 L100 -176 L84 -92 Q0 -116 -84 -92Z','#FFD23F',6)+`<circle cx="-100" cy="-178" r="11" fill="#FF5B4D" ${st('#FF5B4D',4)}/><circle cx="0" cy="-198" r="12" fill="#45CFC4" ${st('#45CFC4',4)}/><circle cx="100" cy="-178" r="11" fill="#FF5B4D" ${st('#FF5B4D',4)}/><circle cx="0" cy="-130" r="10" fill="#FF5B4D"/><circle cx="-48" cy="-120" r="7" fill="#FFF"/><circle cx="48" cy="-120" r="7" fill="#FFF"/>`};

@@ -51,7 +51,9 @@ Logo: oval amarela com letras vermelhas de borda branca. O primeiro **O é costu
 - **Curto**: perto de 1:20 de música, mais a intro completa.
 
 A versão curta é `clipe2.js` (1:36 com a intro); a tabela `MAPA` diz quais trechos da música tocam. A longa, `clipe.js`, sai com `CLIPE=1`.
-O clipe mais novo é `clipe4.js` ("Passinho do Davi", 160 BPM, 1:44 com a intro), com o rei Davi, as ovelhinhas coloridas de óculos de estrela e os `quadros()`: a tela se divide em 1, 2, 3 e 4 na batida e cada quadro tem a sua cor. A dancinha está em `passo()`: dois passos para um lado, dois para o outro, roda e pula.
+O clipe mais novo é `clipe5.js` ("Trava-Língua dos Godoizinhos", 196 BPM, 1:54 com a intro): lanchonete anos 50, rato que rói a roupa do rei Davi, três tigres na arca do Noé e Pedro puxando o peixe. Carrega o `clipe4.js` junto por causa dos quadros coloridos. Personagens novos: `pedro` (turma.js), `rato` e `tigre` (bichos.js).
+
+Antes dele veio o `clipe4.js`, com `CLIPE=4` ("Passinho do Davi", 160 BPM, 1:44 com a intro), com o rei Davi, as ovelhinhas coloridas de óculos de estrela e os `quadros()`: a tela se divide em 1, 2, 3 e 4 na batida e cada quadro tem a sua cor. A dancinha está em `passo()`: dois passos para um lado, dois para o outro, roda e pula.
 
 O anterior é `clipe3.js`, com `CLIPE=3` ("Alegria da Arca", corinho a 161 BPM, 1:47 com a intro), que reaproveita as cenas de `clipe2.js`. Para uma música nova: medir palavras e batidas, gravar um `clipe-tempos-N.js` (`PAL`, `BT` e `window.TP3` com os tempos fixos) e trocar só as cenas que mudam. A versão curta antiga sai com `CLIPE=2`.
 

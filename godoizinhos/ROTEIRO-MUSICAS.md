@@ -236,6 +236,49 @@ Godoizinhos!
 Glória!
 ```
 
+## Música 4: "Trava-Língua dos Godoizinhos"
+Feita no Google Flow Music, plano grátis: conferir os direitos antes de monetizar. Letra como foi cantada:
+```
+Godoizinhos!
+Êêê!
+Chega mais, vem cá brincar
+Uma brincadeira eu vou te ensinar!
+Eu falo primeiro, depois é você
+Se a língua embolar, começa outra vez!
+Trava, trava, trava-língua!
+Quero ver você falar!
+Trava, trava, trava-língua!
+Bem depressa, sem errar!
+O rato roeu a roupa do rei
+A roupa do rei Davi o rato roeu!
+Agora vocês!
+a roupa do rei
+A roupa do rei Davi o rato roeu!
+Três tigres tristes na arca do Noé
+Três pratos de trigo pros tigres do Noé!
+Três tigres tristes na arca do Noé
+Três pratos de trigo pros tigres do Noé!
+Trava, trava, trava-língua!
+Quero ver você falar!
+Trava, trava, trava-língua!
+Bem depressa, sem errar!
+Pedro puxou o peixe, o peixe puxou o Pedro
+Puxa, puxa, Pedro! Puxa o peixe, Pedro!
+Mais rápido!
+Pedro puxou o peixe, o peixe puxou o Pedro
+Puxa, puxa, Pedro! Puxa o peixe, Pedro!
+Ih! Enrolei!
+De novo?
+De novo!
+Trava, trava, trava-língua!
+Quero ver você falar!
+Trava, trava, trava-língua!
+Glória a Deus, vamos cantar!
+Hahaha!
+Godoizinhos!
+Aleluia!
+```
+
 ## Montagem do clipe (pedido do dono)
 - A intro curta emenda na música: a Débora dá o último ponto, a turma pula e o primeiro grito "Godoizinhos!" da própria música toca junto com a logo.
 - Letra na tela igual à cantada, palavra por palavra: amarela para quem canta, rosa para a resposta da turma, com o novelo pulando em cima.
