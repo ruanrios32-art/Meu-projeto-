@@ -33,3 +33,13 @@ node render.cjs guarda-chuva fotos /tmp/fotos todas   # conferir as tomadas
 node render.cjs guarda-chuva video /tmp/mudo.mp4 4    # depois juntar com o som no ffmpeg
 ```
 `motor.js` = gente, luz, legenda (serve para todas). Cada história tem sua pasta: `falas.json`, `elenco.js`, `cenarios.js`, `cena.js`. O `som.py` ainda tem os tempos de efeitos desta história.
+
+## Com vozes gravadas (Google AI Studio)
+Ordem: história → roteiro aprovado → textos por personagem → a pessoa manda os áudios → montagem.
+```bash
+python cortar.py convite /tmp/vozc                 # corta os áudios de convite/vozes por fala e gera tempos.js
+node render.cjs convite cortes > /tmp/cortes.json
+python convite/som.py /tmp/vozc /tmp/cortes.json /tmp/som.wav
+node render.cjs convite video /tmp/mudo.mp4 4
+```
+`sintese.py` = sons compartilhados. `pausas.json` = respiro depois de cada fala.

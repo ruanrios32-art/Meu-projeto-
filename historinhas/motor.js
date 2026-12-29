@@ -51,6 +51,7 @@ function gente(c,p,o={}){const v=o.v||0,t=o.t||0,resp=Math.sin(t*2.6)*3;
  c.save();c.clip(tp);p.det&&p.det(c);c.fillStyle='rgba(30,10,40,.2)';c.fillRect(-200,190,120,420);c.restore();
  if(!o.semBracoE)braco(c,p,-1,o.mE||[-190,590],o.tE||'punho',p.manga||p.roupa,p.pele,{cot:o.cE});
  if(!o.semBracoD&&!o.dFrente)braco(c,p,1,o.mD||[190,590],o.tD||'punho',p.manga||p.roupa,p.pele,{cot:o.cD});
+ if(p.sobre)p.sobre(c,o);
  c.restore();
  c.save();c.translate(0,resp);c.translate(0,130);c.rotate((o.gira||0)+Math.sin(t*1.7)*.012);c.translate(0,-130);cabeca(c,p,o);c.restore();
  if(o.dFrente)braco(c,p,1,o.mD,o.tD||'punho',p.manga||p.roupa,p.pele,{cot:o.cD})}
@@ -110,7 +111,7 @@ function acaba(c,t){c.setTransform(1,0,0,1,0,0);for(let i=0;i<26;i++){const r=rn
 let BL=[];function montaLegenda(){for(const f of TEMPOS.falas){let b=[];const fecha=()=>{if(b.length)BL.push({p:b,a:b[0][1],b:b[b.length-1][2]});b=[]};
   for(const q of f.pal){if(b.length&&(b.length>=3||b.map(x=>x[0]).join(' ').length+q[0].length>15))fecha();b.push(q);if(/[.,!?]$/.test(q[0]))fecha()}fecha()}
  BL.forEach((b,i)=>b.fim=i+1<BL.length?Math.min(BL[i+1].a,b.b+.3):b.b+.4)}
-function legenda(c,t){const b=BL.find(b=>t>=b.a-.03&&t<b.fim-.03);if(!b)return;c.save();let z=76;const P_=b.p.map(q=>q[0].toUpperCase().replace(/[,]$/,''));c.font=`${z}px AB`;const esp=24;let ws=P_.map(s=>c.measureText(s).width),tot=ws.reduce((a,x)=>a+x,0)+esp*(ws.length-1);
+function legenda(c,t){const b=BL.find(b=>t>=b.a-.03&&t<b.fim-.03);if(!b)return;c.save();let z=76;const P_=b.p.map(q=>q[0].toUpperCase().replace(/["“”]/g,'').replace(/,$/,''));c.font=`${z}px AB`;const esp=24;let ws=P_.map(s=>c.measureText(s).width),tot=ws.reduce((a,x)=>a+x,0)+esp*(ws.length-1);
  if(tot>940){z*=940/tot;c.font=`${z}px AB`;ws=P_.map(s=>c.measureText(s).width);tot=ws.reduce((a,x)=>a+x,0)+esp*(ws.length-1)}
  const e=lp(.86,1,back((t-b.a+.03)/.13));c.translate(W/2,1440);c.scale(e,e);c.textAlign='left';c.textBaseline='middle';c.lineJoin='round';let x=-tot/2,at=0;b.p.forEach((q,i)=>{if(t>=q[1]-.02)at=i});
  c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=22;P_.forEach((s,i)=>{c.strokeStyle='#17090f';c.lineWidth=20;c.strokeText(s,x,0);x+=ws[i]+esp});c.shadowBlur=0;c.shadowColor='transparent';x=-tot/2;
