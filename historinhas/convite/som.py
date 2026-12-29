@@ -65,5 +65,6 @@ while b*q<T["dur"]-.3:
         if b%8==4 and m[2]>=.03: poe(M,piano(ac[1]+24),t,m[1]*.6)
     b+=1
 d=int(.15*SR); e=np.convolve(abs(V),np.ones(d)/d,"same"); M*=1-.5*np.clip(e/.06,0,1)
-X=V*1.15+S*.7+M*.62; X=np.tanh(X*1.2); X*=.94/abs(X).max(); k=int(.7*SR); X[-k:]*=np.linspace(1,0,k)
+MUSICA=0  # sem música de fundo (pedido do dono); .62 liga de novo
+X=V*1.15+S*.7+M*MUSICA; X=np.tanh(X*1.2); X*=.94/abs(X).max(); k=int(.7*SR); X[-k:]*=np.linspace(1,0,k)
 a=wave.open(out,"wb"); a.setnchannels(1); a.setsampwidth(2); a.setframerate(SR); a.writeframes((X*32767).astype(np.int16).tobytes()); a.close(); print("som ok",len(X)/SR)
